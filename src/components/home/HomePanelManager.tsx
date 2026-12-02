@@ -1,0 +1,556 @@
+"use client";
+
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import Hero from "./Hero";
+import VideoShowcase from "./VideoShowcase";
+import UsineShowcase from "./UsineShowcase";
+import ProductsPreview from "./ProductsPreview";
+import ConfiguratorTeaser from "./ConfiguratorTeaser";
+import ProjetsShowcase from "./ProjetsShowcase";
+import Footer from "@/components/layout/Footer";
+import PanelIndicator, { PanelInfo } from "./PanelIndicator";
+
+export const HOME_PANELS: PanelInfo[] = [
+  { id: "accueil", nameKey: "accueil", defaultLabel: "Accueil", isLight: false },
+  { id: "video", nameKey: "video", defaultLabel: "Vidéo", isLight: false },
+  { id: "usine", nameKey: "usine", defaultLabel: "L'usine", isLight: false },
+  { id: "produits", nameKey: "produits", defaultLabel: "Nos Produits", isLight: false },
+  { id: "configurateur", nameKey: "configurateur", defaultLabel: "Configurateur 3D", isLight: false },
+  { id: "projets", nameKey: "projets", defaultLabel: "Nos Projets", isLight: false },
+  { id: "footer", nameKey: "footer", defaultLabel: "Contact & Liens", isLight: true },
+];
+
+const TOTAL_PANELS = HOME_PANELS.length;
+const TRANSITION_DURATION = 0.85; // seconds
+const LOCK_TIME_MS = 850; // ms fallback unlock timeout
+// Quiet window after the last wheel event: the lock only releases once the
+// scroll gesture has been silent this long, so one flick (trackpad /
+// free-spinning mouse momentum keeps sending wheel events) moves one panel.
+const GESTURE_QUIET_MS = 350;
+
+// Read the target panel from the URL hash. NOTE: this must NOT be used
+// as the useState initializer — during SSR/hydration `window` is
+// undefined (or React reuses the server state), so the initializer
+// always yields 0 and a hash landing stays on Accueil. Instead the
+// hash is applied in a useLayoutEffect below, before first paint,
+// with an instant (duration-0) jump so the user never sees a slide.
+function getInitialPanelIndex(): number {
+  if (typeof window === "undefined") return 0;
+  const hash = window.location.hash.replace("#", "");
+  if (!hash) return 0;
+  const idx = HOME_PANELS.findIndex((p) => p.id === hash);
+  return idx !== -1 ? idx : 0;
+}
+
+export default function HomePanelManager() {
+  const [activePanelIndex, setActivePanelIndex] = useState(0);
+  const activePanelIndexRef = useRef(0);
+  // When true, the slider jumps instantly (transition duration 0) —
+  // used only for the initial hash landing, before first paint.
+  const [isInitialJump, setIsInitialJump] = useState(false);
+  const isLockedRef = useRef(false);
+  const lockTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const lockUntilRef = useRef(0);
+
+  const touchStartY = useRef<number | null>(null);
+  const touchStartX = useRef<number | null>(null);
+  const touchStartTime = useRef<number>(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const sliderRef = useRef<HTMLDivElement>(null);
+  const footerPanelRef = useRef<HTMLDivElement>(null);
+
+  // Apply the URL hash panel instantly, before first paint. Runs on the
+  // client after hydration (useLayoutEffect), so the first paint already
+  // shows the right panel with no slide animation. This is what makes
+  // anchor navigation from another page (e.g. /contact -> /#produits)
+  // land on the right section instead of Accueil / the footer.
+  useLayoutEffect(() => {
+    const index = getInitialPanelIndex();
+    if (index === 0 || index === activePanelIndexRef.current) return;
+    setIsInitialJump(true);
+    activePanelIndexRef.current = index;
+    setActivePanelIndex(index);
+    // Re-enable the normal slide transition after this instant jump.
+    requestAnimationFrame(() => setIsInitialJump(false));
+  }, []);
+
+  // Keep activePanelIndexRef in sync with state
+  useEffect(() => {
+    activePanelIndexRef.current = activePanelIndex;
+  }, [activePanelIndex]);
+
+  // Clean up lock timer on unmount
+  useEffect(() => {
+    return () => {
+      if (lockTimerRef.current) {
+        clearTimeout(lockTimerRef.current);
+      }
+    };
+  }, []);
+
+  const isModalOpen = useCallback(() => {
+    if (typeof document === "undefined") return false;
+    return (
+      document.querySelector('[role="dialog"]') !== null ||
+      document.querySelector('[aria-modal="true"]') !== null ||
+      document.querySelector('nav[aria-label="Mobile"]') !== null ||
+      document.querySelector('[data-modal="true"]') !== null
+    );
+  }, []);
+
+  const goToPanel = useCallback((targetIndex: number) => {
+    const nextIndex = ((targetIndex % TOTAL_PANELS) + TOTAL_PANELS) % TOTAL_PANELS;
+
+    if (activePanelIndexRef.current === nextIndex) return;
+
+    // Lock transitions to prevent event flooding / skipping.
+    // One scroll gesture moves one panel only: the lock releases at the
+    // earliest 850 ms after the move, and wheel events arriving while
+    // locked (trackpad / mouse momentum) push the release out — see the
+    // wheel handler, which re-arms this timer on every locked event.
+    isLockedRef.current = true;
+    lockUntilRef.current = Date.now() + LOCK_TIME_MS;
+    if (lockTimerRef.current) clearTimeout(lockTimerRef.current);
+    lockTimerRef.current = setTimeout(() => {
+      isLockedRef.current = false;
+      lockTimerRef.current = null;
+    }, LOCK_TIME_MS);
+
+    // Reset footer scroll position when moving to footer panel
+    if (nextIndex === TOTAL_PANELS - 1 && footerPanelRef.current) {
+      footerPanelRef.current.scrollTop = 0;
+    }
+
+    activePanelIndexRef.current = nextIndex;
+    setActivePanelIndex(nextIndex);
+
+    const panel = HOME_PANELS[nextIndex];
+    if (panel && typeof window !== "undefined") {
+      if (window.location.hash !== `#${panel.id}`) {
+        window.history.replaceState(null, "", `#${panel.id}`);
+      }
+      window.dispatchEvent(
+        new CustomEvent("mtc-panel-change", {
+          detail: {
+            index: nextIndex,
+            id: panel.id,
+            isLight: panel.isLight,
+          },
+        }),
+      );
+    }
+  }, []);
+
+  const goToNext = useCallback(() => {
+    if (isLockedRef.current || isModalOpen()) return;
+    goToPanel(activePanelIndexRef.current + 1);
+  }, [goToPanel, isModalOpen]);
+
+  const goToPrev = useCallback(() => {
+    if (isLockedRef.current || isModalOpen()) return;
+    goToPanel(activePanelIndexRef.current - 1);
+  }, [goToPanel, isModalOpen]);
+
+  // Custom navigation event listener & hash changes after mount.
+  // The initial panel is already set synchronously from the hash (see
+  // getInitialPanelIndex), so there is no post-mount jump here.
+  useEffect(() => {
+    const handleInitialHash = () => {
+      const hash = window.location.hash.replace("#", "");
+      if (!hash) return;
+      const index = HOME_PANELS.findIndex((p) => p.id === hash);
+      if (index !== -1) {
+        goToPanel(index);
+      }
+    };
+
+    const onCustomGoto = (e: Event) => {
+      const customEvent = e as CustomEvent<{ id?: string; index?: number }>;
+      if (typeof customEvent.detail?.index === "number") {
+        goToPanel(customEvent.detail.index);
+      } else if (customEvent.detail?.id) {
+        const idx = HOME_PANELS.findIndex((p) => p.id === customEvent.detail.id);
+        if (idx !== -1) {
+          goToPanel(idx);
+        }
+      }
+    };
+
+    window.addEventListener("mtc-goto-panel", onCustomGoto);
+    window.addEventListener("hashchange", handleInitialHash);
+
+    // Initial broadcast of the actual active panel for Navbar / UI
+    // (previously hardcoded to index 0, which desynced the navbar's
+    // active item from the panel shown after a hash landing).
+    const initialPanel = HOME_PANELS[activePanelIndexRef.current] ?? HOME_PANELS[0];
+    window.dispatchEvent(
+      new CustomEvent("mtc-panel-change", {
+        detail: {
+          index: activePanelIndexRef.current,
+          id: initialPanel.id,
+          isLight: initialPanel.isLight,
+        },
+      }),
+    );
+
+    return () => {
+      window.removeEventListener("mtc-goto-panel", onCustomGoto);
+      window.removeEventListener("hashchange", handleInitialHash);
+    };
+  }, [goToPanel]);
+
+  // Mouse wheel listener
+  useEffect(() => {
+    let accumulatedDelta = 0;
+    let resetTimer: NodeJS.Timeout | null = null;
+
+    const onWheel = (e: WheelEvent) => {
+      if (isModalOpen()) return;
+
+      if (isLockedRef.current) {
+        e.preventDefault();
+        // One gesture = one panel: while wheel events keep arriving
+        // (trackpad / free-spinning mouse momentum), keep the lock alive
+        // — release it only once the gesture has been quiet for
+        // GESTURE_QUIET_MS, and never before the slide has finished.
+        const now = Date.now();
+        const releaseIn = Math.max(lockUntilRef.current - now, GESTURE_QUIET_MS);
+        if (lockTimerRef.current) clearTimeout(lockTimerRef.current);
+        lockTimerRef.current = setTimeout(() => {
+          isLockedRef.current = false;
+          lockTimerRef.current = null;
+        }, releaseIn);
+        return;
+      }
+
+      // Check if active panel is Footer and has internal scrollable content
+      const isFooterPanel = activePanelIndexRef.current === TOTAL_PANELS - 1;
+      const footerEl = footerPanelRef.current;
+
+      if (isFooterPanel && footerEl && footerEl.scrollHeight > footerEl.clientHeight + 4) {
+        if (e.deltaY > 0) {
+          // Scrolling down
+          const atBottom = footerEl.scrollTop + footerEl.clientHeight >= footerEl.scrollHeight - 6;
+          if (!atBottom) {
+            // Allow native internal scroll inside footer
+            return;
+          }
+        } else if (e.deltaY < 0) {
+          // Scrolling up
+          const atTop = footerEl.scrollTop <= 6;
+          if (!atTop) {
+            // Allow native internal scroll inside footer
+            return;
+          }
+        }
+      }
+
+      // Prevent default document vertical scroll
+      e.preventDefault();
+
+      accumulatedDelta += e.deltaY;
+
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        accumulatedDelta = 0;
+      }, 200);
+
+      const threshold = 25;
+      if (accumulatedDelta >= threshold) {
+        accumulatedDelta = 0;
+        goToNext();
+      } else if (accumulatedDelta <= -threshold) {
+        accumulatedDelta = 0;
+        goToPrev();
+      }
+    };
+
+    window.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+      if (resetTimer) clearTimeout(resetTimer);
+    };
+  }, [goToNext, goToPrev, isModalOpen]);
+
+  // Touch swipe listener (Mobile & Tablet)
+  useEffect(() => {
+    const onTouchStart = (e: TouchEvent) => {
+      if (isModalOpen() || !e.touches[0]) return;
+      touchStartY.current = e.touches[0].clientY;
+      touchStartX.current = e.touches[0].clientX;
+      touchStartTime.current = Date.now();
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (isModalOpen() || touchStartY.current === null || touchStartX.current === null || !e.touches[0]) {
+        return;
+      }
+      const diffY = Math.abs(e.touches[0].clientY - touchStartY.current);
+      const diffX = Math.abs(e.touches[0].clientX - touchStartX.current);
+
+      const isFooterPanel = activePanelIndexRef.current === TOTAL_PANELS - 1;
+      const footerEl = footerPanelRef.current;
+
+      if (isFooterPanel && footerEl && footerEl.scrollHeight > footerEl.clientHeight + 4) {
+        const swipingUp = e.touches[0].clientY < touchStartY.current; // scrolling downwards
+        const atBottom = footerEl.scrollTop + footerEl.clientHeight >= footerEl.scrollHeight - 6;
+        const atTop = footerEl.scrollTop <= 6;
+
+        if ((swipingUp && !atBottom) || (!swipingUp && !atTop)) {
+          // Allow internal scrolling in footer
+          return;
+        }
+      }
+
+      if (diffY > diffX && diffY > 10) {
+        // Vertical swipe, prevent native overscroll
+        if (e.cancelable) {
+          e.preventDefault();
+        }
+      }
+    };
+
+    const onTouchEnd = (e: TouchEvent) => {
+      if (
+        isModalOpen() ||
+        touchStartY.current === null ||
+        !e.changedTouches[0] ||
+        isLockedRef.current
+      ) {
+        touchStartY.current = null;
+        touchStartX.current = null;
+        return;
+      }
+
+      const deltaY = e.changedTouches[0].clientY - touchStartY.current;
+      const deltaTime = Date.now() - touchStartTime.current;
+
+      touchStartY.current = null;
+      touchStartX.current = null;
+
+      const isFooterPanel = activePanelIndexRef.current === TOTAL_PANELS - 1;
+      const footerEl = footerPanelRef.current;
+
+      if (isFooterPanel && footerEl && footerEl.scrollHeight > footerEl.clientHeight + 4) {
+        if (deltaY < 0) {
+          // Swiping up (trying to advance to next panel)
+          const atBottom = footerEl.scrollTop + footerEl.clientHeight >= footerEl.scrollHeight - 10;
+          if (!atBottom) return;
+        } else {
+          // Swiping down (trying to go to previous panel)
+          const atTop = footerEl.scrollTop <= 10;
+          if (!atTop) return;
+        }
+      }
+
+      // Minimum swipe distance of 40px and within 650ms
+      if (Math.abs(deltaY) > 40 && deltaTime < 650) {
+        if (deltaY < 0) {
+          goToNext();
+        } else {
+          goToPrev();
+        }
+      }
+    };
+
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+
+    return () => {
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
+    };
+  }, [goToNext, goToPrev, isModalOpen]);
+
+  // Keyboard navigation listener (Accessibility)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (isModalOpen()) return;
+
+      const target = e.target as HTMLElement;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      const isFooterPanel = activePanelIndexRef.current === TOTAL_PANELS - 1;
+      const footerEl = footerPanelRef.current;
+
+      if (isFooterPanel && footerEl && footerEl.scrollHeight > footerEl.clientHeight + 4) {
+        if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
+          const atBottom = footerEl.scrollTop + footerEl.clientHeight >= footerEl.scrollHeight - 10;
+          if (!atBottom) {
+            footerEl.scrollBy({ top: 120, behavior: "smooth" });
+            e.preventDefault();
+            return;
+          }
+        } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+          const atTop = footerEl.scrollTop <= 10;
+          if (!atTop) {
+            footerEl.scrollBy({ top: -120, behavior: "smooth" });
+            e.preventDefault();
+            return;
+          }
+        }
+      }
+
+      switch (e.key) {
+        case "ArrowDown":
+        case "PageDown":
+        case " ":
+          e.preventDefault();
+          goToNext();
+          break;
+        case "ArrowUp":
+        case "PageUp":
+          e.preventDefault();
+          goToPrev();
+          break;
+        case "Home":
+          e.preventDefault();
+          goToPanel(0);
+          break;
+        case "End":
+          e.preventDefault();
+          goToPanel(TOTAL_PANELS - 1);
+          break;
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [goToNext, goToPrev, goToPanel, isModalOpen]);
+
+  // Lock body scroll on homepage
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, []);
+
+  const activePanel = HOME_PANELS[activePanelIndex];
+
+  return (
+    <div
+      ref={containerRef}
+      // NOTE: `overflow-clip`, NOT `overflow-hidden`. The browser's native
+      // anchor scroll (on a hash landing like /#produits) can scroll an
+      // `overflow: hidden` element: it set this container's scrollTop to
+      // (offsetTop - 80) = 2914, which shifted the slider by an extra
+      // -2914 on top of its own `top`, so panel 3 sat at -2914 instead
+      // of 0. `overflow: clip` clips the same way but creates NO scroll
+      // container, so the anchor scroll cannot move it (scrollTop stays 0).
+      className="fixed inset-0 h-[100dvh] w-full overflow-clip bg-brand-dark select-none"
+      role="region"
+      aria-label="Présentation en panneaux pleine page"
+    >
+      {/* Side Dots Navigation Indicator */}
+      <PanelIndicator
+        panels={HOME_PANELS}
+        activeIndex={activePanelIndex}
+        onSelect={goToPanel}
+        isLightActive={activePanel?.isLight}
+      />
+
+      {/* Main Panels Vertical Slider Container.
+          NOTE: the slider is positioned with `top` (a layout property),
+          NOT with `transform`. Five attempts using translateY (Framer
+          Motion `y` in % and vh, plain CSS translateY in dvh, absolute
+          pin) all failed the same way: state, computed position
+          (absolute), computed top (0px) and computed transform
+          (matrix(1,0,0,1,0,-2994)) were ALL correct, yet the slider's
+          visual top was -5908 and panel 3's on-screen top -2914 — an
+          extra -2914 offset that no computed style explains (likely a
+          compositor / will-change layer promoted while the home content
+          was still `invisible` under the loading screen). Positioning
+          via `top` is computed in layout, so it cannot be offset by a
+          stale compositor layer. The scroll lock is released by
+          goToPanel's 850 ms fallback timer. */}
+      <div
+        ref={sliderRef}
+        className="absolute top-0 left-0 w-full h-full flex flex-col"
+        style={{
+          top: `-${activePanelIndex * 100}dvh`,
+          transition: isInitialJump
+            ? "none"
+            : `top ${TRANSITION_DURATION}s cubic-bezier(0.22, 1, 0.36, 1)`,
+        }}
+      >
+        {/* Panel 0: Hero */}
+        <section
+          id="accueil"
+          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-hidden flex items-center justify-center"
+          aria-hidden={activePanelIndex !== 0}
+        >
+          <Hero isActive={activePanelIndex === 0} onNext={goToNext} />
+        </section>
+
+        {/* Panel 1: Video Showcase */}
+        <section
+          id="video"
+          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-hidden flex items-center justify-center bg-black"
+          aria-hidden={activePanelIndex !== 1}
+        >
+          <VideoShowcase isActive={activePanelIndex === 1} />
+        </section>
+
+        {/* Panel 2: Usine Showcase */}
+        <section
+          id="usine"
+          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-hidden flex items-center justify-center bg-brand-dark"
+          aria-hidden={activePanelIndex !== 2}
+        >
+          <UsineShowcase isActive={activePanelIndex === 2} />
+        </section>
+
+        {/* Panel 3: Products Preview */}
+        <section
+          id="produits"
+          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-hidden flex items-center justify-center bg-brand-dark"
+          aria-hidden={activePanelIndex !== 3}
+        >
+          <ProductsPreview isActive={activePanelIndex === 3} />
+        </section>
+
+        {/* Panel 4: Configurator Teaser */}
+        <section
+          id="configurateur"
+          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-hidden flex items-center justify-center bg-brand-dark"
+          aria-hidden={activePanelIndex !== 4}
+        >
+          <ConfiguratorTeaser isActive={activePanelIndex === 4} />
+        </section>
+
+        {/* Panel 5: Projets Showcase */}
+        <section
+          id="projets"
+          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-hidden flex items-center justify-center bg-brand-dark"
+          aria-hidden={activePanelIndex !== 5}
+        >
+          <ProjetsShowcase isActive={activePanelIndex === 5} />
+        </section>
+
+        {/* Panel 6: Footer */}
+        <section
+          id="footer"
+          ref={footerPanelRef}
+          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-y-auto overflow-x-hidden bg-white flex flex-col justify-end select-text overscroll-contain"
+          aria-hidden={activePanelIndex !== 6}
+        >
+          <div className="w-full mt-auto">
+            <Footer />
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,165 @@
+/* Marker for the company map. The label is the only text drawn on the
+   map: every label layer of the base style is removed in CompanyMap. */
+
+.mtc-map-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.mtc-map-marker__label {
+  margin-bottom: 8px;
+  white-space: nowrap;
+  border: 1px solid rgb(231 229 228);
+  border-radius: 9999px;
+  background: #fff;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  color: #1a1a1a;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.18);
+}
+
+.mtc-map-marker__pin {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #ef5d36;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.25);
+}
+
+.mtc-map-marker__pin::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  border: 7px solid transparent;
+  border-top: 10px solid #ef5d36;
+}
+
+/* Nearby-place names: shown permanently, but deliberately smaller and
+   quieter than the company label (9 px / weight 600 / stone-600, no
+   shadow, tighter padding — vs the company's 11 px / 700 / black).
+   The dots in the south cluster sit ~20 px apart, so each label is
+   anchored where it has room (above by default; --below / --right
+   where the dot above would collide). The labels show on every
+   screen size, mobile included (user request 2026-11-25) — on
+   narrow screens they are a touch smaller so they fit. */
+.mtc-map-place {
+  /* MUST stay position:absolute. MapLibre positions markers with a
+     transform and expects them out of flow; position:relative put
+     them in flow, so each marker stacked below the previous ones and
+     every dot after the first was drawn 20 px too far south per
+     marker before it (Maison Hachicha, 9th, landed 160 px south of
+     its real spot — in the wrong neighbourhood — and Tunisair ended
+     up under the attribution strip). An absolute element is still a
+     positioned ancestor for the name label below. */
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Small hit area on purpose: the south cluster has dots ~20 px
+     apart, and a bigger box lets one marker cover its neighbour. */
+  padding: 4px;
+  cursor: pointer;
+}
+
+.mtc-map-place__dot {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #1c1917;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+}
+
+.mtc-map-place__label {
+  position: absolute;
+  bottom: calc(100% - 2px);
+  /* Clickable on purpose: the label is a child of its own marker, so
+     clicking the name opens that place's popup — the name is what
+     people click, and a locator click on the button lands on the
+     label text, not the 12 px dot. This is safe only because no
+     label covers another dot (the anchors in CompanyMap.tsx are
+     chosen so each label sits clear of its neighbours, verified
+     live at 1919 px). If a label ever did cover a neighbour's dot,
+     that dot would open the wrong place — so keep the anchors
+     honest. The popup CONTENT stays pointer-events:none (see
+     below): an open bubble must never block a neighbouring dot. */
+  pointer-events: auto;
+  white-space: nowrap;
+  border: 1px solid rgb(231 229 228);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.94);
+  padding: 2px 6px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  color: #57534e;
+}
+
+/* On narrow screens the names stay visible (user request
+   2026-11-25), just a touch smaller so the pills fit between the
+   dots. The anchors in CompanyMap.tsx are chosen so no label
+   covers a neighbour's dot — that still holds here, verified live
+   at 1919 px; on a phone the map is about as wide as the desktop
+   footer map, so the spacing is similar. */
+@media (max-width: 767px) {
+  .mtc-map-place__label {
+    padding: 1px 5px;
+    font-size: 8px;
+  }
+}
+
+.mtc-map-place__label--below {
+  top: calc(100% - 2px);
+  bottom: auto;
+}
+
+.mtc-map-place__label--right {
+  left: calc(100% - 2px);
+  bottom: 50%;
+  transform: translateY(50%);
+}
+
+.mtc-map-place__label--left {
+  right: calc(100% - 2px);
+  bottom: 50%;
+  transform: translateY(50%);
+}
+
+.mtc-map-place:focus-visible {
+  outline: 2px solid #1c1917;
+  outline-offset: 2px;
+  border-radius: 9999px;
+}
+
+/* Keep the click popup in the site's voice: small and plain.
+   pointer-events:none on BOTH the popup wrapper and its content:
+   the popup is text only (no close button, no links), so clicks must
+   fall through it — otherwise an open popup anchored above one dot
+   covers the neighbouring dot and makes it unclickable (the south
+   cluster has dots ~19 px apart). MapLibre's own stylesheet sets
+   pointer-events:auto on .maplibregl-popup-content, which overrides
+   a none set only on the wrapper — that is why the first attempt at
+   this fix did not work. The popup still closes on a map click
+   (the click passes through to the map) and when another dot opens. */
+.maplibregl-popup,
+.maplibregl-popup .maplibregl-popup-content {
+  pointer-events: none;
+}
+
+.maplibregl-popup-content {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1a1a1a;
+  border-radius: 8px;
+}

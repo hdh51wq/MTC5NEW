@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@import "react-international-phone/style.css";
+
+@theme inline {
+  --color-brand-orange: #ef5d36;
+  --color-brand-dark: #1a1a1a;
+  --color-brand-dark-alt: #2d2d2d;
+  --color-brand-light: #f8f9fa;
+  --color-text-muted: #6b7280;
+  --font-serif: var(--font-jost);
+  --font-display: var(--font-bodoni);
+  --font-arabic: var(--font-amiri);
+
+  /* Body text +20% site-wide (titles use text-2xl and up, left unchanged).
+     xs 12→14.4px, sm 14→16.8px, base 16→19.2px, lg 18→21.6px. */
+  --text-xs: 0.9rem;
+  --text-xs--line-height: 1.2rem;
+  --text-sm: 1.05rem;
+  --text-sm--line-height: 1.5rem;
+  --text-base: 1.2rem;
+  --text-base--line-height: 1.8rem;
+  --text-lg: 1.35rem;
+  --text-lg--line-height: 2.1rem;
+}
+
+.font-cinzel {
+  font-family: var(--font-cinzel), Georgia, serif;
+}
+
+.font-caveat {
+  font-family: var(--font-caveat), cursive;
+}
+
+a[href^="tel:"],
+input[autocomplete="tel"] {
+  font-family: "Times New Roman", Times, "Liberation Serif", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-jost), system-ui, sans-serif;
+  /* Body text +20% (unclassed text inherits this); headings keep their
+     explicit text-2xl+ sizes and are unaffected. */
+  font-size: 1.2rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+@keyframes loading-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes quote-pop {
+  0% {
+    transform: scale(0.96);
+  }
+  65% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}

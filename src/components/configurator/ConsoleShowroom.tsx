@@ -1,0 +1,386 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { useQuoteBasket } from "@/components/devis/QuoteBasketContext";
+import { flyQuoteArrow } from "@/lib/flyQuoteArrow";
+import {
+  LectureBanner,
+  SceneActions,
+} from "@/components/configurator/SceneActions";
+import {
+  downloadSceneImage,
+  isLectureSearch,
+  plainSceneHref,
+  readSceneSearch,
+} from "@/lib/configurator/sceneShare";
+import { configuratorMarbles } from "@/data/configuratorMarbles";
+import { BLOB_LAYERS_BASE } from "@/lib/admin/marbles";
+import type { Locale, Product } from "@/types/content";
+import { localized } from "@/types/content";
+import ConsoleSceneComposer from "@/components/configurator/ConsoleSceneComposer";
+import Console3DViewer from "@/components/configurator/Console3DViewer";
+
+// ---------------------------------------------------------------------------
+// Console configurator (2026-11-30) — the Lagine media console page,
+// same shared layout as the sink configurators: a narrow scene column
+// (440px) and a wide panel. One surface only (the marble), 8 stones
+// — the same 8 each sink was AI-rendered in. The composer draws the
+// original photo, then the selected marble's transparent Blob layer
+// on top (ConsoleSceneComposer). Quote, download (watermarked) and
+// share (lecture mode) work exactly like the other scenes.
+// Dimensions (user, 2026-11-30): 180 x 40 x 50 cm.
+// ---------------------------------------------------------------------------
+
+const BASE_IMAGE = "/boutique/consoles/lagine-original.webp";
+const SIZE = 1254;
+
+// The 8 stones the console was rendered in (same list as the
+// boutique swatches). Resolved through configuratorMarbles, like
+// every other scene's picker — a slug missing from that pool is
+// silently dropped.
+const CONSOLE_SLUGS = [
+  "marbre-calacatta",
+  "marbre-noir-portoro",
+  "marbre-panda",
+  "marbre-rosso-levanto",
+  "marbre-calacatta-macchia-vecchia",
+  "marbre-vert-alpin",
+  "marbre-marron-emperador",
+  "marbre-jaune-imperador",
+] as const;
+
+const CONSOLE_MARBLES: Product[] = CONSOLE_SLUGS.map(
+  (slug) => configuratorMarbles.find((product) => product.slug === slug)!,
+).filter(Boolean);
+
+const calacatta =
+  CONSOLE_MARBLES.find((product) => product.slug === "marbre-calacatta") ??
+  CONSOLE_MARBLES[0];
+
+function marbleLayerFor(slug: string): string {
+  return `${BLOB_LAYERS_BASE}/boutique/consoles/lagine/marble-${slug}.webp`;
+}
+
+export default function ConsoleShowroom({ locale }: { locale: Locale }) {
+  const t = useTranslations("configuratorConsole");
+  const displayLocale = useLocale() as Locale;
+
+  const [selected, setSelected] = useState<Product>(calacatta);
+  // Photo / 3D view (same as the sinks, 2026-11-29): the scene box
+  // switches between the composited photo and the 360° model. The
+  // 3D viewer mounts on first activation and stays mounted after
+  // that, so switching back is instant.
+  const [view, setView] = useState<"photo" | "3d">("photo");
+  const [mounted3d, setMounted3d] = useState(false);
+  const open3d = () => {
+    setMounted3d(true);
+    setView("3d");
+  };
+  const showPhoto = () => setView("photo");
+  // Download + share (2026-11-23 pattern): the composer's canvas
+  // (download exports it, watermarked); lecture mode is a shared
+  // scene opened read-only (?lecture=1).
+  const sceneWrapRef = useRef<HTMLDivElement>(null);
+  const composerRef = useRef<HTMLDivElement>(null);
+  const [lecture, setLecture] = useState(false);
+  const [downloading, setDownloading] = useState(false);
+
+  const {
+    addCatalogueProduct,
+    isCatalogueProductSelected,
+    canAddCatalogueProduct,
+  } = useQuoteBasket();
+  const inQuote = isCatalogueProductSelected(selected);
+  const canAdd = canAddCatalogueProduct(selected);
+  const handleAdd = (event: React.MouseEvent<HTMLElement>) => {
+    if (inQuote || !canAdd) return;
+    addCatalogueProduct(selected);
+    flyQuoteArrow(event.currentTarget);
+  };
+
+  // Share link: restore a shared scene from the URL and switch to
+  // lecture (read-only) mode when ?lecture=1 is present. Only values
+  // that exist in this console's own list are applied.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const search = readSceneSearch();
+    if (isLectureSearch(search)) setLecture(true);
+    const slug = search.get("marbre");
+    if (slug) {
+      const match = CONSOLE_MARBLES.find((product) => product.slug === slug);
+      if (match) setSelected(match);
+    }
+  }, []);
+
+  // Download: export the composer's canvas as a PNG with the company
+  // logo + name watermarked in the corner. The composer stays
+  // mounted (hidden) in the 3D view, so the download always exports
+  // the photo scene.
+  const handleDownload = async () => {
+    const canvas = composerRef.current?.querySelector("canvas");
+    if (!canvas) return;
+    setDownloading(true);
+    try {
+      await downloadSceneImage(
+        canvas,
+        `marbrerie-tunis-carthage-console-lagine-${selected.slug}.png`,
+      );
+    } finally {
+      setDownloading(false);
+    }
+  };
+
+  // Share: the current choice as a short query param; buildShareUrl
+  // adds lecture=1 so the recipient opens it read-only.
+  const shareParams: Record<string, string | undefined> = {
+    marbre: selected.slug,
+  };
+
+  return (
+    <div className="mx-auto w-full max-w-[1600px] px-4 pb-8 pt-24 md:px-8 md:pt-28">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="max-w-2xl">
+          <h1 className="font-display text-3xl font-bold text-brand-dark md:text-4xl">
+            {t("lagineTitle")}
+          </h1>
+          <p className="mt-2 font-serif text-base leading-relaxed text-brand-dark/75">
+            {t("lagineDescription")}
+          </p>
+        </div>
+      </div>
+
+      {lecture ? (
+        <LectureBanner
+          labels={{
+            title: t("lectureTitle"),
+            text: t("lectureText"),
+            createOwn: t("createOwnScene"),
+          }}
+          createHref={plainSceneHref()}
+        />
+      ) : null}
+
+      <div
+        className={
+          lecture
+            ? "mt-5 grid items-start gap-5"
+            : // Shared layout (2026-11-25): a narrow scene column
+              // (440px) and a wide panel. Column gap 30px.
+              "mt-5 grid items-start gap-5 gap-x-[30px] lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)]"
+        }
+      >
+        <div className="lg:sticky lg:top-24">
+          {/* The scene fills its (narrow) column. The console photo
+              is square, so the scene is square too. */}
+          <div className="relative mx-auto w-full overflow-hidden rounded-3xl bg-[#1c1a18] shadow-xl">
+            <div
+              ref={sceneWrapRef}
+              className="relative mx-auto aspect-square w-full transition-opacity duration-500"
+            >
+              {/* Photo view: the composer stays mounted (hidden) in
+                  the 3D view so the download still exports the photo
+                  scene; the 3D viewer mounts on first activation
+                  and stays mounted after that. */}
+              <div
+                ref={composerRef}
+                className={view === "3d" ? "hidden" : "contents"}
+              >
+                <ConsoleSceneComposer
+                  baseImage={BASE_IMAGE}
+                  marbleLayer={marbleLayerFor(selected.slug)}
+                  size={SIZE}
+                  alt={t("lagineAlt")}
+                />
+              </div>
+              {mounted3d ? (
+                <div
+                  className={`absolute inset-0 ${
+                    view === "3d" ? "" : "hidden"
+                  }`}
+                >
+                  <Console3DViewer
+                    product={selected}
+                    active={view === "3d"}
+                    fallbackImage={BASE_IMAGE}
+                  />
+                </div>
+              ) : null}
+            </div>
+          </div>
+          {/* View switcher as square tiles, OUTSIDE the scene — a row
+              at the left below the scene, above the download/share
+              buttons, same as the tables scenes. The 3D view is the
+              real 3D model of the console (same marble); the photo view
+              is the composited scene as before. Visible in both
+              views. */}
+          {!lecture ? (
+            <div
+              className="mt-3 flex gap-3"
+              role="tablist"
+              aria-label={t("lagineTitle")}
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={view === "photo"}
+                aria-label={t("viewPhoto")}
+                title={t("viewPhoto")}
+                onClick={showPhoto}
+                className={`block h-14 w-14 overflow-hidden rounded-lg transition ${
+                  view === "photo"
+                    ? "ring-[3px] ring-black"
+                    : "ring-1 ring-black/15 hover:ring-2 hover:ring-black/40"
+                }`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={BASE_IMAGE}
+                  alt=""
+                  className="h-full w-full object-cover"
+                />
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={view === "3d"}
+                aria-label={t("view3d")}
+                title={t("view3d")}
+                onClick={open3d}
+                className={`relative flex h-14 w-14 items-center justify-center rounded-lg bg-white transition ${
+                  view === "3d"
+                    ? "ring-[3px] ring-black"
+                    : "ring-1 ring-black/15 hover:ring-2 hover:ring-black/40"
+                }`}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="absolute inset-0 h-full w-full p-1 text-brand-dark/60"
+                  aria-hidden="true"
+                >
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                  <path d="M21 3v5h-5" />
+                </svg>
+                <span className="relative text-[11px] font-bold text-brand-dark">
+                  360
+                </span>
+              </button>
+            </div>
+          ) : null}
+          {!lecture ? (
+            <SceneActions
+              onDownload={handleDownload}
+              shareParams={shareParams}
+              downloading={downloading}
+              darkDownload
+              labels={{
+                download: t("downloadScene"),
+                share: t("shareScene"),
+                copied: t("linkCopied"),
+              }}
+            />
+          ) : null}
+        </div>
+
+        {!lecture ? (
+          <aside className="flex flex-col gap-5">
+            <div className="rounded-2xl">
+              <h2 className="font-display text-lg font-bold text-brand-dark">
+                {t("marbleLabel")}
+              </h2>
+              {/* One continuous flow of round swatches — no search or
+                  type filters (8 stones only), like the other scenes'
+                  marble list. */}
+              <div className="mt-4 flex flex-wrap gap-2.5">
+                {CONSOLE_MARBLES.map((product) => {
+                  const active = product.slug === selected.slug;
+                  return (
+                    <span key={product.slug} className="group relative">
+                      <button
+                        type="button"
+                        onClick={() => setSelected(product)}
+                        aria-pressed={active}
+                        aria-label={localized(product.name, displayLocale)}
+                        title={localized(product.name, displayLocale)}
+                        className={`block h-[45px] w-[45px] overflow-hidden rounded-full transition ${
+                          active
+                            ? "ring-[3px] ring-black"
+                            : "ring-1 ring-black/15 hover:ring-2 hover:ring-black/40"
+                        }`}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={product.image}
+                          alt=""
+                          loading="lazy"
+                          className="h-full w-full object-cover"
+                        />
+                      </button>
+                      <span className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 hidden w-44 -translate-x-1/2 rounded-xl bg-white p-3 text-left shadow-xl ring-1 ring-black/10 group-hover:block">
+                        <span className="block font-display text-sm font-bold text-brand-dark">
+                          {localized(product.name, displayLocale)}
+                        </span>
+                        <span className="block text-xs text-brand-dark/60">
+                          {localized(product.tag, displayLocale)}
+                        </span>
+                      </span>
+                    </span>
+                  );
+                })}
+              </div>
+              {/* The selected stone's name under the swatches
+                  (Dlastone detail line), since the round swatches
+                  carry no name. */}
+              <p className="mt-4 border-t border-black/10 pt-3">
+                <span className="font-display text-lg font-bold text-brand-dark">
+                  {localized(selected.name, displayLocale)}
+                </span>
+                <span className="block text-xs text-brand-dark/60">
+                  {localized(selected.tag, displayLocale)}
+                </span>
+              </p>
+              <div className="mt-4">
+                <button
+                  type="button"
+                  disabled={inQuote || !canAdd}
+                  onClick={handleAdd}
+                  className="w-full rounded-full bg-black px-10 py-4 text-sm font-bold uppercase tracking-widest text-white transition hover:bg-black/80 disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
+                >
+                  {inQuote ? t("addedToQuote") : t("addToQuote")}
+                </button>
+              </div>
+              <p className="mt-3 text-xs leading-relaxed text-brand-dark/65">
+                {t("marbleNote")}
+              </p>
+            </div>
+            {/* "Votre scène" — the current pick, always visible. It
+                reads the same state as the scene, so it updates live. */}
+            <div className="rounded-2xl bg-white p-4 ring-1 ring-black/10">
+              <h2 className="font-display text-sm font-bold uppercase tracking-[0.18em] text-brand-dark">
+                {t("yourScene")}
+              </h2>
+              <dl className="mt-3 space-y-2">
+                <div className="flex items-baseline justify-between gap-3">
+                  <dt className="text-xs uppercase tracking-wide text-brand-dark/60">
+                    {t("marbleLabel")}
+                  </dt>
+                  <dd className="text-right font-display text-sm font-bold text-brand-dark">
+                    {localized(selected.name, displayLocale)}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <p className="text-xs leading-relaxed text-brand-dark/65">
+              {t("surfacesNote")}
+            </p>
+          </aside>
+        ) : null}
+      </div>
+    </div>
+  );
+}
