@@ -270,9 +270,11 @@ export default function EdgeShowroom({ locale }: { locale: Locale }) {
           <h1 className="font-display text-3xl font-bold text-brand-dark md:text-4xl">
             {t("title")}
           </h1>
-          <p className="mt-2 font-serif text-base leading-relaxed text-brand-dark/75">
-            {t("description")}
-          </p>
+          {!lecture && (
+            <p className="mt-2 font-serif text-base leading-relaxed text-brand-dark/75">
+              {t("description")}
+            </p>
+          )}
         </div>
       </div>
 
@@ -298,7 +300,19 @@ export default function EdgeShowroom({ locale }: { locale: Locale }) {
         }
       >
         <div className="lg:sticky lg:top-24">
-          <div className="relative mx-auto w-full overflow-hidden rounded-3xl bg-[#1c1a18] shadow-xl">
+          {/* Lecture (shared scene, 2026-12-02): the panel is gone,
+              so the scene would stretch to the full container width
+              and stand taller than the viewport. Cap it so it fits:
+              height = viewport minus the header, title and banner
+              (~18rem desktop, ~26rem on a phone where the banner
+              wraps), width follows from the photo's aspect (1638/2048). */}
+          <div
+            className={`relative mx-auto w-full overflow-hidden rounded-3xl bg-[#1c1a18] shadow-xl${
+              lecture
+                ? " max-w-[calc((100dvh_-_18rem)_*_0.7998)] max-md:max-w-[calc((100dvh_-_26rem)_*_0.7998)]"
+                : ""
+            }`}
+          >
             <div
               ref={sceneWrapRef}
               className="relative mx-auto aspect-[1638/2048] w-full transition-opacity duration-500"

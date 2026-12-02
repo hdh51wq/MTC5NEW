@@ -681,25 +681,29 @@ export default function Bathroom1Showroom({ locale }: { locale: Locale }) {
           <h1 className="font-display text-3xl font-bold text-brand-dark md:text-4xl">
             {t("title")}
           </h1>
-          <p className="mt-2 font-serif text-base leading-relaxed text-brand-dark/75">
-            {t("description")}
-          </p>
+          {!lecture && (
+            <p className="mt-2 font-serif text-base leading-relaxed text-brand-dark/75">
+              {t("description")}
+            </p>
+          )}
           {/* Oval-layout port (2026-11-25): the intro paragraph is
               hidden, like the tables and kitchen scenes — H1 + short
               description stay. */}
         </div>
-        <figure className="w-32 shrink-0">
-          <NextImage
-            src={REFERENCE_IMAGE}
-            alt={t("referenceAlt")}
-            width={128}
-            height={128}
-            className="h-[110px] w-full rounded-xl object-cover shadow-md"
-          />
-          <figcaption className="mt-1.5 text-center text-xs text-brand-dark/60">
-            {t("referenceCaption")}
-          </figcaption>
-        </figure>
+        {!lecture && (
+          <figure className="w-32 shrink-0">
+            <NextImage
+              src={REFERENCE_IMAGE}
+              alt={t("referenceAlt")}
+              width={128}
+              height={128}
+              className="h-[110px] w-full rounded-xl object-cover shadow-md"
+            />
+            <figcaption className="mt-1.5 text-center text-xs text-brand-dark/60">
+              {t("referenceCaption")}
+            </figcaption>
+          </figure>
+        )}
       </div>
 
       {lecture ? (
@@ -727,7 +731,19 @@ export default function Bathroom1Showroom({ locale }: { locale: Locale }) {
           {/* Oval-layout port (2026-11-25): the scene fills its
               (narrow) column — the old viewport cap is gone. The
               photo is square, so it fills the 440px column exactly. */}
-          <div className="relative mx-auto w-full overflow-hidden rounded-3xl bg-[#1c1a18] shadow-xl">
+          {/* Lecture (shared scene, 2026-12-02): the panel is gone,
+              so the scene would stretch to the full container width
+              and stand taller than the viewport. Cap it so it fits:
+              height = viewport minus the header, title and banner
+              (~18rem desktop, ~26rem on a phone where the banner
+              wraps), width follows from the photo's aspect (square). */}
+          <div
+            className={`relative mx-auto w-full overflow-hidden rounded-3xl bg-[#1c1a18] shadow-xl${
+              lecture
+                ? " max-w-[calc(100dvh_-_18rem)] max-md:max-w-[calc(100dvh_-_26rem)]"
+                : ""
+            }`}
+          >
             <div
               ref={sceneWrapRef}
               className="relative mx-auto aspect-square w-full transition-opacity duration-500"

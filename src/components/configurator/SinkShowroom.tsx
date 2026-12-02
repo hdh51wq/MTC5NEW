@@ -200,9 +200,11 @@ export default function SinkShowroom({
           <h1 className="font-display text-3xl font-bold text-brand-dark md:text-4xl">
             {t(config.titleKey)}
           </h1>
-          <p className="mt-2 font-serif text-base leading-relaxed text-brand-dark/75">
-            {t(config.descriptionKey)}
-          </p>
+          {!lecture && (
+            <p className="mt-2 font-serif text-base leading-relaxed text-brand-dark/75">
+              {t(config.descriptionKey)}
+            </p>
+          )}
         </div>
       </div>
 
@@ -229,7 +231,19 @@ export default function SinkShowroom({
         <div className="lg:sticky lg:top-24">
           {/* The scene fills its (narrow) column. All three sink
               photos are square, so the scene is square too. */}
-          <div className="relative mx-auto w-full overflow-hidden rounded-3xl bg-[#1c1a18] shadow-xl">
+          {/* Lecture (shared scene, 2026-12-02): the panel is gone,
+              so the scene would stretch to the full container width
+              and stand taller than the viewport. Cap it so it fits:
+              height = viewport minus the header, title and banner
+              (~18rem desktop, ~26rem on a phone where the banner
+              wraps), width follows from the photo's aspect (square). */}
+          <div
+            className={`relative mx-auto w-full overflow-hidden rounded-3xl bg-[#1c1a18] shadow-xl${
+              lecture
+                ? " max-w-[calc(100dvh_-_18rem)] max-md:max-w-[calc(100dvh_-_26rem)]"
+                : ""
+            }`}
+          >
             <div
               ref={sceneWrapRef}
               className="relative mx-auto aspect-square w-full transition-opacity duration-500"

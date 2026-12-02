@@ -1744,31 +1744,43 @@ export default function PhotoShowroom({
           <h1 className="font-display text-3xl font-bold text-brand-dark md:text-4xl">
             {tText("title")}
           </h1>
-          <p className="mt-2 font-serif text-base leading-relaxed text-brand-dark/75">
-            {tText("description")}
-          </p>
+          {/* Lecture (shared scene, 2026-12-02): the description is
+              configurator instructions — the recipient can't change
+              anything, so it stays out of the way and the scene
+              starts higher. */}
+          {!lecture && (
+            <p className="mt-2 font-serif text-base leading-relaxed text-brand-dark/75">
+              {tText("description")}
+            </p>
+          )}
           {/* Tables scenes + white + wood + bl5814 kitchens only (2026-11-24,
               user request; dining 2026-11-24, white 2026-11-24, wood
               2026-11-24, bl5814 2026-11-24): the intro paragraph is removed — the H1 +
               description stay. */}
-          {isTablesScene || isWhiteKitchen || isWoodKitchen || isBl5814Kitchen ? null : (
-            <p className="mt-2 text-sm leading-relaxed text-brand-dark/65">
-              {displayLocale === "fr" ? config.intro.fr : config.intro.en}
-            </p>
-          )}
+          {!lecture &&
+            (isTablesScene || isWhiteKitchen || isWoodKitchen || isBl5814Kitchen ? null : (
+              <p className="mt-2 text-sm leading-relaxed text-brand-dark/65">
+                {displayLocale === "fr" ? config.intro.fr : config.intro.en}
+              </p>
+            ))}
         </div>
-        <figure className="w-32 shrink-0">
-          <NextImage
-            src={REFERENCE_IMAGE}
-            alt={referenceAlt}
-            width={128}
-            height={96}
-            className="h-24 w-full rounded-xl object-cover shadow-md"
-          />
-          <figcaption className="mt-1.5 text-center text-xs text-brand-dark/60">
-            {referenceCaption}
-          </figcaption>
-        </figure>
+        {/* Lecture (shared scene, 2026-12-02): the reference
+            thumbnail is a configurator aid — hidden here so the
+            scene starts higher. */}
+        {!lecture && (
+          <figure className="w-32 shrink-0">
+            <NextImage
+              src={REFERENCE_IMAGE}
+              alt={referenceAlt}
+              width={128}
+              height={96}
+              className="h-24 w-full rounded-xl object-cover shadow-md"
+            />
+            <figcaption className="mt-1.5 text-center text-xs text-brand-dark/60">
+              {referenceCaption}
+            </figcaption>
+          </figure>
+        )}
       </div>
 
       {lecture ? (
@@ -1812,7 +1824,21 @@ export default function PhotoShowroom({
         <div className="lg:sticky lg:top-24">
         <div
           className={`relative overflow-hidden rounded-3xl bg-[#1c1a18] shadow-xl${
-            isTablesScene || isWhiteKitchen || isWoodKitchen || isBl5814Kitchen
+            lecture
+              ? // Lecture (shared scene, 2026-12-02): the panel is
+                // gone, so the scene would stretch to the full
+                // container width and stand taller than the viewport.
+                // Cap it so it fits: height = viewport minus the
+                // header, title and banner (~18rem desktop, ~26rem
+                // on a phone where the banner wraps), width follows
+                // from the photo's aspect — the same framing the
+                // user sees in the 440px column.
+                isWoodKitchen
+                ? " mx-auto w-full max-w-[calc((100dvh_-_18rem)_*_0.7467)] max-md:max-w-[calc((100dvh_-_26rem)_*_0.7467)]"
+                : isTablesScene || isWhiteKitchen
+                  ? " mx-auto w-full max-w-[calc(100dvh_-_18rem)] max-md:max-w-[calc(100dvh_-_26rem)]"
+                  : " mx-auto w-full max-w-[calc((100dvh_-_18rem)_*_1.3256)] max-md:max-w-[calc((100dvh_-_26rem)_*_1.3256)]"
+              : isTablesScene || isWhiteKitchen || isWoodKitchen || isBl5814Kitchen
               ? // Tables scenes + white + wood + bl5814 kitchens (2026-11-24,
                 // prototype layout; dining 2026-11-24, white
                 // 2026-11-24, wood 2026-11-24, bl5814 2026-11-24): the scene fills its
