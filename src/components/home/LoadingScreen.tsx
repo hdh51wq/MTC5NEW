@@ -16,7 +16,6 @@ export default function LoadingScreen() {
   const containerRef = useRef<HTMLDivElement>(null);
   const logoWrapperRef = useRef<HTMLDivElement>(null);
   const liquidContainerRef = useRef<HTMLDivElement>(null);
-  const counterRef = useRef<HTMLSpanElement>(null);
   const wipePathRef = useRef<SVGPathElement>(null);
   const wipeSvgRef = useRef<SVGSVGElement>(null);
 
@@ -72,10 +71,10 @@ export default function LoadingScreen() {
       setShow(false);
     }, 8000);
 
-    // Counter + liquid fill are driven by a wall-clock interval, NOT by
+    // Liquid fill is driven by a wall-clock interval, NOT by
     // GSAP's onUpdate: on the user's Safari the GSAP progress tween stalls
-    // (counter stays at 0% until the failsafe reveals the homepage), while
-    // a Date.now() interval keeps counting even if GSAP pauses. The GSAP
+    // (the fill stays at 0% until the failsafe reveals the homepage), while
+    // a Date.now() interval keeps filling even if GSAP pauses. The GSAP
     // timeline below only sequences the scale-up and wipe (Phases 3-4);
     // the 5s fill itself is the interval.
     const fillStart = Date.now();
@@ -86,9 +85,6 @@ export default function LoadingScreen() {
         // Rise from 0% to 106% so liquid completely covers the top of the logo
         liquidContainerRef.current.style.height = `${val * 1.06}%`;
       }
-      if (counterRef.current) {
-        counterRef.current.textContent = `${Math.round(val)}%`;
-      }
       if (val >= 100) window.clearInterval(fillInterval);
     }, 50);
 
@@ -96,13 +92,10 @@ export default function LoadingScreen() {
     if (liquidContainerRef.current) {
       liquidContainerRef.current.style.height = "0%";
     }
-    if (counterRef.current) {
-      counterRef.current.textContent = "0%";
-    }
     tl.set(logoWrapperRef.current, { scale: 1, opacity: 1, y: 0 });
 
     // Phase 1 & 2: 5.0s slot for the fill (driven by the wall-clock
-    // interval above, so the counter moves even if GSAP stalls).
+    // interval above, so the fill moves even if GSAP stalls).
     tl.to({}, { duration: 5.0 });
 
     // Phase 3: Scale-up filled logo with orange glow (~0.5s)
@@ -305,14 +298,8 @@ export default function LoadingScreen() {
             </div>
           </div>
 
-          {/* Luxury Percentage Counter */}
+          {/* Brand mark below the logo */}
           <div className="mt-8 flex flex-col items-center gap-2">
-            <span
-              ref={counterRef}
-              className="text-[2.03rem] font-light tracking-[0.2em] text-white/80 font-mono"
-            >
-              0%
-            </span>
             <BrandLogo size="sm" className="scale-[1.8] opacity-60" />
           </div>
         </div>
