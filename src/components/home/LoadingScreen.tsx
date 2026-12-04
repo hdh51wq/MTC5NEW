@@ -15,9 +15,10 @@ export default function LoadingScreen() {
 
   const containerRef = useRef<HTMLDivElement>(null);
   const logoWrapperRef = useRef<HTMLDivElement>(null);
+  const logoFrameRef = useRef<HTMLDivElement>(null);
+  const brandMarkRef = useRef<HTMLDivElement>(null);
+  const blackCurtainRef = useRef<HTMLDivElement>(null);
   const liquidContainerRef = useRef<HTMLDivElement>(null);
-  const wipePathRef = useRef<SVGPathElement>(null);
-  const wipeSvgRef = useRef<SVGSVGElement>(null);
 
   const revealHome = () => {
     document.getElementById("mtc-home-content")?.classList.remove("invisible");
@@ -37,22 +38,6 @@ export default function LoadingScreen() {
 
   useEffect(() => {
     if (!show) return;
-
-    // Curved wipe path parameters (0-1000 coordinate space)
-    // Initially covers 100% of viewport with black: M 0 0 L 1000 0 L 1000 1000 Q 500 1000 0 1000 Z
-    const curveState = {
-      y: 1000,
-      controlY: 1000,
-    };
-
-    const updatePath = () => {
-      if (wipePathRef.current) {
-        wipePathRef.current.setAttribute(
-          "d",
-          `M 0 0 L 1000 0 L 1000 ${curveState.y} Q 500 ${curveState.controlY} 0 ${curveState.y} Z`
-        );
-      }
-    };
 
     // Master GSAP timeline
     const tl = gsap.timeline({
@@ -75,7 +60,7 @@ export default function LoadingScreen() {
     // GSAP's onUpdate: on the user's Safari the GSAP progress tween stalls
     // (the fill stays at 0% until the failsafe reveals the homepage), while
     // a Date.now() interval keeps filling even if GSAP pauses. The GSAP
-    // timeline below only sequences the scale-up and wipe (Phases 3-4);
+    // timeline below only sequences the ending (Phase 3);
     // the 5s fill itself is the interval.
     const fillStart = Date.now();
     const fillInterval = window.setInterval(() => {
@@ -98,54 +83,49 @@ export default function LoadingScreen() {
     // interval above, so the fill moves even if GSAP stalls).
     tl.to({}, { duration: 5.0 });
 
-    // Phase 3: Scale-up filled logo with orange glow (~0.5s)
-    tl.to(
-      logoWrapperRef.current,
-      {
-        scale: 1.25,
-        filter: "drop-shadow(0 0 35px rgba(239, 93, 54, 0.65))",
-        duration: 0.5,
-        ease: "power2.out",
-      },
-      "+=0.1"
-    );
-
-    // Phase 4: Curved Black Wipe Transition peeling away to reveal homepage (~1.0s)
-    // Logo floats up and fades as the curved wave sweeps upward
-    tl.to(
-      logoWrapperRef.current,
-      {
-        y: -100,
-        opacity: 0,
-        scale: 1.35,
-        duration: 0.6,
-        ease: "power2.in",
-      },
-      "+=0.1"
-    );
-
-    // The curved wipe: controlY moves faster to create an upward curved arch
-    tl.to(
-      curveState,
-      {
-        y: 0,
-        controlY: -160,
-        duration: 0.95,
+    // Phase 3 (TEST — Telha-style ending): the black curtain slides
+    // straight up to reveal the hero, and the logo shrinks into the
+    // navbar's spot so it stays as the header instead of floating away.
+    // The logo move is measured at runtime against the navbar's own
+    // logo image, so it lands in the same place on any screen size.
+    tl.add(() => {
+      const frame = logoFrameRef.current;
+      const target = document.getElementById("mtc-navbar-logo-img");
+      if (!frame || !target) return;
+      const fr = frame.getBoundingClientRect();
+      const tr = target.getBoundingClientRect();
+      if (!fr.width || !fr.height || !tr.width || !tr.height) return;
+      const scale = tr.height / fr.height;
+      const dx = tr.left + tr.width / 2 - (fr.left + fr.width / 2);
+      const dy = tr.top + tr.height / 2 - (fr.top + fr.height / 2);
+      gsap.to(frame, {
+        x: dx,
+        y: dy,
+        scale,
+        duration: 0.9,
         ease: "power3.inOut",
-        onUpdate: updatePath,
-      },
-      "-=0.45"
-    );
-
-    // Final flatten to 0
-    tl.to(
-      curveState,
-      {
-        controlY: 0,
-        duration: 0.15,
+      });
+      // Quick crossfade at the end so the orange fill hands over to the
+      // navbar's own logo in the same spot.
+      gsap.to(frame, {
+        opacity: 0,
+        duration: 0.25,
+        delay: 0.65,
         ease: "power1.out",
-        onUpdate: updatePath,
-      }
+      });
+    }, "+=0.1");
+
+    // The black curtain lifts (straight slide-up, no curved wipe) while
+    // the brand mark under the logo fades out.
+    tl.to(
+      blackCurtainRef.current,
+      { yPercent: -100, duration: 0.9, ease: "power3.inOut" },
+      "<"
+    );
+    tl.to(
+      brandMarkRef.current,
+      { opacity: 0, duration: 0.4, ease: "power1.out" },
+      "<"
     );
 
     return () => {
@@ -162,7 +142,7 @@ export default function LoadingScreen() {
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 z-[9999] pointer-events-none overflow-hidden select-none bg-black"
+      className="fixed inset-0 z-[9999] pointer-events-none overflow-hidden select-none"
       role="status"
       aria-live="polite"
       aria-label={t("text")}
@@ -176,20 +156,10 @@ export default function LoadingScreen() {
         aria-hidden="true"
       />
 
-      {/* SVG Canvas for the curved black wipe overlay */}
-      <svg
-        ref={wipeSvgRef}
-        viewBox="0 0 1000 1000"
-        preserveAspectRatio="none"
-        className="absolute inset-0 w-full h-full text-black pointer-events-auto"
-        style={{ filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.8))" }}
-      >
-        <path
-          ref={wipePathRef}
-          d="M 0 0 L 1000 0 L 1000 1000 Q 500 1000 0 1000 Z"
-          fill="#000000"
-        />
-      </svg>
+      {/* Black curtain: slides straight up to reveal the hero (TEST —
+          Telha-style ending, replaces the old curved wipe). The curtain
+          carries the black, so the container itself has no background. */}
+      <div ref={blackCurtainRef} className="absolute inset-0 bg-black" />
 
       {/* Centered Content Container */}
       <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
@@ -199,7 +169,10 @@ export default function LoadingScreen() {
           style={{ willChange: "transform, opacity, filter" }}
         >
           {/* Logo Frame: 140px width x 215px height (286x439 aspect ratio) */}
-          <div className="relative w-36 h-[221px] md:w-44 md:h-[270px]">
+          <div
+            ref={logoFrameRef}
+            className="relative w-36 h-[221px] md:w-44 md:h-[270px]"
+          >
             {/* 1. Neutral Base Silhouette: visible against black background */}
             <div
               className="absolute inset-0"
@@ -299,7 +272,10 @@ export default function LoadingScreen() {
           </div>
 
           {/* Brand mark below the logo */}
-          <div className="mt-8 flex flex-col items-center gap-2">
+          <div
+            ref={brandMarkRef}
+            className="mt-8 flex flex-col items-center gap-2"
+          >
             <BrandLogo size="sm" className="scale-[1.8] opacity-60" />
           </div>
         </div>

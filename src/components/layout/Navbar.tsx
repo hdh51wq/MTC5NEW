@@ -193,6 +193,7 @@ export default function Navbar() {
             className="flex min-w-0 items-center gap-2 sm:gap-3"
           >
             <Image
+              id="mtc-navbar-logo-img"
               src={siteConfig.assets.logo}
               alt=""
               width={48}
