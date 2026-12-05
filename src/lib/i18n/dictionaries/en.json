@@ -36,7 +36,8 @@
     },
     "title": "Factory",
     "description": "Discover our marble transformation workshops, where artisanal tradition meets modern technology. Every stone is cut, polished, and finished with expertise passed down since 1989.",
-    "cta": "Visit the factory"
+    "cta": "Visit the factory",
+    "back": "Back"
   },
   "products": {
     "meta": {
@@ -394,7 +395,8 @@
     },
     "title": "Projects",
     "description": "Explore a selection of our completed work: villas, hotels, offices, and public spaces enhanced by Tunisian marble. Each project reflects our craftsmanship and commitment to excellence.",
-    "cta": "Explore a selection of projects"
+    "cta": "Explore a selection of projects",
+    "back": "Back"
   },
   "trusted": {
     "title": "They trusted us",
@@ -509,7 +511,7 @@
       "dimensionsRequired": "Dimensions are required.",
       "dimensionInvalid": "Enter a positive measurement in centimeters.",
       "fileTooLarge": "File must not exceed 30 MB.",
-      "fileTypeInvalid": "Accepted formats: PDF, JPG, JPEG, or PNG.",
+      "fileTypeInvalid": "Accepted formats: PDF, JPG, JPEG, PNG, or DXF.",
       "telephoneCountryRequired": "Please choose a country.",
       "quantityInvalid": "Quantity must be a positive number.",
       "commentTooLong": "Comment must not exceed 1000 characters.",
@@ -620,12 +622,12 @@
       "title": "Contact Us | MARBRERIE TUNIS CARTHAGE",
       "description": "Get in touch with our luxury marble experts. Visit our workshop in Charguia 2 or send us a message."
     },
-    "pageTitle": "Contact Us",
-    "pageIntro": "Our team is here to assist you and bring your exceptional marble projects to life.",
+    "pageTitle": "Come visit us",
+    "pageIntro": "Our team is here to assist you and bring your projects to life.",
     "info": {
       "title": "Contact Details",
-      "subtitle": "Transformation workshop & showroom",
-      "addressLabel": "Workshop address",
+      "subtitle": "Transformation factory & showroom",
+      "addressLabel": "Address",
       "phoneLabel": "Phone",
       "emailLabel": "Email",
       "hoursTitle": "Opening Hours",
@@ -635,14 +637,14 @@
       "mapTitle": "Workshop location",
       "directions": "Directions"
     },
-    "formTitle": "Send us a message",
-    "formSubtitle": "Fill out this form and we will reply within 24 hours.",
+    "formTitle": "Contact us",
+    "formSubtitle": "Fill out this form and our team will get back to you.",
     "fields": {
-      "name": "Full name",
+      "name": "Name",
       "email": "Email address",
       "message": "Your message",
-      "file": "Attachment (optional)",
-      "fileHint": "PDF, JPG, or PNG — 10 MB max"
+      "file": "Attach a file (optional)",
+      "fileHint": "PDF, JPG, PNG, or DXF — 30 MB max"
     },
     "placeholders": {
       "name": "e.g. Mohamed Ben Salem",
@@ -653,7 +655,7 @@
       "nameRequired": "Full name is required.",
       "emailInvalid": "Please enter a valid email address.",
       "messageRequired": "Message is required.",
-      "fileTooLarge": "File must not exceed 10 MB.",
+      "fileTooLarge": "File must not exceed 30 MB.",
       "fileTypeInvalid": "Accepted formats: PDF, JPG, JPEG, or PNG."
     },
     "submit": "Send message",

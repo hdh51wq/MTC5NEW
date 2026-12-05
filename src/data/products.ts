@@ -1051,7 +1051,13 @@ export const products: Product[] = [
     productType: "marbre",
     color: "multicolore",
     image: "/materiaux/marbre/marbre-white-beauty.webp",
-    images: ["/materiaux/marbre/marbre-white-beauty.webp"],
+    images: [
+      "/materiaux/marbre/marbre-white-beauty.webp",
+      // Bathroom photo with a White Beauty vanity (user 2026-12-05) —
+      // second image in the card carousel, texture stays first (and
+      // stays the 3D slab source, images[0]).
+      "/materiaux/marbre/marbre-white-beauty-salle-de-bain.webp",
+    ],
     name: lt("White Beauty", "White Beauty"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),

@@ -96,15 +96,16 @@ export default function Hero({ isActive = true }: HeroProps) {
       </button>
 
       {/* Button + slide timer, grouped at the bottom centre (2026-11-29):
-          the button sits directly above the timer segments.
-          Button — Art of Marble shape (transparent, thin white border,
-          square corners, white text + thin arrow) but in the site's own
-          display font (Bodoni Moda) and turning orange on hover. */}
-      <div className="absolute bottom-20 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-4">
+          the button sits 1cm above the timer segments (2026-12-05).
+          Button — Art of Marble shape (square corners, thin arrow) in
+          the site's own display font (Bodoni Moda): transparent with
+          orange border + orange text, orange background + white text
+          on hover (2026-12-05). */}
+      <div className="absolute bottom-20 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-[1cm]">
         <button
           type="button"
           onClick={handleBrowseCollection}
-          className="flex items-center justify-center border border-white/70 bg-transparent px-6 py-3 font-display text-[15px] font-normal text-white transition-all duration-300 ease-in-out hover:border-brand-orange hover:bg-brand-orange focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="flex items-center justify-center border border-brand-orange bg-transparent px-6 py-3 font-display text-[16.5px] font-normal text-brand-orange transition-all duration-300 ease-in-out hover:border-brand-orange hover:bg-brand-orange hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           {t("browseCollection")}
           <span aria-hidden="true" className="ml-2">→</span>
@@ -112,7 +113,8 @@ export default function Hero({ isActive = true }: HeroProps) {
         {/* Slide timer — Art of Marble style: one short segment per
             slide, centred. The active segment fills left to right over
             the 5 s of its slide (the fill restarts on every slide change
-            via key); inactive segments stay translucent white. Clicking
+            via key); inactive segments stay translucent orange.
+            Timer is orange throughout (2026-12-05). Clicking
             a segment jumps to that slide. */}
         <div className="flex items-center gap-5">
           {HERO_SLIDES.map((src, index) => {
@@ -124,12 +126,12 @@ export default function Hero({ isActive = true }: HeroProps) {
                 onClick={() => goToSlide(index)}
                 aria-label={`Afficher l’image ${index + 1}`}
                 aria-current={isCurrent ? "true" : undefined}
-                className="relative h-[3px] w-[60px] overflow-hidden bg-white/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white md:w-[65px]"
+                className="relative h-[3px] w-[60px] overflow-hidden bg-brand-orange/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white md:w-[65px]"
               >
                 {isCurrent ? (
                   <span
                     key={`${currentSlide}-${isActive}`}
-                    className="absolute inset-y-0 left-0 bg-white"
+                    className="absolute inset-y-0 left-0 bg-brand-orange"
                     style={{ animation: `hero-progress ${SLIDE_INTERVAL}ms linear forwards` }}
                   />
                 ) : null}

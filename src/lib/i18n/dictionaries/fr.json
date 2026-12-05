@@ -36,7 +36,8 @@
     },
     "title": "L'usine",
     "description": "Découvrez nos ateliers de transformation du marbre, où tradition artisanale et technologies modernes se rencontrent. Chaque pierre est taillée, polie et finie avec un savoir-faire transmis depuis 1989.",
-    "cta": "Visiter l'usine"
+    "cta": "Visiter l'usine",
+    "back": "Retour"
   },
   "products": {
     "meta": {
@@ -362,7 +363,8 @@
     },
     "title": "Projets",
     "description": "Découvrez une sélection de nos réalisations : villas, hôtels, bureaux et espaces publics sublimés par le marbre tunisien. Chaque projet témoigne de notre savoir-faire et de notre engagement envers l'excellence.",
-    "cta": "Explorer une sélection des projets"
+    "cta": "Explorer une sélection des projets",
+    "back": "Retour"
   },
   "trusted": {
     "title": "Ils nous ont fait confiance",
@@ -477,7 +479,7 @@
       "dimensionsRequired": "Les dimensions sont obligatoires.",
       "dimensionInvalid": "Saisissez une mesure positive en centimètres.",
       "fileTooLarge": "Le fichier ne doit pas dépasser 30 Mo.",
-      "fileTypeInvalid": "Formats acceptés : PDF, JPG, JPEG ou PNG.",
+      "fileTypeInvalid": "Formats acceptés : PDF, JPG, JPEG, PNG ou DXF.",
       "telephoneCountryRequired": "Veuillez choisir un pays.",
       "quantityInvalid": "La quantité doit être un nombre positif.",
       "commentTooLong": "Le commentaire ne doit pas dépasser 1000 caractères.",
@@ -588,12 +590,12 @@
       "title": "Contactez-nous | MARBRERIE TUNIS CARTHAGE",
       "description": "Prenez contact avec nos experts en marbre de luxe. Visitez notre atelier à Charguia 2 ou envoyez-nous un message."
     },
-    "pageTitle": "Contactez-nous",
-    "pageIntro": "Notre équipe est à votre disposition pour vous conseiller et vous accompagner dans la réalisation de vos projets en marbre d'exception.",
+    "pageTitle": "Venez nous rendre visite",
+    "pageIntro": "Notre équipe est à votre disposition pour vous conseiller et vous accompagner dans la réalisation de vos projets.",
     "info": {
       "title": "Nos Coordonnées",
-      "subtitle": "Atelier de transformation & showroom",
-      "addressLabel": "Adresse de l'atelier",
+      "subtitle": "Usine de transformation & showroom",
+      "addressLabel": "Adresse",
       "phoneLabel": "Téléphone",
       "emailLabel": "E-mail",
       "hoursTitle": "Horaires d'ouverture",
@@ -603,14 +605,14 @@
       "mapTitle": "Emplacement de l'atelier",
       "directions": "Itinéraire"
     },
-    "formTitle": "Envoyez-nous un message",
-    "formSubtitle": "Remplissez ce formulaire et nous vous répondrons sous 24h.",
+    "formTitle": "Nous contacter",
+    "formSubtitle": "Remplissez ce formulaire et notre équipe reviendra vers vous",
     "fields": {
-      "name": "Nom complet",
+      "name": "Nom",
       "email": "Adresse e-mail",
       "message": "Votre message",
-      "file": "Pièce jointe (optionnel)",
-      "fileHint": "PDF, JPG ou PNG — 10 Mo maximum"
+      "file": "Joindre un fichier (optionnel)",
+      "fileHint": "PDF, JPG, PNG ou DXF — 30 Mo maximum"
     },
     "placeholders": {
       "name": "Ex. Mohamed Ben Salem",
@@ -621,7 +623,7 @@
       "nameRequired": "Le nom est obligatoire.",
       "emailInvalid": "Veuillez saisir une adresse e-mail valide.",
       "messageRequired": "Le message est obligatoire.",
-      "fileTooLarge": "Le fichier ne doit pas dépasser 10 Mo.",
+      "fileTooLarge": "Le fichier ne doit pas dépasser 30 Mo.",
       "fileTypeInvalid": "Formats acceptés : PDF, JPG, JPEG ou PNG."
     },
     "submit": "Envoyer le message",

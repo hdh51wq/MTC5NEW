@@ -55,3 +55,11 @@ export const usineMachines: UsineMachine[] = [
     description: lt("Préparation des commandes, emballage protecteur et stockage des dalles et des ouvrages finis avant leur expédition.", "Order preparation, protective packaging and storage of finished slabs and pieces before dispatch."),
   },
 ];
+
+// Photos shot in portrait orientation (2026-12-05): shown whole with
+// object-contain instead of cropped to fill the frame. Currently only
+// the OMAG machine-head close-up (265x397); every other Usine photo
+// is landscape.
+export const USINE_PORTRAIT_IMAGES: ReadonlySet<string> = new Set([
+  "/usine/machine-3-axes/omag-3-axes-2.webp",
+]);

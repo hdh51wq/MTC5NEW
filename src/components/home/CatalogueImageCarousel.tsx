@@ -25,6 +25,10 @@ export type CatalogueImageCarouselProps = {
   // the Notre Collection popup passes a taller 4/3
   // (2026-11-29, user request: opened image bigger too).
   expandedAspect?: string;
+  // Portrait shots (2026-12-05): shown whole with object-contain
+  // instead of cropped to fill the frame. The Usine popup passes
+  // USINE_PORTRAIT_IMAGES; other popups pass nothing.
+  portraitImages?: ReadonlySet<string>;
 };
 
 const CatalogueImageCarousel = memo(function CatalogueImageCarousel({
@@ -34,6 +38,7 @@ const CatalogueImageCarousel = memo(function CatalogueImageCarousel({
   onToggle,
   collapsedAspect = "aspect-[4/3]",
   expandedAspect = "aspect-[16/9]",
+  portraitImages,
 }: CatalogueImageCarouselProps) {
   const [index, setIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
@@ -91,7 +96,7 @@ const CatalogueImageCarousel = memo(function CatalogueImageCarousel({
 
   return (
     <div
-      className={`relative cursor-pointer overflow-hidden bg-brand-dark/5 ${
+      className={`relative cursor-pointer overflow-hidden bg-black ${
         expanded ? expandedAspect : collapsedAspect
       }`}
       role="button"
@@ -113,7 +118,9 @@ const CatalogueImageCarousel = memo(function CatalogueImageCarousel({
           alt={imageIndex === index ? alt : ""}
           aria-hidden={imageIndex === index ? undefined : true}
           decoding="async"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          className={`pointer-events-none absolute inset-0 h-full w-full ${
+            portraitImages?.has(images[imageIndex]) ? "object-contain" : "object-cover"
+          }`}
           initial={{ opacity: imageIndex === index ? 1 : 0 }}
           animate={{ opacity: imageIndex === index ? 1 : 0 }}
           transition={CATALOGUE_CAROUSEL_TRANSITION}
@@ -122,8 +129,8 @@ const CatalogueImageCarousel = memo(function CatalogueImageCarousel({
 
       {hasMultiple && expanded ? (
         <>
-          <button type="button" onClick={(event) => { event.stopPropagation(); prev(); }} className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-white/90 text-brand-dark shadow-sm transition-colors hover:bg-brand-orange hover:text-white focus:outline-none focus:ring-2 focus:ring-brand-orange/60" aria-label="Previous image"><ChevronLeftIcon /></button>
-          <button type="button" onClick={(event) => { event.stopPropagation(); next(); }} className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-white/90 text-brand-dark shadow-sm transition-colors hover:bg-brand-orange hover:text-white focus:outline-none focus:ring-2 focus:ring-brand-orange/60" aria-label="Next image"><ChevronRightIcon /></button>
+          <button type="button" onClick={(event) => { event.stopPropagation(); prev(); }} className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-white/90 text-brand-dark shadow-sm transition-colors hover:bg-brand-orange hover:text-white active:bg-brand-orange active:text-white focus:outline-none focus:ring-2 focus:ring-brand-orange/60" aria-label="Previous image"><ChevronLeftIcon /></button>
+          <button type="button" onClick={(event) => { event.stopPropagation(); next(); }} className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-white/90 text-brand-dark shadow-sm transition-colors hover:bg-brand-orange hover:text-white active:bg-brand-orange active:text-white focus:outline-none focus:ring-2 focus:ring-brand-orange/60" aria-label="Next image"><ChevronRightIcon /></button>
           <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-1.5">
             {images.map((_, imageIndex) => <span key={imageIndex} className={`h-1.5 rounded-full ${imageIndex === index ? "w-4 bg-brand-orange" : "w-1.5 bg-white/70"}`} />)}
           </div>

@@ -77,6 +77,14 @@ function FilterIcon() {
   );
 }
 
+// White Beauty bathroom photo (2026-12-05, user request): shown whole
+// with object-contain (no crop) instead of cover-cropped. The carousel
+// renders images in this set with object-contain on its black
+// background — same treatment as the Usine portrait photos.
+const WHITE_BEAUTY_PORTRAIT_IMAGES: ReadonlySet<string> = new Set([
+  "/materiaux/marbre/marbre-white-beauty-salle-de-bain.webp",
+]);
+
 const CatalogueCard = memo(function CatalogueCard({
   product,
   expanded,
@@ -165,7 +173,16 @@ const CatalogueCard = memo(function CatalogueCard({
             expanded={expanded}
             onToggle={handleToggle}
             collapsedAspect="aspect-[1/1]"
-            expandedAspect="aspect-[4/3]"
+            // White Beauty (2026-12-05, user request): the bathroom
+            // photo is portrait (426×640), so in the normal 4/3 frame
+            // object-cover cropped about half of it away. This card
+            // alone opens taller than 4/3 so the photo shows nearly
+            // whole — first 3/4, then shortened 20% to 15/16, then
+            // 5% more to square 1/1 the same evening (still ~2/3 of
+            // the photo's height visible, vs ~50% at 4/3). The texture
+            // loses only its sides, which a texture can afford.
+            expandedAspect={product.id === "marbre-white-beauty" ? "aspect-[1/1]" : "aspect-[4/3]"}
+            portraitImages={product.id === "marbre-white-beauty" ? WHITE_BEAUTY_PORTRAIT_IMAGES : undefined}
           />
         )}
         <button
@@ -238,7 +255,7 @@ const CatalogueCard = memo(function CatalogueCard({
             event.stopPropagation();
             handleToggle();
           }}
-          className="absolute right-4 top-4 z-10 flex size-10 items-center justify-center rounded-full border border-white/70 bg-white/90 text-brand-dark shadow-sm transition-colors hover:bg-brand-orange hover:text-white focus:outline-none focus:ring-2 focus:ring-brand-orange/60"
+          className="absolute right-4 top-4 z-10 flex size-10 items-center justify-center rounded-full border border-white/70 bg-white/90 text-brand-dark shadow-sm transition-colors hover:bg-brand-orange hover:text-white active:bg-brand-orange active:text-white focus:outline-none focus:ring-2 focus:ring-brand-orange/60"
           aria-label="Collapse"
         >
           <CloseIcon />
@@ -456,7 +473,7 @@ export default function ProductsCataloguePopup({
                   <button
                     type="button"
                     onClick={handleClose}
-                    className="absolute right-4 top-4 z-30 flex size-11 items-center justify-center rounded-full border border-brand-dark/10 bg-white/90 text-brand-dark shadow-sm transition-colors hover:bg-brand-orange hover:text-white focus:outline-none focus:ring-2 focus:ring-brand-orange/50 md:right-6 md:top-6"
+                    className="absolute right-4 top-4 z-30 flex size-11 items-center justify-center rounded-full border border-brand-dark/10 bg-white/90 text-brand-dark shadow-sm transition-colors hover:bg-brand-orange hover:text-white active:bg-brand-orange active:text-white focus:outline-none focus:ring-2 focus:ring-brand-orange/50 md:right-6 md:top-6"
                     aria-label="Close"
                   >
                     <CloseIcon />
@@ -469,7 +486,7 @@ export default function ProductsCataloguePopup({
                     onClick={onBack}
                     aria-hidden={hideBack}
                     tabIndex={hideBack ? -1 : undefined}
-                    className={`absolute left-4 top-4 z-30 inline-flex h-11 items-center gap-2 rounded-full border border-brand-dark/10 bg-white/90 px-4 font-sans text-sm font-semibold text-brand-dark shadow-sm transition-all duration-300 hover:bg-brand-orange hover:text-white focus:outline-none focus:ring-2 focus:ring-brand-orange/50 md:left-6 md:top-6 ${
+                    className={`absolute left-4 top-4 z-30 inline-flex h-11 items-center gap-2 rounded-full border border-brand-dark/10 bg-white/90 px-4 font-sans text-sm font-semibold text-brand-dark shadow-sm transition-all duration-300 hover:bg-brand-orange hover:text-white active:bg-brand-orange active:text-white focus:outline-none focus:ring-2 focus:ring-brand-orange/50 md:left-6 md:top-6 ${
                       hideBack ? "pointer-events-none opacity-0" : "opacity-100"
                     }`}
                   >

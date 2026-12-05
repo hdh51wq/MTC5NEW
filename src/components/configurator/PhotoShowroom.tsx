@@ -124,8 +124,58 @@ const BL5814_V2_SLUGS = new Set([
 // v3 fixed the continuity but the pores came out too dark, v4
 // kept the continuity with subtle pores. Consulted first by
 // the kitchen scene's swapImageFor.
+// Crédence (kitchen 1 only, user 2026-12-05): keep only 6 of the 48
+// backsplash options — 03 Antique White Arabesque, 14 Carrara
+// Herringbone, 18 Dove Gray Arabesque, and the last 3 (46 Whisper
+// White Arabesque, 47 Hexagone Blanc Marbre, 48 Chevrons Blanc
+// Marbre). White and wood kitchens keep all 48.
+const BL5814_BACKSPLASH_IDS = new Set([
+  "03-antique-white-arabesque",
+  "14-carrara-herringbone",
+  "18-dove-gray-arabesque",
+  "46-whisper-white-arabesque",
+  "47-hexagone-blanc-marbre",
+  "48-chevrons-blanc-marbre",
+]);
+
 const BL5814_LAYER_VERSIONS: Record<string, string> = {
   "travertin-navona-2": "-v4",
+  // Kitchen 1 layer fixes (2026-12-05, texture-anchored re-renders via
+  // Muse's built-in image tool — no fal.ai/Gemini key needed; layers
+  // extracted with mask_marble_v4.png at 1024x772):
+  // Botticino white spots smaller; Khadel Gris dark spots smaller;
+  // Jurassic veins continuous over the edge to the waterfall;
+  // Gioa Classique matched to its texture (fine web veins, soft
+  // clouds); Noir Portoro gold veins/patches smaller; Travertin Noce
+  // black holes smaller (v2, user picked the near-smooth version over
+  // the small-visible-holes v3).
+  // Granit fixes (2026-12-05, texture-anchored, real-life scale — veins
+  // and grain smaller): Black Cosmic v2 (kept as first rendered);
+  // Baltic Brown v3 (everything smaller); Gris Perla v4 (black
+  // speckles tiny pinpricks); Jaune Topaze v5 (dark speckles barely
+  // visible); Rosa Porrino v3 (finer speckle); Bleu Sodalite v2
+  // (user picked v2 over the finer v3).
+  // Onyx fixes (2026-12-05, texture-anchored, everything smaller):
+  // Onyx Blanc v2 (almost plain white, faint clouds); Onyx Bleu v2
+  // (pale blue, small white patches, one thin vein); Onyx Fantastique
+  // v3 (bands much thinner); Onyx Rose v2 (pale pink, small soft
+  // white patches).
+  "marbre-botticino": "-v2",
+  "marbre-khadel-gris": "-v2",
+  "marbre-jurassic": "-v2",
+  "marbre-gioa-classique": "-v3",
+  "marbre-noir-portoro": "-v3",
+  "travertin-noce": "-v2",
+  "granit-baltic-brown": "-v2",
+  "granit-black-cosmic": "-v2",
+  "granit-gris-perla": "-v2",
+  "granit-jaune-topaze": "-v2",
+  "granit-rosa-porrino": "-v2",
+  "granit-bleu-sodalite": "-v2",
+  "onyx-blanc": "-v2",
+  "onyx-bleu": "-v2",
+  "onyx-fantastique": "-v2",
+  "onyx-rose": "-v2",
 };
 
 // White kitchen Labrador fix (2026-11-22): Labrador Bleu +
@@ -331,7 +381,6 @@ const PROTOTYPE_SLUGS = [
   "marbre-kyknos",
   "marbre-marron-emperador",
   "marbre-marron-imperador-light",
-  "marbre-noce",
   "marbre-noir-portoro",
   "marbre-noir-portoro-2",
   // Batch 4 (2026-11-14, user-approved): the last 9 marbre — marbre complete.
@@ -1264,13 +1313,19 @@ export default function PhotoShowroom({
     ? backsplashLayerUrl(backsplashScene, selectedBacksplash.id)
     : null;
   const filteredBacksplashes = useMemo(() => {
+    const base =
+      backsplashScene === "bl5814"
+        ? BACKSPLASH_OPTIONS.filter((option) =>
+            BL5814_BACKSPLASH_IDS.has(option.id),
+          )
+        : BACKSPLASH_OPTIONS;
     const query = backsplashQuery.trim().toLowerCase();
-    if (!query) return BACKSPLASH_OPTIONS;
-    return BACKSPLASH_OPTIONS.filter((option) =>
+    if (!query) return base;
+    return base.filter((option) =>
       option.name.fr.toLowerCase().includes(query) ||
       option.name.en.toLowerCase().includes(query),
     );
-  }, [backsplashQuery]);
+  }, [backsplashQuery, backsplashScene]);
 
   // Marble picker search + type filter (2026-11-15, both scenes): a
   // search box filters by marble name (French or English,
@@ -1589,7 +1644,13 @@ export default function PhotoShowroom({
     // kitchen scene, preloaded like the marble layers so switching
     // backsplash is instant. ~21 KB each (~1 MB per scene).
     if (backsplashScene) {
-      for (const option of BACKSPLASH_OPTIONS) {
+      const preloadOptions =
+        backsplashScene === "bl5814"
+          ? BACKSPLASH_OPTIONS.filter((option) =>
+              BL5814_BACKSPLASH_IDS.has(option.id),
+            )
+          : BACKSPLASH_OPTIONS;
+      for (const option of preloadOptions) {
         const img = new Image();
         img.src = backsplashLayerUrl(backsplashScene, option.id);
       }
@@ -1682,7 +1743,13 @@ export default function PhotoShowroom({
       }
       const cre = search.get("cre");
       if (cre) {
-        const opt = BACKSPLASH_OPTIONS.find((option) => option.id === cre);
+        const pool =
+          backsplashScene === "bl5814"
+            ? BACKSPLASH_OPTIONS.filter((option) =>
+                BL5814_BACKSPLASH_IDS.has(option.id),
+              )
+            : BACKSPLASH_OPTIONS;
+        const opt = pool.find((option) => option.id === cre);
         if (opt) setSelectedBacksplash(opt);
       }
       const fin = search.get("fin");
@@ -1811,7 +1878,9 @@ export default function PhotoShowroom({
                 // centred, the marble list flows in rows across the
                 // wide panel. Column gap 30px between the scene and
                 // the marble selection (2026-11-24, user request; was
-                // 20px).
+                // 20px). (bl5814 was widened to 550px on 2026-12-05
+                // and reverted the same evening at the user's
+                // request — "get it back to the normal".)
                 "mt-5 grid items-start gap-5 gap-x-[30px] lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)]"
               : "mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_360px]"
         }

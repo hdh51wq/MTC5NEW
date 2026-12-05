@@ -524,7 +524,7 @@ export default function ConfiguratorPopup({
               <button
                 type="button"
                 onClick={handleClose}
-                className="absolute right-4 top-4 flex size-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white shadow-lg backdrop-blur-sm transition-all hover:scale-105 hover:border-brand-orange hover:bg-brand-orange hover:text-white focus:outline-none focus:ring-2 focus:ring-brand-orange/60 md:right-6 md:top-6"
+                className="absolute right-4 top-4 flex size-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white shadow-lg backdrop-blur-sm transition-all hover:scale-105 hover:border-brand-orange hover:bg-brand-orange hover:text-white active:bg-brand-orange active:text-white focus:outline-none focus:ring-2 focus:ring-brand-orange/60 md:right-6 md:top-6"
                 aria-label="Close"
               >
                 <CloseIcon />

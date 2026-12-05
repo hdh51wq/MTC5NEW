@@ -3,7 +3,7 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { useTranslations, useLocale } from "next-intl";
-import { usineMachines } from "@/data/usine";
+import { usineMachines, USINE_PORTRAIT_IMAGES } from "@/data/usine";
 import type { UsineMachine } from "@/data/usine";
 import type { Locale } from "@/types/content";
 import { localized } from "@/types/content";
@@ -54,7 +54,7 @@ const CatalogueCard = memo(function CatalogueCard({
       className={`relative overflow-hidden bg-white ${expanded ? "z-10 md:col-span-2 lg:col-span-2" : "cursor-pointer"}`}
       onClick={() => { if (!expanded) handleToggle(); }}
     >
-      <CatalogueImageCarousel images={machine.images} alt={title} expanded={expanded} onToggle={handleToggle} />
+      <CatalogueImageCarousel images={machine.images} alt={title} expanded={expanded} onToggle={handleToggle} portraitImages={USINE_PORTRAIT_IMAGES} />
       <div className={`p-4 ${expanded ? "md:p-6" : ""}`}>
         <div className="mb-2 inline-block rounded-full bg-brand-orange px-3 py-0.5 font-serif text-xs text-white">{category}</div>
         <h3 className={`font-display font-bold text-brand-dark ${expanded ? "mb-3 text-xl md:text-2xl" : "mb-1 text-base md:text-lg"}`}>{title}</h3>
@@ -63,7 +63,7 @@ const CatalogueCard = memo(function CatalogueCard({
           {expanded ? <motion.div key="expanded-machine" layout="position" variants={CATALOGUE_CONTENT_VARIANTS} initial="hidden" animate="visible" exit="exit" transition={CATALOGUE_CONTENT_TRANSITION}><p className="font-serif text-sm leading-relaxed text-text-muted md:text-base">{description}</p></motion.div> : null}
         </AnimatePresence>
       </div>
-      {expanded ? <button type="button" onClick={(e) => { e.stopPropagation(); handleToggle(); }} className="absolute right-4 top-4 flex size-10 items-center justify-center rounded-full border border-white/70 bg-white/90 text-brand-dark shadow-sm transition-colors hover:bg-brand-orange hover:text-white focus:outline-none focus:ring-2 focus:ring-brand-orange/60" aria-label="Collapse"><CloseIcon /></button> : null}
+      {expanded ? <button type="button" onClick={(e) => { e.stopPropagation(); handleToggle(); }} className="absolute right-4 top-4 flex size-10 items-center justify-center rounded-full border border-white/70 bg-white/90 text-brand-dark shadow-sm transition-colors hover:bg-brand-orange hover:text-white active:bg-brand-orange active:text-white focus:outline-none focus:ring-2 focus:ring-brand-orange/60" aria-label="Collapse"><CloseIcon /></button> : null}
     </motion.article>
   );
 });
@@ -120,6 +120,16 @@ export default function UsineCataloguePopup({
     onClose();
   }, [onClose]);
 
+  // Retour steps back (2026-12-05, user request): if a card is open it
+  // collapses back to the list; if none is open it closes the popup.
+  const handleBack = useCallback(() => {
+    if (expandedId) {
+      setExpandedId(null);
+      return;
+    }
+    handleClose();
+  }, [expandedId, handleClose]);
+
   useEffect(() => {
     if (!open) {
       setExpandedId(null);
@@ -168,19 +178,21 @@ export default function UsineCataloguePopup({
             transition={CATALOGUE_FADE_TRANSITION}
             onClick={(e) => e.stopPropagation()}
           >
-            {/* The popup's own close button hides while a card is open
-                (2026-11-29), so only the card's X is visible — one X at
-                a time. It comes back when the card closes. */}
-            {!expandedId ? (
-              <button
-                type="button"
-                onClick={handleClose}
-                className="absolute right-4 top-4 z-20 flex size-11 items-center justify-center rounded-full border border-brand-dark/10 bg-white/90 text-brand-dark shadow-sm transition-colors hover:bg-brand-orange hover:text-white focus:outline-none focus:ring-2 focus:ring-brand-orange/50 md:right-6 md:top-6"
-                aria-label="Close"
-              >
-                <CloseIcon />
-              </button>
-            ) : null}
+            {/* Popup close is a "Retour" button at the top left
+                (2026-12-05, user request) — same style as the Products
+                popup's Retour. It steps back: an open card collapses
+                to the list, otherwise it closes the popup. The card's
+                own X still collapses the card. */}
+            <button
+              type="button"
+              onClick={handleBack}
+              className="absolute left-4 top-4 z-30 inline-flex h-11 items-center gap-2 rounded-full border border-brand-dark/10 bg-white/90 px-4 font-sans text-sm font-semibold text-brand-dark shadow-sm transition-all duration-300 hover:bg-brand-orange hover:text-white active:bg-brand-orange active:text-white focus:outline-none focus:ring-2 focus:ring-brand-orange/50 md:left-6 md:top-6"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+              {t("back")}
+            </button>
 
             <div
               ref={scrollContainerRef}

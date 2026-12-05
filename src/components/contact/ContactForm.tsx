@@ -60,13 +60,13 @@ export default function ContactForm({ locale }: ContactFormProps) {
     }
   };
 
-  const onFileChange = (event: ChangeEvent<HTMLInputElement>) => {
+  const onFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0] ?? null;
     if (!file) {
       clearFile();
       return;
     }
-    const result = validateContactFile(file);
+    const result = await validateContactFile(file);
     if (!result.ok) {
       setFileErrorKey(result.message);
       setSelectedFile(null);
@@ -85,7 +85,7 @@ export default function ContactForm({ locale }: ContactFormProps) {
       return;
     }
 
-    const fileCheck = validateContactFile(selectedFile);
+    const fileCheck = await validateContactFile(selectedFile);
     if (!fileCheck.ok) {
       setFileErrorKey(fileCheck.message);
       return;

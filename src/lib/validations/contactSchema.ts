@@ -11,7 +11,7 @@ export type ContactFormValues = z.infer<typeof contactFormSchema>;
 
 export type ContactFormInput = z.input<typeof contactFormSchema>;
 
-export const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024;
+export const MAX_FILE_SIZE_BYTES = 30 * 1024 * 1024;
 
 export const ACCEPTED_FILE_MIME_TYPES = [
   "application/pdf",
@@ -19,18 +19,35 @@ export const ACCEPTED_FILE_MIME_TYPES = [
   "image/png",
 ] as const;
 
-export const ACCEPTED_FILE_EXTENSIONS = [".pdf", ".jpg", ".jpeg", ".png"];
+export const ACCEPTED_FILE_EXTENSIONS = [".pdf", ".jpg", ".jpeg", ".png", ".dxf"];
 
 export type ContactFileValidationError = "fileTooLarge" | "fileTypeInvalid";
 
-export function validateContactFile(
+// Same characteristics as the devis form (2026-12-05, user request):
+// 30 MB max, DXF accepted. DXF files carry no reliable MIME type, so a
+// .dxf is accepted by content instead — the first bytes must look like a
+// DXF document (header/section keywords), like validateDevisFile does.
+export async function validateContactFile(
   file: File | null | undefined,
-): { ok: true } | { ok: false; message: ContactFileValidationError } {
+): Promise<{ ok: true } | { ok: false; message: ContactFileValidationError }> {
   if (!file || file.size === 0) {
     return { ok: true };
   }
   if (file.size > MAX_FILE_SIZE_BYTES) {
     return { ok: false, message: "fileTooLarge" };
+  }
+  const isDxf = file.name.toLowerCase().endsWith(".dxf");
+  if (isDxf) {
+    try {
+      const sample = (await file.slice(0, 8192).text()).trimStart();
+      const hasDxfHeader = /^(0|section|999)\b/i.test(sample);
+      const hasDxfSection = /\b(section|header|entities|eof)\b/i.test(sample);
+      return hasDxfHeader && hasDxfSection
+        ? { ok: true }
+        : { ok: false, message: "fileTypeInvalid" };
+    } catch {
+      return { ok: false, message: "fileTypeInvalid" };
+    }
   }
   if (
     !ACCEPTED_FILE_MIME_TYPES.includes(

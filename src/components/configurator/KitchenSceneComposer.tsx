@@ -6,12 +6,14 @@ import {
   KITCHEN_CABINETRY_WOODS,
   cabinetryWoodLayerUrl,
   cabinetryWoodThumbUrl,
+  type KitchenCabinetryScene,
 } from "@/data/kitchenCabinetryWoods";
 import { configuratorMarbles } from "@/data/configuratorMarbles";
 import {
   WHITE_FLOOR_MARBLE_SLUGS,
   whiteFloorMarbleLayerUrl,
 } from "@/data/kitchenWhiteFloorMarbles";
+import { BLOB_LAYERS_BASE } from "@/lib/admin/marbles";
 
 // ---------------------------------------------------------------------------
 // Kitchen scene — live layer composer (2026-11-14, replaces the 2026-11-12
@@ -64,10 +66,44 @@ export const KITCHEN_FLOOR_REF: [number, number, number] = [205, 183, 172];
 // option uses this exact colour and is the identity (no change).
 export const KITCHEN_WALL_REF: [number, number, number] = [230, 220, 216];
 
+// Meubles order (user 2026-12-05, all three kitchens): 1 Chêne clair,
+// 2 Piémont, 3 Périgord, 4 Limousin, 5 Black, 6 Chêne miel, 7 Salers,
+// 8 Mokka, 9 Anthracite, 10 Bois foncé, 11 Sauge, 12 Blanc. Beige chaud
+// and Aubrac are dropped. The 6 cabinet woods are picked in the user's
+// order, not the data-file order. Each scene keeps its own identity
+// FIRST (default = options[0]): Chêne clair in bl5814, Blanc in white,
+// Bois in wood — so the first paint is still the photo itself. White
+// and wood have no Chêne miel / Bois foncé cabinetry layers (only
+// bl5814 does), so those two appear in bl5814 only.
+function cabWoodOptions(
+  scene: KitchenCabinetryScene,
+  ids: string[],
+): SurfaceOption[] {
+  return KITCHEN_CABINETRY_WOODS.filter((w) => ids.includes(w.id))
+    .sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id))
+    .map(
+      (w): SurfaceOption => ({
+        id: `cab-${w.id}`,
+        kind: "wood",
+        layer: cabinetryWoodLayerUrl(scene, w.id),
+        thumb: cabinetryWoodThumbUrl(w.id),
+        name: w.name,
+      }),
+    );
+}
+
 export const CABINETRY_OPTIONS: SurfaceOption[] = [
   { id: "cheneclair", kind: "color", hex: "#A7846E", name: { fr: "Chêne clair", en: "Light oak" } },
-  { id: "beige", kind: "color", hex: "#D9C7A7", name: { fr: "Beige chaud", en: "Warm beige" } },
-  { id: "sauge", kind: "color", hex: "#A8B5A0", name: { fr: "Sauge", en: "Sage" } },
+  ...cabWoodOptions("bl5814", ["piemont", "perigord", "limousin"]),
+  { id: "black", kind: "color", hex: "#000000", name: { fr: "Black", en: "Black" } },
+  {
+    id: "miel",
+    kind: "wood",
+    layer: "/configurateur/photo-kitchen/bl5814/wood/cabinetry-miel.webp",
+    thumb: "/configurateur/photo-kitchen/bl5814/thumbs/cabinetry-miel.jpg",
+    name: { fr: "Chêne miel", en: "Honey oak" },
+  },
+  ...cabWoodOptions("bl5814", ["salers", "mokka"]),
   { id: "anthracite", kind: "color", hex: "#3A3A3C", name: { fr: "Anthracite", en: "Anthracite" } },
   {
     id: "dark",
@@ -76,24 +112,28 @@ export const CABINETRY_OPTIONS: SurfaceOption[] = [
     thumb: "/configurateur/photo-kitchen/bl5814/thumbs/cabinetry-dark.jpg",
     name: { fr: "Bois foncé", en: "Dark wood" },
   },
-  {
-    id: "miel",
-    kind: "wood",
-    layer: "/configurateur/photo-kitchen/bl5814/wood/cabinetry-miel.webp",
-    thumb: "/configurateur/photo-kitchen/bl5814/thumbs/cabinetry-miel.jpg",
-    name: { fr: "Chêne miel", en: "Honey oak" },
-  },
-  // The 6 bathroom cabinet woods (2026-11-21, AI-rendered per scene).
-  ...KITCHEN_CABINETRY_WOODS.map(
-    (w): SurfaceOption => ({
-      id: `cab-${w.id}`,
-      kind: "wood",
-      layer: cabinetryWoodLayerUrl("bl5814", w.id),
-      thumb: cabinetryWoodThumbUrl(w.id),
-      name: w.name,
-    }),
-  ),
+  { id: "sauge", kind: "color", hex: "#A8B5A0", name: { fr: "Sauge", en: "Sage" } },
+  { id: "blanc", kind: "color", hex: "#C7C7C2", name: { fr: "Blanc", en: "White" } },
 ];
+
+// bl5814 floor marbles (2026-12-05, user request): the 10 stones the
+// user picked for the kitchen-1 floor, in their order. Layers live at
+// layers/kitchen/bl5814/floor-<slug>.webp on Pages.
+const BL5814_FLOOR_MARBLE_SLUGS = [
+  "travertin-navona",
+  "travertin-navona-2",
+  "marbre-blanc-veine",
+  "marbre-gioa-classique",
+  "marbre-gris-bardiglio",
+  "marbre-thela-beige",
+  "marbre-marron-emperador",
+  "granit-black-cosmic",
+  "granit-labrador-noir",
+  "granit-labrador-bleu-1",
+];
+
+const bl5814FloorMarbleLayerUrl = (slug: string): string =>
+  `${BLOB_LAYERS_BASE}/kitchen/bl5814/floor-${slug}.webp`;
 
 export const KITCHEN_FLOOR_OPTIONS: SurfaceOption[] = [
   { id: "cheneclair", kind: "color", hex: "#CDB7AC", name: { fr: "Chêne clair", en: "Light oak" } },
@@ -114,6 +154,20 @@ export const KITCHEN_FLOOR_OPTIONS: SurfaceOption[] = [
     thumb: "/configurateur/photo-kitchen/bl5814/thumbs/floor-miel.jpg",
     name: { fr: "Chêne miel", en: "Honey oak" },
   },
+  // bl5814 floor marbles (2026-12-05, user request): 10 stones as large
+  // tiles, same layer mechanism as the white kitchen floor (kind
+  // "wood" = has a layer + thumb). Appended after the 6 tints/woods so
+  // the default stays Chêne clair (options[0] = the photo itself).
+  ...BL5814_FLOOR_MARBLE_SLUGS.map((slug): SurfaceOption => {
+    const product = configuratorMarbles.find((p) => p.slug === slug);
+    return {
+      id: slug,
+      kind: "wood",
+      layer: bl5814FloorMarbleLayerUrl(slug),
+      thumb: product?.image,
+      name: product?.name ?? { fr: slug, en: slug },
+    };
+  }),
 ];
 
 // Kitchen walls (2026-11-14): the wall control the user asked for in
@@ -217,19 +271,11 @@ export const WOOD_KITCHEN_CONFIG: KitchenComposerConfig = {
 export const WHITE_CABINETRY_OPTIONS: SurfaceOption[] = [
   { id: "blanc", kind: "color", hex: "#C7C7C2", name: { fr: "Blanc", en: "White" } },
   { id: "cheneclair", kind: "color", hex: "#A7846E", name: { fr: "Chêne clair", en: "Light oak" } },
-  { id: "beige", kind: "color", hex: "#D9C7A7", name: { fr: "Beige chaud", en: "Warm beige" } },
-  { id: "sauge", kind: "color", hex: "#A8B5A0", name: { fr: "Sauge", en: "Sage" } },
+  ...cabWoodOptions("white", ["piemont", "perigord", "limousin"]),
+  { id: "black", kind: "color", hex: "#000000", name: { fr: "Black", en: "Black" } },
+  ...cabWoodOptions("white", ["salers", "mokka"]),
   { id: "anthracite", kind: "color", hex: "#3A3A3C", name: { fr: "Anthracite", en: "Anthracite" } },
-  // The 6 bathroom cabinet woods (2026-11-21, AI-rendered per scene).
-  ...KITCHEN_CABINETRY_WOODS.map(
-    (w): SurfaceOption => ({
-      id: `cab-${w.id}`,
-      kind: "wood",
-      layer: cabinetryWoodLayerUrl("white", w.id),
-      thumb: cabinetryWoodThumbUrl(w.id),
-      name: w.name,
-    }),
-  ),
+  { id: "sauge", kind: "color", hex: "#A8B5A0", name: { fr: "Sauge", en: "Sage" } },
 ];
 
 export const WHITE_KITCHEN_FLOOR_OPTIONS: SurfaceOption[] =
@@ -267,19 +313,12 @@ export const WHITE_KITCHEN_WALL_OPTIONS: SurfaceOption[] = [
 export const WOOD_CABINETRY_OPTIONS: SurfaceOption[] = [
   { id: "bois", kind: "color", hex: "#765F46", name: { fr: "Bois", en: "Wood" } },
   { id: "cheneclair", kind: "color", hex: "#A7846E", name: { fr: "Chêne clair", en: "Light oak" } },
-  { id: "beige", kind: "color", hex: "#D9C7A7", name: { fr: "Beige chaud", en: "Warm beige" } },
-  { id: "sauge", kind: "color", hex: "#A8B5A0", name: { fr: "Sauge", en: "Sage" } },
+  ...cabWoodOptions("wood", ["piemont", "perigord", "limousin"]),
+  { id: "black", kind: "color", hex: "#000000", name: { fr: "Black", en: "Black" } },
+  ...cabWoodOptions("wood", ["salers", "mokka"]),
   { id: "anthracite", kind: "color", hex: "#3A3A3C", name: { fr: "Anthracite", en: "Anthracite" } },
-  // The 6 bathroom cabinet woods (2026-11-21, AI-rendered per scene).
-  ...KITCHEN_CABINETRY_WOODS.map(
-    (w): SurfaceOption => ({
-      id: `cab-${w.id}`,
-      kind: "wood",
-      layer: cabinetryWoodLayerUrl("wood", w.id),
-      thumb: cabinetryWoodThumbUrl(w.id),
-      name: w.name,
-    }),
-  ),
+  { id: "sauge", kind: "color", hex: "#A8B5A0", name: { fr: "Sauge", en: "Sage" } },
+  { id: "blanc", kind: "color", hex: "#C7C7C2", name: { fr: "Blanc", en: "White" } },
 ];
 
 export const WOOD_KITCHEN_FLOOR_OPTIONS: SurfaceOption[] = [

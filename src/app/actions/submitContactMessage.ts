@@ -56,7 +56,7 @@ export async function submitContactMessage(
   const file =
     fileEntry instanceof File && fileEntry.size > 0 ? fileEntry : null;
 
-  const fileValidation = validateContactFile(file);
+  const fileValidation = await validateContactFile(file);
   if (!fileValidation.ok) {
     return { status: "error", code: "file", fileError: fileValidation.message };
   }

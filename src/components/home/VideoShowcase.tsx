@@ -271,16 +271,23 @@ export default function VideoShowcase({ isActive }: VideoShowcaseProps) {
       {/* Full-bleed cover video (2026-11-29): the 16:9 YouTube player is
           sized to always cover the whole panel — width 100vw / height
           56.25vw, with min-height 100dvh and min-width 177.78dvh so it
-          covers tall screens too — centred, the excess cropped. */}
-      <div className="absolute left-1/2 top-1/2 h-[56.25vw] w-[100vw] min-h-[100dvh] min-w-[177.78dvh] -translate-x-1/2 -translate-y-1/2">
+          covers tall screens too — centred, the excess cropped.
+          Clicking / tapping the frame toggles play/pause (2026-12-05):
+          the iframe itself ignores pointer events, so the click lands
+          on this div. The control bar below is a sibling, so its
+          buttons and progress bar are not affected. */}
+      <div
+        onClick={togglePlay}
+        className="absolute left-1/2 top-1/2 h-[56.25vw] w-[100vw] min-h-[100dvh] min-w-[177.78dvh] -translate-x-1/2 -translate-y-1/2 cursor-pointer"
+      >
         <div ref={playerContainerRef} className="pointer-events-none absolute inset-0 h-full w-full" />
       </div>
 
       {/* Player controls (2026-11-29): play/pause, -10s / +10s, a
           clickable progress bar with the time, and mute — in a slim
           bar at the bottom of the video. The YouTube iframe itself has
-          no controls and ignores pointer events, so these are the only
-          way to pause or seek. */}
+          no controls and ignores pointer events; clicking / tapping the
+          video frame above also toggles play/pause (2026-12-05). */}
       <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/80 via-black/50 to-transparent px-4 pb-4 pt-10 sm:px-6">
         <div
           ref={progressBarRef}
@@ -306,7 +313,7 @@ export default function VideoShowcase({ isActive }: VideoShowcaseProps) {
           <button
             type="button"
             onClick={togglePlay}
-            className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-sm transition hover:bg-white/30"
+            className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-sm transition hover:bg-white/30 active:bg-brand-orange active:text-white"
             aria-label={isPlaying ? t("pause") : t("play")}
           >
             {isPlaying ? (
@@ -323,7 +330,7 @@ export default function VideoShowcase({ isActive }: VideoShowcaseProps) {
           <button
             type="button"
             onClick={() => seekBy(-SEEK_STEP)}
-            className="flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full bg-white/15 px-3 text-xs font-semibold text-white ring-1 ring-white/25 backdrop-blur-sm transition hover:bg-white/30"
+            className="flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full bg-white/15 px-3 text-xs font-semibold text-white ring-1 ring-white/25 backdrop-blur-sm transition hover:bg-white/30 active:bg-brand-orange active:text-white"
             aria-label="Reculer de 10 secondes"
           >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
@@ -335,7 +342,7 @@ export default function VideoShowcase({ isActive }: VideoShowcaseProps) {
           <button
             type="button"
             onClick={() => seekBy(SEEK_STEP)}
-            className="flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full bg-white/15 px-3 text-xs font-semibold text-white ring-1 ring-white/25 backdrop-blur-sm transition hover:bg-white/30"
+            className="flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full bg-white/15 px-3 text-xs font-semibold text-white ring-1 ring-white/25 backdrop-blur-sm transition hover:bg-white/30 active:bg-brand-orange active:text-white"
             aria-label="Avancer de 10 secondes"
           >
             10
@@ -353,7 +360,7 @@ export default function VideoShowcase({ isActive }: VideoShowcaseProps) {
           <button
             type="button"
             onClick={toggleMute}
-            className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-sm transition hover:bg-white/30"
+            className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-sm transition hover:bg-white/30 active:bg-brand-orange active:text-white"
             aria-label={isMuted ? t("unmute") : t("mute")}
           >
             {isMuted ? (

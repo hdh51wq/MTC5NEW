@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { usineMachines } from "@/data/usine";
+import { usineMachines, USINE_PORTRAIT_IMAGES } from "@/data/usine";
 import type { Locale } from "@/types/content";
 import { localized } from "@/types/content";
 import FadeInSection from "@/components/common/FadeInSection";
@@ -27,6 +27,7 @@ export default async function UsinePageContent({ locale }: { locale: Locale }) {
           const category = localized(machine.category, locale);
           const description = localized(machine.description, locale);
           const [firstImage, ...restImages] = machine.images;
+          const firstIsPortrait = USINE_PORTRAIT_IMAGES.has(firstImage);
 
           return (
             <FadeInSection key={machine.id}>
@@ -35,12 +36,12 @@ export default async function UsinePageContent({ locale }: { locale: Locale }) {
                 className="grid items-start gap-6 md:grid-cols-2 md:gap-10"
               >
                 <div>
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-brand-dark/5 shadow-sm">
+                  <div className={`relative aspect-[16/10] w-full overflow-hidden rounded-2xl shadow-sm ${firstIsPortrait ? "bg-black" : "bg-brand-dark/5"}`}>
                     <Image
                       src={firstImage}
                       alt={title}
                       fill
-                      className="object-cover"
+                      className={firstIsPortrait ? "object-contain" : "object-cover"}
                       sizes="(max-width: 768px) 100vw, 50vw"
                       loading={index === 0 ? undefined : "lazy"}
                       priority={index === 0}
@@ -48,21 +49,24 @@ export default async function UsinePageContent({ locale }: { locale: Locale }) {
                   </div>
                   {restImages.length > 0 ? (
                     <div className="mt-3 grid grid-cols-2 gap-3">
-                      {restImages.map((src) => (
-                        <div
-                          key={src}
-                          className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-brand-dark/5"
-                        >
-                          <Image
-                            src={src}
-                            alt=""
-                            fill
-                            className="object-cover"
-                            sizes="(max-width: 768px) 50vw, 25vw"
-                            loading="lazy"
-                          />
-                        </div>
-                      ))}
+                      {restImages.map((src) => {
+                        const isPortrait = USINE_PORTRAIT_IMAGES.has(src);
+                        return (
+                          <div
+                            key={src}
+                            className={`relative aspect-[4/3] w-full overflow-hidden rounded-xl ${isPortrait ? "bg-black" : "bg-brand-dark/5"}`}
+                          >
+                            <Image
+                              src={src}
+                              alt=""
+                              fill
+                              className={isPortrait ? "object-contain" : "object-cover"}
+                              sizes="(max-width: 768px) 50vw, 25vw"
+                              loading="lazy"
+                            />
+                          </div>
+                        );
+                      })}
                     </div>
                   ) : null}
                 </div>
