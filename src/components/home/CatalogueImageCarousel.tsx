@@ -29,6 +29,13 @@ export type CatalogueImageCarouselProps = {
   // instead of cropped to fill the frame. The Usine popup passes
   // USINE_PORTRAIT_IMAGES; other popups pass nothing.
   portraitImages?: ReadonlySet<string>;
+  // Watermark (2026-12-06, user request): the MTC watermark from the
+  // client's bathroom photo (column logo + "MARBRERIE TUNIS CARTHAGE"
+  // + Arabic line), 3 marks across the image, transparent white
+  // (user: "transparent not dark like that" — was dark grey at first).
+  // Only the Notre Collection popup passes this — the
+  // collection page, Usine and Projets popups stay clean.
+  watermark?: boolean;
 };
 
 const CatalogueImageCarousel = memo(function CatalogueImageCarousel({
@@ -39,6 +46,7 @@ const CatalogueImageCarousel = memo(function CatalogueImageCarousel({
   collapsedAspect = "aspect-[4/3]",
   expandedAspect = "aspect-[16/9]",
   portraitImages,
+  watermark,
 }: CatalogueImageCarouselProps) {
   const [index, setIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
@@ -126,6 +134,45 @@ const CatalogueImageCarousel = memo(function CatalogueImageCarousel({
           transition={CATALOGUE_CAROUSEL_TRANSITION}
         />
       ))}
+
+      {watermark ? (
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-10">
+          {/* 3 marks across the image, offset like the client's photo:
+              top-left, centre, bottom-left. Transparent white (2026-12-06,
+              user request — was dark grey before): the orange logo is
+              turned white with brightness-0 + invert, text is white, the
+              whole mark at 50% opacity so the stone shows through like a
+              real watermark. Clear of the carousel arrows (far edges)
+              and the dots (bottom centre).
+              Arabic line (2026-12-06, user request): same length as the
+              French line, like the navbar's BrandLogo — the text block is
+              sized by the French line (whitespace-nowrap) and the Arabic
+              line is justified to that exact width (browsers stretch
+              Arabic with kashida, like the navbar's stretched wordmark).
+              Both lines are nowrap so the French never wraps to two. */}
+          <div className="absolute left-[8%] top-[12%] flex items-center gap-1.5 opacity-50">
+            <img src="/logo.png" alt="" className="h-5 w-auto brightness-0 invert" />
+            <span className="inline-block leading-none">
+              <span className="block whitespace-nowrap text-[9px] font-bold tracking-[0.14em] text-white">MARBRERIE TUNIS CARTHAGE</span>
+              <span dir="rtl" className="mt-0.5 block text-justify text-[8px] whitespace-nowrap text-white [text-align-last:justify]">معمل الرخام تونس قرطاج</span>
+            </span>
+          </div>
+          <div className="absolute left-[26%] top-[47%] flex items-center gap-1.5 opacity-50">
+            <img src="/logo.png" alt="" className="h-5 w-auto brightness-0 invert" />
+            <span className="inline-block leading-none">
+              <span className="block whitespace-nowrap text-[9px] font-bold tracking-[0.14em] text-white">MARBRERIE TUNIS CARTHAGE</span>
+              <span dir="rtl" className="mt-0.5 block text-justify text-[8px] whitespace-nowrap text-white [text-align-last:justify]">معمل الرخام تونس قرطاج</span>
+            </span>
+          </div>
+          <div className="absolute bottom-[10%] left-[8%] flex items-center gap-1.5 opacity-50">
+            <img src="/logo.png" alt="" className="h-5 w-auto brightness-0 invert" />
+            <span className="inline-block leading-none">
+              <span className="block whitespace-nowrap text-[9px] font-bold tracking-[0.14em] text-white">MARBRERIE TUNIS CARTHAGE</span>
+              <span dir="rtl" className="mt-0.5 block text-justify text-[8px] whitespace-nowrap text-white [text-align-last:justify]">معمل الرخام تونس قرطاج</span>
+            </span>
+          </div>
+        </div>
+      ) : null}
 
       {hasMultiple && expanded ? (
         <>

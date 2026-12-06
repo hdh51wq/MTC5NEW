@@ -59,13 +59,6 @@ export default function Footer({ className = "" }: { className?: string }) {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-brand-orange/10 blur-3xl" />
         <div className="absolute -bottom-28 left-10 h-80 w-80 rounded-full bg-brand-orange/5 blur-3xl" />
-        <Image
-          src={siteConfig.assets.logo}
-          alt=""
-          width={480}
-          height={480}
-          className="absolute -left-16 bottom-[-5rem] h-[27rem] w-[27rem] object-contain opacity-[0.065] mix-blend-multiply sm:-left-12 lg:bottom-[-4rem]"
-        />
       </div>
 
       <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-x-12 gap-y-12 px-4 py-16 md:grid-cols-2 lg:grid-cols-[0.85fr_1fr_1.65fr] lg:gap-x-16 lg:px-8">
@@ -97,29 +90,44 @@ export default function Footer({ className = "" }: { className?: string }) {
           </ul>
         </div>
 
-        <div>
-          <h3 className="mb-4 font-display text-lg font-bold text-black">
-            {tFooter("contactUs")}
-          </h3>
-          <ul className="space-y-2 text-sm text-stone-600">
-            <li>
-              <a
-                href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
-                className="transition hover:text-black"
-              >
-                {siteConfig.phone}
-              </a>
-            </li>
-            <li>
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="transition hover:text-black"
-              >
-                {siteConfig.email}
-              </a>
-            </li>
-            <li>{siteConfig.address}</li>
-          </ul>
+        <div className="relative">
+          {/* Logo (2026-12-06, user request): same faint giant background
+              mark as before — 27rem, 21.5% opacity (was 6.5%, user asked
+              +15% orange on 2026-12-06), mix-blend-multiply,
+              cropped at the bottom — only its position moved: from the
+              bottom left (under Liens utiles) to behind this Contact
+              column, centred on it. The text below sits above it. */}
+          <Image
+            src={siteConfig.assets.logo}
+            alt=""
+            width={480}
+            height={480}
+            className="absolute bottom-[-5rem] left-1/2 h-[27rem] w-[27rem] -translate-x-1/2 object-contain opacity-[0.215] mix-blend-multiply lg:bottom-[-4rem]"
+          />
+          <div className="relative">
+            <h3 className="mb-4 font-display text-lg font-bold text-black">
+              {tFooter("contactUs")}
+            </h3>
+            <ul className="space-y-2 text-sm text-stone-600">
+              <li>
+                <a
+                  href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
+                  className="transition hover:text-black"
+                >
+                  {siteConfig.phone}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="transition hover:text-black"
+                >
+                  {siteConfig.email}
+                </a>
+              </li>
+              <li>{siteConfig.address}</li>
+            </ul>
+          </div>
         </div>
 
         <div className="flex min-h-[24rem] flex-col md:col-span-2 lg:col-span-1 lg:min-h-[30rem]">

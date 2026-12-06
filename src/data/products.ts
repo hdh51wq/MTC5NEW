@@ -1,4 +1,5 @@
-import type { LocalizedText, Product } from "@/types/content";
+import { localized } from "@/types/content";
+import type { Locale, LocalizedText, Product } from "@/types/content";
 
 const lt = (fr: string, en: string): LocalizedText => ({ fr, en });
 
@@ -25,7 +26,7 @@ export const products: Product[] = [
     color: "noir",
     image: "/materiaux/marbre/marbre-black-marquina.webp",
     images: ["/materiaux/marbre/marbre-black-marquina.webp"],
-    name: lt("Black Marquina", "Black Marquina"),
+    name: lt("Noir Marquina", "Black Marquina"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
     description: lt("Marbre noir intense veiné de blanc, au contraste net et graphique.", "Intense black marble with white veining, sharp and graphic in contrast."),
@@ -50,7 +51,10 @@ export const products: Product[] = [
     productType: "marbre",
     color: "blanc",
     image: "/materiaux/marbre/marbre-blanc-veine.webp",
-    images: ["/materiaux/marbre/marbre-blanc-veine.webp"],
+    images: [
+      "/materiaux/marbre/marbre-blanc-veine.webp",
+      "/materiaux/marbre/marbre-kyknos.webp",
+    ],
     name: lt("Blanc Veiné", "Veined White"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
@@ -89,8 +93,11 @@ export const products: Product[] = [
     productType: "marbre",
     color: "blanc",
     image: "/materiaux/marbre/marbre-calacatta.webp",
-    images: ["/materiaux/marbre/marbre-calacatta.webp"],
-    name: lt("Calacatta", "Calacatta"),
+    images: [
+      "/materiaux/marbre/marbre-calacatta.webp",
+      "/materiaux/marbre/marbre-calacatta-caldia.webp",
+    ],
+    name: lt("Calacatta Caldia 2", "Calacatta Caldia 2"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
     description: lt("Marbre blanc aux grandes veines grises et dorées, le plus emblématique.", "White marble with large grey and gold veins, the most iconic."),
@@ -181,7 +188,7 @@ export const products: Product[] = [
     color: "gris",
     image: "/materiaux/marbre/marbre-grey-foussana.webp",
     images: ["/materiaux/marbre/marbre-grey-foussana.webp"],
-    name: lt("Grey Foussana", "Grey Foussana"),
+    name: lt("Gris Foussana", "Grey Foussana"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
     description: lt("Marbre gris doux aux nuances régulières, sobre et élégant.", "Soft grey marble with even tones, sober and elegant."),
@@ -243,7 +250,7 @@ export const products: Product[] = [
     id: "marbre-khadel-gris",
     slug: "marbre-khadel-gris",
     productType: "marbre",
-    color: "gris",
+    color: "beige",
     image: "/materiaux/marbre/marbre-khadel-gris.webp",
     images: ["/materiaux/marbre/marbre-khadel-gris.webp"],
     name: lt("Khadel Gris", "Grey Khadel"),
@@ -285,7 +292,7 @@ export const products: Product[] = [
     color: "brun",
     image: "/materiaux/marbre/marbre-marron-emperador.webp",
     images: ["/materiaux/marbre/marbre-marron-emperador.webp"],
-    name: lt("Marron Emperador", "Emperador Brown"),
+    name: lt("Marron Emperador Foncé", "Dark Emperador Brown"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
     description: lt("Marbre brun aux veines claires et dorées, riche et chaleureux.", "Brown marble with light and golden veins, rich and warm."),
@@ -298,7 +305,7 @@ export const products: Product[] = [
     color: "brun",
     image: "/materiaux/marbre/marbre-marron-imperador-light.webp",
     images: ["/materiaux/marbre/marbre-marron-imperador-light.webp"],
-    name: lt("Marron Imperador Light", "Light Imperador Brown"),
+    name: lt("Marron Imperador Clair", "Light Imperador Brown"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
     description: lt("Marbre brun clair aux veines douces, lumineux et élégant.", "Light brown marble with soft veins, luminous and elegant."),
@@ -336,7 +343,10 @@ export const products: Product[] = [
     productType: "marbre",
     color: "noir",
     image: "/materiaux/marbre/marbre-noir-portoro.webp",
-    images: ["/materiaux/marbre/marbre-noir-portoro.webp"],
+    images: [
+      "/materiaux/marbre/marbre-noir-portoro.webp",
+      "/materiaux/marbre/marbre-noir-portoro-2.webp",
+    ],
     name: lt("Noir Portoro", "Portoro Black"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
@@ -544,7 +554,7 @@ export const products: Product[] = [
     productType: "granit",
     color: "bleu",
     image: "/materiaux/granit/granit-labrador-bleu.webp",
-    images: ["/materiaux/granit/granit-labrador-bleu.webp"],
+    images: ["/materiaux/granit/granit-labrador-bleu.webp", "/materiaux/granit/granit-labrador-bleu-1.webp"],
     name: lt("Labrador Bleu", "Blue Labrador"),
     tag: lt("Granit", "Granite"),
     category: lt("Granit", "Granite"),
@@ -570,7 +580,7 @@ export const products: Product[] = [
     productType: "granit",
     color: "noir",
     image: "/materiaux/granit/granit-labrador-noir.webp",
-    images: ["/materiaux/granit/granit-labrador-noir.webp"],
+    images: ["/materiaux/granit/granit-labrador-noir.webp", "/materiaux/granit/granit-labrador-noir-2.webp"],
     name: lt("Labrador Noir", "Black Labrador"),
     tag: lt("Granit", "Granite"),
     category: lt("Granit", "Granite"),
@@ -636,7 +646,7 @@ export const products: Product[] = [
     color: "beige",
     image: "/materiaux/travertin/travertin-navona.webp",
     images: ["/materiaux/travertin/travertin-navona.webp"],
-    name: lt("Travertin Navona", "Navona Travertine"),
+    name: lt("Travertin Romain Navona mastiqué", "Roman Navona Travertine Filled"),
     tag: lt("Travertin", "Travertine"),
     category: lt("Travertin", "Travertine"),
     description: lt("Travertin beige aux pores naturels et aux tons doux.", "Beige travertine with natural pores and soft tones."),
@@ -649,7 +659,7 @@ export const products: Product[] = [
     color: "beige",
     image: "/materiaux/travertin/travertin-navona-2.webp",
     images: ["/materiaux/travertin/travertin-navona-2.webp"],
-    name: lt("Travertin Navona 2", "Navona Travertine 2"),
+    name: lt("Travertin Romain Navona Résine Transparente", "Roman Navona Travertine Transparent Resin"),
     tag: lt("Travertin", "Travertine"),
     category: lt("Travertin", "Travertine"),
     description: lt("Travertin beige aux pores naturels, variante du Navona.", "Beige travertine with natural pores, a variant of Navona."),
@@ -674,7 +684,10 @@ export const products: Product[] = [
     productType: "travertin",
     color: "brun",
     image: "/materiaux/travertin/travertin-noce.webp",
-    images: ["/materiaux/travertin/travertin-noce.webp"],
+    images: [
+      "/materiaux/travertin/travertin-noce.webp",
+      "/materiaux/marbre/marbre-noce.webp",
+    ],
     name: lt("Travertin Noce", "Walnut Travertine"),
     tag: lt("Travertin", "Travertine"),
     category: lt("Travertin", "Travertine"),
@@ -688,7 +701,7 @@ export const products: Product[] = [
     color: "beige",
     image: "/materiaux/travertin/travertin-romain-classique-ciment.webp",
     images: ["/materiaux/travertin/travertin-romain-classique-ciment.webp"],
-    name: lt("Travertin Romain Classique Ciment", "Classic Roman Travertine Cement"),
+    name: lt("Travertin Romain Classique mastiqué", "Classic Roman Travertine Filled"),
     tag: lt("Travertin", "Travertine"),
     category: lt("Travertin", "Travertine"),
     description: lt("Travertin beige classique aux pores comblés au ciment, authentique et robuste.", "Classic beige travertine with cement-filled pores, authentic and robust."),
@@ -710,13 +723,13 @@ export const products: Product[] = [
   {
     id: "patagonia",
     slug: "patagonia",
-    productType: "patagonia",
+    productType: "quartzite",
     color: "jaune",
     image: "/materiaux/patagonia/patagonia.webp",
     images: ["/materiaux/patagonia/patagonia.webp"],
     name: lt("Patagonia", "Patagonia"),
-    tag: lt("Patagonia", "Patagonia"),
-    category: lt("Patagonia", "Patagonia"),
+    tag: lt("Quartzite", "Quartzite"),
+    category: lt("Quartzite", "Quartzite"),
     description: lt("Pierre translucide aux tons dorés et ambrés, veinée de noir.", "Translucent stone in golden and amber tones, veined with black."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
@@ -792,7 +805,7 @@ export const products: Product[] = [
     color: "vert",
     image: "/materiaux/onyx/onyx-vert-pakistan.webp",
     images: ["/materiaux/onyx/onyx-vert-pakistan.webp"],
-    name: lt("Onyx Vert Pakistan", "Pakistani Green Onyx"),
+    name: lt("Onyx Vert to Pakistan (crosscut)", "Pakistani Green Onyx (crosscut)"),
     tag: lt("Onyx", "Onyx"),
     category: lt("Onyx", "Onyx"),
     description: lt("Onyx vert du Pakistan, translucide et profond.", "Green onyx from Pakistan, translucent and deep."),
@@ -805,7 +818,7 @@ export const products: Product[] = [
     color: "vert",
     image: "/materiaux/onyx/onyx-vert-perse.webp",
     images: ["/materiaux/onyx/onyx-vert-perse.webp"],
-    name: lt("Onyx Vert Perse", "Persian Green Onyx"),
+    name: lt("Onyx Jade", "Jade Onyx"),
     tag: lt("Onyx", "Onyx"),
     category: lt("Onyx", "Onyx"),
     description: lt("Onyx vert de Perse, translucide et élégant.", "Green onyx from Persia, translucent and elegant."),
@@ -932,7 +945,7 @@ export const products: Product[] = [
     id: "marbre-jurassic",
     slug: "marbre-jurassic",
     productType: "marbre",
-    color: "gris",
+    color: "multicolore",
     image: "/materiaux/marbre/marbre-jurassic.webp",
     images: ["/materiaux/marbre/marbre-jurassic.webp"],
     name: lt("Jurassic", "Jurassic"),
@@ -1071,7 +1084,7 @@ export const products: Product[] = [
     color: "beige",
     image: "/materiaux/travertin/travertin-classique.webp",
     images: ["/materiaux/travertin/travertin-classique.webp"],
-    name: lt("Travertin Classique", "Classic Travertine"),
+    name: lt("Travertin Romain Alabastrino", "Roman Alabastrino Travertine"),
     tag: lt("Travertin", "Travertine"),
     category: lt("Travertin", "Travertine"),
     description: lt("Travertin beige classique aux pores naturels, authentique et intemporel.", "Classic beige travertine with natural pores, authentic and timeless."),
@@ -1123,7 +1136,7 @@ export const products: Product[] = [
     color: "vert",
     image: "/materiaux/onyx/onyx-vert.webp",
     images: ["/materiaux/onyx/onyx-vert.webp"],
-    name: lt("Onyx Vert", "Green Onyx"),
+    name: lt("Onyx Vert to Pakistan (vein cut)", "Pakistani Green Onyx (vein cut)"),
     tag: lt("Onyx", "Onyx"),
     category: lt("Onyx", "Onyx"),
     description: lt("Onyx vert translucide, frais et lumineux.", "Translucent green onyx, fresh and luminous."),
@@ -1136,7 +1149,7 @@ export const products: Product[] = [
     color: "multicolore",
     image: "/materiaux/onyx/onyx-vert-2.webp",
     images: ["/materiaux/onyx/onyx-vert-2.webp"],
-    name: lt("Onyx Vert 2", "Green Onyx 2"),
+    name: lt("Onyx Vert", "Green Onyx"),
     tag: lt("Onyx", "Onyx"),
     category: lt("Onyx", "Onyx"),
     description: lt("Onyx vert translucide aux nuances variées, variante de l'Onyx Vert.", "Translucent green onyx with varied tones, a variant of Onyx Vert."),
@@ -1162,7 +1175,7 @@ export const products: Product[] = [
     color: "blanc",
     image: "/materiaux/quartzite/quartzite-alpinus.webp",
     images: ["/materiaux/quartzite/quartzite-alpinus.webp"],
-    name: lt("Alpinus", "Alpinus"),
+    name: lt("Alpinus White", "Alpinus White"),
     tag: lt("Quartzite", "Quartzite"),
     category: lt("Quartzite", "Quartzite"),
     description: lt("Quartzite blanc aux cristaux ambrés, lumineux et minéral.", "White quartzite with amber crystals, luminous and mineral."),
@@ -1175,7 +1188,7 @@ export const products: Product[] = [
     color: "blanc",
     image: "/materiaux/quartzite/quartzite-alpinus-2.webp",
     images: ["/materiaux/quartzite/quartzite-alpinus-2.webp"],
-    name: lt("Alpinus 2", "Alpinus 2"),
+    name: lt("Alpinus", "Alpinus"),
     tag: lt("Quartzite", "Quartzite"),
     category: lt("Quartzite", "Quartzite"),
     description: lt("Quartzite blanc aux cristaux ambrés, variante de l'Alpinus.", "White quartzite with amber crystals, a variant of Alpinus."),
@@ -1208,3 +1221,184 @@ export const products: Product[] = [
     finish: lt("Finition sur demande", "Finish on request"),
   },
 ];
+
+// Stones hidden from the browse lists (Notre Collection popup + main
+// collection page) but NOT deleted: they stay usable in the
+// configurators, the floor options and the devis form. Deleting a
+// product entry outright would break those — the configurator pool is
+// built from this file, so a missing entry drops the stone there too
+// and leaves its floor options nameless. Hide, don't delete.
+//   - travertin-navona-resine-transparente: card removed 2026-12-06
+//     (user request); its texture still exists as a stone.
+//   - granit-labrador-bleu-1 / granit-labrador-noir-2: cards removed
+//     2026-12-06; their textures live on as the 2nd image inside the
+//     Labrador Bleu / Labrador Noir cards.
+//   - marbre-calacatta-caldia / marbre-kyknos: cards removed
+//     2026-12-06; their textures live on as the 2nd image inside the
+//     Calacatta Caldia 2 / Blanc Veiné cards.
+//   - marbre-khadel-gris-clair: card removed 2026-12-06 (user
+//     request); no 2nd-image home — it stays usable in the
+//     configurators, the floor options and the devis form.
+//   - marbre-dark-emperador: card removed 2026-12-06 (user request);
+//     no 2nd-image home — same as above.
+//   - marbre-noce: card removed 2026-12-06; its texture lives on as
+//     the 2nd image inside the Travertin Noce card (user choice).
+//   - marbre-noir-portoro-2: card removed 2026-12-06; its texture
+//     lives on as the 2nd image inside the Noir Portoro card.
+export const HIDDEN_CATALOGUE_SLUGS: readonly string[] = [
+  "travertin-navona-resine-transparente",
+  "granit-labrador-bleu-1",
+  "granit-labrador-noir-2",
+  "marbre-calacatta-caldia",
+  "marbre-kyknos",
+  "marbre-khadel-gris-clair",
+  "marbre-dark-emperador",
+  "marbre-noce",
+  "marbre-noir-portoro-2",
+];
+
+// Travertin display order (user request 2026-12-06): the Travertin group
+// does NOT sort A–Z like the other groups — it shows in the order below,
+// in both the Notre Collection popup and the main collection page.
+// Travertin Navona Résine Transparente is hidden from those lists via
+// HIDDEN_CATALOGUE_SLUGS (it stays usable in the configurators).
+// Any travertin not listed here sorts A–Z after the listed ones, so a
+// future addition can't break the order.
+export const TRAVERTIN_DISPLAY_ORDER: readonly string[] = [
+  "travertin-romain-classique-ciment",
+  "travertin-romain-classique-resine-transparente",
+  "travertin-classique",
+  "travertin-navona-2",
+  "travertin-navona",
+  "travertin-noce",
+];
+
+// Quartzite display order (user request 2026-12-06): Patagonia moved
+// into the Quartzite group (it was its own one-stone group) and sits
+// last; Alpinus 2, renamed Alpinus, comes first, and Alpinus, renamed
+// Alpinus White, second. Same rules as Travertin above.
+export const QUARTZITE_DISPLAY_ORDER: readonly string[] = [
+  "quartzite-alpinus-2",
+  "quartzite-alpinus",
+  "quartzite-crystalus",
+  "quartzite-taj-mahal",
+  "patagonia",
+];
+
+// Onyx display order (user request 2026-12-06): same as the old A–Z
+// base order, except Onyx Vert 2 and Onyx Vert Pakistan swapped
+// places, plus four renames (see the name fields): Vert Perse → Jade,
+// Vert → Vert to Pakistan (vein cut), Vert Pakistan → Vert to
+// Pakistan (crosscut), Vert 2 → Vert. The order list holds the
+// positions, since the renames would otherwise reshuffle the A–Z sort.
+export const ONYX_DISPLAY_ORDER: readonly string[] = [
+  "onyx-blanc",
+  "onyx-blanc-cristal",
+  "onyx-bleu",
+  "onyx-fantastique",
+  "onyx-mangue",
+  "onyx-miel",
+  "onyx-orange",
+  "onyx-orange-rainbow",
+  "onyx-rose",
+  "onyx-vert",
+  "onyx-vert-pakistan",
+  "onyx-vert-2",
+  "onyx-vert-perse",
+];
+
+// Granit display order (user request 2026-12-06): Black Cosmic first,
+// Black Galaxy second, then Labrador Noir and Labrador Bleu, Orissa
+// Bleu, Bleu Sodalite, Noir Absolu, Gris Perla, Jaune Topaze, Baltic
+// Brown, Rosa Porrino. Labrador Bleu 1 and Labrador Noir 2 were
+// removed as separate cards the same day — their textures live on as
+// the 2nd image inside the Labrador Bleu / Labrador Noir cards — so
+// they are not in this list.
+export const GRANIT_DISPLAY_ORDER: readonly string[] = [
+  "granit-black-cosmic",
+  "granit-black-galaxy",
+  "granit-labrador-noir",
+  "granit-labrador-bleu",
+  "granit-orissa-bleu",
+  "granit-bleu-sodalite",
+  "granit-noir-absolu",
+  "granit-gris-perla",
+  "granit-jaune-topaze",
+  "granit-baltic-brown",
+  "granit-rosa-porrino",
+];
+
+// Marbre (white) display order (user request 2026-12-06): the user
+// reordered the white Marbre stones (colour filter "blanc") —
+// Calacatta Micheal Angelo first, then Calacatta Caldia 2, Vagli,
+// Gold, Statuaire, Macchia Vecchia, Laza, Gioa Blanc, Gioa
+// Classique, Galaxy, Blanc Veiné, Volakas, Blanc de Blanc, Thasos,
+// then the beige stones (added 2026-12-06, see below), then the
+// brown stones (added 2026-12-06, see below). Only the white, beige
+// and brown stones are listed here, so the other Marbre stones sort
+// A–Z after them. Calacatta Caldia and Kyknos were removed as
+// separate cards the same day — their textures live on as the 2nd
+// image inside the Calacatta Caldia 2 / Blanc Veiné cards — so they
+// are not in this list.
+export const MARBRE_DISPLAY_ORDER: readonly string[] = [
+  "marbre-calacatta-micheal-angelo",
+  "marbre-calacatta",
+  "marbre-calacatta-vagli",
+  "marbre-calacatta-gold",
+  "marbre-statuaire",
+  "marbre-calacatta-macchia-vecchia",
+  "marbre-laza",
+  "marbre-gioa-blanc",
+  "marbre-gioa-classique",
+  "marbre-galaxy",
+  "marbre-blanc-veine",
+  "marbre-volakas",
+  "marbre-blanc-de-blanc",
+  "marbre-thasos",
+  // Beige Marbre (user request 2026-12-06, same batch): Botticino,
+  // Crema Marfil, Serpagenti, Thela Beige, Khadel Gris (moved here
+  // from the grey filter — its colour is now "beige"), Khadel Clair.
+  // Khadel Gris Clair was removed as a separate card the same day,
+  // so it is not in this list.
+  "marbre-botticino",
+  "marbre-crema-marfil",
+  "marbre-serpagenti",
+  "marbre-thela-beige",
+  "marbre-khadel-gris",
+  "marbre-khadel-clair",
+  // Brown Marbre (user request 2026-12-06, same batch): Bronze
+  // Armani, Brown Forest, Marron Emperador Foncé, Marron Imperador
+  // Clair, Tabacco. Dark Emperador and Noce were removed as separate
+  // cards the same day — Noce's texture lives on as the 2nd image
+  // inside the Travertin Noce card — so they are not in this list.
+  "marbre-bronze-armani",
+  "marbre-brown-forest",
+  "marbre-marron-emperador",
+  "marbre-marron-imperador-light",
+  "marbre-tabacco",
+];
+
+// Sort comparator for the catalogue lists (popup + collection page):
+// A–Z by localized name, except Travertin, Quartzite, Onyx, Granit
+// and Marbre, which follow their display orders above.
+const DISPLAY_ORDER_BY_TYPE: Record<string, readonly string[]> = {
+  travertin: TRAVERTIN_DISPLAY_ORDER,
+  quartzite: QUARTZITE_DISPLAY_ORDER,
+  onyx: ONYX_DISPLAY_ORDER,
+  granit: GRANIT_DISPLAY_ORDER,
+  marbre: MARBRE_DISPLAY_ORDER,
+};
+
+export function compareCatalogueProducts(a: Product, b: Product, locale: Locale): number {
+  if (a.productType === b.productType) {
+    const order = DISPLAY_ORDER_BY_TYPE[a.productType];
+    if (order) {
+      const orderA = order.indexOf(a.slug);
+      const orderB = order.indexOf(b.slug);
+      if (orderA !== -1 && orderB !== -1) return orderA - orderB;
+      if (orderA !== -1) return -1;
+      if (orderB !== -1) return 1;
+    }
+  }
+  return localized(a.name, locale).localeCompare(localized(b.name, locale), locale);
+}

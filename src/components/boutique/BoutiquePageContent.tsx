@@ -20,6 +20,9 @@ const CATEGORIES: CategoryFilter[] = [
   "salles-de-bain",
   "media-consoles",
   "side-tables",
+  "coffee-tables",
+  "dining-tables",
+  "consoles",
   "all",
 ];
 

@@ -126,7 +126,13 @@
     "filter_media-consoles": "Consoles média",
     "category_media-consoles": "Consoles média",
     "filter_side-tables": "Tables d'appoint",
-    "category_side-tables": "Tables d'appoint"
+    "filter_coffee-tables": "Tables basses",
+    "filter_dining-tables": "Tables à manger",
+    "filter_consoles": "Consoles",
+    "category_side-tables": "Tables d'appoint",
+    "category_coffee-tables": "Tables basses",
+    "category_dining-tables": "Tables à manger",
+    "category_consoles": "Consoles"
   },
   "configurator": {
     "title": "Configurateur 3D",

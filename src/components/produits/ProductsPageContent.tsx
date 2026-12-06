@@ -2,7 +2,7 @@
 
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { products } from "@/data/products";
+import { compareCatalogueProducts, HIDDEN_CATALOGUE_SLUGS, products } from "@/data/products";
 import { PRODUCT_COLOR_SWATCHES, PRODUCT_COLOR_VALUES } from "@/data/productColors";
 import {
   CATALOGUE_TYPE_ORDER,
@@ -193,9 +193,11 @@ export default function ProductsPageContent({ locale }: { locale: Locale }) {
     toggleCatalogueProduct,
   } = useQuoteBasket();
 
-  // Grouped by material (marbre, granit, onyx, quartzite, travertin,
-  // patagonia), A–Z inside each group. The filter narrows by name,
-  // colour and material; empty groups are hidden.
+  // Grouped by material (marbre, granit, onyx, quartzite, travertin),
+  // A–Z inside each group — except Travertin, Quartzite, Onyx,
+  // Granit and Marbre, which follow their display orders (see
+  // src/data/products.ts). The filter narrows by name, colour and
+  // material; empty groups are hidden.
   const filteredGroups = useMemo(() => {
     const query = normalizeSearch(searchTerm.trim());
 
@@ -204,6 +206,7 @@ export default function ProductsPageContent({ locale }: { locale: Locale }) {
     )
       .map((type) => {
         const items = products
+          .filter((product) => !HIDDEN_CATALOGUE_SLUGS.includes(product.slug))
           .filter((product) => product.productType === type)
           .filter((product) => activeColor === "all" || product.color === activeColor)
           .filter(
@@ -212,9 +215,7 @@ export default function ProductsPageContent({ locale }: { locale: Locale }) {
               normalizeSearch(localized(product.name, locale)).includes(query) ||
               normalizeSearch(product.slug).includes(query),
           )
-          .sort((a, b) =>
-            localized(a.name, locale).localeCompare(localized(b.name, locale), locale),
-          );
+          .sort((a, b) => compareCatalogueProducts(a, b, locale));
 
         return { type, products: items };
       })

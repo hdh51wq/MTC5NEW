@@ -186,6 +186,54 @@ const BL5814_LAYER_VERSIONS: Record<string, string> = {
 const WHITE_LAYER_VERSIONS: Record<string, string> = {
   "granit-labrador-bleu": "-v2",
   "granit-labrador-noir-2": "-v2",
+  // White granit fine-texture fixes (2026-12-06, user-approved renders):
+  // Baltic v2 (small brown speckle, no big blobs), Gris Perla v2
+  // (pinpricks), Jaune Topaze v2 (fine golden speckle), Rosa Porrino
+  // v2 (fine pink-beige speckle), Bleu Sodalite v2 (thin white veins).
+  "granit-baltic-brown": "-v3",
+  "granit-gris-perla": "-v2",
+  "granit-jaune-topaze": "-v2",
+  "granit-rosa-porrino": "-v3",
+  "granit-bleu-sodalite": "-v2",
+  // White kitchen plan de travail fix (2026-12-06, user-approved renders):
+  // for these 35 stones the back counters stayed white while the island
+  // switched. Each layer is a strip-swap: the CURRENT island pixels are
+  // kept byte-identical, only the back-counter strips (16,804 px) come
+  // from the new render. Baltic + Rosa Porrino go to -v3 (they were
+  // already -v2 from the granit batch above); the rest are -v2.
+  "marbre-noir-aziza": "-v2",
+  "marbre-black-marquina": "-v2",
+  "marbre-noir-portoro": "-v2",
+  "marbre-marron-emperador": "-v2",
+  "marbre-azul-macaubas": "-v2",
+  "marbre-bronze-armani": "-v2",
+  "marbre-dark-emperador": "-v2",
+  "marbre-green-guatemala": "-v2",
+  "marbre-grey-foussana": "-v2",
+  "marbre-jaune-imperador": "-v2",
+  "marbre-jaune-sienna": "-v2",
+  "marbre-khadel-clair": "-v2",
+  "marbre-khadel-gris-clair": "-v2",
+  "marbre-khadel-gris": "-v2",
+  "marbre-marron-imperador-light": "-v2",
+  "marbre-noir-portoro-2": "-v2",
+  "marbre-rouge-alicante": "-v2",
+  "marbre-serpagenti": "-v2",
+  "marbre-thela-gris": "-v2",
+  "marbre-vert-guatemala": "-v2",
+  "granit-black-cosmic": "-v2",
+  "granit-black-galaxy": "-v2",
+  "granit-labrador-bleu-1": "-v2",
+  "granit-labrador-noir": "-v2",
+  "granit-noir-absolu": "-v2",
+  "granit-orissa-bleu": "-v2",
+  "travertin-noce": "-v2",
+  "travertin-romain-classique-resine-transparente": "-v2",
+  "onyx-bleu": "-v2",
+  "onyx-fantastique": "-v2",
+  "onyx-vert": "-v2",
+  "onyx-vert-perse": "-v2",
+  "patagonia": "-v2",
 };
 
 // Wood kitchen Labrador fix (2026-11-22): Labrador Bleu +
@@ -209,6 +257,22 @@ const OVAL_LAYER_VERSIONS: Record<string, string> = {
   "marbre-galaxy": "-v2",
   "granit-labrador-bleu": "-v2",
   "granit-labrador-noir-2": "-v2",
+  // Oval granit fine-texture fixes (2026-12-06, user-approved renders):
+  // Gris Perla v2 (pinprick speckles), Jaune Topaze v3 (fine speckle
+  // on the top, like the legs), Rosa Porrino v3 (fine speckle on the
+  // top, no large dark patches), Bleu Sodalite v2 (thin white veins).
+  "granit-gris-perla": "-v2",
+  "granit-jaune-topaze": "-v2",
+  "granit-rosa-porrino": "-v2",
+  "granit-bleu-sodalite": "-v2",
+  // Oval Travertin Noce fix (2026-12-06, user-approved v3 render):
+  // both legs now show horizontal wavy bands (the left leg had
+  // vertical streaks) and the top's black spots are tiny pinpricks.
+  "travertin-noce": "-v2",
+  // Oval vein removal (2026-12-06, user-approved renders): Thela Beige
+  // and Crema Marfil re-rendered plain, veins removed from top + legs.
+  "marbre-thela-beige": "-v2",
+  "marbre-crema-marfil": "-v2",
 };
 
 // Dining pedestal layer (2026-11-23): the pedestal is a second,
@@ -220,8 +284,24 @@ const OVAL_LAYER_VERSIONS: Record<string, string> = {
 // zero overlap with the tabletop mask). Client-added marbles have no
 // pedestal layer yet — the composer leaves the photo's grey pedestal
 // when the layer 404s (same as before this surface existed).
+// Dining granit fine-texture batch (2026-12-06, user-approved): 7 granits
+// re-rendered finer (Baltic v4, Gris Perla v2, Jaune Topaze v3,
+// Labrador Bleu 1 v3, Labrador Noir 2 v2, Rosa Porrino v2,
+// Bleu Sodalite v2), tabletop + pedestal from the same render so the
+// two surfaces match. Versioned -v2 paths, consulted by both the
+// dining swapImageFor and the pedestal URL below.
+const DINING_LAYER_VERSIONS: Record<string, string> = {
+  "granit-baltic-brown": "-v2",
+  "granit-gris-perla": "-v2",
+  "granit-jaune-topaze": "-v2",
+  "granit-labrador-bleu-1": "-v2",
+  "granit-labrador-noir-2": "-v2",
+  "granit-rosa-porrino": "-v2",
+  "granit-bleu-sodalite": "-v2",
+};
+
 const pedestalLayerUrl = (slug: string) =>
-  `${BLOB_LAYERS_BASE}/tables/dining/pedestal-${slug}.webp`;
+  `${BLOB_LAYERS_BASE}/tables/dining/pedestal-${slug}${DINING_LAYER_VERSIONS[slug] ?? ""}.webp`;
 
 const SCENES: Record<PhotoShowroomScene, SceneConfig> = {
   kitchen: {
@@ -265,7 +345,7 @@ const SCENES: Record<PhotoShowroomScene, SceneConfig> = {
     // the canvas size and tiny, and the optimiser would re-encode
     // the transparency.
     swapImageFor: (slug: string) =>
-      `${BLOB_LAYERS_BASE}/tables/dining/marble-${slug}.webp`,
+      `${BLOB_LAYERS_BASE}/tables/dining/marble-${slug}${DINING_LAYER_VERSIONS[slug] ?? ""}.webp`,
     textNamespace: "configuratorTables",
     intro: {
       fr: "Choisissez un marbre pour voir la table avec ce plateau et ce pied. La photo montre le rendu avec le marbre choisi — le pied suit le plateau, sauf si vous choisissez un autre marbre pour lui — et changez aussi le mur et le sol pour imaginer votre table.",
@@ -731,7 +811,9 @@ const WHITE_SLUGS = [
   "marbre-kyknos",
   "marbre-marron-emperador",
   "marbre-marron-imperador-light",
-  "marbre-noce",
+  // Noce removed from the white kitchen only (2026-12-06, user request):
+  // its texture already lives inside the Travertin Noce card
+  // (products.ts, since the brown rework ?v=77). Other scenes keep it.
   "marbre-noir-portoro",
   "marbre-noir-portoro-2",
   "marbre-rose-portugal",

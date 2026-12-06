@@ -93,40 +93,62 @@ export default function ShopProductCard({ product }: { product: BoutiqueProduct 
   }, [product, slug]);
 
   const selectedStone = SWATCH_STONES.find((s) => s.slug === slug);
+  // The configurator link — absent for products that have none yet
+  // (Gordion: Boutique only until the 3D model exists).
+  const configuratorHref = product.configuratorHref?.(locale);
 
-  return (
-    <article className="group">
-      {/* Square photo — the composited canvas, linking to the configurator. */}
-      <Link
-        href={product.configuratorHref(locale)}
-        className="relative block aspect-square w-full overflow-hidden bg-[#f3efe9]"
-        aria-label={name}
-      >
-        <canvas
-          ref={canvasRef}
-          width={1080}
-          height={1080}
-          className={`h-full w-full object-cover transition-opacity duration-300 ${
-            ready ? "opacity-100" : "opacity-0"
-          }`}
-        />
-        {!ready && !failed && (
-          <span className="absolute inset-0 flex items-center justify-center text-sm text-stone-500">
-            {t("loading")}
-          </span>
-        )}
-        {failed && (
-          <span className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-stone-500">
-            {t("photoUnavailable")}
-          </span>
-        )}
-        {/* Hover: "Configurer" pill over the photo (Dlastone: "Choose options"). */}
+  const photoInner = (
+    <>
+      <canvas
+        ref={canvasRef}
+        width={1080}
+        height={1080}
+        className={`h-full w-full object-cover transition-opacity duration-300 ${
+          ready ? "opacity-100" : "opacity-0"
+        }`}
+      />
+      {!ready && !failed && (
+        <span className="absolute inset-0 flex items-center justify-center text-sm text-stone-500">
+          {t("loading")}
+        </span>
+      )}
+      {failed && (
+        <span className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-stone-500">
+          {t("photoUnavailable")}
+        </span>
+      )}
+      {/* Hover: "Configurer" pill over the photo (Dlastone: "Choose options").
+          Only when the product has a configurator to open. */}
+      {configuratorHref ? (
         <span className="absolute inset-x-0 bottom-4 flex justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
           <span className="bg-black/85 px-5 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-white">
             {t("configure")}
           </span>
         </span>
-      </Link>
+      ) : null}
+    </>
+  );
+
+  return (
+    <article className="group">
+      {/* Square photo — the composited canvas, linking to the configurator
+          when the product has one. */}
+      {configuratorHref ? (
+        <Link
+          href={configuratorHref}
+          className="relative block aspect-square w-full overflow-hidden bg-[#f3efe9]"
+          aria-label={name}
+        >
+          {photoInner}
+        </Link>
+      ) : (
+        <div
+          className="relative block aspect-square w-full overflow-hidden bg-[#f3efe9]"
+          aria-label={name}
+        >
+          {photoInner}
+        </div>
+      )}
 
       {/* Name, price, category. */}
       <div className="pt-4 text-left">

@@ -2,6 +2,9 @@
 
 import { useEffect, useRef } from "react";
 
+import { configuratorMarbles } from "@/data/configuratorMarbles";
+import { BLOB_LAYERS_BASE } from "@/lib/admin/marbles";
+
 // ---------------------------------------------------------------------------
 // Tables scene — live marble / wall / floor composer (2026-11-14, new
 // dining photo). Same layer system as the kitchen (KitchenSceneComposer):
@@ -97,26 +100,48 @@ export const OVAL_TABLES_CONFIG: TablesComposerConfig = {
   size: 1024,
 };
 
-// Oval wall options (2026-11-18): colours only, no wood layers yet.
-// The first option is the identity (the measured current wall
-// #BFBDBC), so the first paint is the photo itself. The accent
-// colours match the other scenes' palettes.
+// Oval wall options: Blanc only (2026-12-06, user request — Beige chaud
+// and Anthracite removed). The hex is pure white #FFFFFF, NOT the
+// measured wall #BFBDBC, so the circle icon reads white AND the wall
+// itself repaints white on load (ratio tint 255/191) instead of
+// staying the photo's grey — that is the point of "Mur blanc".
 export const OVAL_WALL_OPTIONS: SurfaceOption[] = [
-  { id: "blanc", kind: "color", hex: "#BFBDBC", name: { fr: "Blanc", en: "White" } },
-  { id: "beige", kind: "color", hex: "#D9C7A7", name: { fr: "Beige chaud", en: "Warm beige" } },
-  { id: "anthracite", kind: "color", hex: "#3A3A3C", name: { fr: "Anthracite", en: "Anthracite" } },
+  { id: "blanc", kind: "color", hex: "#FFFFFF", name: { fr: "Blanc", en: "White" } },
 ];
 
-// Oval floor options (2026-11-18): colours only, no wood layers yet.
-// The first option is the identity (the measured current floor
-// #AFA8A6), so the first paint is the photo itself.
+// Oval floor marble options (2026-12-06, user request): the 7 stones
+// the user picked, in their order. Layers live at
+// layers/tables/oval/floor-<slug>.webp on Pages, extracted from the
+// user-approved renders with the oval floor mask (1024x1024).
+const OVAL_FLOOR_MARBLE_SLUGS = [
+  "marbre-calacatta-micheal-angelo",
+  "marbre-botticino",
+  "marbre-crema-marfil",
+  "marbre-blanc-veine",
+  "travertin-romain-classique-ciment",
+  "travertin-romain-classique-resine-transparente",
+  "travertin-navona-resine-transparente",
+];
+
+const ovalFloorMarbleLayerUrl = (slug: string) =>
+  `${BLOB_LAYERS_BASE}/tables/oval/floor-${slug}.webp`;
+
+// Oval floor options (2026-12-06, user request): the tints are gone
+// except Gris, renamed "Par défaut" — it is the identity (the measured
+// current floor #AFA8A6), so the first paint is the photo itself.
+// The 7 marble floors follow it (kind "wood" = has a layer + thumb).
 export const OVAL_FLOOR_OPTIONS: SurfaceOption[] = [
-  { id: "gris", kind: "color", hex: "#AFA8A6", name: { fr: "Gris", en: "Grey" } },
-  { id: "boisclair", kind: "color", hex: "#C9A876", name: { fr: "Bois clair", en: "Light wood" } },
-  { id: "boisfonce", kind: "color", hex: "#7A5C3E", name: { fr: "Bois foncé", en: "Dark wood" } },
-  { id: "charbon", kind: "color", hex: "#2E2E30", name: { fr: "Charbon", en: "Charcoal" } },
-  { id: "blanc", kind: "color", hex: "#EDEAE5", name: { fr: "Blanc", en: "White" } },
-  { id: "boismiel", kind: "color", hex: "#B98A4E", name: { fr: "Bois miel", en: "Honey wood" } },
+  { id: "gris", kind: "color", hex: "#AFA8A6", name: { fr: "Par défaut", en: "Default" } },
+  ...OVAL_FLOOR_MARBLE_SLUGS.map((slug): SurfaceOption => {
+    const product = configuratorMarbles.find((p) => p.slug === slug);
+    return {
+      id: slug,
+      kind: "wood",
+      layer: ovalFloorMarbleLayerUrl(slug),
+      thumb: product?.image,
+      name: product?.name ?? { fr: slug, en: slug },
+    };
+  }),
 ];
 
 export const WALL_OPTIONS: SurfaceOption[] = [

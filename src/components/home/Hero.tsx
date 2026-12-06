@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 // Slide order (2026-11-29): image 4 moved to position 2, image 2 to position 4.
-const HERO_SLIDES = ["/1.jpg", "/4.jpg", "/3.jpg", "/2.jpg"] as const;
+const HERO_SLIDES = ["/4.jpg", "/3.jpg", "/2.jpg"] as const;
 const SLIDE_INTERVAL = 5000;
 
 interface HeroProps {
@@ -113,8 +113,9 @@ export default function Hero({ isActive = true }: HeroProps) {
         {/* Slide timer — Art of Marble style: one short segment per
             slide, centred. The active segment fills left to right over
             the 5 s of its slide (the fill restarts on every slide change
-            via key); inactive segments stay translucent orange.
-            Timer is orange throughout (2026-12-05). Clicking
+            via key); inactive segments stay translucent white.
+            Timer is white throughout (2026-12-06, user request — was
+            orange since 2026-12-05). Clicking
             a segment jumps to that slide. */}
         <div className="flex items-center gap-5">
           {HERO_SLIDES.map((src, index) => {
@@ -126,12 +127,12 @@ export default function Hero({ isActive = true }: HeroProps) {
                 onClick={() => goToSlide(index)}
                 aria-label={`Afficher l’image ${index + 1}`}
                 aria-current={isCurrent ? "true" : undefined}
-                className="relative h-[3px] w-[60px] overflow-hidden bg-brand-orange/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white md:w-[65px]"
+                className="relative h-[3px] w-[60px] overflow-hidden bg-white/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white md:w-[65px]"
               >
                 {isCurrent ? (
                   <span
                     key={`${currentSlide}-${isActive}`}
-                    className="absolute inset-y-0 left-0 bg-brand-orange"
+                    className="absolute inset-y-0 left-0 bg-white"
                     style={{ animation: `hero-progress ${SLIDE_INTERVAL}ms linear forwards` }}
                   />
                 ) : null}

@@ -16,11 +16,24 @@
 // Since 2026-11-30 it also holds the 3 side tables (Herakleia,
 // Knidos, Nysa — the user's own photos, AI-swapped into the same
 // 8 marbles) — category "side-tables".
+// Since 2026-12-06 it also holds the Gordion coffee table (user's
+// own photo + mask, AI-swapped into the same 8 marbles) — category
+// "coffee-tables". BOUTIQUE ONLY for now (user 2026-12-06): no
+// configurator page — that comes later with the 3D model.
+// Since 2026-12-06 it also holds the 4 dining tables (Perge, Limyra,
+// Priene, Laodicea — the user's own photos + masks, AI-swapped into
+// the same 8 marbles) — category "dining-tables". BOUTIQUE ONLY for
+// now (user 2026-12-06): no configurator page, no 3D model yet.
+// Since 2026-12-06 it also holds the 4 consoles (Xanthos, Miletus,
+// Patara, Aigai — the user's own photos + masks, AI-swapped into
+// the same 8 marbles) — category "consoles". BOUTIQUE ONLY for
+// now (user 2026-12-06): no configurator page, no 3D model yet.
 //
 // Layer URL pattern (deterministic, Blob): BLOB_LAYERS_BASE/
 // boutique/sinks/<sink>/marble-<slug>.webp for sinks,
 // boutique/consoles/lagine/marble-<slug>.webp for the console,
-// boutique/tables/<table>/marble-<slug>.webp for the side tables.
+// boutique/tables/<table>/marble-<slug>.webp for the side tables,
+// boutique/coffee-tables/gordion/marble-<slug>.webp for Gordion.
 // ---------------------------------------------------------------------------
 
 import { BLOB_LAYERS_BASE } from "@/lib/admin/marbles";
@@ -31,7 +44,10 @@ export type BoutiqueCategory =
   | "cuisines"
   | "salles-de-bain"
   | "media-consoles"
-  | "side-tables";
+  | "consoles"
+  | "side-tables"
+  | "coffee-tables"
+  | "dining-tables";
 
 export interface BoutiqueProduct {
   id: string;
@@ -43,8 +59,10 @@ export interface BoutiqueProduct {
   baseImage: string;
   /** Marble layer URL for a stone slug (transparent, composited over base). */
   layerUrl: (slug: string) => string;
-  /** Link to the piece's configurator (stone pre-selected via the picker). */
-  configuratorHref: (locale: Locale) => string;
+  /** Link to the piece's configurator (stone pre-selected via the picker).
+      Optional: Gordion has none yet — Boutique only until the 3D model
+      exists, so its card photo is not a link. */
+  configuratorHref?: (locale: Locale) => string;
   /** Default stone shown on the card. */
   defaultSlug: string;
 }
@@ -129,6 +147,136 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BLOB_LAYERS_BASE}/boutique/tables/nysa/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-nysa`,
     defaultSlug: "marbre-calacatta",
+  },
+  {
+    id: "table-gordion",
+    category: "coffee-tables",
+    nameFr: "Table basse Gordion",
+    nameEn: "Gordion Coffee Table",
+    baseImage: "/boutique/coffee-tables/gordion-original.webp",
+    layerUrl: (slug) =>
+      `${BLOB_LAYERS_BASE}/boutique/coffee-tables/gordion/marble-${slug}.webp`,
+    defaultSlug: "marbre-calacatta",
+  },
+  {
+    id: "table-nicaea",
+    category: "coffee-tables",
+    nameFr: "Table basse Nicaea",
+    nameEn: "Nicaea Coffee Table",
+    baseImage: "/boutique/coffee-tables/nicaea-original.webp",
+    layerUrl: (slug) =>
+      `${BLOB_LAYERS_BASE}/boutique/coffee-tables/nicaea/marble-${slug}.webp`,
+    defaultSlug: "marbre-calacatta",
+  },
+  {
+    id: "table-kibyra",
+    category: "coffee-tables",
+    nameFr: "Table basse Kibyra",
+    nameEn: "Kibyra Coffee Table",
+    baseImage: "/boutique/coffee-tables/kibyra-original.webp",
+    layerUrl: (slug) =>
+      `${BLOB_LAYERS_BASE}/boutique/coffee-tables/kibyra/marble-${slug}.webp`,
+    defaultSlug: "marbre-rosso-levanto",
+  },
+  {
+    id: "table-parion",
+    category: "coffee-tables",
+    nameFr: "Table basse Parion",
+    nameEn: "Parion Coffee Table",
+    baseImage: "/boutique/coffee-tables/parion-original.webp",
+    layerUrl: (slug) =>
+      `${BLOB_LAYERS_BASE}/boutique/coffee-tables/parion/marble-${slug}.webp`,
+    defaultSlug: "marbre-calacatta",
+  },
+  {
+    id: "table-assos",
+    category: "coffee-tables",
+    nameFr: "Table basse Assos",
+    nameEn: "Assos Coffee Table",
+    baseImage: "/boutique/coffee-tables/assos-original.webp",
+    layerUrl: (slug) =>
+      `${BLOB_LAYERS_BASE}/boutique/coffee-tables/assos/marble-${slug}.webp`,
+    defaultSlug: "marbre-calacatta",
+  },
+  {
+    id: "table-perge",
+    category: "dining-tables",
+    nameFr: "Table à manger Perge",
+    nameEn: "Perge Dining Table",
+    baseImage: "/boutique/dining-tables/perge-original.webp",
+    layerUrl: (slug) =>
+      `${BLOB_LAYERS_BASE}/boutique/dining-tables/perge/marble-${slug}.webp`,
+    defaultSlug: "marbre-calacatta",
+  },
+  {
+    id: "table-limyra",
+    category: "dining-tables",
+    nameFr: "Table à manger Limyra",
+    nameEn: "Limyra Dining Table",
+    baseImage: "/boutique/dining-tables/limyra-original.webp",
+    layerUrl: (slug) =>
+      `${BLOB_LAYERS_BASE}/boutique/dining-tables/limyra/marble-${slug}.webp`,
+    defaultSlug: "marbre-calacatta",
+  },
+  {
+    id: "table-priene",
+    category: "dining-tables",
+    nameFr: "Table à manger Priene",
+    nameEn: "Priene Dining Table",
+    baseImage: "/boutique/dining-tables/priene-original.webp",
+    layerUrl: (slug) =>
+      `${BLOB_LAYERS_BASE}/boutique/dining-tables/priene/marble-${slug}.webp`,
+    defaultSlug: "marbre-calacatta",
+  },
+  {
+    id: "table-laodicea",
+    category: "dining-tables",
+    nameFr: "Table à manger Laodicea",
+    nameEn: "Laodicea Dining Table",
+    baseImage: "/boutique/dining-tables/laodicea-original.webp",
+    layerUrl: (slug) =>
+      `${BLOB_LAYERS_BASE}/boutique/dining-tables/laodicea/marble-${slug}.webp`,
+    defaultSlug: "marbre-rosso-levanto",
+  },
+  {
+    id: "console-xanthos",
+    category: "consoles",
+    nameFr: "Console Xanthos",
+    nameEn: "Xanthos Console",
+    baseImage: "/boutique/consoles/xanthos-original.webp",
+    layerUrl: (slug) =>
+      `${BLOB_LAYERS_BASE}/boutique/consoles/xanthos/marble-${slug}.webp`,
+    defaultSlug: "marbre-rosso-levanto",
+  },
+  {
+    id: "console-miletus",
+    category: "consoles",
+    nameFr: "Console Miletus",
+    nameEn: "Miletus Console",
+    baseImage: "/boutique/consoles/miletus-original.webp",
+    layerUrl: (slug) =>
+      `${BLOB_LAYERS_BASE}/boutique/consoles/miletus/marble-${slug}.webp`,
+    defaultSlug: "marbre-calacatta",
+  },
+  {
+    id: "console-patara",
+    category: "consoles",
+    nameFr: "Console Patara",
+    nameEn: "Patara Console",
+    baseImage: "/boutique/consoles/patara-original.webp",
+    layerUrl: (slug) =>
+      `${BLOB_LAYERS_BASE}/boutique/consoles/patara/marble-${slug}.webp`,
+    defaultSlug: "marbre-calacatta",
+  },
+  {
+    id: "console-aigai",
+    category: "consoles",
+    nameFr: "Console Aigai",
+    nameEn: "Aigai Console",
+    baseImage: "/boutique/consoles/aigai-original.webp",
+    layerUrl: (slug) =>
+      `${BLOB_LAYERS_BASE}/boutique/consoles/aigai/marble-${slug}.webp`,
+    defaultSlug: "marbre-rosso-levanto",
   },
 ];
 

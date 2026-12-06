@@ -158,7 +158,13 @@
     "filter_media-consoles": "Media consoles",
     "category_media-consoles": "Media consoles",
     "filter_side-tables": "Side tables",
-    "category_side-tables": "Side tables"
+    "filter_coffee-tables": "Coffee tables",
+    "filter_dining-tables": "Dining tables",
+    "filter_consoles": "Consoles",
+    "category_side-tables": "Side tables",
+    "category_coffee-tables": "Coffee tables",
+    "category_dining-tables": "Dining tables",
+    "category_consoles": "Consoles"
   },
   "configurator": {
     "title": "3D Configurator",
