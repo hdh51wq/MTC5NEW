@@ -683,11 +683,8 @@ export const products: Product[] = [
     slug: "travertin-noce",
     productType: "travertin",
     color: "brun",
-    image: "/materiaux/travertin/travertin-noce.webp",
-    images: [
-      "/materiaux/travertin/travertin-noce.webp",
-      "/materiaux/marbre/marbre-noce.webp",
-    ],
+    image: "/materiaux/marbre/marbre-noce.webp",
+    images: ["/materiaux/marbre/marbre-noce.webp"],
     name: lt("Travertin Noce", "Walnut Travertine"),
     tag: lt("Travertin", "Travertine"),
     category: lt("Travertin", "Travertine"),
@@ -805,7 +802,7 @@ export const products: Product[] = [
     color: "vert",
     image: "/materiaux/onyx/onyx-vert-pakistan.webp",
     images: ["/materiaux/onyx/onyx-vert-pakistan.webp"],
-    name: lt("Onyx Vert to Pakistan (crosscut)", "Pakistani Green Onyx (crosscut)"),
+    name: lt("Onyx Vert du Pakistan (crosscut)", "Pakistani Green Onyx (crosscut)"),
     tag: lt("Onyx", "Onyx"),
     category: lt("Onyx", "Onyx"),
     description: lt("Onyx vert du Pakistan, translucide et profond.", "Green onyx from Pakistan, translucent and deep."),
@@ -1136,7 +1133,7 @@ export const products: Product[] = [
     color: "vert",
     image: "/materiaux/onyx/onyx-vert.webp",
     images: ["/materiaux/onyx/onyx-vert.webp"],
-    name: lt("Onyx Vert to Pakistan (vein cut)", "Pakistani Green Onyx (vein cut)"),
+    name: lt("Onyx Vert du Pakistan (vein cut)", "Pakistani Green Onyx (vein cut)"),
     tag: lt("Onyx", "Onyx"),
     category: lt("Onyx", "Onyx"),
     description: lt("Onyx vert translucide, frais et lumineux.", "Translucent green onyx, fresh and luminous."),
@@ -1255,6 +1252,7 @@ export const HIDDEN_CATALOGUE_SLUGS: readonly string[] = [
   "marbre-dark-emperador",
   "marbre-noce",
   "marbre-noir-portoro-2",
+  "marbre-green-guatemala",
 ];
 
 // Travertin display order (user request 2026-12-06): the Travertin group

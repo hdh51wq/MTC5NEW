@@ -1,0 +1,506 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { useQuoteBasket } from "@/components/devis/QuoteBasketContext";
+import { flyQuoteArrow } from "@/lib/flyQuoteArrow";
+import {
+  LectureBanner,
+  SceneActions,
+} from "@/components/configurator/SceneActions";
+import {
+  downloadSceneImage,
+  isLectureSearch,
+  plainSceneHref,
+  readSceneSearch,
+} from "@/lib/configurator/sceneShare";
+import { configuratorMarbles } from "@/data/configuratorMarbles";
+import { BLOB_LAYERS_BASE } from "@/lib/admin/marbles";
+import type { Locale, Product } from "@/types/content";
+import { localized } from "@/types/content";
+import SideTableSceneComposer from "@/components/configurator/SideTableSceneComposer";
+
+// ---------------------------------------------------------------------------
+// Boutique configurator (2026-12-06) — one photo-only page per
+// Boutique-only product (coffee tables, dining tables, consoles,
+// bathtubs, desk): the user's own photo with the marble swapped in,
+// 8 stones — the same 8 each piece was AI-rendered in. Same shared
+// layout as the side-table configurators (narrow 440px scene column +
+// wide panel), same composer (original photo + transparent layer),
+// same quote / download (watermarked) / share (lecture mode).
+// PHOTO ONLY on purpose: no Photo/3D toggle and no "Voir chez vous"
+// until the 3D model exists for the piece (user 2026-12-06) — the
+// 3D viewer is simply never mounted here, so no AR button appears.
+// ---------------------------------------------------------------------------
+
+export type BoutiqueShowroomId =
+  | "gordion"
+  | "nicaea"
+  | "kibyra"
+  | "parion"
+  | "assos"
+  | "perge"
+  | "limyra"
+  | "priene"
+  | "laodicea"
+  | "xanthos"
+  | "miletus"
+  | "patara"
+  | "aigai"
+  | "sinope"
+  | "ephesus"
+  | "melitene"
+  | "selge";
+
+const PRODUCT_CONFIG: Record<
+  BoutiqueShowroomId,
+  {
+    baseImage: string;
+    /** Folder under layers/boutique holding this piece's 8 layers. */
+    layerFolder: string;
+    size: number;
+    titleKey: `${BoutiqueShowroomId}Title`;
+    descriptionKey: `${BoutiqueShowroomId}Description`;
+    altKey: `${BoutiqueShowroomId}Alt`;
+    downloadSlug: string;
+  }
+> = {
+  gordion: {
+    baseImage: "/boutique/coffee-tables/gordion-original.webp",
+    layerFolder: "coffee-tables/gordion",
+    size: 1254,
+    titleKey: "gordionTitle",
+    descriptionKey: "gordionDescription",
+    altKey: "gordionAlt",
+    downloadSlug: "table-gordion",
+  },
+  nicaea: {
+    baseImage: "/boutique/coffee-tables/nicaea-original.webp",
+    layerFolder: "coffee-tables/nicaea",
+    size: 1254,
+    titleKey: "nicaeaTitle",
+    descriptionKey: "nicaeaDescription",
+    altKey: "nicaeaAlt",
+    downloadSlug: "table-nicaea",
+  },
+  kibyra: {
+    baseImage: "/boutique/coffee-tables/kibyra-original.webp",
+    layerFolder: "coffee-tables/kibyra",
+    size: 1254,
+    titleKey: "kibyraTitle",
+    descriptionKey: "kibyraDescription",
+    altKey: "kibyraAlt",
+    downloadSlug: "table-kibyra",
+  },
+  parion: {
+    baseImage: "/boutique/coffee-tables/parion-original.webp",
+    layerFolder: "coffee-tables/parion",
+    size: 1254,
+    titleKey: "parionTitle",
+    descriptionKey: "parionDescription",
+    altKey: "parionAlt",
+    downloadSlug: "table-parion",
+  },
+  assos: {
+    baseImage: "/boutique/coffee-tables/assos-original.webp",
+    layerFolder: "coffee-tables/assos",
+    size: 1254,
+    titleKey: "assosTitle",
+    descriptionKey: "assosDescription",
+    altKey: "assosAlt",
+    downloadSlug: "table-assos",
+  },
+  perge: {
+    baseImage: "/boutique/dining-tables/perge-original.webp",
+    layerFolder: "dining-tables/perge",
+    size: 1254,
+    titleKey: "pergeTitle",
+    descriptionKey: "pergeDescription",
+    altKey: "pergeAlt",
+    downloadSlug: "table-perge",
+  },
+  limyra: {
+    baseImage: "/boutique/dining-tables/limyra-original.webp",
+    layerFolder: "dining-tables/limyra",
+    size: 1254,
+    titleKey: "limyraTitle",
+    descriptionKey: "limyraDescription",
+    altKey: "limyraAlt",
+    downloadSlug: "table-limyra",
+  },
+  priene: {
+    baseImage: "/boutique/dining-tables/priene-original.webp",
+    layerFolder: "dining-tables/priene",
+    size: 1254,
+    titleKey: "prieneTitle",
+    descriptionKey: "prieneDescription",
+    altKey: "prieneAlt",
+    downloadSlug: "table-priene",
+  },
+  laodicea: {
+    baseImage: "/boutique/dining-tables/laodicea-original.webp",
+    layerFolder: "dining-tables/laodicea",
+    size: 1254,
+    titleKey: "laodiceaTitle",
+    descriptionKey: "laodiceaDescription",
+    altKey: "laodiceaAlt",
+    downloadSlug: "table-laodicea",
+  },
+  xanthos: {
+    baseImage: "/boutique/consoles/xanthos-original.webp",
+    layerFolder: "consoles/xanthos",
+    size: 1254,
+    titleKey: "xanthosTitle",
+    descriptionKey: "xanthosDescription",
+    altKey: "xanthosAlt",
+    downloadSlug: "console-xanthos",
+  },
+  miletus: {
+    baseImage: "/boutique/consoles/miletus-original.webp",
+    layerFolder: "consoles/miletus",
+    size: 2000,
+    titleKey: "miletusTitle",
+    descriptionKey: "miletusDescription",
+    altKey: "miletusAlt",
+    downloadSlug: "console-miletus",
+  },
+  patara: {
+    baseImage: "/boutique/consoles/patara-original.webp",
+    layerFolder: "consoles/patara",
+    size: 1254,
+    titleKey: "pataraTitle",
+    descriptionKey: "pataraDescription",
+    altKey: "pataraAlt",
+    downloadSlug: "console-patara",
+  },
+  aigai: {
+    baseImage: "/boutique/consoles/aigai-original.webp",
+    layerFolder: "consoles/aigai",
+    size: 1254,
+    titleKey: "aigaiTitle",
+    descriptionKey: "aigaiDescription",
+    altKey: "aigaiAlt",
+    downloadSlug: "console-aigai",
+  },
+  sinope: {
+    baseImage: "/boutique/bathtubs/sinope-original.webp",
+    layerFolder: "bathtubs/sinope",
+    size: 1254,
+    titleKey: "sinopeTitle",
+    descriptionKey: "sinopeDescription",
+    altKey: "sinopeAlt",
+    downloadSlug: "bathtub-sinope",
+  },
+  ephesus: {
+    baseImage: "/boutique/bathtubs/ephesus-original.webp",
+    layerFolder: "bathtubs/ephesus",
+    size: 1254,
+    titleKey: "ephesusTitle",
+    descriptionKey: "ephesusDescription",
+    altKey: "ephesusAlt",
+    downloadSlug: "bathtub-ephesus",
+  },
+  melitene: {
+    baseImage: "/boutique/bathtubs/melitene-original.webp",
+    layerFolder: "bathtubs/melitene",
+    size: 1254,
+    titleKey: "meliteneTitle",
+    descriptionKey: "meliteneDescription",
+    altKey: "meliteneAlt",
+    downloadSlug: "bathtub-melitene",
+  },
+  selge: {
+    baseImage: "/boutique/desks/selge-original.webp",
+    layerFolder: "desks/selge",
+    size: 1254,
+    titleKey: "selgeTitle",
+    descriptionKey: "selgeDescription",
+    altKey: "selgeAlt",
+    downloadSlug: "desk-selge",
+  },
+};
+
+// The 8 stones each piece was rendered in (same list as the boutique
+// swatches). Resolved through configuratorMarbles, like every other
+// scene's picker — a slug missing from that pool is silently dropped.
+const BOUTIQUE_SLUGS = [
+  "marbre-calacatta",
+  "marbre-noir-portoro",
+  "marbre-panda",
+  "marbre-rosso-levanto",
+  "marbre-calacatta-macchia-vecchia",
+  "marbre-vert-alpin",
+  "marbre-marron-emperador",
+  "marbre-jaune-imperador",
+] as const;
+
+const BOUTIQUE_MARBLES: Product[] = BOUTIQUE_SLUGS.map(
+  (slug) => configuratorMarbles.find((product) => product.slug === slug)!,
+).filter(Boolean);
+
+const calacatta =
+  BOUTIQUE_MARBLES.find((product) => product.slug === "marbre-calacatta") ??
+  BOUTIQUE_MARBLES[0];
+
+function marbleLayerFor(product: BoutiqueShowroomId, slug: string): string {
+  return `${BLOB_LAYERS_BASE}/boutique/${PRODUCT_CONFIG[product].layerFolder}/marble-${slug}.webp`;
+}
+
+export default function BoutiqueShowroom({
+  locale,
+  product,
+}: {
+  locale: Locale;
+  product: BoutiqueShowroomId;
+}) {
+  const t = useTranslations("configuratorBoutique");
+  const displayLocale = useLocale() as Locale;
+  const config = PRODUCT_CONFIG[product];
+
+  // Default stone: the piece's own default from the boutique card
+  // (Calacatta, except Kibyra / Laodicea / Xanthos / Aigai, whose
+  // photo stone is Rosso Levanto).
+  const defaultSlug =
+    product === "kibyra" ||
+    product === "laodicea" ||
+    product === "xanthos" ||
+    product === "aigai"
+      ? "marbre-rosso-levanto"
+      : "marbre-calacatta";
+  const [selected, setSelected] = useState<Product>(
+    BOUTIQUE_MARBLES.find((p) => p.slug === defaultSlug) ?? calacatta,
+  );
+  // Download + share (2026-11-23 pattern): the composer's canvas
+  // (download exports it, watermarked); lecture mode is a shared
+  // scene opened read-only (?lecture=1).
+  const sceneWrapRef = useRef<HTMLDivElement>(null);
+  const composerRef = useRef<HTMLDivElement>(null);
+  const [lecture, setLecture] = useState(false);
+  const [downloading, setDownloading] = useState(false);
+
+  const {
+    addCatalogueProduct,
+    isCatalogueProductSelected,
+    canAddCatalogueProduct,
+  } = useQuoteBasket();
+  const inQuote = isCatalogueProductSelected(selected);
+  const canAdd = canAddCatalogueProduct(selected);
+  const handleAdd = (event: React.MouseEvent<HTMLElement>) => {
+    if (inQuote || !canAdd) return;
+    addCatalogueProduct(selected);
+    flyQuoteArrow(event.currentTarget);
+  };
+
+  // Share link: restore a shared scene from the URL and switch to
+  // lecture (read-only) mode when ?lecture=1 is present. Only values
+  // that exist in this piece's own list are applied.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const search = readSceneSearch();
+    if (isLectureSearch(search)) setLecture(true);
+    const slug = search.get("marbre");
+    if (slug) {
+      const match = BOUTIQUE_MARBLES.find((p) => p.slug === slug);
+      if (match) setSelected(match);
+    }
+  }, []);
+
+  // Download: export the composer's canvas as a PNG with the company
+  // logo + name watermarked in the corner.
+  const handleDownload = async () => {
+    const canvas = composerRef.current?.querySelector("canvas");
+    if (!canvas) return;
+    setDownloading(true);
+    try {
+      await downloadSceneImage(
+        canvas,
+        `marbrerie-tunis-carthage-${config.downloadSlug}-${selected.slug}.png`,
+      );
+    } finally {
+      setDownloading(false);
+    }
+  };
+
+  // Share: the current choice as a short query param; buildShareUrl
+  // adds lecture=1 so the recipient opens it read-only.
+  const shareParams: Record<string, string | undefined> = {
+    marbre: selected.slug,
+  };
+
+  return (
+    <div className="mx-auto w-full max-w-[1600px] px-4 pb-8 pt-24 md:px-8 md:pt-28">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="max-w-2xl">
+          <h1 className="font-display text-3xl font-bold text-brand-dark md:text-4xl">
+            {t(config.titleKey)}
+          </h1>
+          {!lecture && (
+            <p className="mt-2 font-serif text-base leading-relaxed text-brand-dark/75">
+              {t(config.descriptionKey)}
+            </p>
+          )}
+        </div>
+      </div>
+
+      {lecture ? (
+        <LectureBanner
+          labels={{
+            title: t("lectureTitle"),
+            text: t("lectureText"),
+            createOwn: t("createOwnScene"),
+          }}
+          createHref={plainSceneHref()}
+        />
+      ) : null}
+
+      <div
+        className={
+          lecture
+            ? "mt-5 grid items-start gap-5"
+            : // Shared layout (2026-11-25): a narrow scene column
+              // (440px) and a wide panel. Column gap 30px.
+              "mt-5 grid items-start gap-5 gap-x-[30px] lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)]"
+        }
+      >
+        <div className="lg:sticky lg:top-24">
+          {/* The scene fills its (narrow) column. All seventeen
+              photos are square, so the scene is square too. */}
+          {/* Lecture (shared scene, 2026-12-02): the panel is gone,
+              so the scene would stretch to the full container width
+              and stand taller than the viewport. Cap it so it fits:
+              height = viewport minus the header, title and banner
+              (~18rem desktop, ~26rem on a phone where the banner
+              wraps), width follows from the photo's aspect (square). */}
+          <div
+            className={`relative mx-auto w-full overflow-hidden rounded-3xl bg-[#1c1a18] shadow-xl${
+              lecture
+                ? " max-w-[calc(100dvh_-_18rem)] max-md:max-w-[calc(100dvh_-_26rem)]"
+                : ""
+            }`}
+          >
+            <div
+              ref={sceneWrapRef}
+              className="relative mx-auto aspect-square w-full transition-opacity duration-500"
+            >
+              <div ref={composerRef} className="contents">
+                <SideTableSceneComposer
+                  baseImage={config.baseImage}
+                  marbleLayer={marbleLayerFor(product, selected.slug)}
+                  size={config.size}
+                  alt={t(config.altKey)}
+                />
+              </div>
+            </div>
+          </div>
+          {!lecture ? (
+            <SceneActions
+              onDownload={handleDownload}
+              shareParams={shareParams}
+              downloading={downloading}
+              darkDownload
+              labels={{
+                download: t("downloadScene"),
+                share: t("shareScene"),
+                copied: t("linkCopied"),
+              }}
+            />
+          ) : null}
+        </div>
+
+        {!lecture ? (
+          <aside className="flex flex-col gap-5">
+            <div className="rounded-2xl">
+              <h2 className="font-display text-lg font-bold text-brand-dark">
+                {t("marbleLabel")}
+              </h2>
+              {/* One continuous flow of round swatches — no search or
+                  type filters (8 stones only), like the other scenes'
+                  marble list. */}
+              <div className="mt-4 flex flex-wrap gap-2.5">
+                {BOUTIQUE_MARBLES.map((marble) => {
+                  const active = marble.slug === selected.slug;
+                  return (
+                    <span key={marble.slug} className="group relative">
+                      <button
+                        type="button"
+                        onClick={() => setSelected(marble)}
+                        aria-pressed={active}
+                        aria-label={localized(marble.name, displayLocale)}
+                        title={localized(marble.name, displayLocale)}
+                        className={`block h-[45px] w-[45px] overflow-hidden rounded-full transition ${
+                          active
+                            ? "ring-[3px] ring-black"
+                            : "ring-1 ring-black/15 hover:ring-2 hover:ring-black/40"
+                        }`}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={marble.image}
+                          alt=""
+                          loading="lazy"
+                          className="h-full w-full object-cover"
+                        />
+                      </button>
+                      <span className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 hidden w-44 -translate-x-1/2 rounded-xl bg-white p-3 text-left shadow-xl ring-1 ring-black/10 group-hover:block">
+                        <span className="block font-display text-sm font-bold text-brand-dark">
+                          {localized(marble.name, displayLocale)}
+                        </span>
+                        <span className="block text-xs text-brand-dark/60">
+                          {localized(marble.tag, displayLocale)}
+                        </span>
+                      </span>
+                    </span>
+                  );
+                })}
+              </div>
+              {/* The selected stone's name under the swatches
+                  (Dlastone detail line), since the round swatches
+                  carry no name. */}
+              <p className="mt-4 border-t border-black/10 pt-3">
+                <span className="font-display text-lg font-bold text-brand-dark">
+                  {localized(selected.name, displayLocale)}
+                </span>
+                <span className="block text-xs text-brand-dark/60">
+                  {localized(selected.tag, displayLocale)}
+                </span>
+              </p>
+              <div className="mt-4">
+                <button
+                  type="button"
+                  disabled={inQuote || !canAdd}
+                  onClick={handleAdd}
+                  className="w-full rounded-full bg-black px-10 py-4 text-sm font-bold uppercase tracking-widest text-white transition hover:bg-black/80 disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
+                >
+                  {inQuote ? t("addedToQuote") : t("addToQuote")}
+                </button>
+              </div>
+              <p className="mt-3 text-xs leading-relaxed text-brand-dark/65">
+                {t("marbleNote")}
+              </p>
+            </div>
+            {/* "Votre scène" — the current pick, always visible. It
+                reads the same state as the scene, so it updates live. */}
+            <div className="rounded-2xl bg-white p-4 ring-1 ring-black/10">
+              <h2 className="font-display text-sm font-bold uppercase tracking-[0.18em] text-brand-dark">
+                {t("yourScene")}
+              </h2>
+              <dl className="mt-3 space-y-2">
+                <div className="flex items-baseline justify-between gap-3">
+                  <dt className="text-xs uppercase tracking-wide text-brand-dark/60">
+                    {t("marbleLabel")}
+                  </dt>
+                  <dd className="text-right font-display text-sm font-bold text-brand-dark">
+                    {localized(selected.name, displayLocale)}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <p className="text-xs leading-relaxed text-brand-dark/65">
+              {t("surfacesNote")}
+            </p>
+          </aside>
+        ) : null}
+      </div>
+    </div>
+  );
+}

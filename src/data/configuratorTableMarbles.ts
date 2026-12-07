@@ -1,21 +1,17 @@
 import { products } from "@/data/products";
 import type { Product } from "@/types/content";
 
-// Test selection for the 3D dining table: the Patagonia stone first —
-// it is the closest match to the reference photo's dark top with blue
-// and gold iridescence — then the same 4 contrasting stones as the
-// kitchen, so the switching can be tried first with a short list.
-// To offer the whole catalogue in the switcher, replace this list
-// with `products`.
+// 3D dining-table switcher (FurnitureConfigurator): 5-stone test
+// selection, now in catalogue (browse) order, 2026-12-07. The default
+// stone is now the first entry (Calacatta) — Patagonia used to be
+// first (closest to the reference photo's dark top); that default
+// changed with this reorder.
 export const CONFIGURATOR_TABLE_MARBLE_SLUGS = [
-  // Dark with blue and gold flashes, closest to the reference photo.
-  "patagonia",
-  // White with gold-grey veining.
   "marbre-calacatta",
-  // Black, grey and warm honey onyx for contrast.
-  "marbre-noir-aziza",
   "marbre-gris-bardiglio",
+  "marbre-noir-aziza",
   "onyx-miel",
+  "patagonia",
 ] as const;
 
 export const configuratorTableMarbles: Product[] =

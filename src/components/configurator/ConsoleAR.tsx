@@ -1,7 +1,9 @@
 "use client";
 
 import { createElement, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { CASCADE_BACKDROP_VARIANTS, CASCADE_ITEM_VARIANTS, CASCADE_PANEL_VARIANTS, CASCADE_TRANSITION } from "@/lib/motion";
 import { CONSOLE_AR_SLUGS, consoleARUrls } from "@/lib/configurator/consoleAR";
 import { generateConsoleARModel } from "@/lib/configurator/consoleARGenerate";
 
@@ -201,28 +203,42 @@ export default function ConsoleAR({ slug }: { slug: string }) {
           {t("viewInAR")}
         </button>
       </div>
-      {popupOpen ? (
-        <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/55 p-4">
-          <div
-            className="w-full max-w-[300px] rounded-xl bg-white p-4 shadow-2xl"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="ar-size-title"
+      <AnimatePresence initial={false}>
+        {popupOpen ? (
+          <motion.div
+            className="absolute inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/55 p-3 backdrop-blur-sm"
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            variants={CASCADE_BACKDROP_VARIANTS}
+            transition={CASCADE_TRANSITION}
           >
-            <h2
+            <motion.div
+              className="max-h-full w-full max-w-[300px] overflow-y-auto rounded-xl bg-white px-4 pb-4 pt-4 shadow-2xl"
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              variants={CASCADE_PANEL_VARIANTS}
+              transition={CASCADE_TRANSITION}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="ar-size-title"
+            >
+            <motion.h2
+              variants={CASCADE_ITEM_VARIANTS}
               id="ar-size-title"
               className="text-base font-semibold text-neutral-900"
             >
               {t("arPopupTitleLagine")}
-            </h2>
-            <p className="mt-1 text-[13px] leading-snug text-neutral-600">
+            </motion.h2>
+            <motion.p variants={CASCADE_ITEM_VARIANTS} className="mt-1 text-[13px] leading-snug text-neutral-600">
               {t("arPopupTextLagine")}
-            </p>
-            <div className="mt-3 rounded-lg bg-neutral-100 px-2 py-1.5 text-center text-sm font-bold text-neutral-900">
+            </motion.p>
+            <motion.div variants={CASCADE_ITEM_VARIANTS} className="mt-3 rounded-lg bg-neutral-100 px-2 py-1.5 text-center text-sm font-bold text-neutral-900">
               {`${clampedA} × ${clampedB} cm`}
-            </div>
+            </motion.div>
             <>
-              <label className="mt-3 block text-[13px] font-semibold text-neutral-900">
+              <motion.label variants={CASCADE_ITEM_VARIANTS} className="mt-3 block text-[13px] font-semibold text-neutral-900">
                 {t("arWidth")}
                 <input
                   type="number"
@@ -233,8 +249,8 @@ export default function ConsoleAR({ slug }: { slug: string }) {
                   onChange={(e) => setAStr(e.target.value)}
                   className="mt-1 block w-full rounded-lg border border-neutral-300 px-2.5 py-2 text-sm text-neutral-900"
                 />
-              </label>
-              <label className="mt-2 block text-[13px] font-semibold text-neutral-900">
+              </motion.label>
+              <motion.label variants={CASCADE_ITEM_VARIANTS} className="mt-2 block text-[13px] font-semibold text-neutral-900">
                 {t("arDepth")}
                 <input
                   type="number"
@@ -245,14 +261,14 @@ export default function ConsoleAR({ slug }: { slug: string }) {
                   onChange={(e) => setBStr(e.target.value)}
                   className="mt-1 block w-full rounded-lg border border-neutral-300 px-2.5 py-2 text-sm text-neutral-900"
                 />
-              </label>
+              </motion.label>
             </>
             {status ? (
               <p className="mt-2 text-center text-[13px] text-neutral-600">
                 {status}
               </p>
             ) : null}
-            <div className="mt-3 flex gap-2">
+            <motion.div variants={CASCADE_ITEM_VARIANTS} className="mt-3 flex gap-2">
               <button
                 type="button"
                 onClick={() => setPopupOpen(false)}
@@ -269,10 +285,11 @@ export default function ConsoleAR({ slug }: { slug: string }) {
               >
                 {busy ? t("arPreparingLagine") : t("arConfirm")}
               </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
+            </motion.div>
+          </motion.div>
+        </motion.div>
+        ) : null}
+      </AnimatePresence>
     </>
   );
 }

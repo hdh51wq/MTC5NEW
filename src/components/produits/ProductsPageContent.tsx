@@ -12,7 +12,11 @@ import type { Locale, Product, ProductColor } from "@/types/content";
 import { localized } from "@/types/content";
 import { useQuoteBasket } from "@/components/devis/QuoteBasketContext";
 import { flyQuoteArrow } from "@/lib/flyQuoteArrow";
-import CatalogueImageCarousel from "@/components/home/CatalogueImageCarousel";
+import CatalogueImageCarousel, {
+  shouldUseBlackWatermark,
+  shouldUseDualWatermark,
+  shouldUseWatermarkHalo,
+} from "@/components/home/CatalogueImageCarousel";
 import MarbleSlabViewer from "@/components/produits/MarbleSlabViewer";
 import FadeInSection from "@/components/common/FadeInSection";
 
@@ -134,6 +138,20 @@ const CatalogueCard = memo(function CatalogueCard({
             alt={name}
             expanded={expanded}
             onToggle={handleToggle}
+            // Watermark (2026-12-07, user request: on ALL stone
+            // cards) — same as the Notre Collection popup: the
+            // user's watermark image on every card, dual layer on
+            // the white stones (see shouldUseDualWatermark).
+            watermark
+            watermarkDual={shouldUseDualWatermark(
+              product.color,
+              product.id,
+            )}
+            watermarkHalo={shouldUseWatermarkHalo(
+              product.color,
+              product.id,
+            )}
+            watermarkBlack={shouldUseBlackWatermark(product.id)}
           />
         )}
         <button

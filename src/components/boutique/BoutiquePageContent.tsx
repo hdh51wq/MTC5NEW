@@ -17,13 +17,15 @@ type CategoryFilter = "all" | BoutiqueCategory;
 // The Lagine media console (2026-11-30) is the first non-bathroom
 // piece — its own "media-consoles" filter, after the sinks.
 const CATEGORIES: CategoryFilter[] = [
+  "all",
   "salles-de-bain",
   "media-consoles",
   "side-tables",
   "coffee-tables",
   "dining-tables",
   "consoles",
-  "all",
+  "bathtubs",
+  "desks",
 ];
 
 /**

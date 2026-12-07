@@ -9,7 +9,7 @@ import type { Locale } from "@/types/content";
 import { localized } from "@/types/content";
 import ModalPortal from "@/components/common/ModalPortal";
 import CatalogueImageCarousel from "./CatalogueImageCarousel";
-import { CATALOGUE_CONTENT_TRANSITION, CATALOGUE_CONTENT_VARIANTS, CATALOGUE_FADE_TRANSITION, CATALOGUE_FADE_VARIANTS } from "@/lib/motion";
+import { CATALOGUE_CONTENT_TRANSITION, CATALOGUE_CONTENT_VARIANTS, CATALOGUE_FADE_TRANSITION, CATALOGUE_FADE_VARIANTS, CASCADE_GROUP_VARIANTS, CASCADE_ITEM_VARIANTS, CASCADE_PANEL_VARIANTS, CASCADE_TRANSITION } from "@/lib/motion";
 
 function CloseIcon({ className }: { className?: string }) {
   return (
@@ -159,7 +159,7 @@ export default function UsineCataloguePopup({
           role="dialog"
           aria-modal="true"
           aria-labelledby="usine-catalogue-popup-title"
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-3 sm:p-4 md:p-6"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm md:p-6"
           initial="hidden"
           animate="visible"
           exit="exit"
@@ -174,8 +174,8 @@ export default function UsineCataloguePopup({
             initial="hidden"
             animate="visible"
             exit="exit"
-            variants={CATALOGUE_FADE_VARIANTS}
-            transition={CATALOGUE_FADE_TRANSITION}
+            variants={CASCADE_PANEL_VARIANTS}
+            transition={CASCADE_TRANSITION}
             onClick={(e) => e.stopPropagation()}
           >
             {/* Popup close is a "Retour" button at the top left
@@ -194,11 +194,12 @@ export default function UsineCataloguePopup({
               {t("back")}
             </button>
 
-            <div
+            <motion.div
               ref={scrollContainerRef}
+              variants={CASCADE_GROUP_VARIANTS}
               className="min-h-0 flex-1 overflow-y-auto px-4 py-5 md:px-8 md:py-6"
             >
-              <header className="mb-5 border-b border-black/5 px-12 pb-5 text-center md:mb-6 md:px-6 md:pb-6">
+              <motion.header variants={CASCADE_ITEM_VARIANTS} className="mb-5 border-b border-black/5 px-12 pb-5 text-center md:mb-6 md:px-6 md:pb-6">
                 <h2
                   id="usine-catalogue-popup-title"
                   className="font-display text-2xl font-bold text-brand-dark md:text-4xl"
@@ -208,9 +209,9 @@ export default function UsineCataloguePopup({
                 <p className="mt-2 font-serif text-sm text-text-muted md:text-base">
                   {t("description")}
                 </p>
-              </header>
+              </motion.header>
 
-              <div className="grid auto-rows-auto grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3 lg:gap-6">
+              <motion.div variants={CASCADE_ITEM_VARIANTS} className="grid auto-rows-auto grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3 lg:gap-6">
                 {usineMachines.map((machine) => (
                   <CatalogueCard
                     key={machine.id}
@@ -219,8 +220,8 @@ export default function UsineCataloguePopup({
                     onToggle={toggleExpanded}
                   />
                 ))}
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           </motion.div>
         </motion.div>
         ) : null}

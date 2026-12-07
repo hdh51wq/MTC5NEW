@@ -4,6 +4,120 @@ import { memo, useCallback, useEffect, useRef, useState, type TouchEvent } from 
 import { motion } from "framer-motion";
 import { CATALOGUE_CAROUSEL_TRANSITION } from "@/lib/motion";
 
+// Which stones get the dual (white + dark) watermark (2026-12-07):
+// EVERY stone except the Alpinus pair. It started as light colours
+// only (?v=112–117: blanc, then beige/rose/gris/jaune/orange +
+// Marron Imperador Clair), but the user asked for the dark layer on
+// the rest too — Baltic Brown, Travertin Noce (brun), Onyx
+// Fantastique, Rosso Levanto (rouge), all vert, all multicolore.
+// On dark stone the dark copy is invisible anyway, so it costs
+// nothing there; on mid-tones (mid-grey, mid-green, banded onyx)
+// it gives the marks a second chance to read where the white
+// marks alone wash out. The marks are faint, so the dark copy
+// never overpowers a stone — it only adds grey where the stone
+// is light enough to show it.
+// EXCEPTION: Alpinus + Alpinus White stay white-only — on their busy
+// texture (amber crystals, black shards, mottling) the dark marks
+// fragment and read as scratches/stains. Single source of truth
+// for the popup and the collection page.
+export function shouldUseDualWatermark(color: string, id: string) {
+  if (id === "quartzite-alpinus" || id === "quartzite-alpinus-2") {
+    return false;
+  }
+  return true;
+}
+
+// Which stones get the halo glow (2026-12-07, user request): the
+// dark/busy/speckled stones where the sharp marks stay invisible
+// even with both layers (?v=118 check: Baltic Brown, Travertin
+// Noce, Rosso Levanto, Vert Alpin, Gris Perla, Rosa Porrino all
+// invisible) — all gris, all vert, all multicolore, plus the named
+// stones Baltic Brown, Travertin Noce, Jaune Topaze, Patagonia,
+// Rosa Porrino, Onyx Fantastique, Rosso Levanto. Light/plain
+// stones keep the clean look without a halo.
+const HALO_WATERMARK_COLORS = new Set(["gris", "vert", "multicolore"]);
+const HALO_WATERMARK_SLUGS = new Set([
+  "granit-baltic-brown",
+  "travertin-noce",
+  "granit-jaune-topaze",
+  "patagonia",
+  "granit-rosa-porrino",
+  "onyx-fantastique",
+  "marbre-rosso-levanto",
+]);
+
+// Stones with NO halo (2026-12-07, user request): the user wants the
+// watermark clear on these with no white glow — the halo's light
+// ring washes the black marks out when the image is downscaled to
+// thumbnail size, so these stones get the sharp marks only (black
+// file, no glow). Checked first, so it wins over the colour/slug
+// rules below.
+const NO_HALO_WATERMARK_SLUGS = new Set([
+  "marbre-green-forest",
+  "marbre-azul-macaubas",
+  "marbre-grey-foussana",
+  "marbre-gris-bardiglio",
+  "marbre-rosso-levanto",
+  "marbre-vert-alpin",
+  "marbre-vert-ming",
+  "granit-orissa-bleu",
+  "granit-bleu-sodalite",
+  "granit-baltic-brown",
+  "quartzite-alpinus-2",
+  "quartzite-alpinus",
+  "patagonia",
+  "travertin-noce",
+]);
+
+export function shouldUseWatermarkHalo(color: string, id: string) {
+  if (NO_HALO_WATERMARK_SLUGS.has(id)) return false;
+  return HALO_WATERMARK_COLORS.has(color) || HALO_WATERMARK_SLUGS.has(id);
+}
+
+// Which stones get the BLACK watermark file (2026-12-07, user
+// request — his exact list, nothing else): public/watermark-black.jpg,
+// the same marks darkened much harder from the original (×4.0:
+// darkest parts pure black, mid marks dark grey, field still pure
+// white). On these dark/busy/speckled stones the normal file's
+// marks stay invisible even at ×2.6 (?v=120 check); the black file
+// makes the dark marks near-black AND the inverted white marks
+// near-white, so both directions read. The other stones keep the
+// normal file — nothing else changes.
+const BLACK_WATERMARK_SLUGS = new Set([
+  "marbre-khadel-clair",
+  "marbre-brown-forest",
+  "marbre-green-forest",
+  "marbre-green-guatemala",
+  "marbre-grey-foussana",
+  "marbre-gris-bardiglio",
+  "marbre-jurassic",
+  "marbre-rosso-levanto",
+  "marbre-rouge-alicante",
+  "marbre-vert-alpin",
+  "marbre-vert-antigua",
+  "marbre-vert-guatemala",
+  "marbre-vert-ming",
+  "marbre-white-beauty",
+  "marbre-azul-macaubas",
+  "granit-orissa-bleu",
+  "granit-bleu-sodalite",
+  "granit-gris-perla",
+  "granit-jaune-topaze",
+  "granit-baltic-brown",
+  "granit-rosa-porrino",
+  "onyx-fantastique",
+  "onyx-vert-pakistan",
+  "onyx-vert-2",
+  "quartzite-alpinus-2",
+  "quartzite-alpinus",
+  "travertin-noce",
+]);
+
+export function shouldUseBlackWatermark(id: string) {
+  return BLACK_WATERMARK_SLUGS.has(id);
+}
+
+
 function ChevronLeftIcon() {
   return <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><polyline points="15 18 9 12 15 6" /></svg>;
 }
@@ -29,13 +143,35 @@ export type CatalogueImageCarouselProps = {
   // instead of cropped to fill the frame. The Usine popup passes
   // USINE_PORTRAIT_IMAGES; other popups pass nothing.
   portraitImages?: ReadonlySet<string>;
-  // Watermark (2026-12-06, user request): the MTC watermark from the
-  // client's bathroom photo (column logo + "MARBRERIE TUNIS CARTHAGE"
-  // + Arabic line), 3 marks across the image, transparent white
-  // (user: "transparent not dark like that" — was dark grey at first).
-  // Only the Notre Collection popup passes this — the
-  // collection page, Usine and Projets popups stay clean.
+  // Watermark (2026-12-07, user request): the MTC watermark image the
+  // user sent (public/watermark.jpg — column logo + "MARBRERIE TUNIS
+  // CARTHAGE" + Arabic line, 6 marks across the field). Its marks
+  // were darkened twice in the file itself with the user's approval
+  // (?v=117 ×1.8, ?v=118 ×2.0 — original backed up at
+  // ~/workspace/watermark-original-2026-12-07.jpg). Only the Notre
+  // Collection popup passes this — the collection page, Usine and
+  // Projets popups stay clean.
   watermark?: boolean;
+  // Dual watermark (2026-12-07, user request — white stones first,
+  // then all light colours): adds one copy of the same image blended
+  // multiply (dark marks) on top of the white screen marks. White
+  // marks are invisible on light stone (white on white), so the
+  // dark copy is what makes the marks read there; on dark stone
+  // the dark copy is invisible and the white marks do the work.
+  // Single copy since ?v=117: the file's marks were darkened in
+  // the file itself (user-approved), so one pass is enough.
+  watermarkDual?: boolean;
+  // Halo glow (2026-12-07, user request — dark/busy/speckled
+  // stones only, see shouldUseWatermarkHalo): a blurred,
+  // brightened, inverted copy blended screen under the sharp
+  // layers, so each mark carries a soft light ring that reads
+  // where the thin sharp marks camouflage into the stone.
+  watermarkHalo?: boolean;
+  // Black watermark file (2026-12-07, user request — his exact
+  // list, see shouldUseBlackWatermark): uses
+  // public/watermark-black.jpg instead of /watermark.jpg in all
+  // three layers (screen, multiply, halo).
+  watermarkBlack?: boolean;
 };
 
 const CatalogueImageCarousel = memo(function CatalogueImageCarousel({
@@ -47,6 +183,9 @@ const CatalogueImageCarousel = memo(function CatalogueImageCarousel({
   expandedAspect = "aspect-[16/9]",
   portraitImages,
   watermark,
+  watermarkDual,
+  watermarkHalo,
+  watermarkBlack,
 }: CatalogueImageCarouselProps) {
   const [index, setIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
@@ -135,42 +274,74 @@ const CatalogueImageCarousel = memo(function CatalogueImageCarousel({
         />
       ))}
 
+      {watermark && watermarkHalo ? (
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-10 mix-blend-screen">
+          {/* Halo glow (2026-12-07, user request — dark/busy/speckled
+              stones only): a blurred, brightened, inverted copy of
+              the same image, blended screen, UNDER the sharp layers.
+              The blur spreads each mark into a soft light ring
+              around it, so the mark's shape reads on dark, veined
+              or speckled stone where the thin sharp marks
+              camouflage into the stone's own pattern (?v=118 check:
+              Baltic Brown, Travertin Noce, Rosso Levanto, Vert
+              Alpin, Gris Perla, Rosa Porrino all invisible with
+              sharp marks only). The inverted field is black, so
+              screen makes it a no-op away from the marks;
+              brightening (1.6×) keeps the blurred ring strong
+              enough to read. Rendered first so the sharp layers
+              sit on top. Blend on the wrapper (see the screen
+              layer's lesson). */}
+          <img
+            src={watermarkBlack ? "/watermark-black.jpg" : "/watermark.jpg"}
+            alt=""
+            className="h-full w-full object-cover"
+            style={{ filter: "invert(1) brightness(1.6) blur(3px)" }}
+          />
+        </div>
+      ) : null}
       {watermark ? (
-        <div aria-hidden className="pointer-events-none absolute inset-0 z-10">
-          {/* 3 marks across the image, offset like the client's photo:
-              top-left, centre, bottom-left. Transparent white (2026-12-06,
-              user request — was dark grey before): the orange logo is
-              turned white with brightness-0 + invert, text is white, the
-              whole mark at 50% opacity so the stone shows through like a
-              real watermark. Clear of the carousel arrows (far edges)
-              and the dots (bottom centre).
-              Arabic line (2026-12-06, user request): same length as the
-              French line, like the navbar's BrandLogo — the text block is
-              sized by the French line (whitespace-nowrap) and the Arabic
-              line is justified to that exact width (browsers stretch
-              Arabic with kashida, like the navbar's stretched wordmark).
-              Both lines are nowrap so the French never wraps to two. */}
-          <div className="absolute left-[8%] top-[12%] flex items-center gap-1.5 opacity-50">
-            <img src="/logo.png" alt="" className="h-5 w-auto brightness-0 invert" />
-            <span className="inline-block leading-none">
-              <span className="block whitespace-nowrap text-[9px] font-bold tracking-[0.14em] text-white">MARBRERIE TUNIS CARTHAGE</span>
-              <span dir="rtl" className="mt-0.5 block text-justify text-[8px] whitespace-nowrap text-white [text-align-last:justify]">معمل الرخام تونس قرطاج</span>
-            </span>
-          </div>
-          <div className="absolute left-[26%] top-[47%] flex items-center gap-1.5 opacity-50">
-            <img src="/logo.png" alt="" className="h-5 w-auto brightness-0 invert" />
-            <span className="inline-block leading-none">
-              <span className="block whitespace-nowrap text-[9px] font-bold tracking-[0.14em] text-white">MARBRERIE TUNIS CARTHAGE</span>
-              <span dir="rtl" className="mt-0.5 block text-justify text-[8px] whitespace-nowrap text-white [text-align-last:justify]">معمل الرخام تونس قرطاج</span>
-            </span>
-          </div>
-          <div className="absolute bottom-[10%] left-[8%] flex items-center gap-1.5 opacity-50">
-            <img src="/logo.png" alt="" className="h-5 w-auto brightness-0 invert" />
-            <span className="inline-block leading-none">
-              <span className="block whitespace-nowrap text-[9px] font-bold tracking-[0.14em] text-white">MARBRERIE TUNIS CARTHAGE</span>
-              <span dir="rtl" className="mt-0.5 block text-justify text-[8px] whitespace-nowrap text-white [text-align-last:justify]">معمل الرخام تونس قرطاج</span>
-            </span>
-          </div>
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-10 mix-blend-screen">
+          {/* User's watermark image (2026-12-07), used exactly as sent —
+              the file is never edited. It is a JPG, so its white field
+              is not transparent: invert turns the white field black and
+              the light-grey marks dark grey, then screen blend makes
+              black invisible and the marks read as subtle white marks
+              over the stone — the same transparent-white look as the
+              old DOM watermark, without touching the file. Full-frame
+              cover: the image already carries 6 marks spread across
+              its field.
+              LESSON (2026-12-07, ?v=110 failed this): the blend mode
+              MUST sit on this positioned wrapper, not on the img
+              inside it. The wrapper's z-10 makes it a stacking
+              context, so a blend on the img blends against the
+              wrapper's transparent background instead of the photo —
+              the inverted image then composites normally and its black
+              field veils every light stone grey. Blending the wrapper
+              itself blends against the photo, where black is a no-op. */}
+          <img
+            src={watermarkBlack ? "/watermark-black.jpg" : "/watermark.jpg"}
+            alt=""
+            className="h-full w-full object-cover invert"
+          />
+        </div>
+      ) : null}
+      {watermark && watermarkDual ? (
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-10 mix-blend-multiply">
+          {/* Dark copy of the same image (2026-12-07, light stones):
+              the plain image, blended multiply — its white field is a
+              no-op and the marks darken the stone, so they read on
+              light stone where the white screen marks are invisible.
+              Single copy again since ?v=117: the file's marks were
+              darkened in the file itself (user-approved), so one
+              pass is enough — the doubled pass from ?v=116 would now
+              be near-black. Blend on the wrapper (see the screen
+              layer's lesson): a blend on the img would be isolated
+              by the wrapper's z-10. */}
+          <img
+            src={watermarkBlack ? "/watermark-black.jpg" : "/watermark.jpg"}
+            alt=""
+            className="h-full w-full object-cover"
+          />
         </div>
       ) : null}
 

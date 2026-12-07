@@ -5,10 +5,27 @@ import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { siteConfig, getWhatsAppUrl } from "@/data/siteConfig";
 
+// Each network gets its own brand colour (2026-12-07, user request),
+// same colours as the contact-page pills — WhatsApp was already green.
 const socialLinks = [
-  { key: "facebook", href: siteConfig.social.facebook, icon: FacebookIcon },
-  { key: "instagram", href: siteConfig.social.instagram, icon: InstagramIcon },
-  { key: "youtube", href: siteConfig.social.youtube, icon: YoutubeIcon },
+  {
+    key: "facebook",
+    href: siteConfig.social.facebook,
+    icon: FacebookIcon,
+    classes: "bg-[#1877F2]",
+  },
+  {
+    key: "instagram",
+    href: siteConfig.social.instagram,
+    icon: InstagramIcon,
+    classes: "bg-linear-to-tr from-[#feda75] via-[#d62976] to-[#962fbf]",
+  },
+  {
+    key: "youtube",
+    href: siteConfig.social.youtube,
+    icon: YoutubeIcon,
+    classes: "bg-[#FF0000]",
+  },
 ] as const;
 
 import { usePathname } from "next/navigation";
@@ -87,14 +104,14 @@ export default function FloatingSocialBar() {
       }`}
       aria-hidden={!visible}
     >
-      {socialLinks.map(({ key, href, icon: Icon }) => (
+      {socialLinks.map(({ key, href, icon: Icon, classes }) => (
         <a
           key={key}
           href={href}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t(key)}
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-dark text-white shadow-lg transition hover:bg-brand-orange hover:text-brand-dark"
+          className={`flex h-10 w-10 items-center justify-center rounded-full ${classes} text-white shadow-lg transition hover:scale-110`}
         >
           <Icon />
         </a>

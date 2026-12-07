@@ -20,8 +20,14 @@ export default function FurnitureConfigurator({ locale }: { locale: Locale }) {
   const activeLocale = useLocale() as Locale;
   const displayLocale = locale ?? activeLocale;
 
+  // Default stays Patagonia (2026-12-07): the reorder put Calacatta
+  // first (catalogue order), but Patagonia was deliberately the
+  // default — closest to the reference photo's dark top. Resolve by
+  // slug so the order change cannot flip the default again.
   const [selected, setSelected] = useState<Product>(
-    configuratorTableMarbles[0],
+    configuratorTableMarbles.find(
+      (product) => product.slug === "patagonia",
+    ) ?? configuratorTableMarbles[0],
   );
   const [finish, setFinish] = useState<ConfiguratorFinish>("lustre");
 

@@ -28,6 +28,14 @@
 // Patara, Aigai — the user's own photos + masks, AI-swapped into
 // the same 8 marbles) — category "consoles". BOUTIQUE ONLY for
 // now (user 2026-12-06): no configurator page, no 3D model yet.
+// Since 2026-12-06 it also holds the 3 bathtubs (Sinope, Ephesus,
+// Melitene — the user's own photos + masks, AI-swapped into the
+// same 8 marbles) — category "bathtubs". BOUTIQUE ONLY for now
+// (user 2026-12-06): no configurator page, no 3D model yet.
+// Since 2026-12-06 it also holds the Selge desk (user's own photo
+// + mask, AI-swapped into the same 8 marbles) — category "desks".
+// BOUTIQUE ONLY for now (user 2026-12-06): no configurator page,
+// no 3D model yet.
 //
 // Layer URL pattern (deterministic, Blob): BLOB_LAYERS_BASE/
 // boutique/sinks/<sink>/marble-<slug>.webp for sinks,
@@ -47,7 +55,9 @@ export type BoutiqueCategory =
   | "consoles"
   | "side-tables"
   | "coffee-tables"
-  | "dining-tables";
+  | "dining-tables"
+  | "bathtubs"
+  | "desks";
 
 export interface BoutiqueProduct {
   id: string;
@@ -59,9 +69,7 @@ export interface BoutiqueProduct {
   baseImage: string;
   /** Marble layer URL for a stone slug (transparent, composited over base). */
   layerUrl: (slug: string) => string;
-  /** Link to the piece's configurator (stone pre-selected via the picker).
-      Optional: Gordion has none yet — Boutique only until the 3D model
-      exists, so its card photo is not a link. */
+  /** Link to the piece's configurator (stone pre-selected via the picker). */
   configuratorHref?: (locale: Locale) => string;
   /** Default stone shown on the card. */
   defaultSlug: string;
@@ -80,6 +88,18 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     defaultSlug: "marbre-calacatta",
   },
   {
+    id: "meuble-vasque-simena",
+    category: "salles-de-bain",
+    nameFr: "Meuble vasque Simena",
+    nameEn: "Simena vanity unit",
+    baseImage: "/boutique/sinks/simena-original.webp",
+    layerUrl: (slug) =>
+      `${BLOB_LAYERS_BASE}/boutique/sinks/simena/marble-${slug}.webp`,
+    configuratorHref: (locale) =>
+      `/${locale}/configurateur-meuble-vasque-simena`,
+    defaultSlug: "marbre-calacatta",
+  },
+  {
     id: "vasque-kyme",
     category: "salles-de-bain",
     nameFr: "Vasque Kyme",
@@ -90,18 +110,6 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     layerUrl: (slug) =>
       `${BLOB_LAYERS_BASE}/boutique/sinks/kyme/v2/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-vasque-kyme`,
-    defaultSlug: "marbre-calacatta",
-  },
-  {
-    id: "meuble-vasque-simena",
-    category: "salles-de-bain",
-    nameFr: "Meuble vasque Simena",
-    nameEn: "Simena vanity unit",
-    baseImage: "/boutique/sinks/simena-original.webp",
-    layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/sinks/simena/marble-${slug}.webp`,
-    configuratorHref: (locale) =>
-      `/${locale}/configurateur-meuble-vasque-simena`,
     defaultSlug: "marbre-calacatta",
   },
   {
@@ -156,16 +164,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     baseImage: "/boutique/coffee-tables/gordion-original.webp",
     layerUrl: (slug) =>
       `${BLOB_LAYERS_BASE}/boutique/coffee-tables/gordion/marble-${slug}.webp`,
-    defaultSlug: "marbre-calacatta",
-  },
-  {
-    id: "table-nicaea",
-    category: "coffee-tables",
-    nameFr: "Table basse Nicaea",
-    nameEn: "Nicaea Coffee Table",
-    baseImage: "/boutique/coffee-tables/nicaea-original.webp",
-    layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/coffee-tables/nicaea/marble-${slug}.webp`,
+    configuratorHref: (locale) => `/${locale}/configurateur-table-gordion`,
     defaultSlug: "marbre-calacatta",
   },
   {
@@ -176,26 +175,18 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     baseImage: "/boutique/coffee-tables/kibyra-original.webp",
     layerUrl: (slug) =>
       `${BLOB_LAYERS_BASE}/boutique/coffee-tables/kibyra/marble-${slug}.webp`,
+    configuratorHref: (locale) => `/${locale}/configurateur-table-kibyra`,
     defaultSlug: "marbre-rosso-levanto",
   },
   {
-    id: "table-parion",
+    id: "table-nicaea",
     category: "coffee-tables",
-    nameFr: "Table basse Parion",
-    nameEn: "Parion Coffee Table",
-    baseImage: "/boutique/coffee-tables/parion-original.webp",
+    nameFr: "Table basse Nicaea",
+    nameEn: "Nicaea Coffee Table",
+    baseImage: "/boutique/coffee-tables/nicaea-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/coffee-tables/parion/marble-${slug}.webp`,
-    defaultSlug: "marbre-calacatta",
-  },
-  {
-    id: "table-assos",
-    category: "coffee-tables",
-    nameFr: "Table basse Assos",
-    nameEn: "Assos Coffee Table",
-    baseImage: "/boutique/coffee-tables/assos-original.webp",
-    layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/coffee-tables/assos/marble-${slug}.webp`,
+      `${BLOB_LAYERS_BASE}/boutique/coffee-tables/nicaea/marble-${slug}.webp`,
+    configuratorHref: (locale) => `/${locale}/configurateur-table-nicaea`,
     defaultSlug: "marbre-calacatta",
   },
   {
@@ -206,6 +197,29 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     baseImage: "/boutique/dining-tables/perge-original.webp",
     layerUrl: (slug) =>
       `${BLOB_LAYERS_BASE}/boutique/dining-tables/perge/marble-${slug}.webp`,
+    configuratorHref: (locale) => `/${locale}/configurateur-table-perge`,
+    defaultSlug: "marbre-calacatta",
+  },
+  {
+    id: "table-assos",
+    category: "coffee-tables",
+    nameFr: "Table basse Assos",
+    nameEn: "Assos Coffee Table",
+    baseImage: "/boutique/coffee-tables/assos-original.webp",
+    layerUrl: (slug) =>
+      `${BLOB_LAYERS_BASE}/boutique/coffee-tables/assos/marble-${slug}.webp`,
+    configuratorHref: (locale) => `/${locale}/configurateur-table-assos`,
+    defaultSlug: "marbre-calacatta",
+  },
+  {
+    id: "table-parion",
+    category: "coffee-tables",
+    nameFr: "Table basse Parion",
+    nameEn: "Parion Coffee Table",
+    baseImage: "/boutique/coffee-tables/parion-original.webp",
+    layerUrl: (slug) =>
+      `${BLOB_LAYERS_BASE}/boutique/coffee-tables/parion/marble-${slug}.webp`,
+    configuratorHref: (locale) => `/${locale}/configurateur-table-parion`,
     defaultSlug: "marbre-calacatta",
   },
   {
@@ -216,6 +230,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     baseImage: "/boutique/dining-tables/limyra-original.webp",
     layerUrl: (slug) =>
       `${BLOB_LAYERS_BASE}/boutique/dining-tables/limyra/marble-${slug}.webp`,
+    configuratorHref: (locale) => `/${locale}/configurateur-table-limyra`,
     defaultSlug: "marbre-calacatta",
   },
   {
@@ -226,6 +241,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     baseImage: "/boutique/dining-tables/priene-original.webp",
     layerUrl: (slug) =>
       `${BLOB_LAYERS_BASE}/boutique/dining-tables/priene/marble-${slug}.webp`,
+    configuratorHref: (locale) => `/${locale}/configurateur-table-priene`,
     defaultSlug: "marbre-calacatta",
   },
   {
@@ -236,6 +252,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     baseImage: "/boutique/dining-tables/laodicea-original.webp",
     layerUrl: (slug) =>
       `${BLOB_LAYERS_BASE}/boutique/dining-tables/laodicea/marble-${slug}.webp`,
+    configuratorHref: (locale) => `/${locale}/configurateur-table-laodicea`,
     defaultSlug: "marbre-rosso-levanto",
   },
   {
@@ -246,6 +263,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     baseImage: "/boutique/consoles/xanthos-original.webp",
     layerUrl: (slug) =>
       `${BLOB_LAYERS_BASE}/boutique/consoles/xanthos/marble-${slug}.webp`,
+    configuratorHref: (locale) => `/${locale}/configurateur-console-xanthos`,
     defaultSlug: "marbre-rosso-levanto",
   },
   {
@@ -256,6 +274,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     baseImage: "/boutique/consoles/miletus-original.webp",
     layerUrl: (slug) =>
       `${BLOB_LAYERS_BASE}/boutique/consoles/miletus/marble-${slug}.webp`,
+    configuratorHref: (locale) => `/${locale}/configurateur-console-miletus`,
     defaultSlug: "marbre-calacatta",
   },
   {
@@ -266,6 +285,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     baseImage: "/boutique/consoles/patara-original.webp",
     layerUrl: (slug) =>
       `${BLOB_LAYERS_BASE}/boutique/consoles/patara/marble-${slug}.webp`,
+    configuratorHref: (locale) => `/${locale}/configurateur-console-patara`,
     defaultSlug: "marbre-calacatta",
   },
   {
@@ -276,7 +296,52 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     baseImage: "/boutique/consoles/aigai-original.webp",
     layerUrl: (slug) =>
       `${BLOB_LAYERS_BASE}/boutique/consoles/aigai/marble-${slug}.webp`,
+    configuratorHref: (locale) => `/${locale}/configurateur-console-aigai`,
     defaultSlug: "marbre-rosso-levanto",
+  },
+  {
+    id: "desk-selge",
+    category: "desks",
+    nameFr: "Bureau Selge",
+    nameEn: "Selge Desk",
+    baseImage: "/boutique/desks/selge-original.webp",
+    layerUrl: (slug) =>
+      `${BLOB_LAYERS_BASE}/boutique/desks/selge/marble-${slug}.webp`,
+    configuratorHref: (locale) => `/${locale}/configurateur-bureau-selge`,
+    defaultSlug: "marbre-calacatta",
+  },
+  {
+    id: "bathtub-ephesus",
+    category: "bathtubs",
+    nameFr: "Baignoire Ephesus",
+    nameEn: "Ephesus Bathtub",
+    baseImage: "/boutique/bathtubs/ephesus-original.webp",
+    layerUrl: (slug) =>
+      `${BLOB_LAYERS_BASE}/boutique/bathtubs/ephesus/marble-${slug}.webp`,
+    configuratorHref: (locale) => `/${locale}/configurateur-baignoire-ephesus`,
+    defaultSlug: "marbre-calacatta",
+  },
+  {
+    id: "bathtub-melitene",
+    category: "bathtubs",
+    nameFr: "Baignoire Melitene",
+    nameEn: "Melitene Bathtub",
+    baseImage: "/boutique/bathtubs/melitene-original.webp",
+    layerUrl: (slug) =>
+      `${BLOB_LAYERS_BASE}/boutique/bathtubs/melitene/marble-${slug}.webp`,
+    configuratorHref: (locale) => `/${locale}/configurateur-baignoire-melitene`,
+    defaultSlug: "marbre-calacatta",
+  },
+  {
+    id: "bathtub-sinope",
+    category: "bathtubs",
+    nameFr: "Baignoire Sinope",
+    nameEn: "Sinope Bathtub",
+    baseImage: "/boutique/bathtubs/sinope-original.webp",
+    layerUrl: (slug) =>
+      `${BLOB_LAYERS_BASE}/boutique/bathtubs/sinope/marble-${slug}.webp`,
+    configuratorHref: (locale) => `/${locale}/configurateur-baignoire-sinope`,
+    defaultSlug: "marbre-calacatta",
   },
 ];
 

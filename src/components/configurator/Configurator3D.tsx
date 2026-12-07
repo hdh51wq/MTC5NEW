@@ -18,13 +18,30 @@ const REFERENCE_IMAGE = "/configurateur/kitchen-reference.webp";
 const NEW_REFERENCE_IMAGE =
   "/configurateur/photo-kitchen/photo-kitchen-reference.webp";
 
+// Picker hides the 3 catalogue stones with no card home (2026-12-07):
+// Dark Emperador, Khadel Gris Clair, Travertin Navona Résine
+// Transparente. They stay in CONFIGURATOR_MARBLE_SLUGS (the shared
+// pool) so the floor lists keep resolving them.
+const HIDDEN_PICKER_SLUGS = new Set([
+  "marbre-dark-emperador",
+  "marbre-khadel-gris-clair",
+  "travertin-navona-resine-transparente",
+]);
+
 export default function Configurator3D({ locale }: { locale: Locale }) {
   const t = useTranslations("configurator.tool");
   const tConfig = useTranslations("configurator");
   const activeLocale = useLocale() as Locale;
   const displayLocale = locale ?? activeLocale;
 
-  const [selected, setSelected] = useState<Product>(configuratorMarbles[0]);
+  // Calacatta is the default (approved first, 2026-11-09) — resolved by
+  // slug, not by position, so the catalogue-order reorder of
+  // CONFIGURATOR_MARBLE_SLUGS (2026-12-07) cannot flip it.
+  const [selected, setSelected] = useState<Product>(
+    configuratorMarbles.find(
+      (product) => product.slug === "marbre-calacatta",
+    ) ?? configuratorMarbles[0],
+  );
   const [finish, setFinish] = useState<ConfiguratorFinish>("lustre");
   // Two kitchens side by side: the procedural "Cuisine actuelle" and
   // the new photo-based "Nouvelle cuisine" built from the user's
@@ -149,37 +166,39 @@ export default function Configurator3D({ locale }: { locale: Locale }) {
               {t("marbleLabel")}
             </h2>
             <div className="mt-3 grid grid-cols-2 gap-3">
-              {configuratorMarbles.map((product) => {
-                const active = product.slug === selected.slug;
-                return (
-                  <button
-                    key={product.slug}
-                    type="button"
-                    onClick={() => setSelected(product)}
-                    aria-pressed={active}
-                    className={`group overflow-hidden rounded-2xl border-2 bg-white text-left shadow-sm transition hover:shadow-md ${
-                      active
-                        ? "border-brand-orange"
-                        : "border-black/[0.06] hover:border-brand-orange/50"
-                    }`}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={product.image}
-                      alt={localized(product.name, displayLocale)}
-                      className="aspect-[16/10] w-full object-cover"
-                    />
-                    <span className="block px-3 py-2">
-                      <span className="block truncate text-sm font-semibold text-brand-dark">
-                        {localized(product.name, displayLocale)}
+              {configuratorMarbles
+                .filter((product) => !HIDDEN_PICKER_SLUGS.has(product.slug))
+                .map((product) => {
+                  const active = product.slug === selected.slug;
+                  return (
+                    <button
+                      key={product.slug}
+                      type="button"
+                      onClick={() => setSelected(product)}
+                      aria-pressed={active}
+                      className={`group overflow-hidden rounded-2xl border-2 bg-white text-left shadow-sm transition hover:shadow-md ${
+                        active
+                          ? "border-brand-orange"
+                          : "border-black/[0.06] hover:border-brand-orange/50"
+                      }`}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={product.image}
+                        alt={localized(product.name, displayLocale)}
+                        className="aspect-[16/10] w-full object-cover"
+                      />
+                      <span className="block px-3 py-2">
+                        <span className="block truncate text-sm font-semibold text-brand-dark">
+                          {localized(product.name, displayLocale)}
+                        </span>
+                        <span className="block text-xs text-brand-dark/60">
+                          {localized(product.tag, displayLocale)}
+                        </span>
                       </span>
-                      <span className="block text-xs text-brand-dark/60">
-                        {localized(product.tag, displayLocale)}
-                      </span>
-                    </span>
-                  </button>
-                );
-              })}
+                    </button>
+                  );
+                })}
             </div>
             <p className="mt-3 text-xs leading-relaxed text-brand-dark/65">
               {t("surfacesNote")}

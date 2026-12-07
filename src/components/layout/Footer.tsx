@@ -90,21 +90,20 @@ export default function Footer({ className = "" }: { className?: string }) {
           </ul>
         </div>
 
-        <div className="relative">
-          {/* Logo (2026-12-06, user request): same faint giant background
-              mark as before — 27rem, 21.5% opacity (was 6.5%, user asked
-              +15% orange on 2026-12-06), mix-blend-multiply,
-              cropped at the bottom — only its position moved: from the
-              bottom left (under Liens utiles) to behind this Contact
-              column, centred on it. The text below sits above it. */}
+        {/* Contact column layout from the Footer Editor (user 2026-12-07,
+            saved layout, applied as-is): giant faint logo 449.8px at
+            left -82.6px / top 0.3px, 21.5% opacity, mix-blend-multiply,
+            with the text block overlaid at left 8.3px / top 2.9px.
+            Column is 450px tall so the logo fits. */}
+        <div className="relative h-[450px]">
           <Image
             src={siteConfig.assets.logo}
             alt=""
-            width={480}
-            height={480}
-            className="absolute bottom-[-5rem] left-1/2 h-[27rem] w-[27rem] -translate-x-1/2 object-contain opacity-[0.215] mix-blend-multiply lg:bottom-[-4rem]"
+            width={450}
+            height={450}
+            className="absolute left-[-82.6px] top-[0.3px] h-[449.8px] w-[449.8px] object-contain opacity-[0.215] mix-blend-multiply"
           />
-          <div className="relative">
+          <div className="absolute left-[8.3px] top-[2.9px]">
             <h3 className="mb-4 font-display text-lg font-bold text-black">
               {tFooter("contactUs")}
             </h3>

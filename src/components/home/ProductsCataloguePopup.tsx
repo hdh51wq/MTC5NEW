@@ -14,9 +14,13 @@ import { localized } from "@/types/content";
 import ModalPortal from "@/components/common/ModalPortal";
 import { useQuoteBasket } from "@/components/devis/QuoteBasketContext";
 import { flyQuoteArrow } from "@/lib/flyQuoteArrow";
-import CatalogueImageCarousel from "./CatalogueImageCarousel";
+import CatalogueImageCarousel, {
+  shouldUseBlackWatermark,
+  shouldUseDualWatermark,
+  shouldUseWatermarkHalo,
+} from "./CatalogueImageCarousel";
 import MarbleSlabViewer from "@/components/produits/MarbleSlabViewer";
-import { CATALOGUE_CONTENT_TRANSITION, CATALOGUE_CONTENT_VARIANTS, CATALOGUE_FADE_TRANSITION, CATALOGUE_FADE_VARIANTS } from "@/lib/motion";
+import { CATALOGUE_CONTENT_TRANSITION, CATALOGUE_CONTENT_VARIANTS, CATALOGUE_FADE_TRANSITION, CATALOGUE_FADE_VARIANTS, CASCADE_GROUP_VARIANTS, CASCADE_ITEM_VARIANTS, CASCADE_PANEL_VARIANTS, CASCADE_TRANSITION } from "@/lib/motion";
 
 function normalizeSearch(value: string) {
   return value
@@ -183,9 +187,22 @@ const CatalogueCard = memo(function CatalogueCard({
             // loses only its sides, which a texture can afford.
             expandedAspect={product.id === "marbre-white-beauty" ? "aspect-[1/1]" : "aspect-[4/3]"}
             portraitImages={product.id === "marbre-white-beauty" ? WHITE_BEAUTY_PORTRAIT_IMAGES : undefined}
-            // Watermark (2026-12-06, user request): 3 dark MTC marks
-            // across every card image in this popup only.
+            // Watermark (2026-12-07, user request): the user's
+            // watermark image on every card in this popup.
+            // Dual layer on the white stones (see
+            // shouldUseDualWatermark: white stones except Alpinus
+            // + Alpinus White, which stay white-only because the
+            // dark marks read as scratches on their busy texture).
             watermark
+            watermarkDual={shouldUseDualWatermark(
+              product.color,
+              product.id,
+            )}
+            watermarkHalo={shouldUseWatermarkHalo(
+              product.color,
+              product.id,
+            )}
+            watermarkBlack={shouldUseBlackWatermark(product.id)}
           />
         )}
         <button
@@ -451,7 +468,7 @@ export default function ProductsCataloguePopup({
               role="dialog"
               aria-modal="true"
               aria-labelledby="products-catalogue-popup-title"
-              className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-3 sm:p-4 md:p-6"
+              className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm md:p-6"
               initial="hidden"
               animate="visible"
               exit="exit"
@@ -466,8 +483,8 @@ export default function ProductsCataloguePopup({
                 initial="hidden"
                 animate="visible"
                 exit="exit"
-                variants={CATALOGUE_FADE_VARIANTS}
-                transition={CATALOGUE_FADE_TRANSITION}
+                variants={CASCADE_PANEL_VARIANTS}
+                transition={CASCADE_TRANSITION}
                 onClick={(event) => event.stopPropagation()}
               >
                 {/* The popup's own close button hides while a card is open
@@ -501,11 +518,12 @@ export default function ProductsCataloguePopup({
                   </button>
                 ) : null}
 
-                <div
+                <motion.div
                   ref={scrollContainerRef}
+                  variants={CASCADE_GROUP_VARIANTS}
                   className="min-h-0 flex-1 overflow-y-auto px-4 py-5 md:px-8 md:py-6"
                 >
-                  <header className="mb-5 border-b border-black/5 px-12 pb-5 text-center md:mb-6 md:px-6 md:pb-6">
+                  <motion.header variants={CASCADE_ITEM_VARIANTS} className="mb-5 border-b border-black/5 px-12 pb-5 text-center md:mb-6 md:px-6 md:pb-6">
                     <h2
                       id="products-catalogue-popup-title"
                       className="font-display text-2xl font-bold text-brand-dark md:text-4xl"
@@ -515,9 +533,9 @@ export default function ProductsCataloguePopup({
                     <p className="mt-2 font-serif text-sm text-text-muted md:text-base">
                       {t("modalSubtitle")}
                     </p>
-                  </header>
+                  </motion.header>
 
-                  <div className="mb-6">
+                  <motion.div variants={CASCADE_ITEM_VARIANTS} className="mb-6">
                     <button
                       type="button"
                       aria-expanded={filterOpen}
@@ -648,10 +666,10 @@ export default function ProductsCataloguePopup({
                         </button>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
 
                   {filteredGroups.length > 0 ? (
-                    <div className="space-y-9 pb-2">
+                    <motion.div variants={CASCADE_ITEM_VARIANTS} className="space-y-9 pb-2">
                       {filteredGroups.map((group) => (
                         <section key={group.type} aria-labelledby={`products-group-${group.type}`}>
                           <div className="mb-4 flex items-center justify-between border-b border-brand-dark/10 pb-2">
@@ -682,13 +700,13 @@ export default function ProductsCataloguePopup({
                           </div>
                         </section>
                       ))}
-                    </div>
+                    </motion.div>
                   ) : (
                     <p role="status" className="rounded-xl border border-dashed border-brand-dark/15 bg-white/60 px-4 py-8 text-center font-serif text-sm text-text-muted">
                       {t("noResults")}
                     </p>
                   )}
-                </div>
+                </motion.div>
               </motion.div>
             </motion.div>
           ) : null}

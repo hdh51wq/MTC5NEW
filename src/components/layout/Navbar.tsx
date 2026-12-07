@@ -48,6 +48,25 @@ const blackAtTopRoutes = [
   "/configurateur-table-herakleia",
   "/configurateur-table-knidos",
   "/configurateur-table-nysa",
+  // 2026-12-06: the 17 Boutique-only configurator pages — same
+  // light background, same omission (photo-only showrooms).
+  "/configurateur-table-gordion",
+  "/configurateur-table-nicaea",
+  "/configurateur-table-kibyra",
+  "/configurateur-table-parion",
+  "/configurateur-table-assos",
+  "/configurateur-table-perge",
+  "/configurateur-table-limyra",
+  "/configurateur-table-priene",
+  "/configurateur-table-laodicea",
+  "/configurateur-console-xanthos",
+  "/configurateur-console-miletus",
+  "/configurateur-console-patara",
+  "/configurateur-console-aigai",
+  "/configurateur-baignoire-sinope",
+  "/configurateur-baignoire-ephesus",
+  "/configurateur-baignoire-melitene",
+  "/configurateur-bureau-selge",
 ];
 
 export default function Navbar() {

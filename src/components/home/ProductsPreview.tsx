@@ -3,12 +3,13 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import FadeInSection from "@/components/common/FadeInSection";
 import { TextEffect } from "@/components/core/text-effect";
 import GhostButton from "@/components/common/GhostButton";
 import ModalPortal from "@/components/common/ModalPortal";
+import { CASCADE_BACKDROP_VARIANTS, CASCADE_ITEM_VARIANTS, CASCADE_PANEL_VARIANTS, CASCADE_TRANSITION } from "@/lib/motion";
 import { siteConfig } from "@/data/siteConfig";
 import ProductsCataloguePopup from "./ProductsCataloguePopup";
 import { OPEN_CATALOGUE_SESSION_KEY } from "@/components/devis/QuoteBasketContext";
@@ -135,19 +136,30 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
           max-h-[92vh], bg-black/80 backdrop, round close button, centred
           header) and each side's image is the FULL background of its
           panel, with the text and button overlaid on it. */}
-      {chooserOpen && (
-        <ModalPortal>
-          <div
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-3 sm:p-4 md:p-6"
-            onClick={() => setChooserOpen(false)}
-            role="dialog"
-            aria-modal="true"
-            aria-label={tb("chooserTitle")}
-          >
-            <div
-              className="relative flex h-[92vh] w-full max-w-7xl flex-col overflow-hidden rounded-2xl bg-brand-light shadow-xl md:rounded-3xl"
-              onClick={(e) => e.stopPropagation()}
+      <ModalPortal>
+        <AnimatePresence initial={false}>
+          {chooserOpen && (
+            <motion.div
+              className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm md:p-6"
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              variants={CASCADE_BACKDROP_VARIANTS}
+              transition={CASCADE_TRANSITION}
+              onClick={() => setChooserOpen(false)}
+              role="dialog"
+              aria-modal="true"
+              aria-label={tb("chooserTitle")}
             >
+              <motion.div
+                className="relative flex h-[92vh] w-full max-w-7xl flex-col overflow-hidden rounded-2xl bg-brand-light shadow-xl md:rounded-3xl"
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                variants={CASCADE_PANEL_VARIANTS}
+                transition={CASCADE_TRANSITION}
+                onClick={(e) => e.stopPropagation()}
+              >
               <button
                 type="button"
                 onClick={() => setChooserOpen(false)}
@@ -160,16 +172,16 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
                 </svg>
               </button>
 
-              <header className="mb-5 border-b border-black/5 px-12 pb-5 pt-6 text-center md:mb-6 md:px-6 md:pb-6">
+              <motion.header variants={CASCADE_ITEM_VARIANTS} className="mb-5 border-b border-black/5 px-12 pb-5 pt-6 text-center md:mb-6 md:px-6 md:pb-6">
                 <h2 className="font-display text-3xl font-bold text-stone-900 md:text-4xl">
                   {tb("chooserTitle")}
                 </h2>
                 <p className="mt-2 font-serif text-base text-stone-500">
                   {tb("chooserSubtitle")}
                 </p>
-              </header>
+              </motion.header>
 
-              <div className="grid min-h-0 flex-1 gap-4 overflow-y-auto px-4 pb-6 sm:grid-cols-2 sm:grid-rows-[1fr] md:px-6 md:pb-8">
+              <motion.div variants={CASCADE_ITEM_VARIANTS} className="grid min-h-0 flex-1 gap-4 overflow-y-auto px-4 pb-6 sm:grid-cols-2 sm:grid-rows-[1fr] md:px-6 md:pb-8">
                 {/* Notre Collection — Noir Portoro (user's pick) is the panel's
                     full background; the text and button sit on top of it. */}
                 <button
@@ -245,11 +257,12 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
                     </span>
                   </div>
                 </Link>
-              </div>
-            </div>
-          </div>
+              </motion.div>
+            </motion.div>
+          </motion.div>
+          )}
+        </AnimatePresence>
         </ModalPortal>
-      )}
 
       <ProductsCataloguePopup
         open={catalogueOpen}

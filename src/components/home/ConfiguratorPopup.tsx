@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/lib/i18n/routing";
 import GhostButton from "@/components/common/GhostButton";
 import ModalPortal from "@/components/common/ModalPortal";
+import { CASCADE_ITEM_VARIANTS, CASCADE_PANEL_VARIANTS, CASCADE_TRANSITION } from "@/lib/motion";
 import {
   configuratorPopupCopy,
   configuratorRooms,
@@ -38,11 +39,6 @@ const POPUP_OVERLAY_VARIANTS = {
   hidden: { opacity: 0 },
   visible: { opacity: 1 },
   exit: { opacity: 0 },
-};
-const POPUP_PANEL_VARIANTS = {
-  hidden: { opacity: 0, scale: 0.94, y: 12 },
-  visible: { opacity: 1, scale: 1, y: 0 },
-  exit: { opacity: 0, scale: 0.94, y: 12 },
 };
 
 function CloseIcon({ className }: { className?: string }) {
@@ -483,7 +479,7 @@ export default function ConfiguratorPopup({
                   ? "configurator-popup-bathroom-title"
                   : "configurator-popup-title"
           }
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-3 backdrop-blur-md sm:p-4 md:p-6"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md md:p-6"
           initial="hidden"
           animate="visible"
           exit="exit"
@@ -498,8 +494,8 @@ export default function ConfiguratorPopup({
             initial="hidden"
             animate="visible"
             exit="exit"
-            variants={POPUP_PANEL_VARIANTS}
-            transition={POPUP_TRANSITION}
+            variants={CASCADE_PANEL_VARIANTS}
+            transition={CASCADE_TRANSITION}
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header title (2026-11-21, extended 2026-11-22 to the
@@ -514,7 +510,8 @@ export default function ConfiguratorPopup({
                 back button sits at the top left of the popup
                 (mirroring the close button top right) instead of
                 centered at the bottom. */}
-            <header
+            <motion.header
+              variants={CASCADE_ITEM_VARIANTS}
               className={
                 scenePickerOpen
                   ? "relative shrink-0 px-5 pb-2 pt-4 md:px-10 md:pt-5"
@@ -551,9 +548,9 @@ export default function ConfiguratorPopup({
                   </p>
                 </>
               )}
-            </header>
+            </motion.header>
 
-            <div className="flex-1 overflow-y-auto px-4 py-6 md:px-8 md:py-8 lg:px-10">
+            <motion.div variants={CASCADE_ITEM_VARIANTS} className="flex-1 overflow-y-auto px-4 py-6 md:px-8 md:py-8 lg:px-10">
               <AnimatePresence mode="wait">
                 {kitchenScenesOpen ? (
                   <motion.div
@@ -688,7 +685,7 @@ export default function ConfiguratorPopup({
                   </motion.div>
                 )}
               </AnimatePresence>
-            </div>
+            </motion.div>
           </motion.div>
         </motion.div>
         ) : null}

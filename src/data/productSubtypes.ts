@@ -90,7 +90,7 @@ export const productSubtypes: ProductSubtype[] = [
   { type: "onyx", id: "onyx-fantastique", name: { fr: "Onyx Fantastique", en: "Fantastic Onyx" }, image: "/materiaux/onyx/onyx-fantastique.webp" },
   { type: "onyx", id: "onyx-miel", name: { fr: "Onyx Miel", en: "Honey Onyx" }, image: "/materiaux/onyx/onyx-miel.webp" },
   { type: "onyx", id: "onyx-rose", name: { fr: "Onyx Rose", en: "Pink Onyx" }, image: "/materiaux/onyx/onyx-rose.webp" },
-  { type: "onyx", id: "onyx-vert-pakistan", name: { fr: "Onyx Vert to Pakistan (crosscut)", en: "Pakistani Green Onyx (crosscut)" }, image: "/materiaux/onyx/onyx-vert-pakistan.webp" },
+  { type: "onyx", id: "onyx-vert-pakistan", name: { fr: "Onyx Vert du Pakistan (crosscut)", en: "Pakistani Green Onyx (crosscut)" }, image: "/materiaux/onyx/onyx-vert-pakistan.webp" },
   { type: "onyx", id: "onyx-vert-perse", name: { fr: "Onyx Jade", en: "Jade Onyx" }, image: "/materiaux/onyx/onyx-vert-perse.webp" },
   { type: "quartzite", id: "quartzite-alpinus", name: { fr: "Alpinus White", en: "Alpinus White" }, image: "/materiaux/quartzite/quartzite-alpinus.webp" },
   { type: "quartzite", id: "quartzite-alpinus-2", name: { fr: "Alpinus", en: "Alpinus" }, image: "/materiaux/quartzite/quartzite-alpinus-2.webp" },
@@ -99,7 +99,7 @@ export const productSubtypes: ProductSubtype[] = [
   { type: "onyx", id: "onyx-mangue", name: { fr: "Onyx Mangue", en: "Mango Onyx" }, image: "/materiaux/onyx/onyx-mangue.webp" },
   { type: "onyx", id: "onyx-orange-rainbow", name: { fr: "Onyx Orange Rainbow", en: "Orange Rainbow Onyx" }, image: "/materiaux/onyx/onyx-orange-rainbow.webp" },
   { type: "onyx", id: "onyx-orange", name: { fr: "Onyx Orange", en: "Orange Onyx" }, image: "/materiaux/onyx/onyx-orange.webp" },
-  { type: "onyx", id: "onyx-vert", name: { fr: "Onyx Vert to Pakistan (vein cut)", en: "Pakistani Green Onyx (vein cut)" }, image: "/materiaux/onyx/onyx-vert.webp" },
+  { type: "onyx", id: "onyx-vert", name: { fr: "Onyx Vert du Pakistan (vein cut)", en: "Pakistani Green Onyx (vein cut)" }, image: "/materiaux/onyx/onyx-vert.webp" },
   { type: "onyx", id: "onyx-vert-2", name: { fr: "Onyx Vert", en: "Green Onyx" }, image: "/materiaux/onyx/onyx-vert-2.webp" },
   { type: "onyx", id: "onyx-blanc-cristal", name: { fr: "Onyx Blanc Cristal", en: "White Crystal Onyx" }, image: "/materiaux/onyx/onyx-blanc-cristal.webp" },
 ];
