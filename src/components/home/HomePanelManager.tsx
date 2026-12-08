@@ -7,20 +7,32 @@ import UsineShowcase from "./UsineShowcase";
 import ProductsPreview from "./ProductsPreview";
 import ConfiguratorTeaser from "./ConfiguratorTeaser";
 import ProjetsShowcase from "./ProjetsShowcase";
+import ConseilsSection from "./ConseilsSection";
 import Footer from "@/components/layout/Footer";
 import PanelIndicator, { PanelInfo } from "./PanelIndicator";
+import { lockBodyScroll } from "@/lib/scrollLock";
 
 export const HOME_PANELS: PanelInfo[] = [
   { id: "accueil", nameKey: "accueil", defaultLabel: "Accueil", isLight: false },
   { id: "video", nameKey: "video", defaultLabel: "Vidéo", isLight: false },
   { id: "usine", nameKey: "usine", defaultLabel: "L'usine", isLight: false },
   { id: "produits", nameKey: "produits", defaultLabel: "Nos Produits", isLight: false },
+  // Couleurs section removed 2026-12-08 (user verdict): Notre Collection
+  // is a popup again, not a homepage panel.
   { id: "configurateur", nameKey: "configurateur", defaultLabel: "Configurateur 3D", isLight: false },
   { id: "projets", nameKey: "projets", defaultLabel: "Nos Projets", isLight: false },
+  { id: "conseils", nameKey: "blog", defaultLabel: "Blog & Conseil", isLight: true },
   { id: "footer", nameKey: "footer", defaultLabel: "Contact & Liens", isLight: true },
 ];
 
 const TOTAL_PANELS = HOME_PANELS.length;
+// Panel indices derived from the ids — never hard-code literals here.
+// (2026-12-08: inserting Couleurs at index 4 left the three sections below
+// pointing at the old indices 4/5/6, so their content stayed invisible.)
+const CONFIGURATEUR_INDEX = HOME_PANELS.findIndex((p) => p.id === "configurateur");
+const PROJETS_INDEX = HOME_PANELS.findIndex((p) => p.id === "projets");
+const CONSEILS_INDEX = HOME_PANELS.findIndex((p) => p.id === "conseils");
+const FOOTER_INDEX = HOME_PANELS.findIndex((p) => p.id === "footer");
 const TRANSITION_DURATION = 0.85; // seconds
 const LOCK_TIME_MS = 850; // ms fallback unlock timeout
 // Quiet window after the last wheel event: the lock only releases once the
@@ -57,7 +69,18 @@ export default function HomePanelManager() {
   const touchStartTime = useRef<number>(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
+  const conseilsPanelRef = useRef<HTMLDivElement>(null);
   const footerPanelRef = useRef<HTMLDivElement>(null);
+
+  // Tall panels with their own internal scroll (conseils, footer):
+  // wheel / touch / keyboard gestures scroll the content first and
+  // only move to the next panel once the content is at its edge.
+  const getScrollablePanelEl = useCallback((): HTMLElement | null => {
+    const panelId = HOME_PANELS[activePanelIndexRef.current]?.id;
+    if (panelId === "conseils") return conseilsPanelRef.current;
+    if (panelId === "footer") return footerPanelRef.current;
+    return null;
+  }, []);
 
   // Apply the URL hash panel instantly, before first paint. Runs on the
   // client after hydration (useLayoutEffect), so the first paint already
@@ -115,6 +138,11 @@ export default function HomePanelManager() {
       isLockedRef.current = false;
       lockTimerRef.current = null;
     }, LOCK_TIME_MS);
+
+    // Reset conseils scroll position when moving to the conseils panel
+    if (nextIndex === CONSEILS_INDEX && conseilsPanelRef.current) {
+      conseilsPanelRef.current.scrollTop = 0;
+    }
 
     // Reset footer scroll position when moving to footer panel
     if (nextIndex === TOTAL_PANELS - 1 && footerPanelRef.current) {
@@ -223,23 +251,23 @@ export default function HomePanelManager() {
         return;
       }
 
-      // Check if active panel is Footer and has internal scrollable content
-      const isFooterPanel = activePanelIndexRef.current === TOTAL_PANELS - 1;
-      const footerEl = footerPanelRef.current;
+      // Check if active panel has internal scrollable content
+      // (footer) and let the gesture scroll it first.
+      const scrollEl = getScrollablePanelEl();
 
-      if (isFooterPanel && footerEl && footerEl.scrollHeight > footerEl.clientHeight + 4) {
+      if (scrollEl && scrollEl.scrollHeight > scrollEl.clientHeight + 4) {
         if (e.deltaY > 0) {
           // Scrolling down
-          const atBottom = footerEl.scrollTop + footerEl.clientHeight >= footerEl.scrollHeight - 6;
+          const atBottom = scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 6;
           if (!atBottom) {
-            // Allow native internal scroll inside footer
+            // Allow native internal scroll inside the panel
             return;
           }
         } else if (e.deltaY < 0) {
           // Scrolling up
-          const atTop = footerEl.scrollTop <= 6;
+          const atTop = scrollEl.scrollTop <= 6;
           if (!atTop) {
-            // Allow native internal scroll inside footer
+            // Allow native internal scroll inside the panel
             return;
           }
         }
@@ -270,7 +298,7 @@ export default function HomePanelManager() {
       window.removeEventListener("wheel", onWheel);
       if (resetTimer) clearTimeout(resetTimer);
     };
-  }, [goToNext, goToPrev, isModalOpen]);
+  }, [goToNext, goToPrev, isModalOpen, getScrollablePanelEl]);
 
   // Touch swipe listener (Mobile & Tablet)
   useEffect(() => {
@@ -288,16 +316,15 @@ export default function HomePanelManager() {
       const diffY = Math.abs(e.touches[0].clientY - touchStartY.current);
       const diffX = Math.abs(e.touches[0].clientX - touchStartX.current);
 
-      const isFooterPanel = activePanelIndexRef.current === TOTAL_PANELS - 1;
-      const footerEl = footerPanelRef.current;
+      const scrollEl = getScrollablePanelEl();
 
-      if (isFooterPanel && footerEl && footerEl.scrollHeight > footerEl.clientHeight + 4) {
+      if (scrollEl && scrollEl.scrollHeight > scrollEl.clientHeight + 4) {
         const swipingUp = e.touches[0].clientY < touchStartY.current; // scrolling downwards
-        const atBottom = footerEl.scrollTop + footerEl.clientHeight >= footerEl.scrollHeight - 6;
-        const atTop = footerEl.scrollTop <= 6;
+        const atBottom = scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 6;
+        const atTop = scrollEl.scrollTop <= 6;
 
         if ((swipingUp && !atBottom) || (!swipingUp && !atTop)) {
-          // Allow internal scrolling in footer
+          // Allow internal scrolling in the panel
           return;
         }
       }
@@ -328,17 +355,16 @@ export default function HomePanelManager() {
       touchStartY.current = null;
       touchStartX.current = null;
 
-      const isFooterPanel = activePanelIndexRef.current === TOTAL_PANELS - 1;
-      const footerEl = footerPanelRef.current;
+      const scrollEl = getScrollablePanelEl();
 
-      if (isFooterPanel && footerEl && footerEl.scrollHeight > footerEl.clientHeight + 4) {
+      if (scrollEl && scrollEl.scrollHeight > scrollEl.clientHeight + 4) {
         if (deltaY < 0) {
           // Swiping up (trying to advance to next panel)
-          const atBottom = footerEl.scrollTop + footerEl.clientHeight >= footerEl.scrollHeight - 10;
+          const atBottom = scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 10;
           if (!atBottom) return;
         } else {
           // Swiping down (trying to go to previous panel)
-          const atTop = footerEl.scrollTop <= 10;
+          const atTop = scrollEl.scrollTop <= 10;
           if (!atTop) return;
         }
       }
@@ -362,7 +388,7 @@ export default function HomePanelManager() {
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("touchend", onTouchEnd);
     };
-  }, [goToNext, goToPrev, isModalOpen]);
+  }, [goToNext, goToPrev, isModalOpen, getScrollablePanelEl]);
 
   // Keyboard navigation listener (Accessibility)
   useEffect(() => {
@@ -380,21 +406,20 @@ export default function HomePanelManager() {
         return;
       }
 
-      const isFooterPanel = activePanelIndexRef.current === TOTAL_PANELS - 1;
-      const footerEl = footerPanelRef.current;
+      const scrollEl = getScrollablePanelEl();
 
-      if (isFooterPanel && footerEl && footerEl.scrollHeight > footerEl.clientHeight + 4) {
+      if (scrollEl && scrollEl.scrollHeight > scrollEl.clientHeight + 4) {
         if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
-          const atBottom = footerEl.scrollTop + footerEl.clientHeight >= footerEl.scrollHeight - 10;
+          const atBottom = scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 10;
           if (!atBottom) {
-            footerEl.scrollBy({ top: 120, behavior: "smooth" });
+            scrollEl.scrollBy({ top: 120, behavior: "smooth" });
             e.preventDefault();
             return;
           }
         } else if (e.key === "ArrowUp" || e.key === "PageUp") {
-          const atTop = footerEl.scrollTop <= 10;
+          const atTop = scrollEl.scrollTop <= 10;
           if (!atTop) {
-            footerEl.scrollBy({ top: -120, behavior: "smooth" });
+            scrollEl.scrollBy({ top: -120, behavior: "smooth" });
             e.preventDefault();
             return;
           }
@@ -426,16 +451,12 @@ export default function HomePanelManager() {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [goToNext, goToPrev, goToPanel, isModalOpen]);
+  }, [goToNext, goToPrev, goToPanel, isModalOpen, getScrollablePanelEl]);
 
-  // Lock body scroll on homepage
-  useEffect(() => {
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prevOverflow;
-    };
-  }, []);
+  // Lock body scroll on homepage (ref-counted with the popups —
+  // see src/lib/scrollLock.ts. Plain save/restore leaked "hidden"
+  // onto the next page when navigating away from an open popup.)
+  useEffect(() => lockBodyScroll(), []);
 
   const activePanel = HOME_PANELS[activePanelIndex];
 
@@ -525,26 +546,36 @@ export default function HomePanelManager() {
         <section
           id="configurateur"
           className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-hidden flex items-center justify-center bg-brand-dark"
-          aria-hidden={activePanelIndex !== 4}
+          aria-hidden={activePanelIndex !== CONFIGURATEUR_INDEX}
         >
-          <ConfiguratorTeaser isActive={activePanelIndex === 4} />
+          <ConfiguratorTeaser isActive={activePanelIndex === CONFIGURATEUR_INDEX} />
         </section>
 
         {/* Panel 5: Projets Showcase */}
         <section
           id="projets"
           className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-hidden flex items-center justify-center bg-brand-dark"
-          aria-hidden={activePanelIndex !== 5}
+          aria-hidden={activePanelIndex !== PROJETS_INDEX}
         >
-          <ProjetsShowcase isActive={activePanelIndex === 5} />
+          <ProjetsShowcase isActive={activePanelIndex === PROJETS_INDEX} />
         </section>
 
-        {/* Panel 6: Footer */}
+        {/* Panel 6: Conseils & FAQ */}
+        <section
+          id="conseils"
+          ref={conseilsPanelRef}
+          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-y-auto overflow-x-hidden bg-white flex flex-col select-text overscroll-contain"
+          aria-hidden={activePanelIndex !== CONSEILS_INDEX}
+        >
+          <ConseilsSection isActive={activePanelIndex === CONSEILS_INDEX} />
+        </section>
+
+        {/* Panel 7: Footer */}
         <section
           id="footer"
           ref={footerPanelRef}
           className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-y-auto overflow-x-hidden bg-white flex flex-col justify-end select-text overscroll-contain"
-          aria-hidden={activePanelIndex !== 6}
+          aria-hidden={activePanelIndex !== FOOTER_INDEX}
         >
           <div className="w-full mt-auto">
             <Footer />

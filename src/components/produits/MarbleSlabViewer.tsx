@@ -10,6 +10,8 @@ type MarbleSlabViewerProps = {
   /** The product's catalogue photo (product.images[0]). */
   image: string;
   name: string;
+  /** Slab thickness in cm (1.2 / 2.0 / 3.0); 2.0 is the baseline geometry. */
+  thicknessCm?: number;
 };
 
 type StoneMaps = {
@@ -194,9 +196,11 @@ function buildStoneMaps(
 export default function MarbleSlabViewer({
   image,
   name,
+  thicknessCm = 2.0,
 }: MarbleSlabViewerProps) {
   const t = useTranslations("products");
   const mountRef = useRef<HTMLDivElement>(null);
+  const slabRef = useRef<THREE.Mesh | null>(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [supported] = useState(webglSupported);
@@ -344,6 +348,7 @@ export default function MarbleSlabViewer({
     slab.castShadow = true;
     slab.receiveShadow = true;
     scene.add(slab);
+    slabRef.current = slab;
 
     let maps: StoneMaps | null = null;
     let seq = 0;
@@ -426,6 +431,7 @@ export default function MarbleSlabViewer({
     return () => {
       cancelAnimationFrame(frameId);
       observer.disconnect();
+      slabRef.current = null;
       mount.removeEventListener("wheel", wheelGuard, { capture: true });
       controls.dispose();
       if (maps) {
@@ -442,6 +448,16 @@ export default function MarbleSlabViewer({
     // Built once per mount; the parent remounts on every open.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [supported]);
+
+  // Thickness (2026-12-08): the product page's thickness buttons
+  // scale the slab's depth — 2.0 cm is the baseline 0.16 geometry.
+  useEffect(() => {
+    const slab = slabRef.current;
+    if (!slab) return;
+    const scale = thicknessCm / 2;
+    slab.scale.y = scale;
+    slab.position.y = 0.08 * scale;
+  }, [thicknessCm]);
 
   // Drag hint: each time the 3D view opens, "Glisser pour tourner"
   // fades in at the centre, then fades out after a few seconds.

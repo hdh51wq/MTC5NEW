@@ -132,7 +132,9 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
 
       {/* Chooser popup (2026-11-26, restyled 2026-11-28): "Explorer les
           produits" offers two ways in — the Boutique and Notre Collection.
-          Same big shell as the Notre Collection popup (max-w-7xl,
+          The Collection door was restored 2026-12-08 when the Couleurs
+          homepage section was removed (it had gone Boutique-only with
+          ?v=127). Same big shell as the Notre Collection popup (max-w-7xl,
           max-h-[92vh], bg-black/80 backdrop, round close button, centred
           header) and each side's image is the FULL background of its
           panel, with the text and button overlaid on it. */}

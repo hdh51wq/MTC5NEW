@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useQuoteBasket } from "@/components/devis/QuoteBasketContext";
 import { flyQuoteArrow } from "@/lib/flyQuoteArrow";
@@ -25,11 +25,13 @@ import Sink3DViewer from "@/components/configurator/Sink3DViewer";
 // Sink configurator (2026-11-29) — one page per sink (Lystra, Kyme,
 // Simena), same shared layout as the other photographic showrooms:
 // a narrow scene column (440px) and a wide panel. One surface only
-// (the marble), 8 stones — the same 8 each sink was AI-rendered in.
-// The composer draws the original photo, then the selected marble's
-// transparent Blob layer on top (SinkSceneComposer). Quote, download
-// (watermarked) and share (lecture mode) work exactly like the other
-// scenes.
+// (the marble). Lystra/Kyme offer the 8 stones each sink was
+// AI-rendered in; Simena offers all 92 catalogue stones, rendered
+// on its new background (2026-12-08), with search + type chips
+// like the other 92-stone scenes. The composer draws the original
+// photo, then the selected marble's transparent Blob layer on top
+// (SinkSceneComposer). Quote, download (watermarked) and share
+// (lecture mode) work exactly like the other scenes.
 // ---------------------------------------------------------------------------
 
 export type SinkId = "lystra" | "kyme" | "simena";
@@ -92,6 +94,36 @@ const SINK_MARBLES: Product[] = SINK_SLUGS.map(
   (slug) => configuratorMarbles.find((product) => product.slug === slug)!,
 ).filter(Boolean);
 
+// Simena and Lystra (2026-12-08): all 92 catalogue stones, rendered
+// on their new backgrounds and layer-cut — the full configurator pool,
+// in picker order (Marbre → Granit → Onyx → Quartzite → Travertin),
+// including the 3 with no card home (Dark Emperador, Khadel Gris
+// Clair, Travertin Navona Résine Transparente). Kyme keeps the 8.
+const SIMENA_MARBLES: Product[] = configuratorMarbles;
+
+// Type chips for the Simena picker (same pattern as the living-room
+// and bathroom scenes): no "Tous" chip, defaults to Marbre.
+const SIMENA_TYPE_ORDER: Array<Product["productType"]> = [
+  "marbre",
+  "granit",
+  "onyx",
+  "quartzite",
+  "travertin",
+];
+
+const SIMENA_TYPE_LABELS: Record<
+  Product["productType"],
+  { fr: string; en: string }
+> = {
+  marbre: { fr: "Marbre", en: "Marble" },
+  granit: { fr: "Granit", en: "Granite" },
+  travertin: { fr: "Travertin", en: "Travertine" },
+  onyx: { fr: "Onyx", en: "Onyx" },
+  patagonia: { fr: "Patagonia", en: "Patagonia" },
+  quartzite: { fr: "Quartzite", en: "Quartzite" },
+  autre: { fr: "Autre", en: "Other" },
+};
+
 const calacatta =
   SINK_MARBLES.find((product) => product.slug === "marbre-calacatta") ??
   SINK_MARBLES[0];
@@ -119,8 +151,48 @@ export default function SinkShowroom({
   sink: SinkId;
 }) {
   const t = useTranslations("configuratorSink");
+  const toolT = useTranslations("configurator.tool");
   const displayLocale = useLocale() as Locale;
   const config = SINK_CONFIG[sink];
+
+  // Simena and Lystra offer all 92 stones; Kyme keeps the 8.
+  const MARBLES =
+    sink === "simena" || sink === "lystra" ? SIMENA_MARBLES : SINK_MARBLES;
+
+  // Search + type filter for the Simena and Lystra pickers (92 stones);
+  // the 8-stone picker keeps its plain swatch flow.
+  const [query, setQuery] = useState("");
+  const [typeFilter, setTypeFilter] = useState<
+    "all" | Product["productType"]
+  >("marbre");
+
+  const typeCounts = useMemo(() => {
+    const counts = new Map<Product["productType"], number>();
+    for (const product of MARBLES) {
+      counts.set(product.productType, (counts.get(product.productType) ?? 0) + 1);
+    }
+    return counts;
+  }, [MARBLES]);
+
+  const pickerMarbles = useMemo(() => {
+    if (sink !== "simena" && sink !== "lystra") return MARBLES;
+    const q = query.trim().toLowerCase();
+    const filtered = MARBLES.filter((product) => {
+      if (typeFilter !== "all" && product.productType !== typeFilter) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        product.name.fr.toLowerCase().includes(q) ||
+        product.name.en.toLowerCase().includes(q)
+      );
+    });
+    // One continuous flow in catalogue order, like the other
+    // 92-stone scenes — no group titles.
+    return SIMENA_TYPE_ORDER.map((type) =>
+      filtered.filter((product) => product.productType === type),
+    ).flat();
+  }, [MARBLES, query, sink, typeFilter]);
 
   const [selected, setSelected] = useState<Product>(calacatta);
   // Photo / 3D view (2026-11-29, user request — same as the dining
@@ -164,7 +236,7 @@ export default function SinkShowroom({
     if (isLectureSearch(search)) setLecture(true);
     const slug = search.get("marbre");
     if (slug) {
-      const match = SINK_MARBLES.find((product) => product.slug === slug);
+      const match = MARBLES.find((product) => product.slug === slug);
       if (match) setSelected(match);
     }
   }, []);
@@ -364,11 +436,52 @@ export default function SinkShowroom({
               <h2 className="font-display text-lg font-bold text-brand-dark">
                 {t("marbleLabel")}
               </h2>
-              {/* One continuous flow of round swatches — no search or
-                  type filters (8 stones only), like the other scenes'
-                  marble list. */}
-              <div className="mt-4 flex flex-wrap gap-2.5">
-                {SINK_MARBLES.map((product) => {
+              {/* Simena and Lystra (92 stones): search + type chips,
+                  like the other 92-stone scenes. Kyme (8 stones):
+                  plain swatch flow, as before. */}
+              {sink === "simena" || sink === "lystra" ? (
+                <>
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder={toolT("marbleSearchPlaceholder")}
+                    aria-label={toolT("marbleSearchPlaceholder")}
+                    className="mt-3 w-full rounded-xl border border-black/10 bg-white px-3 py-2 text-sm text-brand-dark placeholder:text-brand-dark/40 focus:border-brand-orange focus:outline-none"
+                  />
+                  <div
+                    className="mt-3 flex flex-wrap gap-2"
+                    role="group"
+                    aria-label={t("marbleLabel")}
+                  >
+                    {SIMENA_TYPE_ORDER.filter((type) =>
+                      typeCounts.has(type),
+                    ).map((type) => (
+                      <button
+                        key={type}
+                        type="button"
+                        onClick={() => setTypeFilter(type)}
+                        aria-pressed={typeFilter === type}
+                        className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
+                          typeFilter === type
+                            ? "border-brand-orange bg-brand-orange text-white"
+                            : "border-black/10 bg-white text-brand-dark/70 hover:border-brand-orange/50"
+                        }`}
+                      >
+                        {SIMENA_TYPE_LABELS[type][displayLocale]} (
+                        {typeCounts.get(type)})
+                      </button>
+                    ))}
+                  </div>
+                </>
+              ) : null}
+              {pickerMarbles.length === 0 ? (
+                <p className="mt-3 text-sm text-brand-dark/65">
+                  {toolT("marbleNoResults")}
+                </p>
+              ) : (
+                <div className="mt-4 flex flex-wrap gap-2.5">
+                  {pickerMarbles.map((product) => {
                   const active = product.slug === selected.slug;
                   return (
                     <span key={product.slug} className="group relative">
@@ -403,7 +516,8 @@ export default function SinkShowroom({
                     </span>
                   );
                 })}
-              </div>
+                </div>
+              )}
               {/* The selected stone's name under the swatches
                   (Dlastone detail line), since the round swatches
                   carry no name. */}
@@ -447,7 +561,11 @@ export default function SinkShowroom({
               </dl>
             </div>
             <p className="text-xs leading-relaxed text-brand-dark/65">
-              {t("surfacesNote")}
+              {sink === "simena"
+                ? t("simenaSurfacesNote")
+                : sink === "lystra"
+                  ? t("lystraSurfacesNote")
+                  : t("surfacesNote")}
             </p>
           </aside>
         ) : null}

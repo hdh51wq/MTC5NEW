@@ -10,6 +10,7 @@ import GhostButton from "@/components/common/GhostButton";
 import BrandLogo from "@/components/common/BrandLogo";
 import { siteConfig } from "@/data/siteConfig";
 import LanguageSwitcher from "./LanguageSwitcher";
+import { lockBodyScroll } from "@/lib/scrollLock";
 
 const navItems = [
   { key: "accueil", href: "/" },
@@ -18,6 +19,7 @@ const navItems = [
   { key: "produits", href: "#produits" },
   { key: "configurateur", href: "#configurateur" },
   { key: "projets", href: "#projets" },
+  { key: "blog", href: "#conseils" },
   { key: "devis", href: "/devis" },
   { key: "contact", href: "/contact" },
 ] as const;
@@ -132,11 +134,11 @@ export default function Navbar() {
     return () => window.removeEventListener("mtc-panel-change", onPanelChange);
   }, [isHomePage]);
 
+  // Mobile menu scroll lock (ref-counted with the homepage/popup
+  // locks — see src/lib/scrollLock.ts).
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
+    if (!mobileOpen) return;
+    return lockBodyScroll();
   }, [mobileOpen]);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -177,7 +179,7 @@ export default function Navbar() {
             : "bg-transparent"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-2.5 sm:px-6 sm:py-3 lg:px-8">
+        <div className="flex w-full items-center justify-between gap-3 px-4 py-2.5 sm:gap-4 sm:px-8 sm:py-3 lg:px-10">
           <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
             <Image
               src={siteConfig.assets.logo}
@@ -197,15 +199,22 @@ export default function Navbar() {
   return (
     <>
       <header
+        // Solid bar on light homepage panels (2026-12-08): window never
+        // scrolls on the homepage (body overflow hidden), so `scrolled`
+        // stayed false and the navbar stayed transparent over the white
+        // footer panel — scrolling content showed through it and got
+        // "cut" behind it. Light panels now get the same solid bar as a
+        // scrolled page. Dark panels keep the transparent float-over
+        // design.
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           isVideoPanel
             ? "bg-black"
-            : scrolled
+            : scrolled || (isHomePage && isPanelLight)
               ? "bg-white/95 shadow-md backdrop-blur-md"
               : "bg-transparent"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2.5 px-3 py-2.5 sm:gap-4 sm:px-6 sm:py-3 lg:px-8">
+        <div className="flex w-full items-center justify-between gap-3 px-4 py-2.5 sm:gap-4 sm:px-8 sm:py-3 lg:px-10">
           <Link
             href="/"
             onClick={(e) => handleNavClick(e, "/")}
@@ -223,7 +232,7 @@ export default function Navbar() {
             <BrandLogo size="sm" />
           </Link>
 
-          <nav className="hidden items-center gap-5 xl:flex" aria-label="Main">
+          <nav className="hidden shrink-0 items-center gap-4 whitespace-nowrap 2xl:gap-5 xl:flex" aria-label="Main">
             {navItems.map((item) => {
               const isPanelActive =
                 isHomePage &&
@@ -231,8 +240,8 @@ export default function Navbar() {
                   (item.href === "/" && activePanelId === "accueil"));
 
               const linkClass = isPanelActive
-                ? "text-brand-orange font-bold text-sm transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:right-0 after:h-[2px] after:bg-brand-orange after:rounded-full"
-                : `text-sm font-semibold transition-colors ${navLinkClass}`;
+                ? "whitespace-nowrap text-brand-orange font-bold text-sm transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:right-0 after:h-[2px] after:bg-brand-orange after:rounded-full"
+                : `whitespace-nowrap text-sm font-semibold transition-colors ${navLinkClass}`;
 
               return item.href.startsWith("#") ? (
                 isHomePage ? (

@@ -9,6 +9,7 @@ import type { Locale } from "@/types/content";
 import { localized } from "@/types/content";
 import ModalPortal from "@/components/common/ModalPortal";
 import CatalogueImageCarousel from "./CatalogueImageCarousel";
+import { lockBodyScroll } from "@/lib/scrollLock";
 import { CATALOGUE_CONTENT_TRANSITION, CATALOGUE_CONTENT_VARIANTS, CATALOGUE_FADE_TRANSITION, CATALOGUE_FADE_VARIANTS, CASCADE_GROUP_VARIANTS, CASCADE_ITEM_VARIANTS, CASCADE_PANEL_VARIANTS, CASCADE_TRANSITION } from "@/lib/motion";
 
 function CloseIcon({ className }: { className?: string }) {
@@ -141,12 +142,11 @@ export default function UsineCataloguePopup({
     };
 
     document.addEventListener("keydown", onKeyDown);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const unlockScroll = lockBodyScroll();
 
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = prevOverflow;
+      unlockScroll();
     };
   }, [open, handleClose]);
 

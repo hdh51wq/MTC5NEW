@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useQuoteBasket } from "@/components/devis/QuoteBasketContext";
 import { flyQuoteArrow } from "@/lib/flyQuoteArrow";
@@ -24,8 +24,8 @@ import Console3DViewer from "@/components/configurator/Console3DViewer";
 // ---------------------------------------------------------------------------
 // Console configurator (2026-11-30) — the Lagine media console page,
 // same shared layout as the sink configurators: a narrow scene column
-// (440px) and a wide panel. One surface only (the marble), 8 stones
-// — the same 8 each sink was AI-rendered in. The composer draws the
+// (440px) and a wide panel. One surface only (the marble), 92 stones
+// since the new background (2026-12-08). The composer draws the
 // original photo, then the selected marble's transparent Blob layer
 // on top (ConsoleSceneComposer). Quote, download (watermarked) and
 // share (lecture mode) work exactly like the other scenes.
@@ -35,24 +35,35 @@ import Console3DViewer from "@/components/configurator/Console3DViewer";
 const BASE_IMAGE = "/boutique/consoles/lagine-original.webp";
 const SIZE = 1254;
 
-// The 8 stones the console was rendered in (same list as the
-// boutique swatches). Resolved through configuratorMarbles, like
-// every other scene's picker — a slug missing from that pool is
-// silently dropped.
-const CONSOLE_SLUGS = [
-  "marbre-calacatta",
-  "marbre-noir-portoro",
-  "marbre-panda",
-  "marbre-rosso-levanto",
-  "marbre-calacatta-macchia-vecchia",
-  "marbre-vert-alpin",
-  "marbre-marron-emperador",
-  "marbre-jaune-imperador",
-] as const;
+// The full configurator pool — all 92 stones, in picker order
+// (Marbre → Granit → Onyx → Quartzite → Travertin), including the 3
+// with no card home (Dark Emperador, Khadel Gris Clair, Travertin
+// Navona Résine Transparente). The new background (2026-12-08) was
+// rendered in all 92, like Simena, Gordion and Lystra.
+const CONSOLE_MARBLES: Product[] = configuratorMarbles;
 
-const CONSOLE_MARBLES: Product[] = CONSOLE_SLUGS.map(
-  (slug) => configuratorMarbles.find((product) => product.slug === slug)!,
-).filter(Boolean);
+// Type chips for the console picker (same pattern as the living-room
+// and bathroom scenes): no "Tous" chip, defaults to Marbre.
+const CONSOLE_TYPE_ORDER: Array<Product["productType"]> = [
+  "marbre",
+  "granit",
+  "onyx",
+  "quartzite",
+  "travertin",
+];
+
+const CONSOLE_TYPE_LABELS: Record<
+  Product["productType"],
+  { fr: string; en: string }
+> = {
+  marbre: { fr: "Marbre", en: "Marble" },
+  granit: { fr: "Granit", en: "Granite" },
+  travertin: { fr: "Travertin", en: "Travertine" },
+  onyx: { fr: "Onyx", en: "Onyx" },
+  patagonia: { fr: "Patagonia", en: "Patagonia" },
+  quartzite: { fr: "Quartzite", en: "Quartzite" },
+  autre: { fr: "Autre", en: "Other" },
+};
 
 const calacatta =
   CONSOLE_MARBLES.find((product) => product.slug === "marbre-calacatta") ??
@@ -64,7 +75,44 @@ function marbleLayerFor(slug: string): string {
 
 export default function ConsoleShowroom({ locale }: { locale: Locale }) {
   const t = useTranslations("configuratorConsole");
+  const toolT = useTranslations("configurator.tool");
   const displayLocale = useLocale() as Locale;
+
+  // Search + type filter for the console picker (92 stones).
+  const [query, setQuery] = useState("");
+  const [typeFilter, setTypeFilter] = useState<
+    "all" | Product["productType"]
+  >("marbre");
+
+  const typeCounts = useMemo(() => {
+    const counts = new Map<Product["productType"], number>();
+    for (const product of CONSOLE_MARBLES) {
+      counts.set(
+        product.productType,
+        (counts.get(product.productType) ?? 0) + 1,
+      );
+    }
+    return counts;
+  }, []);
+
+  const pickerMarbles = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const filtered = CONSOLE_MARBLES.filter((product) => {
+      if (typeFilter !== "all" && product.productType !== typeFilter) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        product.name.fr.toLowerCase().includes(q) ||
+        product.name.en.toLowerCase().includes(q)
+      );
+    });
+    // One continuous flow in catalogue order, like the other
+    // 92-stone scenes — no group titles.
+    return CONSOLE_TYPE_ORDER.map((type) =>
+      filtered.filter((product) => product.productType === type),
+    ).flat();
+  }, [query, typeFilter]);
 
   const [selected, setSelected] = useState<Product>(calacatta);
   // Photo / 3D view (same as the sinks, 2026-11-29): the scene box
@@ -307,11 +355,45 @@ export default function ConsoleShowroom({ locale }: { locale: Locale }) {
               <h2 className="font-display text-lg font-bold text-brand-dark">
                 {t("marbleLabel")}
               </h2>
-              {/* One continuous flow of round swatches — no search or
-                  type filters (8 stones only), like the other scenes'
-                  marble list. */}
-              <div className="mt-4 flex flex-wrap gap-2.5">
-                {CONSOLE_MARBLES.map((product) => {
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder={toolT("marbleSearchPlaceholder")}
+                aria-label={toolT("marbleSearchPlaceholder")}
+                className="mt-3 w-full rounded-xl border border-black/10 bg-white px-3 py-2 text-sm text-brand-dark placeholder:text-brand-dark/40 focus:border-brand-orange focus:outline-none"
+              />
+              <div
+                className="mt-3 flex flex-wrap gap-2"
+                role="group"
+                aria-label={t("marbleLabel")}
+              >
+                {CONSOLE_TYPE_ORDER.filter((type) =>
+                  typeCounts.has(type),
+                ).map((type) => (
+                  <button
+                    key={type}
+                    type="button"
+                    onClick={() => setTypeFilter(type)}
+                    aria-pressed={typeFilter === type}
+                    className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
+                      typeFilter === type
+                        ? "border-brand-orange bg-brand-orange text-white"
+                        : "border-black/10 bg-white text-brand-dark/70 hover:border-brand-orange/50"
+                    }`}
+                  >
+                    {CONSOLE_TYPE_LABELS[type][displayLocale]} (
+                    {typeCounts.get(type)})
+                  </button>
+                ))}
+              </div>
+              {pickerMarbles.length === 0 ? (
+                <p className="mt-3 text-sm text-brand-dark/65">
+                  {toolT("marbleNoResults")}
+                </p>
+              ) : (
+                <div className="mt-4 flex flex-wrap gap-2.5">
+                  {pickerMarbles.map((product) => {
                   const active = product.slug === selected.slug;
                   return (
                     <span key={product.slug} className="group relative">
@@ -346,7 +428,8 @@ export default function ConsoleShowroom({ locale }: { locale: Locale }) {
                     </span>
                   );
                 })}
-              </div>
+                </div>
+              )}
               {/* The selected stone's name under the swatches
                   (Dlastone detail line), since the round swatches
                   carry no name. */}
@@ -390,7 +473,7 @@ export default function ConsoleShowroom({ locale }: { locale: Locale }) {
               </dl>
             </div>
             <p className="text-xs leading-relaxed text-brand-dark/65">
-              {t("surfacesNote")}
+              {t("laginaSurfacesNote")}
             </p>
           </aside>
         ) : null}

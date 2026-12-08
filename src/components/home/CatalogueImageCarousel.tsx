@@ -117,6 +117,35 @@ export function shouldUseBlackWatermark(id: string) {
   return BLACK_WATERMARK_SLUGS.has(id);
 }
 
+// Which stones carry the watermark BAKED into the card photo
+// (2026-12-07, user request — he made the images himself): for
+// these 14 stones the card's first photo is the user's own
+// watermarked version (<slug>-wm.webp), so the live CSS watermark
+// overlay is switched OFF for them — otherwise the card would show
+// two sets of marks (his clear baked-in ones plus the faint live
+// ones at different positions). The 3D slab keeps the original
+// texture (product.image), so only the card changes.
+const BAKED_WATERMARK_SLUGS = new Set([
+  "marbre-green-forest",
+  "marbre-azul-macaubas",
+  "marbre-grey-foussana",
+  "marbre-gris-bardiglio",
+  "marbre-rosso-levanto",
+  "marbre-vert-alpin",
+  "marbre-vert-ming",
+  "granit-orissa-bleu",
+  "granit-bleu-sodalite",
+  "granit-baltic-brown",
+  "quartzite-alpinus-2",
+  "quartzite-alpinus",
+  "patagonia",
+  "travertin-noce",
+]);
+
+export function shouldUseBakedWatermark(id: string) {
+  return BAKED_WATERMARK_SLUGS.has(id);
+}
+
 
 function ChevronLeftIcon() {
   return <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><polyline points="15 18 9 12 15 6" /></svg>;
@@ -173,6 +202,7 @@ export type CatalogueImageCarouselProps = {
   // three layers (screen, multiply, halo).
   watermarkBlack?: boolean;
 };
+
 
 const CatalogueImageCarousel = memo(function CatalogueImageCarousel({
   images,

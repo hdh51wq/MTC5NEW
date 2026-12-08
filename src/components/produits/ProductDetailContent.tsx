@@ -1,0 +1,412 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
+import {
+  OPEN_CATALOGUE_SESSION_KEY,
+  useQuoteBasket,
+} from "@/components/devis/QuoteBasketContext";
+import { flyQuoteArrow } from "@/lib/flyQuoteArrow";
+import MarbleSlabViewer from "@/components/produits/MarbleSlabViewer";
+import {
+  shouldUseBakedWatermark,
+  shouldUseBlackWatermark,
+  shouldUseDualWatermark,
+  shouldUseWatermarkHalo,
+} from "@/components/home/CatalogueImageCarousel";
+import { PRODUCT_SCENES } from "@/data/productScenes";
+import { localized, type Locale, type Product } from "@/types/content";
+
+/**
+ * Per-stone product page (2026-12-08): one template for every stone,
+ * in the Noir Portoro Cosentino-style test-page layout — gallery,
+ * specs, full-slab 3D section, similar colours. Only real product
+ * data is shown (finish / material / colour); no thickness or format
+ * is invented — the catalogue carries none.
+ */
+// Thickness label (2026-12-08): "1,2 cm" in French, "1.2 cm" in English.
+function thicknessLabel(value: number, locale: Locale): string {
+  const text = value.toFixed(1);
+  return `${locale === "fr" ? text.replace(".", ",") : text} cm`;
+}
+
+export default function ProductDetailContent({
+  product,
+  similar,
+}: {
+  product: Product;
+  similar: Product[];
+}) {
+  const locale = useLocale() as Locale;
+  const t = useTranslations("products");
+  const tType = useTranslations("devis.productTypes");
+  const [selectedImage, setSelectedImage] = useState(0);
+  // Thickness (2026-12-08): the test page's 1,2 / 2,0 / 3,0 cm
+  // buttons; 2,0 cm is the default and drives the 3D slab depth.
+  const [thickness, setThickness] = useState(2.0);
+  const [bimNote, setBimNote] = useState(false);
+  const {
+    ready: basketReady,
+    isCatalogueProductSelected,
+    canAddCatalogueProduct,
+    toggleCatalogueProduct,
+  } = useQuoteBasket();
+
+  const name = localized(product.name, locale);
+  const category = localized(product.category, locale);
+  const description = localized(product.description, locale);
+  const inQuote = isCatalogueProductSelected(product);
+  const canAddToQuote = canAddCatalogueProduct(product);
+  // Gallery (2026-12-08): the test page's 3 photos — kitchen scene,
+  // table scene, slab — in that order; stones without a verified
+  // scene photo show the catalogue texture(s) alone.
+  // Watermark (2026-12-08, user: it appears ALWAYS, not only in the
+  // Notre Collection popup): the 14 baked -wm photos stay in the
+  // gallery — they carry the marks — and the live overlay is added
+  // on the main image for the other stones (see showGalleryWatermark
+  // below), plus on every Couleurs similaires card.
+  const scene = PRODUCT_SCENES[product.slug];
+  const galleryImages = [
+    scene?.kitchen,
+    scene?.table,
+    ...product.images,
+  ].filter((src): src is string => Boolean(src));
+  const mainImage = galleryImages[selectedImage] ?? product.image;
+  // Live watermark on the main gallery image: only when the photo
+  // shown is a catalogue texture — the kitchen/table scene photos
+  // and the baked -wm photos (already marked) stay as they are.
+  const showGalleryWatermark =
+    product.images.includes(mainImage) && !mainImage.includes("-wm.webp");
+
+  return (
+    <div className="min-h-screen bg-brand-light selection:bg-brand-orange/20 selection:text-brand-dark">
+      <div className="mx-auto max-w-7xl px-4 pt-24 md:px-6 md:pt-32 lg:px-8">
+        {/* "Retour à la collection" opens the Notre Collection popup
+            on the homepage (2026-12-08, user request — not the full
+            /produits listing): the session key tells ProductsPreview
+            to open the catalogue popup on mount, and #produits lands
+            on the Produits panel behind it. Same mechanism as the
+            devis form's "back to catalogue" link. */}
+        <Link
+          href={`/${locale}/#produits`}
+          onClick={() =>
+            window.sessionStorage.setItem(OPEN_CATALOGUE_SESSION_KEY, "1")
+          }
+          className="inline-flex items-center gap-2 text-sm font-semibold text-brand-dark/70 transition-colors hover:text-brand-orange"
+        >
+          <span aria-hidden>←</span>
+          {t("detail.backToCollection")}
+        </Link>
+
+        {/* Gallery + info */}
+        <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white">
+              <Image
+                src={mainImage}
+                alt={name}
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                priority
+              />
+              {/* Watermark, same layers as the catalogue cards
+                  (CatalogueImageCarousel): halo, white marks, dark
+                  copy — only on catalogue textures, never on scene
+                  photos or the baked -wm photos. */}
+              {showGalleryWatermark &&
+              shouldUseWatermarkHalo(product.color, product.id) ? (
+                <div aria-hidden className="pointer-events-none absolute inset-0 z-10 mix-blend-screen">
+                  <img
+                    src={shouldUseBlackWatermark(product.id) ? "/watermark-black.jpg" : "/watermark.jpg"}
+                    alt=""
+                    className="h-full w-full object-cover"
+                    style={{ filter: "invert(1) brightness(1.6) blur(3px)" }}
+                  />
+                </div>
+              ) : null}
+              {showGalleryWatermark ? (
+                <div aria-hidden className="pointer-events-none absolute inset-0 z-10 mix-blend-screen">
+                  <img
+                    src={shouldUseBlackWatermark(product.id) ? "/watermark-black.jpg" : "/watermark.jpg"}
+                    alt=""
+                    className="h-full w-full object-cover invert"
+                  />
+                </div>
+              ) : null}
+              {showGalleryWatermark &&
+              shouldUseDualWatermark(product.color, product.id) ? (
+                <div aria-hidden className="pointer-events-none absolute inset-0 z-10 mix-blend-multiply">
+                  <img
+                    src={shouldUseBlackWatermark(product.id) ? "/watermark-black.jpg" : "/watermark.jpg"}
+                    alt=""
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              ) : null}
+            </div>
+            {galleryImages.length > 1 ? (
+              <div className="mt-3 flex gap-3">
+                {galleryImages.map((src, index) => (
+                  <button
+                    key={src}
+                    type="button"
+                    onClick={() => setSelectedImage(index)}
+                    aria-pressed={selectedImage === index}
+                    aria-label={`${name} — ${index + 1}`}
+                    className={`relative aspect-[4/3] w-24 overflow-hidden rounded-lg ring-2 transition ${
+                      selectedImage === index
+                        ? "ring-brand-orange"
+                        : "opacity-70 ring-transparent hover:opacity-100"
+                    }`}
+                  >
+                    <Image
+                      src={src}
+                      alt=""
+                      fill
+                      className="object-cover"
+                      sizes="96px"
+                    />
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
+
+          <div>
+            <span className="mb-3 inline-block rounded-full bg-brand-orange px-3 py-1 font-serif text-xs text-white">
+              {category}
+            </span>
+            <h1 className="font-display text-3xl font-bold text-brand-dark md:text-5xl">
+              {name}
+            </h1>
+            <p className="mt-4 font-serif text-base leading-relaxed text-text-muted md:text-lg">
+              {description}
+            </p>
+
+
+            <button
+              type="button"
+              onClick={(event) => {
+                if (!inQuote && canAddToQuote && basketReady) {
+                  flyQuoteArrow(event.currentTarget);
+                }
+                toggleCatalogueProduct(product);
+              }}
+              disabled={!basketReady || (!inQuote && !canAddToQuote)}
+              aria-pressed={inQuote}
+              className={`mt-8 inline-flex min-h-12 items-center justify-center rounded-full px-8 py-3 font-sans text-sm font-semibold text-white shadow-lg transition-colors focus:outline-none focus:ring-2 focus:ring-brand-orange/50 ${
+                inQuote
+                  ? "bg-brand-dark hover:bg-brand-orange"
+                  : canAddToQuote && basketReady
+                    ? "bg-brand-orange hover:bg-brand-dark"
+                    : "cursor-not-allowed bg-brand-dark/70"
+              }`}
+            >
+              {inQuote
+                ? t("addedToQuote")
+                : canAddToQuote
+                  ? t("addToQuote")
+                  : t("maximumQuoteProducts")}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Specs — 4 columns in the Cosentino Clay Veil style (2026-12-08):
+          uppercase column headers with a full-width black rule,
+          thickness rows as dash + value with the active one gold and
+          bold. The values are the test page's shared placeholders:
+          the catalogue carries no per-stone thickness or format, so
+          the same Suede finish and 327 x 159 cm format show for
+          every stone until the client supplies real values. */}
+      <div className="mx-auto max-w-7xl px-4 py-14 md:px-6 md:py-16 lg:px-8">
+        <h2 className="mb-8 text-sm font-semibold uppercase tracking-[0.18em] text-brand-dark">
+          {t("detail.specsTitle")}
+        </h2>
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-14">
+          <div>
+            <h3 className="border-b border-black pb-3 text-[13px] font-medium uppercase tracking-[0.06em] text-brand-dark">
+              {t("detail.finishTitle")}
+            </h3>
+            <p className="mt-5 text-[15px] font-bold uppercase tracking-wide text-brand-dark">
+              {t("detail.finishName")}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-text-muted">
+              {t("detail.finishDesc")}
+            </p>
+          </div>
+          <div>
+            <h3 className="border-b border-black pb-3 text-[13px] font-medium uppercase tracking-[0.06em] text-brand-dark">
+              {t("detail.thicknessTitle")}
+            </h3>
+            <div className="mt-5 space-y-3">
+              {[1.2, 2.0, 3.0].map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setThickness(value)}
+                  aria-pressed={thickness === value}
+                  className={`flex items-center gap-3 text-[15px] transition-colors focus:outline-none focus:ring-2 focus:ring-brand-orange/30 ${
+                    thickness === value
+                      ? "font-bold text-brand-dark"
+                      : "font-normal text-brand-dark hover:text-brand-orange"
+                  }`}
+                >
+                  <span
+                    aria-hidden
+                    className={`h-[2px] w-7 shrink-0 ${
+                      thickness === value ? "bg-[#B08D3C]" : "bg-black"
+                    }`}
+                  />
+                  {thicknessLabel(value, locale)}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h3 className="border-b border-black pb-3 text-[13px] font-medium uppercase tracking-[0.06em] text-brand-dark">
+              {t("detail.formatTitle")}
+            </h3>
+            <p className="mt-5 text-[15px] text-brand-dark">
+              {t("detail.formatValue")}
+            </p>
+          </div>
+          <div>
+            <h3 className="border-b border-black pb-3 text-[13px] font-medium uppercase tracking-[0.06em] text-brand-dark">
+              {t("detail.resourcesTitle")}
+            </h3>
+            <div className="mt-5 space-y-3">
+              <a
+                href={product.image}
+                download
+                className="block text-[15px] text-brand-dark transition-colors hover:text-brand-orange"
+              >
+                {t("detail.hdDownload")}
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  setBimNote(true);
+                  window.setTimeout(() => setBimNote(false), 3000);
+                }}
+                className="block text-left text-[15px] text-brand-dark transition-colors hover:text-brand-orange"
+              >
+                {t("detail.bimDownload")}
+              </button>
+              {bimNote ? (
+                <p className="text-sm text-text-muted">
+                  {t("detail.bimSoon")}
+                </p>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Full-slab 3D section (Neolith concept from the Noir Portoro
+          test page): full-width beige band, centred title, gold
+          underline, finish line, MTC's real 3D slab. The viewer shows
+          its own "Glisser pour tourner" hint. */}
+      <section className="mt-16 bg-[#EAE3D3] py-14 md:mt-20 md:py-20">
+        <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+          <div className="mb-8 text-center md:mb-10">
+            <h2 className="font-display text-2xl font-bold uppercase tracking-wide text-brand-dark md:text-4xl">
+              {tType(product.productType)} — {name}
+            </h2>
+            <div className="mx-auto mt-4 h-px w-16 bg-[#B08D3C]" aria-hidden />
+            <p className="mt-4 font-serif text-base text-text-muted">
+              {t("detail.finishWord")} {t("detail.finishName")} ·{" "}
+              {thicknessLabel(thickness, locale)}
+            </p>
+          </div>
+          <div className="relative h-[70vh] min-h-[480px] overflow-hidden rounded-2xl shadow-xl">
+            <MarbleSlabViewer
+              image={product.image}
+              name={name}
+              thicknessCm={thickness}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Similar colours — same material group, hidden stones excluded */}
+      {similar.length > 0 ? (
+        <div className="mx-auto max-w-7xl px-4 py-14 md:px-6 md:py-20 lg:px-8">
+          <h2 className="mb-8 font-display text-2xl font-bold text-brand-dark md:text-3xl">
+            {t("detail.similarTitle")} {name}
+          </h2>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+            {similar.map((item) => {
+              const itemName = localized(item.name, locale);
+              // Watermark (2026-12-08, user: always, not only the
+              // popup): the card shows the same first photo as the
+              // catalogue card — the baked -wm version for the 14
+              // baked stones — and the live overlay for the rest.
+              const itemImage = item.images[0] ?? item.image;
+              const itemWatermarked = !shouldUseBakedWatermark(item.id);
+              return (
+                <Link
+                  key={item.id}
+                  href={`/${locale}/produits/${item.slug}`}
+                  className="group block"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-white">
+                    <Image
+                      src={itemImage}
+                      alt={itemName}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      sizes="(max-width: 768px) 50vw, 25vw"
+                    />
+                    {itemWatermarked &&
+                    shouldUseWatermarkHalo(item.color, item.id) ? (
+                      <div aria-hidden className="pointer-events-none absolute inset-0 z-10 mix-blend-screen">
+                        <img
+                          src={shouldUseBlackWatermark(item.id) ? "/watermark-black.jpg" : "/watermark.jpg"}
+                          alt=""
+                          className="h-full w-full object-cover"
+                          style={{ filter: "invert(1) brightness(1.6) blur(3px)" }}
+                        />
+                      </div>
+                    ) : null}
+                    {itemWatermarked ? (
+                      <div aria-hidden className="pointer-events-none absolute inset-0 z-10 mix-blend-screen">
+                        <img
+                          src={shouldUseBlackWatermark(item.id) ? "/watermark-black.jpg" : "/watermark.jpg"}
+                          alt=""
+                          className="h-full w-full object-cover invert"
+                        />
+                      </div>
+                    ) : null}
+                    {itemWatermarked &&
+                    shouldUseDualWatermark(item.color, item.id) ? (
+                      <div aria-hidden className="pointer-events-none absolute inset-0 z-10 mix-blend-multiply">
+                        <img
+                          src={shouldUseBlackWatermark(item.id) ? "/watermark-black.jpg" : "/watermark.jpg"}
+                          alt=""
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                    ) : null}
+                  </div>
+                  <h3 className="mt-3 font-display text-base font-bold leading-snug text-brand-dark transition-colors group-hover:text-brand-orange md:text-lg">
+                    {itemName}
+                  </h3>
+                  <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-orange">
+                    {t("couleurs.viewColor")}
+                    <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
+                      →
+                    </span>
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}

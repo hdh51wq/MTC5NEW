@@ -11,8 +11,10 @@
     "apropos": "À Propos",
     "usine": "L'usine",
     "produits": "Produits",
+    "couleurs": "Couleurs",
     "configurateur": "Configurateur 3D",
     "projets": "Projets",
+    "blog": "Blog & Conseil",
     "devis": "Devis",
     "contact": "Contact",
     "catalogue": "Catalogue",
@@ -20,6 +22,106 @@
     "since": "Since {year}",
     "menuOpen": "Ouvrir le menu",
     "menuClose": "Fermer le menu"
+  },
+  "conseils": {
+    "title": "Nos conseils et astuces",
+    "subtitle": "Tout ce qu'il faut savoir pour choisir, entretenir et aimer votre marbre.",
+    "readArticle": "Lire l'article",
+    "backToTips": "Retour aux conseils",
+    "getQuote": "Demander un devis",
+    "faqTitle": "Questions fréquentes",
+    "faqSubtitle": "Les réponses aux questions qu'on nous pose le plus souvent.",
+    "tips": [
+      {
+        "id": "choisir-cuisine",
+        "category": "Cuisine",
+        "image": "/configurateur/kitchen-reference.webp",
+        "title": "Comment choisir un plan de travail en marbre ?",
+        "excerpt": "Marbre, granit ou quartzite : la bonne pierre dépend de votre cuisine, pas seulement de vos goûts.",
+        "body": [
+          "Le marbre est une pierre naturelle poreuse : il aime l'eau et les acides. Dans une cuisine très utilisée, il demande un traitement hydrofuge et un peu d'attention — essuyer le vin, le citron et l'huile sans attendre.",
+          "Si vous cuisinez tous les jours et que vous voulez zéro souci, regardez le granit ou le quartzite : plus durs, moins poreux, ils supportent les taches et la chaleur du quotidien. Le marbre, lui, reste imbattable pour le veinage et l'élégance.",
+          "Dans tous les cas, venez voir les dalles à l'usine avant de choisir : chaque dalle est unique, et c'est sur la dalle entière — pas sur un échantillon — que le veinage se juge."
+        ]
+      },
+      {
+        "id": "entretien",
+        "category": "Entretien",
+        "image": "/materiaux/marbre/marbre-calacatta.webp",
+        "title": "Entretenir son marbre au quotidien",
+        "excerpt": "Un chiffon doux, un savon au pH neutre, et votre marbre garde son éclat pendant des années.",
+        "body": [
+          "Nettoyez avec de l'eau tiède, un savon doux au pH neutre et un chiffon microfibre. Rincez, puis séchez : l'eau qui stagne laisse des traces, surtout sur les marbres clairs.",
+          "À éviter absolument : le vinaigre, le citron, l'eau de Javel et les éponges abrasives. Les acides attaquent la surface et enlèvent le poli, et une fois le poli parti, seul un professionnel peut le rendre.",
+          "Protégez votre plan avec un traitement hydrofuge, à renouveler environ une fois par an, et utilisez des dessous de plat et des sous-verres. Une tache essuyée tout de suite ne laisse presque jamais de trace."
+        ]
+      },
+      {
+        "id": "veinage-continu",
+        "category": "Guide matières",
+        "image": "/configurateur/photo-kitchen/high-angle-reference.webp",
+        "title": "Le veinage continu : une seule dalle, du plan à la cascade",
+        "excerpt": "La veine qui descend du plan de travail sur le côté, sans rupture : c'est le détail qui fait une cuisine d'exception.",
+        "body": [
+          "Sur un îlot en cascade, la plus belle finition est le veinage continu : la veine du plan de travail descend sur le côté comme si la dalle s'était pliée. Pour cela, le plan et le côté doivent être découpés dans la même dalle, dans la continuité.",
+          "Toutes les pierres ne s'y prêtent pas : il faut un veinage lisible et une dalle assez grande pour fournir le plan et la retombée. C'est pour cela qu'on choisit la dalle avant de découper, et qu'on valide le sens du veinage avec vous.",
+          "Demandez-le au moment du devis : la découpe en continu demande plus de matière et un calepinage précis, mais le résultat — une cuisine qui semble taillée dans un seul bloc — vaut largement le coup."
+        ]
+      }
+    ],
+    "faqGroups": [
+      {
+        "label": "Choisir",
+        "items": [
+          {
+            "q": "Le marbre convient-il à un plan de travail de cuisine ?",
+            "a": "Oui, à condition de le protéger avec un traitement hydrofuge et d'essuyer rapidement les taches acides (vin, citron, huile). Pour une cuisine très sollicitée, le granit ou le quartzite sont plus tolérants : plus durs et moins poreux, ils demandent moins d'attention au quotidien."
+          },
+          {
+            "q": "Quelle différence entre marbre, granit, quartzite, travertin et onyx ?",
+            "a": "Le marbre est une pierre calcaire au veinage élégant, plus tendre et poreuse. Le granit est très dur et résistant, idéal en cuisine. Le quartzite est aussi très dur, avec des veines proches du marbre. Le travertin est poreux, au charme rustique, souvent utilisé en sol et en revêtement. L'onyx est translucide et se prête aux surfaces rétroéclairées."
+          },
+          {
+            "q": "Le marbre peut-il aller dehors, dans une salle de bain, ou sur un sol chauffant ?",
+            "a": "En salle de bain, oui : le marbre y est magnifique, avec un traitement hydrofuge. Dehors, préférez le granit, plus résistant au gel et aux intempéries. Sur un sol chauffant, le marbre conduit bien la chaleur — parlez-en avec nous au moment du choix de l'épaisseur et de la pose."
+          }
+        ]
+      },
+      {
+        "label": "Prix et devis",
+        "items": [
+          {
+            "q": "Combien coûte un plan de travail en marbre ?",
+            "a": "Le prix dépend de la pierre choisie, des dimensions, de l'épaisseur et de la finition. Envoyez-nous vos mesures et la pierre qui vous plaît via la page Devis : nous vous répondons avec un devis détaillé et gratuit."
+          },
+          {
+            "q": "Comment obtenir un devis ?",
+            "a": "Remplissez le formulaire Devis avec vos dimensions, la pierre souhaitée et, si possible, une photo ou un plan de l'espace. Nous vous recontactons pour affiner les détails et vous envoyer votre devis."
+          },
+          {
+            "q": "Puis-je choisir ma dalle exacte avant la découpe ?",
+            "a": "Oui. Chaque dalle est unique : venez la voir à l'usine ou demandez-nous ses photos avant la découpe. C'est le meilleur moyen de valider le veinage, surtout pour les îlots en cascade."
+          }
+        ]
+      },
+      {
+        "label": "Livraison et pose",
+        "items": [
+          {
+            "q": "Quel délai entre le devis et la pose ?",
+            "a": "Le délai dépend de la disponibilité de la pierre et de la découpe. Une fois le devis accepté, nous vous confirmons une date de pose — et nous la tenons."
+          },
+          {
+            "q": "Livrez-vous et installez-vous partout en Tunisie ?",
+            "a": "Oui, nous livrons et posons dans tout le pays avec nos propres équipes. Les frais de livraison et de pose sont détaillés dans votre devis."
+          },
+          {
+            "q": "Comment nettoyer et entretenir mon marbre ?",
+            "a": "Eau tiède, savon doux au pH neutre, chiffon microfibre — et séchez après le nettoyage. Évitez vinaigre, citron, Javel et éponges abrasives. Renouvelez le traitement hydrofuge environ une fois par an."
+          }
+        ]
+      }
+    ]
   },
   "video": {
     "title": "Notre Savoir-Faire en Mouvement",
@@ -88,7 +190,34 @@
     "noProducts": "Aucun produit disponible dans cette matière pour le moment.",
     "noResults": "Aucun produit ne correspond à votre recherche.",
     "back": "Retour",
-    "resetFilters": "Reset"
+    "resetFilters": "Reset",
+    "couleurs": {
+      "label": "Couleurs",
+      "title": "Notre Collection",
+      "subtitle": "Toutes nos pierres naturelles, à parcourir du haut vers le bas.",
+      "filterLabel": "Matières",
+      "allStones": "Toutes les pierres",
+      "viewColor": "Voir la couleur",
+      "backToTop": "Retour en haut"
+    },
+    "detail": {
+      "backToCollection": "Retour à la collection",
+      "specsTitle": "Caractéristiques",
+      "materialLabel": "Matière",
+      "colorLabel": "Couleur",
+      "similarTitle": "Couleurs similaires",
+      "finishTitle": "Finitions disponibles",
+      "finishWord": "Finition",
+      "finishName": "Suede",
+      "finishDesc": "Toucher doux et agréable avec constance de la couleur",
+      "thicknessTitle": "Épaisseurs",
+      "formatTitle": "Format",
+      "formatValue": "327 x 159 cm",
+      "resourcesTitle": "Ressources professionnelles",
+      "hdDownload": "Fichier HD ›",
+      "bimDownload": "Télécharger pour BIM ›",
+      "bimSoon": "Bientôt disponible"
+    }
   },
   "boutique": {
     "meta": {
@@ -116,12 +245,12 @@
     "empty": "Aucune pièce dans cette catégorie pour le moment.",
     "note": "Chaque pièce est fabriquée sur mesure dans notre atelier. Choisissez votre marbre sur la pièce, puis configurez-la et demandez votre devis.",
     "chooserTitle": "Explorer les produits",
-    "chooserSubtitle": "Deux façons de découvrir nos pierres.",
-    "chooserShopTitle": "La Boutique",
+    "chooserSubtitle": "Découvrez nos pièces finies en pierre naturelle.",
+    "chooserShopTitle": "Notre Boutique",
     "chooserShopText": "Nos pièces finies en pierre naturelle — tables, cuisines, salles de bain — à voir dans le marbre de votre choix.",
     "chooserShopButton": "Voir la boutique",
     "chooserCollectionTitle": "Notre Collection",
-    "chooserCollectionText": "Nos 92 pierres naturelles — marbre, granit, travertin, onyx, quartzite — à parcourir et à comparer.",
+    "chooserCollectionText": "Nos 82 pierres naturelles — marbre, granit, travertin, onyx, quartzite — à parcourir et à comparer.",
     "chooserCollectionButton": "Explorer la collection",
     "filter_media-consoles": "Consoles média",
     "category_media-consoles": "Consoles média",
@@ -262,18 +391,20 @@
   },
   "configuratorSink": {
     "lystraTitle": "Vasque Lystra",
-    "lystraDescription": "Une vasque ovale cannelée en marbre : choisissez l'un des 8 marbres et voyez-la en photo, veines continues du rebord jusqu'à la face extérieure.",
+    "lystraDescription": "Une vasque ovale cannelée en marbre : choisissez l'un des 92 marbres et voyez-la en photo, veines continues du rebord jusqu'à la face extérieure.",
     "lystraAlt": "Vasque ovale cannelée en marbre",
     "kymeTitle": "Vasque Kyme",
     "kymeDescription": "Une vasque ronde en marbre : choisissez l'un des 8 marbres et voyez-la en photo, veines continues du rebord jusqu'à la face extérieure.",
     "kymeAlt": "Vasque ronde en marbre",
     "simenaTitle": "Meuble vasque Simena",
-    "simenaDescription": "Un meuble vasque en marbre avec vasque intégrée et trois tiroirs : choisissez l'un des 8 marbres et voyez-le en photo, veines continues du plan jusqu'aux tiroirs.",
+    "simenaDescription": "Un meuble vasque en marbre avec vasque intégrée et trois tiroirs : choisissez l'un des 92 marbres et voyez-le en photo, veines continues du plan jusqu'aux tiroirs.",
     "simenaAlt": "Meuble vasque en marbre avec vasque intégrée",
     "marbleLabel": "Marbre",
     "marbleNote": "Le marbre change en un clic : les veines courent d'un seul tenant sur toute la pièce, comme une seule dalle.",
     "yourScene": "Votre scène",
     "surfacesNote": "Huit marbres au choix : Calacatta, Noir Portoro, Panda, Rosso Levanto, Calacatta Macchia Vecchia, Vert Alpin, Marron Emperador et Jaune Imperador.",
+    "simenaSurfacesNote": "92 marbres au choix : marbre, granit, onyx, quartzite et travertin.",
+    "lystraSurfacesNote": "92 marbres au choix : marbre, granit, onyx, quartzite et travertin.",
     "addToQuote": "Ajouter ce marbre à mon devis",
     "addedToQuote": "Dans votre devis",
     "downloadScene": "Télécharger la scène",
@@ -473,7 +604,7 @@
       "satine": "Satiné",
       "brosse": "Brossé",
       "sable": "Sablé",
-      "boucharde": "Boucharde",
+      "boucharde": "Bouchardeé",
       "flamme": "Flammé",
       "autre": "Autre"
     },
@@ -549,7 +680,7 @@
         "satine": "Satiné",
         "brosse": "Brossé",
         "sable": "Sablé",
-        "boucharde": "Boucharde",
+        "boucharde": "Bouchardeé",
         "flamme": "Flammé",
         "autre": "Autre"
       },
@@ -575,7 +706,7 @@
         "satine": "Satiné",
         "brosse": "Brossé",
         "sable": "Sablé",
-        "boucharde": "Boucharde",
+        "boucharde": "Bouchardeé",
         "flamme": "Flammé",
         "autre": "Autre"
       },
@@ -636,7 +767,7 @@
       "fileTooLarge": "Le fichier ne doit pas dépasser 30 Mo.",
       "fileTypeInvalid": "Formats acceptés : PDF, JPG, JPEG ou PNG."
     },
-    "submit": "Envoyer le message",
+    "submit": "Envoyer votre message",
     "submitting": "Envoi en cours…",
     "fileRemove": "Retirer",
     "honeypotLabel": "Ne pas remplir",
@@ -748,6 +879,7 @@
     "marbleNote": "Le marbre change en un clic : les veines courent d'un seul tenant sur toute la pièce, comme une seule dalle.",
     "yourScene": "Votre scène",
     "surfacesNote": "Huit marbres au choix : Calacatta, Noir Portoro, Panda, Rosso Levanto, Calacatta Macchia Vecchia, Vert Alpin, Marron Emperador et Jaune Imperador.",
+    "laginaSurfacesNote": "92 marbres au choix : marbre, granit, onyx, quartzite et travertin.",
     "addToQuote": "Ajouter ce marbre à mon devis",
     "addedToQuote": "Dans votre devis",
     "downloadScene": "Télécharger la scène",
@@ -772,7 +904,7 @@
     "arConfirm": "Voir en AR",
     "arGenerateError": "La préparation a échoué, réessayez.",
     "lagineTitle": "Console média Lagine",
-    "lagineDescription": "Une console média basse en marbre avec trois portes : choisissez l'un des 8 marbres et voyez-la en photo, en 3D ou chez vous.",
+    "lagineDescription": "Une console média basse en marbre avec trois portes : choisissez l'un des 92 marbres et voyez-la en photo, en 3D ou chez vous.",
     "lagineAlt": "Console média basse en marbre",
     "arPopupTitleLagine": "Dimensions de la console",
     "arPopupTextLagine": "Tapez la largeur et la profondeur que vous voulez, en centimètres. La hauteur reste 50 cm. La caméra s'ouvrira à la taille exacte que vous tapez.",
@@ -783,6 +915,9 @@
     "marbleNote": "Le marbre change en un clic : les veines courent d'un seul tenant sur toute la pièce, comme une seule dalle.",
     "yourScene": "Votre scène",
     "surfacesNote": "Huit marbres au choix : Calacatta, Noir Portoro, Panda, Rosso Levanto, Calacatta Macchia Vecchia, Vert Alpin, Marron Emperador et Jaune Imperador.",
+    "herakleiaSurfacesNote": "92 marbres au choix : marbre, granit, onyx, quartzite et travertin.",
+    "knidosSurfacesNote": "92 marbres au choix : marbre, granit, onyx, quartzite et travertin.",
+    "nysaSurfacesNote": "92 marbres au choix : marbre, granit, onyx, quartzite et travertin.",
     "addToQuote": "Ajouter ce marbre à mon devis",
     "addedToQuote": "Dans votre devis",
     "downloadScene": "Télécharger la scène",
@@ -807,19 +942,19 @@
     "arConfirm": "Voir en AR",
     "arGenerateError": "La préparation a échoué, réessayez.",
     "herakleiaTitle": "Table d'appoint Herakleia",
-    "herakleiaDescription": "Un cube en marbre avec une niche ouverte : choisissez l'un des 8 marbres et voyez-le en photo, en 3D ou chez vous.",
+    "herakleiaDescription": "Un cube en marbre avec une niche ouverte : choisissez l'un des 92 marbres et voyez-le en photo, en 3D ou chez vous.",
     "herakleiaAlt": "Table d'appoint cube en marbre",
     "arPopupTitleHerakleia": "Dimensions de la table",
     "arPopupTextHerakleia": "Tapez la largeur et la profondeur que vous voulez, en centimètres. La hauteur reste 55 cm. La caméra s'ouvrira à la taille exacte que vous tapez.",
     "arPreparingHerakleia": "Préparation de votre table…",
     "knidosTitle": "Table d'appoint Knidos",
-    "knidosDescription": "Une table d'appoint ronde sur pied : choisissez l'un des 8 marbres et voyez-la en photo, en 3D ou chez vous.",
+    "knidosDescription": "Une table d'appoint ronde sur pied : choisissez l'un des 92 marbres et voyez-la en photo, en 3D ou chez vous.",
     "knidosAlt": "Table d'appoint ronde en marbre",
     "arPopupTitleKnidos": "Dimensions de la table",
     "arPopupTextKnidos": "Tapez le diamètre que vous voulez, en centimètres. La hauteur reste 50 cm. La caméra s'ouvrira à la taille exacte que vous tapez.",
     "arPreparingKnidos": "Préparation de votre table…",
     "nysaTitle": "Table d'appoint Nysa",
-    "nysaDescription": "Deux blocs de marbre empilés : choisissez l'un des 8 marbres et voyez-la en photo, en 3D ou chez vous.",
+    "nysaDescription": "Deux blocs de marbre empilés : choisissez l'un des 92 marbres et voyez-la en photo, en 3D ou chez vous.",
     "nysaAlt": "Table d'appoint en blocs de marbre",
     "arPopupTitleNysa": "Dimensions de la table",
     "arPopupTextNysa": "Tapez la largeur et la profondeur que vous voulez, en centimètres. La hauteur reste 50 cm. La caméra s'ouvrira à la taille exacte que vous tapez.",
@@ -830,6 +965,7 @@
     "marbleNote": "Le marbre change en un clic : les veines courent d'un seul tenant sur toute la pièce, comme une seule dalle.",
     "yourScene": "Votre scène",
     "surfacesNote": "Huit marbres au choix : Calacatta, Noir Portoro, Panda, Rosso Levanto, Calacatta Macchia Vecchia, Vert Alpin, Marron Emperador et Jaune Imperador.",
+    "gordionSurfacesNote": "92 marbres au choix : marbre, granit, onyx, quartzite et travertin.",
     "addToQuote": "Ajouter ce marbre à mon devis",
     "addedToQuote": "Dans votre devis",
     "downloadScene": "Télécharger la scène",
@@ -839,7 +975,7 @@
     "lectureText": "Vous regardez une scène partagée. Vous pouvez la consulter, mais pas la modifier.",
     "createOwnScene": "Créer ma propre scène",
     "gordionTitle": "Table basse Gordion",
-    "gordionDescription": "Un plateau rond sur trois pieds sphériques : choisissez l'un des 8 marbres et voyez-la en photo.",
+    "gordionDescription": "Un plateau rond sur trois pieds sphériques : choisissez l'un des 92 marbres et voyez-la en photo.",
     "gordionAlt": "Table basse ronde en marbre sur pieds sphériques",
     "nicaeaTitle": "Table basse Nicaea",
     "nicaeaDescription": "Un plateau rectangulaire aux bords ondulés sur quatre pieds sphériques : choisissez l'un des 8 marbres et voyez-la en photo.",

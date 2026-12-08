@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useQuoteBasket } from "@/components/devis/QuoteBasketContext";
 import { flyQuoteArrow } from "@/lib/flyQuoteArrow";
@@ -23,11 +23,14 @@ import SideTableSceneComposer from "@/components/configurator/SideTableSceneComp
 // ---------------------------------------------------------------------------
 // Boutique configurator (2026-12-06) — one photo-only page per
 // Boutique-only product (coffee tables, dining tables, consoles,
-// bathtubs, desk): the user's own photo with the marble swapped in,
-// 8 stones — the same 8 each piece was AI-rendered in. Same shared
-// layout as the side-table configurators (narrow 440px scene column +
-// wide panel), same composer (original photo + transparent layer),
-// same quote / download (watermarked) / share (lecture mode).
+// bathtubs, desk): the user's own photo with the marble swapped in.
+// Most pieces offer the 8 stones each was AI-rendered in; Gordion
+// offers all 92 catalogue stones, rendered on its new background
+// (2026-12-08), with search + type chips like the other 92-stone
+// scenes. Same shared layout as the side-table configurators
+// (narrow 440px scene column + wide panel), same composer (original
+// photo + transparent layer), same quote / download (watermarked) /
+// share (lecture mode).
 // PHOTO ONLY on purpose: no Photo/3D toggle and no "Voir chez vous"
 // until the 3D model exists for the piece (user 2026-12-06) — the
 // 3D viewer is simply never mounted here, so no AR button appears.
@@ -238,6 +241,37 @@ const BOUTIQUE_MARBLES: Product[] = BOUTIQUE_SLUGS.map(
   (slug) => configuratorMarbles.find((product) => product.slug === slug)!,
 ).filter(Boolean);
 
+// Gordion (2026-12-08): all 92 catalogue stones, rendered on the new
+// background and layer-cut — the full configurator pool, in picker
+// order (Marbre → Granit → Onyx → Quartzite → Travertin), including
+// the 3 with no card home (Dark Emperador, Khadel Gris Clair,
+// Travertin Navona Résine Transparente). The other 16 pieces keep
+// the 8.
+const GORDION_MARBLES: Product[] = configuratorMarbles;
+
+// Type chips for the Gordion picker (same pattern as the living-room
+// and bathroom scenes): no "Tous" chip, defaults to Marbre.
+const GORDION_TYPE_ORDER: Array<Product["productType"]> = [
+  "marbre",
+  "granit",
+  "onyx",
+  "quartzite",
+  "travertin",
+];
+
+const GORDION_TYPE_LABELS: Record<
+  Product["productType"],
+  { fr: string; en: string }
+> = {
+  marbre: { fr: "Marbre", en: "Marble" },
+  granit: { fr: "Granit", en: "Granite" },
+  travertin: { fr: "Travertin", en: "Travertine" },
+  onyx: { fr: "Onyx", en: "Onyx" },
+  patagonia: { fr: "Patagonia", en: "Patagonia" },
+  quartzite: { fr: "Quartzite", en: "Quartzite" },
+  autre: { fr: "Autre", en: "Other" },
+};
+
 const calacatta =
   BOUTIQUE_MARBLES.find((product) => product.slug === "marbre-calacatta") ??
   BOUTIQUE_MARBLES[0];
@@ -254,8 +288,47 @@ export default function BoutiqueShowroom({
   product: BoutiqueShowroomId;
 }) {
   const t = useTranslations("configuratorBoutique");
+  const toolT = useTranslations("configurator.tool");
   const displayLocale = useLocale() as Locale;
   const config = PRODUCT_CONFIG[product];
+
+  // Gordion offers all 92 stones; the other 16 pieces keep the 8.
+  const MARBLES = product === "gordion" ? GORDION_MARBLES : BOUTIQUE_MARBLES;
+
+  // Search + type filter for the Gordion picker (92 stones); the
+  // 8-stone pickers keep their plain swatch flow.
+  const [query, setQuery] = useState("");
+  const [typeFilter, setTypeFilter] = useState<
+    "all" | Product["productType"]
+  >("marbre");
+
+  const typeCounts = useMemo(() => {
+    const counts = new Map<Product["productType"], number>();
+    for (const marble of MARBLES) {
+      counts.set(marble.productType, (counts.get(marble.productType) ?? 0) + 1);
+    }
+    return counts;
+  }, [MARBLES]);
+
+  const pickerMarbles = useMemo(() => {
+    if (product !== "gordion") return MARBLES;
+    const q = query.trim().toLowerCase();
+    const filtered = MARBLES.filter((marble) => {
+      if (typeFilter !== "all" && marble.productType !== typeFilter) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        marble.name.fr.toLowerCase().includes(q) ||
+        marble.name.en.toLowerCase().includes(q)
+      );
+    });
+    // One continuous flow in catalogue order, like the other
+    // 92-stone scenes — no group titles.
+    return GORDION_TYPE_ORDER.map((type) =>
+      filtered.filter((marble) => marble.productType === type),
+    ).flat();
+  }, [MARBLES, query, product, typeFilter]);
 
   // Default stone: the piece's own default from the boutique card
   // (Calacatta, except Kibyra / Laodicea / Xanthos / Aigai, whose
@@ -300,7 +373,7 @@ export default function BoutiqueShowroom({
     if (isLectureSearch(search)) setLecture(true);
     const slug = search.get("marbre");
     if (slug) {
-      const match = BOUTIQUE_MARBLES.find((p) => p.slug === slug);
+      const match = MARBLES.find((p) => p.slug === slug);
       if (match) setSelected(match);
     }
   }, []);
@@ -413,11 +486,52 @@ export default function BoutiqueShowroom({
               <h2 className="font-display text-lg font-bold text-brand-dark">
                 {t("marbleLabel")}
               </h2>
-              {/* One continuous flow of round swatches — no search or
-                  type filters (8 stones only), like the other scenes'
-                  marble list. */}
-              <div className="mt-4 flex flex-wrap gap-2.5">
-                {BOUTIQUE_MARBLES.map((marble) => {
+              {/* Gordion (92 stones): search + type chips, like the
+                  other 92-stone scenes. The other pieces (8 stones):
+                  plain swatch flow, as before. */}
+              {product === "gordion" ? (
+                <>
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder={toolT("marbleSearchPlaceholder")}
+                    aria-label={toolT("marbleSearchPlaceholder")}
+                    className="mt-3 w-full rounded-xl border border-black/10 bg-white px-3 py-2 text-sm text-brand-dark placeholder:text-brand-dark/40 focus:border-brand-orange focus:outline-none"
+                  />
+                  <div
+                    className="mt-3 flex flex-wrap gap-2"
+                    role="group"
+                    aria-label={t("marbleLabel")}
+                  >
+                    {GORDION_TYPE_ORDER.filter((type) =>
+                      typeCounts.has(type),
+                    ).map((type) => (
+                      <button
+                        key={type}
+                        type="button"
+                        onClick={() => setTypeFilter(type)}
+                        aria-pressed={typeFilter === type}
+                        className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
+                          typeFilter === type
+                            ? "border-brand-orange bg-brand-orange text-white"
+                            : "border-black/10 bg-white text-brand-dark/70 hover:border-brand-orange/50"
+                        }`}
+                      >
+                        {GORDION_TYPE_LABELS[type][displayLocale]} (
+                        {typeCounts.get(type)})
+                      </button>
+                    ))}
+                  </div>
+                </>
+              ) : null}
+              {pickerMarbles.length === 0 ? (
+                <p className="mt-3 text-sm text-brand-dark/65">
+                  {toolT("marbleNoResults")}
+                </p>
+              ) : (
+                <div className="mt-4 flex flex-wrap gap-2.5">
+                  {pickerMarbles.map((marble) => {
                   const active = marble.slug === selected.slug;
                   return (
                     <span key={marble.slug} className="group relative">
@@ -452,7 +566,8 @@ export default function BoutiqueShowroom({
                     </span>
                   );
                 })}
-              </div>
+                </div>
+              )}
               {/* The selected stone's name under the swatches
                   (Dlastone detail line), since the round swatches
                   carry no name. */}
@@ -496,7 +611,9 @@ export default function BoutiqueShowroom({
               </dl>
             </div>
             <p className="text-xs leading-relaxed text-brand-dark/65">
-              {t("surfacesNote")}
+              {product === "gordion"
+                ? t("gordionSurfacesNote")
+                : t("surfacesNote")}
             </p>
           </aside>
         ) : null}

@@ -11,8 +11,10 @@
     "apropos": "About",
     "usine": "The Factory",
     "produits": "Products",
+    "couleurs": "Colours",
     "configurateur": "3D Configurator",
     "projets": "Projects",
+    "blog": "Blog & Tips",
     "devis": "Quote",
     "contact": "Contact",
     "catalogue": "Catalog",
@@ -20,6 +22,106 @@
     "since": "Since {year}",
     "menuOpen": "Open menu",
     "menuClose": "Close menu"
+  },
+  "conseils": {
+    "title": "Our tips & advice",
+    "subtitle": "Everything you need to know to choose, care for and love your marble.",
+    "readArticle": "Read the article",
+    "backToTips": "Back to tips",
+    "getQuote": "Request a quote",
+    "faqTitle": "Frequently asked questions",
+    "faqSubtitle": "Answers to the questions we hear most often.",
+    "tips": [
+      {
+        "id": "choisir-cuisine",
+        "category": "Kitchen",
+        "image": "/configurateur/kitchen-reference.webp",
+        "title": "How to choose a marble worktop?",
+        "excerpt": "Marble, granite or quartzite: the right stone depends on your kitchen, not just your taste.",
+        "body": [
+          "Marble is a porous natural stone: it loves water and acids. In a hard-working kitchen it needs a water-repellent treatment and a little care — wipe wine, lemon and oil straight away.",
+          "If you cook every day and want zero hassle, look at granite or quartzite: harder, less porous, they take stains and everyday heat in their stride. Marble, though, is unbeatable for veining and elegance.",
+          "Either way, come and see the slabs at the factory before you choose: every slab is unique, and veining is judged on the whole slab — not on a sample."
+        ]
+      },
+      {
+        "id": "entretien",
+        "category": "Care",
+        "image": "/materiaux/marbre/marbre-calacatta.webp",
+        "title": "Caring for your marble every day",
+        "excerpt": "A soft cloth, a pH-neutral soap, and your marble keeps its shine for years.",
+        "body": [
+          "Clean with warm water, a gentle pH-neutral soap and a microfibre cloth. Rinse, then dry: standing water leaves marks, especially on light marbles.",
+          "Never use vinegar, lemon, bleach or abrasive sponges. Acids attack the surface and remove the polish — and once the polish is gone, only a professional can bring it back.",
+          "Protect your worktop with a water-repellent treatment, renewed about once a year, and use trivets and coasters. A stain wiped up at once almost never leaves a mark."
+        ]
+      },
+      {
+        "id": "veinage-continu",
+        "category": "Stone guide",
+        "image": "/configurateur/photo-kitchen/high-angle-reference.webp",
+        "title": "Continuous veining: one slab, from worktop to waterfall",
+        "excerpt": "The vein running down from the worktop onto the side, unbroken: the detail that makes an exceptional kitchen.",
+        "body": [
+          "On a waterfall island, the finest finish is continuous veining: the vein of the worktop runs down the side as if the slab had been folded. For that, the top and the side must be cut from the same slab, in sequence.",
+          "Not every stone suits it: you need readable veining and a slab big enough to supply both the top and the drop. That is why the slab is chosen before cutting, and the vein direction is agreed with you.",
+          "Ask for it when you request your quote: continuous cutting takes more material and precise planning, but the result — a kitchen that looks carved from a single block — is well worth it."
+        ]
+      }
+    ],
+    "faqGroups": [
+      {
+        "label": "Choosing",
+        "items": [
+          {
+            "q": "Is marble suitable for a kitchen worktop?",
+            "a": "Yes, as long as it is protected with a water-repellent treatment and acid stains (wine, lemon, oil) are wiped up quickly. For a very hard-working kitchen, granite or quartzite are more forgiving: harder and less porous, they need less day-to-day care."
+          },
+          {
+            "q": "What is the difference between marble, granite, quartzite, travertine and onyx?",
+            "a": "Marble is a limestone with elegant veining, softer and porous. Granite is very hard and resistant, ideal in kitchens. Quartzite is also very hard, with veins close to marble. Travertine is porous with a rustic charm, often used for floors and cladding. Onyx is translucent and suits backlit surfaces."
+          },
+          {
+            "q": "Can marble go outdoors, in a bathroom, or on underfloor heating?",
+            "a": "In a bathroom, yes: marble looks beautiful there, with a water-repellent treatment. Outdoors, prefer granite, more resistant to frost and weather. On underfloor heating, marble conducts heat well — talk to us about thickness and installation when you choose."
+          }
+        ]
+      },
+      {
+        "label": "Price & quote",
+        "items": [
+          {
+            "q": "How much does a marble worktop cost?",
+            "a": "The price depends on the stone chosen, the dimensions, the thickness and the finish. Send us your measurements and the stone you like via the Quote page: we will reply with a detailed, free quote."
+          },
+          {
+            "q": "How do I get a quote?",
+            "a": "Fill in the Quote form with your dimensions, the stone you want and, if possible, a photo or plan of the space. We will get back to you to refine the details and send your quote."
+          },
+          {
+            "q": "Can I choose my exact slab before cutting?",
+            "a": "Yes. Every slab is unique: come and see it at the factory or ask us for its photos before cutting. It is the best way to approve the veining, especially for waterfall islands."
+          }
+        ]
+      },
+      {
+        "label": "Delivery & installation",
+        "items": [
+          {
+            "q": "How long between the quote and installation?",
+            "a": "The lead time depends on the stone's availability and the cutting. Once the quote is accepted, we confirm an installation date — and we keep it."
+          },
+          {
+            "q": "Do you deliver and install all over Tunisia?",
+            "a": "Yes, we deliver and install nationwide with our own teams. Delivery and installation costs are itemised in your quote."
+          },
+          {
+            "q": "How do I clean and care for my marble?",
+            "a": "Warm water, gentle pH-neutral soap, a microfibre cloth — and dry after cleaning. Avoid vinegar, lemon, bleach and abrasive sponges. Renew the water-repellent treatment about once a year."
+          }
+        ]
+      }
+    ]
   },
   "video": {
     "title": "Our Craft in Motion",
@@ -120,7 +222,34 @@
     "noProducts": "No products are available in this material yet.",
     "noResults": "No products match your search.",
     "back": "Back",
-    "resetFilters": "Reset"
+    "resetFilters": "Reset",
+    "couleurs": {
+      "label": "Colours",
+      "title": "Our Collection",
+      "subtitle": "All our natural stones, to browse from top to bottom.",
+      "filterLabel": "Materials",
+      "allStones": "All stones",
+      "viewColor": "View the colour",
+      "backToTop": "Back to top"
+    },
+    "detail": {
+      "backToCollection": "Back to the collection",
+      "specsTitle": "Specifications",
+      "materialLabel": "Material",
+      "colorLabel": "Colour",
+      "similarTitle": "Similar colours",
+      "finishTitle": "Available finishes",
+      "finishWord": "Finish",
+      "finishName": "Suede",
+      "finishDesc": "Soft, pleasant touch with consistent colour",
+      "thicknessTitle": "Thicknesses",
+      "formatTitle": "Format",
+      "formatValue": "327 x 159 cm",
+      "resourcesTitle": "Professional resources",
+      "hdDownload": "HD file ›",
+      "bimDownload": "Download for BIM ›",
+      "bimSoon": "Coming soon"
+    }
   },
   "boutique": {
     "meta": {
@@ -148,12 +277,12 @@
     "empty": "No pieces in this category yet.",
     "note": "Every piece is made to order in our workshop. Pick your marble on the piece, then configure it and request your quote.",
     "chooserTitle": "Explore the products",
-    "chooserSubtitle": "Two ways to discover our stones.",
-    "chooserShopTitle": "The Shop",
+    "chooserSubtitle": "Discover our finished pieces in natural stone.",
+    "chooserShopTitle": "Our Boutique",
     "chooserShopText": "Our finished natural stone pieces — tables, kitchens, bathrooms — to see in the marble of your choice.",
     "chooserShopButton": "Visit the shop",
     "chooserCollectionTitle": "Our Collection",
-    "chooserCollectionText": "Our 92 natural stones — marble, granite, travertine, onyx, quartzite — to browse and compare.",
+    "chooserCollectionText": "Our 82 natural stones — marble, granite, travertine, onyx, quartzite — to browse and compare.",
     "chooserCollectionButton": "Explore the collection",
     "filter_media-consoles": "Media consoles",
     "category_media-consoles": "Media consoles",
@@ -294,18 +423,20 @@
   },
   "configuratorSink": {
     "lystraTitle": "Lystra vessel sink",
-    "lystraDescription": "An oval fluted marble vessel sink: pick one of the 8 marbles and see it in the photo, veins running unbroken from the rim down the outer face.",
+    "lystraDescription": "An oval fluted marble vessel sink: pick one of the 92 marbles and see it in the photo, veins running unbroken from the rim down the outer face.",
     "lystraAlt": "Oval fluted marble vessel sink",
     "kymeTitle": "Kyme vessel sink",
     "kymeDescription": "A round marble vessel sink: pick one of the 8 marbles and see it in the photo, veins running unbroken from the rim down the outer face.",
     "kymeAlt": "Round marble vessel sink",
     "simenaTitle": "Simena vanity unit",
-    "simenaDescription": "A marble vanity unit with an integrated sink and three drawers: pick one of the 8 marbles and see it in the photo, veins running unbroken from the top down the drawers.",
+    "simenaDescription": "A marble vanity unit with an integrated sink and three drawers: pick one of the 92 marbles and see it in the photo, veins running unbroken from the top down the drawers.",
     "simenaAlt": "Marble vanity unit with integrated sink",
     "marbleLabel": "Marble",
     "marbleNote": "The marble changes in one click: the veins run unbroken across the whole piece, like a single slab.",
     "yourScene": "Your scene",
     "surfacesNote": "Eight marbles to choose from: Calacatta, Noir Portoro, Panda, Rosso Levanto, Calacatta Macchia Vecchia, Vert Alpin, Marron Emperador and Jaune Imperador.",
+    "simenaSurfacesNote": "92 marbles to choose from: marble, granite, onyx, quartzite and travertine.",
+    "lystraSurfacesNote": "92 marbles to choose from: marble, granite, onyx, quartzite and travertine.",
     "addToQuote": "Add this marble to my quote",
     "addedToQuote": "In your quote",
     "downloadScene": "Download the scene",
@@ -780,6 +911,7 @@
     "marbleNote": "The marble changes in one click: the veins run unbroken across the whole piece, like a single slab.",
     "yourScene": "Your scene",
     "surfacesNote": "Eight marbles to choose from: Calacatta, Noir Portoro, Panda, Rosso Levanto, Calacatta Macchia Vecchia, Vert Alpin, Marron Emperador and Jaune Imperador.",
+    "laginaSurfacesNote": "92 marbles to choose from: marble, granite, onyx, quartzite and travertine.",
     "addToQuote": "Add this marble to my quote",
     "addedToQuote": "In your quote",
     "downloadScene": "Download the scene",
@@ -804,7 +936,7 @@
     "arConfirm": "View in AR",
     "arGenerateError": "Preparation failed, please try again.",
     "lagineTitle": "Lagine media console",
-    "lagineDescription": "A low marble media console with three doors: pick one of the 8 marbles and see it in the photo, in 3D or in your room.",
+    "lagineDescription": "A low marble media console with three doors: pick one of the 92 marbles and see it in the photo, in 3D or in your room.",
     "lagineAlt": "Low marble media console",
     "arPopupTitleLagine": "Console dimensions",
     "arPopupTextLagine": "Type the width and depth you want, in centimetres. The height stays 50 cm. The camera will open at exactly the size you type.",
@@ -815,6 +947,9 @@
     "marbleNote": "The marble changes in one click: the veins run unbroken across the whole piece, like a single slab.",
     "yourScene": "Your scene",
     "surfacesNote": "Eight marbles to choose from: Calacatta, Noir Portoro, Panda, Rosso Levanto, Calacatta Macchia Vecchia, Vert Alpin, Marron Emperador and Jaune Imperador.",
+    "herakleiaSurfacesNote": "92 marbles to choose from: marble, granite, onyx, quartzite and travertine.",
+    "knidosSurfacesNote": "92 marbles to choose from: marble, granite, onyx, quartzite and travertine.",
+    "nysaSurfacesNote": "92 marbles to choose from: marble, granite, onyx, quartzite and travertine.",
     "addToQuote": "Add this marble to my quote",
     "addedToQuote": "In your quote",
     "downloadScene": "Download the scene",
@@ -839,19 +974,19 @@
     "arConfirm": "View in AR",
     "arGenerateError": "Preparation failed, please try again.",
     "herakleiaTitle": "Herakleia side table",
-    "herakleiaDescription": "A marble cube with an open shelf: pick one of the 8 marbles and see it in the photo, in 3D or in your room.",
+    "herakleiaDescription": "A marble cube with an open shelf: pick one of the 92 marbles and see it in the photo, in 3D or in your room.",
     "herakleiaAlt": "Cube marble side table",
     "arPopupTitleHerakleia": "Table dimensions",
     "arPopupTextHerakleia": "Type the width and depth you want, in centimetres. The height stays 55 cm. The camera will open at exactly the size you type.",
     "arPreparingHerakleia": "Preparing your table…",
     "knidosTitle": "Knidos side table",
-    "knidosDescription": "A round pedestal side table: pick one of the 8 marbles and see it in the photo, in 3D or in your room.",
+    "knidosDescription": "A round pedestal side table: pick one of the 92 marbles and see it in the photo, in 3D or in your room.",
     "knidosAlt": "Round marble side table",
     "arPopupTitleKnidos": "Table dimensions",
     "arPopupTextKnidos": "Type the diameter you want, in centimetres. The height stays 50 cm. The camera will open at exactly the size you type.",
     "arPreparingKnidos": "Preparing your table…",
     "nysaTitle": "Nysa side table",
-    "nysaDescription": "Two stacked marble blocks: pick one of the 8 marbles and see it in the photo, in 3D or in your room.",
+    "nysaDescription": "Two stacked marble blocks: pick one of the 92 marbles and see it in the photo, in 3D or in your room.",
     "nysaAlt": "Stacked-block marble side table",
     "arPopupTitleNysa": "Table dimensions",
     "arPopupTextNysa": "Type the width and depth you want, in centimetres. The height stays 50 cm. The camera will open at exactly the size you type.",
@@ -862,6 +997,7 @@
     "marbleNote": "The marble changes in one click: the veins run unbroken across the whole piece, like a single slab.",
     "yourScene": "Your scene",
     "surfacesNote": "Eight marbles to choose from: Calacatta, Noir Portoro, Panda, Rosso Levanto, Calacatta Macchia Vecchia, Vert Alpin, Marron Emperador and Jaune Imperador.",
+    "gordionSurfacesNote": "92 marbles to choose from: marble, granite, onyx, quartzite and travertine.",
     "addToQuote": "Add this marble to my quote",
     "addedToQuote": "In your quote",
     "downloadScene": "Download the scene",
@@ -871,7 +1007,7 @@
     "lectureText": "You are viewing a shared scene. You can look at it, but you cannot change it.",
     "createOwnScene": "Create my own scene",
     "gordionTitle": "Gordion Coffee Table",
-    "gordionDescription": "A round top on three sphere legs: pick one of the 8 marbles and see it in the photo.",
+    "gordionDescription": "A round top on three sphere legs: pick one of the 92 marbles and see it in the photo.",
     "gordionAlt": "Round marble coffee table on sphere legs",
     "nicaeaTitle": "Nicaea Coffee Table",
     "nicaeaDescription": "A wavy-edged rectangular top on four sphere legs: pick one of the 8 marbles and see it in the photo.",

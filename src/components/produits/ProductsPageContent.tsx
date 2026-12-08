@@ -13,6 +13,7 @@ import { localized } from "@/types/content";
 import { useQuoteBasket } from "@/components/devis/QuoteBasketContext";
 import { flyQuoteArrow } from "@/lib/flyQuoteArrow";
 import CatalogueImageCarousel, {
+  shouldUseBakedWatermark,
   shouldUseBlackWatermark,
   shouldUseDualWatermark,
   shouldUseWatermarkHalo,
@@ -130,7 +131,7 @@ const CatalogueCard = memo(function CatalogueCard({
         ) : null}
         {expanded && view === "3d" ? (
           <div className="relative aspect-[16/9] overflow-hidden bg-[#808080]">
-            <MarbleSlabViewer image={product.images[0]} name={name} />
+            <MarbleSlabViewer image={product.image} name={name} />
           </div>
         ) : (
           <CatalogueImageCarousel
@@ -142,7 +143,10 @@ const CatalogueCard = memo(function CatalogueCard({
             // cards) — same as the Notre Collection popup: the
             // user's watermark image on every card, dual layer on
             // the white stones (see shouldUseDualWatermark).
-            watermark
+            // OFF for the 14 baked-watermark stones: their card
+            // photo already carries the user's own marks, so the
+            // live overlay would double them.
+            watermark={!shouldUseBakedWatermark(product.id)}
             watermarkDual={shouldUseDualWatermark(
               product.color,
               product.id,
