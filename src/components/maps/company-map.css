@@ -6,6 +6,9 @@
   flex-direction: column;
   align-items: center;
   pointer-events: none;
+  /* Company name above all other names (2026-12-09, user): the
+     company marker paints over every place dot and zone label. */
+  z-index: 30;
 }
 
 .mtc-map-marker__label {
@@ -61,6 +64,8 @@
      up under the attribution strip). An absolute element is still a
      positioned ancestor for the name label below. */
   position: absolute;
+  /* Below the company marker (z-index 30), above the zone labels (1). */
+  z-index: 10;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -156,10 +161,50 @@
   pointer-events: none;
 }
 
+/* Popups stay above every marker: the company marker was raised to
+   z-index 30 (2026-12-09), so a popup without its own z-index would
+   paint underneath it when a nearby dot is clicked. */
+.maplibregl-popup {
+  z-index: 50;
+}
+
 .maplibregl-popup-content {
   padding: 8px 12px;
   font-size: 12px;
   font-weight: 600;
   color: #1a1a1a;
   border-radius: 8px;
+}
+
+/* Zone names (2026-12-09, user): area labels, not places — no dot,
+   no pill, no click. Bigger than the place names, grey, uppercase,
+   wide letter-spacing, so the map reads as areas first and landmarks
+   second. pointer-events:none so a zone name never covers a dot, and
+   a soft white text-shadow keeps the letters readable over roads. */
+.mtc-map-zone {
+  position: absolute;
+  pointer-events: none;
+  /* Lowest layer: zone names sit under the place dots and the
+     company marker. */
+  z-index: 1;
+}
+
+.mtc-map-zone__label {
+  white-space: nowrap;
+  /* 11 px / 0.14 em (was 12 px / 0.18 em, 2026-12-09): the zone
+     names are ~4 km wide on the ground at the default zoom, so the
+     old size let every label touch a neighbour — the smaller size
+     keeps them readable without covering the dots around them. */
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(87 83 78 / 0.55);
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.8);
+}
+
+@media (max-width: 767px) {
+  .mtc-map-zone__label {
+    font-size: 10px;
+  }
 }

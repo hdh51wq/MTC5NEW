@@ -100,7 +100,7 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
               as="h2"
               preset="slide"
               trigger={isActive}
-              className="mb-6 font-display text-4xl font-bold text-white max-md:text-3xl max-[480px]:text-2xl sm:text-5xl"
+              className="mb-6 font-script text-4xl font-bold text-white max-md:text-3xl max-[480px]:text-2xl sm:text-5xl"
               style={{ textShadow: "0 4px 6px rgba(0, 0, 0, 0.3)" }}
             >
               {t("title")}
@@ -211,7 +211,7 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
                     aria-hidden
                   />
                   <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
-                    <h3 className="font-display text-2xl font-bold text-white md:text-3xl">
+                    <h3 className="font-script text-[3.4749rem] font-bold text-white md:text-[4.343625rem]">
                       {tb("chooserCollectionTitle")}
                     </h3>
                     <p className="mt-2 max-w-md text-sm leading-relaxed text-white/90 md:text-base">
@@ -248,7 +248,7 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
                     aria-hidden
                   />
                   <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
-                    <h3 className="font-display text-2xl font-bold text-white md:text-3xl">
+                    <h3 className="font-script text-2xl font-bold text-white md:text-3xl">
                       {tb("chooserShopTitle")}
                     </h3>
                     <p className="mt-2 max-w-md text-sm leading-relaxed text-white/90 md:text-base">

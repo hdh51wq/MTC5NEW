@@ -10,6 +10,7 @@ import { google } from "googleapis";
  * Optional:
  *   GOOGLE_SHEETS_DEVIS_TAB    (default: "Devis")
  *   GOOGLE_SHEETS_CONTACT_TAB  (default: "Contact")
+ *   GOOGLE_SHEETS_NEWSLETTER_TAB (default: "Newsletter")
  *
  * Setup: create a spreadsheet, create the two tabs with the header rows
  * listed in GOOGLE_SHEETS_SETUP.md, then share the spreadsheet with the
@@ -27,15 +28,18 @@ export function isSheetsConfigured(): boolean {
   );
 }
 
-export function getSheetTab(kind: "devis" | "contact"): string {
+export function getSheetTab(kind: "devis" | "contact" | "newsletter"): string {
   if (kind === "devis") {
     return process.env.GOOGLE_SHEETS_DEVIS_TAB?.trim() || "Devis";
+  }
+  if (kind === "newsletter") {
+    return process.env.GOOGLE_SHEETS_NEWSLETTER_TAB?.trim() || "Newsletter";
   }
   return process.env.GOOGLE_SHEETS_CONTACT_TAB?.trim() || "Contact";
 }
 
 export async function appendSheetRow(
-  kind: "devis" | "contact",
+  kind: "devis" | "contact" | "newsletter",
   values: (string | number)[],
 ): Promise<boolean> {
   if (!isSheetsConfigured()) return false;

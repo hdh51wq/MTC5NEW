@@ -41,8 +41,12 @@
         "body": [
           "Le marbre est une pierre naturelle poreuse : il aime l'eau et les acides. Dans une cuisine très utilisée, il demande un traitement hydrofuge et un peu d'attention — essuyer le vin, le citron et l'huile sans attendre.",
           "Si vous cuisinez tous les jours et que vous voulez zéro souci, regardez le granit ou le quartzite : plus durs, moins poreux, ils supportent les taches et la chaleur du quotidien. Le marbre, lui, reste imbattable pour le veinage et l'élégance.",
-          "Dans tous les cas, venez voir les dalles à l'usine avant de choisir : chaque dalle est unique, et c'est sur la dalle entière — pas sur un échantillon — que le veinage se juge."
-        ]
+          "Dans tous les cas, venez voir les dalles à l'usine avant de choisir : chaque dalle est unique, et c'est sur la dalle entière — pas sur un échantillon — que le veinage se juge.",
+          "L'épaisseur joue aussi : un plan de 2 cm est léger et moderne, un plan de 3 cm donne une présence plus massive, et la cascade — la retombée jusqu'au sol — transforme l'îlot en pièce maîtresse. Pensez-y dès le devis, car l'épaisseur change la quantité de matière et le prix.",
+          "Enfin, regardez la finition : poli pour un rendu brillant qui fait ressortir les veines, adouci pour un toucher mat plus discret, ou Suede pour un aspect velouté qui cache mieux les traces du quotidien. Chaque finition change le caractère de la même pierre."
+        ],
+        "readingTime": "5",
+        "image2": "/conseils/choisir-cuisine-2.webp"
       },
       {
         "id": "entretien",
@@ -53,8 +57,12 @@
         "body": [
           "Nettoyez avec de l'eau tiède, un savon doux au pH neutre et un chiffon microfibre. Rincez, puis séchez : l'eau qui stagne laisse des traces, surtout sur les marbres clairs.",
           "À éviter absolument : le vinaigre, le citron, l'eau de Javel et les éponges abrasives. Les acides attaquent la surface et enlèvent le poli, et une fois le poli parti, seul un professionnel peut le rendre.",
-          "Protégez votre plan avec un traitement hydrofuge, à renouveler environ une fois par an, et utilisez des dessous de plat et des sous-verres. Une tache essuyée tout de suite ne laisse presque jamais de trace."
-        ]
+          "Protégez votre plan avec un traitement hydrofuge, à renouveler environ une fois par an, et utilisez des dessous de plat et des sous-verres. Une tache essuyée tout de suite ne laisse presque jamais de trace.",
+          "Si une tache s'installe malgré tout, ne frottez pas avec un produit agressif : posez un chiffon humide avec un peu de savon doux et laissez agir, puis rincez. Pour les taches anciennes ou le poli terni, faites appel à un professionnel — un ponçage léger et un nouveau polissage rendent au marbre son éclat d'origine.",
+          "Dans la salle de bain, les mêmes règles s'appliquent, avec une attention en plus pour les produits cosmétiques et les colorations, qui tachent vite les marbres clairs. Un tapis de bain et un rinçage rapide après la douche suffisent la plupart du temps."
+        ],
+        "readingTime": "5",
+        "image2": "/conseils/entretien-2.webp"
       },
       {
         "id": "veinage-continu",
@@ -65,8 +73,12 @@
         "body": [
           "Sur un îlot en cascade, la plus belle finition est le veinage continu : la veine du plan de travail descend sur le côté comme si la dalle s'était pliée. Pour cela, le plan et le côté doivent être découpés dans la même dalle, dans la continuité.",
           "Toutes les pierres ne s'y prêtent pas : il faut un veinage lisible et une dalle assez grande pour fournir le plan et la retombée. C'est pour cela qu'on choisit la dalle avant de découper, et qu'on valide le sens du veinage avec vous.",
-          "Demandez-le au moment du devis : la découpe en continu demande plus de matière et un calepinage précis, mais le résultat — une cuisine qui semble taillée dans un seul bloc — vaut largement le coup."
-        ]
+          "Demandez-le au moment du devis : la découpe en continu demande plus de matière et un calepinage précis, mais le résultat — une cuisine qui semble taillée dans un seul bloc — vaut largement le coup.",
+          "Le calepinage se fait avec vous : on étale la dalle, on marque le sens des veines, et on décide ensemble où passent les découpes — par exemple pour que la plus belle veine traverse le centre de l'îlot. C'est un moment à ne pas rater : une fois découpée, la dalle ne se recolle pas.",
+          "Le même principe s'applique aux crédences, aux tables et aux vasques : quand la veine se poursuit d'une pièce à l'autre, l'ensemble semble taillé dans un seul bloc. C'est ce détail, plus que la pierre elle-même, qui donne l'impression du sur-mesure."
+        ],
+        "readingTime": "5",
+        "image2": "/conseils/veinage-continu-2.webp"
       }
     ],
     "faqGroups": [
@@ -121,7 +133,25 @@
           }
         ]
       }
-    ]
+    ],
+    "readTime": "{minutes} min de lecture",
+    "breadcrumbHome": "Accueil",
+    "breadcrumbBlog": "Blog & Conseil",
+    "readAlso": "À lire aussi",
+    "contactTitle": "Une question ?",
+    "contactText": "Si vous avez besoin de conseils ou d'informations complémentaires, contactez-nous :",
+    "contactEmailLabel": "Par email",
+    "contactWhatsappLabel": "Via WhatsApp",
+    "contactWhatsappText": "N'hésitez pas à nous contacter via notre WhatsApp dédié si vous avez des questions.",
+    "contactClosing": "Nous serons heureux de vous donner nos conseils.",
+    "newsletterTitle": "Newsletter",
+    "newsletterText": "Toutes les semaines, recevez les meilleurs conseils de nos experts, nos coups de cœur de saison et les actualités du site.",
+    "newsletterPlaceholder": "Votre adresse email",
+    "newsletterButton": "S'inscrire",
+    "newsletterConsent": "En vous inscrivant, vous acceptez de recevoir nos emails. Désinscription à tout moment.",
+    "newsletterSuccess": "Merci ! Vous êtes bien inscrit(e) à notre newsletter.",
+    "newsletterError": "Une erreur est survenue. Réessayez dans un instant.",
+    "newsletterInvalid": "Merci d'entrer une adresse email valide."
   },
   "video": {
     "title": "Notre Savoir-Faire en Mouvement",
@@ -216,7 +246,8 @@
       "resourcesTitle": "Ressources professionnelles",
       "hdDownload": "Fichier HD ›",
       "bimDownload": "Télécharger pour BIM ›",
-      "bimSoon": "Bientôt disponible"
+      "bimSoon": "Bientôt disponible",
+      "requestQuote": "Demander un devis"
     }
   },
   "boutique": {
@@ -246,10 +277,10 @@
     "note": "Chaque pièce est fabriquée sur mesure dans notre atelier. Choisissez votre marbre sur la pièce, puis configurez-la et demandez votre devis.",
     "chooserTitle": "Explorer les produits",
     "chooserSubtitle": "Découvrez nos pièces finies en pierre naturelle.",
-    "chooserShopTitle": "Notre Boutique",
+    "chooserShopTitle": "La Boutique",
     "chooserShopText": "Nos pièces finies en pierre naturelle — tables, cuisines, salles de bain — à voir dans le marbre de votre choix.",
     "chooserShopButton": "Voir la boutique",
-    "chooserCollectionTitle": "Notre Collection",
+    "chooserCollectionTitle": "La Collection",
     "chooserCollectionText": "Nos 82 pierres naturelles — marbre, granit, travertin, onyx, quartzite — à parcourir et à comparer.",
     "chooserCollectionButton": "Explorer la collection",
     "filter_media-consoles": "Consoles média",

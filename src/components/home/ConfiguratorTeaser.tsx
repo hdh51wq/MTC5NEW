@@ -65,7 +65,7 @@ export default function ConfiguratorTeaser({ isActive = true }: ConfiguratorTeas
               as="h2"
               preset="slide"
               trigger={isActive}
-              className="font-display text-3xl sm:text-4xl font-bold md:text-5xl"
+              className="font-script text-3xl sm:text-4xl font-bold md:text-5xl"
             >
               {t("title")}
             </TextEffect>

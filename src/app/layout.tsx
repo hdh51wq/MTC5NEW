@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Amiri, Bodoni_Moda, Caveat, Cinzel, Jost } from "next/font/google";
+import { Amiri, Bodoni_Moda, Caveat, Cinzel, Jost, Pinyon_Script } from "next/font/google";
 import "./globals.css";
 
 // TRIAL 2026-11-25 (user request): Dlastone's fonts — Bodoni Moda for
@@ -41,6 +41,18 @@ const caveat = Caveat({
   display: "swap",
 });
 
+// 2026-12-09 (user): Palace Script for the section titles + navbar.
+// Palace Script MT is a licensed Monotype font with no free webfont, so
+// the live site uses Pinyon Script, the closest free copperplate match
+// on Google Fonts — same look. A Palace Script web licence would swap
+// this one definition (and the --font-script var in globals.css).
+const pinyon = Pinyon_Script({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-pinyon",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "MARBRERIE TUNIS CARTHAGE | Since 1989",
   description: "MARBRERIE TUNIS CARTHAGE — experts en marbre, granit et pierre naturelle depuis 1989.",
@@ -66,7 +78,7 @@ export default function RootLayout({
   return (
     <html lang="fr" suppressHydrationWarning>
       <body
-        className={`${jost.variable} ${bodoni.variable} ${amiri.variable} ${cinzel.variable} ${caveat.variable} bg-brand-light text-brand-dark antialiased`}
+        className={`${jost.variable} ${bodoni.variable} ${amiri.variable} ${cinzel.variable} ${caveat.variable} ${pinyon.variable} bg-brand-light text-brand-dark antialiased`}
       >
         {children}
       </body>

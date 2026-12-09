@@ -1,22 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Link } from "@/lib/i18n/routing";
-import {
-  CASCADE_BACKDROP_VARIANTS,
-  CASCADE_ITEM_VARIANTS,
-  CASCADE_PANEL_VARIANTS,
-  CASCADE_TRANSITION,
-} from "@/lib/motion";
-import { lockBodyScroll } from "@/lib/scrollLock";
 
 type Tip = {
   id: string;
   category: string;
   image: string;
+  image2: string;
+  readingTime: string;
   title: string;
   excerpt: string;
   body: string[];
@@ -29,25 +24,7 @@ export default function ConseilsSection({ isActive }: { isActive: boolean }) {
   const t = useTranslations("conseils");
   const tips = t.raw("tips") as Tip[];
   const faqGroups = t.raw("faqGroups") as FaqGroup[];
-  const [openTip, setOpenTip] = useState<Tip | null>(null);
   const [openFaq, setOpenFaq] = useState<string | null>(null);
-
-  // Lock the panel scroll while the article dialog is open
-  // (ref-counted with the homepage/popup locks).
-  useEffect(() => {
-    if (!openTip) return;
-    return lockBodyScroll();
-  }, [openTip]);
-
-  // Close the article with Escape.
-  useEffect(() => {
-    if (!openTip) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpenTip(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [openTip]);
 
   return (
     <div
@@ -69,10 +46,10 @@ export default function ConseilsSection({ isActive }: { isActive: boolean }) {
 
         <div className="mt-10 grid gap-8 md:grid-cols-3 md:gap-6">
           {tips.map((tip) => (
-            <article
+            <Link
               key={tip.id}
-              className="group cursor-pointer"
-              onClick={() => setOpenTip(tip)}
+              href={`/conseils/${tip.id}`}
+              className="group block"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-brand-dark/5">
                 <Image
@@ -83,10 +60,15 @@ export default function ConseilsSection({ isActive }: { isActive: boolean }) {
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
-              <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-brand-orange">
-                {tip.category}
-              </p>
-              <h3 className="mt-2 font-display text-2xl leading-snug">
+              <div className="mt-4 flex items-center justify-between gap-3">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-orange">
+                  {tip.category}
+                </p>
+                <p className="shrink-0 text-xs font-semibold uppercase tracking-wider text-brand-dark/40">
+                  {t("readTime", { minutes: tip.readingTime })}
+                </p>
+              </div>
+              <h3 className="mt-2 font-display text-2xl leading-snug transition-colors group-hover:text-brand-orange">
                 {tip.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-brand-dark/70">
@@ -98,7 +80,7 @@ export default function ConseilsSection({ isActive }: { isActive: boolean }) {
                   →
                 </span>
               </span>
-            </article>
+            </Link>
           ))}
         </div>
 
@@ -167,92 +149,6 @@ export default function ConseilsSection({ isActive }: { isActive: boolean }) {
           ))}
         </div>
       </div>
-
-      {/* ---------- Article dialog ---------- */}
-      <AnimatePresence>
-        {openTip && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label={openTip.title}
-            className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-6"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <motion.button
-              type="button"
-              aria-label={t("backToTips")}
-              onClick={() => setOpenTip(null)}
-              className="absolute inset-0 cursor-pointer bg-black/60"
-              variants={CASCADE_BACKDROP_VARIANTS}
-              initial="hidden"
-              animate="visible"
-              exit="hidden"
-            />
-            <motion.div
-              variants={CASCADE_PANEL_VARIANTS}
-              initial="hidden"
-              animate="visible"
-              exit="hidden"
-              transition={CASCADE_TRANSITION}
-              className="relative max-h-[85dvh] w-full max-w-2xl overflow-y-auto rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl"
-            >
-              <div className="relative aspect-[16/9] w-full overflow-hidden">
-                <Image
-                  src={openTip.image}
-                  alt={openTip.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 672px"
-                  className="object-cover"
-                />
-                <button
-                  type="button"
-                  onClick={() => setOpenTip(null)}
-                  aria-label={t("backToTips")}
-                  className="absolute right-4 top-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-xl leading-none text-brand-dark shadow-md transition-colors hover:text-brand-orange"
-                >
-                  ×
-                </button>
-              </div>
-              <motion.div
-                variants={CASCADE_ITEM_VARIANTS}
-                className="p-6 sm:p-10"
-              >
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-orange">
-                  {openTip.category}
-                </p>
-                <h3 className="mt-2 font-display text-3xl leading-snug">
-                  {openTip.title}
-                </h3>
-                {openTip.body.map((paragraph, i) => (
-                  <p
-                    key={i}
-                    className="mt-4 text-sm leading-relaxed text-brand-dark/75 md:text-base"
-                  >
-                    {paragraph}
-                  </p>
-                ))}
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <Link
-                    href="/devis"
-                    className="inline-flex items-center justify-center rounded-full bg-brand-dark px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-orange"
-                  >
-                    {t("getQuote")}
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => setOpenTip(null)}
-                    className="inline-flex cursor-pointer items-center justify-center rounded-full border border-brand-dark/20 px-6 py-3 text-sm font-semibold transition-colors hover:border-brand-orange hover:text-brand-orange"
-                  >
-                    {t("backToTips")}
-                  </button>
-                </div>
-              </motion.div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }

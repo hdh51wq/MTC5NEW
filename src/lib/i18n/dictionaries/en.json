@@ -41,8 +41,12 @@
         "body": [
           "Marble is a porous natural stone: it loves water and acids. In a hard-working kitchen it needs a water-repellent treatment and a little care — wipe wine, lemon and oil straight away.",
           "If you cook every day and want zero hassle, look at granite or quartzite: harder, less porous, they take stains and everyday heat in their stride. Marble, though, is unbeatable for veining and elegance.",
-          "Either way, come and see the slabs at the factory before you choose: every slab is unique, and veining is judged on the whole slab — not on a sample."
-        ]
+          "Either way, come and see the slabs at the factory before you choose: every slab is unique, and veining is judged on the whole slab — not on a sample.",
+          "Thickness matters too: a 2 cm worktop feels light and modern, a 3 cm one has a more solid presence, and a waterfall edge — running down to the floor — turns the island into a centrepiece. Decide at quote stage, as thickness changes the amount of material and the price.",
+          "Finally, look at the finish: polished for a glossy look that brings out the veins, honed for a discreet matt touch, or Suede for a velvety feel that hides everyday marks better. Each finish changes the character of the same stone."
+        ],
+        "readingTime": "5",
+        "image2": "/conseils/choisir-cuisine-2.webp"
       },
       {
         "id": "entretien",
@@ -53,8 +57,12 @@
         "body": [
           "Clean with warm water, a gentle pH-neutral soap and a microfibre cloth. Rinse, then dry: standing water leaves marks, especially on light marbles.",
           "Never use vinegar, lemon, bleach or abrasive sponges. Acids attack the surface and remove the polish — and once the polish is gone, only a professional can bring it back.",
-          "Protect your worktop with a water-repellent treatment, renewed about once a year, and use trivets and coasters. A stain wiped up at once almost never leaves a mark."
-        ]
+          "Protect your worktop with a water-repellent treatment, renewed about once a year, and use trivets and coasters. A stain wiped up at once almost never leaves a mark.",
+          "If a stain sets in anyway, don't scrub with a harsh product: lay a damp cloth with a little mild soap on it, leave it to work, then rinse. For old stains or dulled polish, call a professional — a light sanding and a fresh polish will bring the marble back to its original shine.",
+          "In the bathroom the same rules apply, with extra care around cosmetics and hair dye, which stain light marbles fast. A bath mat and a quick rinse after your shower are usually enough."
+        ],
+        "readingTime": "5",
+        "image2": "/conseils/entretien-2.webp"
       },
       {
         "id": "veinage-continu",
@@ -65,8 +73,12 @@
         "body": [
           "On a waterfall island, the finest finish is continuous veining: the vein of the worktop runs down the side as if the slab had been folded. For that, the top and the side must be cut from the same slab, in sequence.",
           "Not every stone suits it: you need readable veining and a slab big enough to supply both the top and the drop. That is why the slab is chosen before cutting, and the vein direction is agreed with you.",
-          "Ask for it when you request your quote: continuous cutting takes more material and precise planning, but the result — a kitchen that looks carved from a single block — is well worth it."
-        ]
+          "Ask for it when you request your quote: continuous cutting takes more material and precise planning, but the result — a kitchen that looks carved from a single block — is well worth it.",
+          "The layout is planned with you: we lay out the slab, mark the vein direction, and decide together where the cuts go — for example so the finest vein runs through the centre of the island. Don't miss this step: once cut, a slab can't be put back together.",
+          "The same idea applies to backsplashes, tables and basins: when the vein continues from one piece to the next, the whole set looks carved from a single block. It is this detail, more than the stone itself, that gives the bespoke impression."
+        ],
+        "readingTime": "5",
+        "image2": "/conseils/veinage-continu-2.webp"
       }
     ],
     "faqGroups": [
@@ -121,7 +133,25 @@
           }
         ]
       }
-    ]
+    ],
+    "readTime": "{minutes} min read",
+    "breadcrumbHome": "Home",
+    "breadcrumbBlog": "Blog & Tips",
+    "readAlso": "You may also like",
+    "contactTitle": "A question?",
+    "contactText": "If you need advice or more information, contact us:",
+    "contactEmailLabel": "By email",
+    "contactWhatsappLabel": "Via WhatsApp",
+    "contactWhatsappText": "Feel free to reach us on our dedicated WhatsApp if you have any questions.",
+    "contactClosing": "We will be happy to share our advice.",
+    "newsletterTitle": "Newsletter",
+    "newsletterText": "Every week, receive our experts' best tips, our seasonal favourites and the site's latest news.",
+    "newsletterPlaceholder": "Your email address",
+    "newsletterButton": "Subscribe",
+    "newsletterConsent": "By subscribing, you agree to receive our emails. Unsubscribe anytime.",
+    "newsletterSuccess": "Thank you! You are now subscribed to our newsletter.",
+    "newsletterError": "Something went wrong. Please try again in a moment.",
+    "newsletterInvalid": "Please enter a valid email address."
   },
   "video": {
     "title": "Our Craft in Motion",
@@ -248,7 +278,8 @@
       "resourcesTitle": "Professional resources",
       "hdDownload": "HD file ›",
       "bimDownload": "Download for BIM ›",
-      "bimSoon": "Coming soon"
+      "bimSoon": "Coming soon",
+      "requestQuote": "Request a quote"
     }
   },
   "boutique": {
@@ -278,10 +309,10 @@
     "note": "Every piece is made to order in our workshop. Pick your marble on the piece, then configure it and request your quote.",
     "chooserTitle": "Explore the products",
     "chooserSubtitle": "Discover our finished pieces in natural stone.",
-    "chooserShopTitle": "Our Boutique",
+    "chooserShopTitle": "The Boutique",
     "chooserShopText": "Our finished natural stone pieces — tables, kitchens, bathrooms — to see in the marble of your choice.",
     "chooserShopButton": "Visit the shop",
-    "chooserCollectionTitle": "Our Collection",
+    "chooserCollectionTitle": "The Collection",
     "chooserCollectionText": "Our 82 natural stones — marble, granite, travertine, onyx, quartzite — to browse and compare.",
     "chooserCollectionButton": "Explore the collection",
     "filter_media-consoles": "Media consoles",

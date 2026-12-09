@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import {
   OPEN_CATALOGUE_SESSION_KEY,
@@ -40,6 +41,7 @@ export default function ProductDetailContent({
   similar: Product[];
 }) {
   const locale = useLocale() as Locale;
+  const router = useRouter();
   const t = useTranslations("products");
   const tType = useTranslations("devis.productTypes");
   const [selectedImage, setSelectedImage] = useState(0);
@@ -59,6 +61,16 @@ export default function ProductDetailContent({
   const description = localized(product.description, locale);
   const inQuote = isCatalogueProductSelected(product);
   const canAddToQuote = canAddCatalogueProduct(product);
+  // "Demander un devis" (2026-12-09, user): the in-page button and
+  // the floating button share this — put the stone in the quote
+  // basket when possible, then open the devis form with it selected.
+  const requestQuote = (event: React.MouseEvent<HTMLButtonElement>) => {
+    if (!inQuote && canAddToQuote && basketReady) {
+      flyQuoteArrow(event.currentTarget);
+      toggleCatalogueProduct(product);
+    }
+    router.push(`/${locale}/devis`);
+  };
   // Gallery (2026-12-08): the test page's 3 photos — kitchen scene,
   // table scene, slab — in that order; stones without a verified
   // scene photo show the catalogue texture(s) alone.
@@ -82,6 +94,25 @@ export default function ProductDetailContent({
 
   return (
     <div className="min-h-screen bg-brand-light selection:bg-brand-orange/20 selection:text-brand-dark">
+      {/* Floating "Demander un devis" (2026-12-09, user — like the
+          reference screenshot): fixed at the right edge, vertically
+          centred, it stays in view while scrolling. It takes the
+          spot the floating social bar used to have on stone pages.
+          It is the only quote button on stone pages — the in-page
+          one was removed — so it shows on mobile too, smaller. */}
+      <button
+        type="button"
+        onClick={requestQuote}
+        className="fixed right-2 top-1/2 z-40 flex -translate-y-1/2 cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-orange px-4 py-2.5 font-sans text-xs font-bold text-white shadow-xl transition-colors hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-orange/50 sm:right-4 sm:gap-3 sm:px-6 sm:py-3 sm:text-sm"
+      >
+        {t("detail.requestQuote")}
+        <span
+          aria-hidden
+          className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-white/90 text-sm leading-none sm:h-7 sm:w-7 sm:text-base"
+        >
+          →
+        </span>
+      </button>
       <div className="mx-auto max-w-7xl px-4 pt-24 md:px-6 md:pt-32 lg:px-8">
         {/* "Retour à la collection" opens the Notre Collection popup
             on the homepage (2026-12-08, user request — not the full
@@ -187,30 +218,13 @@ export default function ProductDetailContent({
             </p>
 
 
-            <button
-              type="button"
-              onClick={(event) => {
-                if (!inQuote && canAddToQuote && basketReady) {
-                  flyQuoteArrow(event.currentTarget);
-                }
-                toggleCatalogueProduct(product);
-              }}
-              disabled={!basketReady || (!inQuote && !canAddToQuote)}
-              aria-pressed={inQuote}
-              className={`mt-8 inline-flex min-h-12 items-center justify-center rounded-full px-8 py-3 font-sans text-sm font-semibold text-white shadow-lg transition-colors focus:outline-none focus:ring-2 focus:ring-brand-orange/50 ${
-                inQuote
-                  ? "bg-brand-dark hover:bg-brand-orange"
-                  : canAddToQuote && basketReady
-                    ? "bg-brand-orange hover:bg-brand-dark"
-                    : "cursor-not-allowed bg-brand-dark/70"
-              }`}
-            >
-              {inQuote
-                ? t("addedToQuote")
-                : canAddToQuote
-                  ? t("addToQuote")
-                  : t("maximumQuoteProducts")}
-            </button>
+            {/* "Demander un devis" (2026-12-09, user): replaces the
+                old "Ajouter au devis" button on stone pages — orange
+                pill with a circled arrow, like the reference. It
+                puts this stone in the quote basket when possible,
+                then opens the devis form with it already selected. */}
+            {/* "Demander un devis" lives only as the floating button
+                (2026-12-09, user) — the in-page button was removed. */}
           </div>
         </div>
       </div>

@@ -7,21 +7,49 @@ import "./company-map.css";
 
 // Free, no-key map: OpenFreeMap vector tiles (OpenStreetMap data) rendered
 // with MapLibre GL. The Positron style is fetched and every "symbol" layer
-// is removed before the map is created, so no place names, road names or
-// POI icons/labels are drawn at all. The only labels on the map are the
-// company marker and the nearby-place dots below. This is not possible
-// with the plain Google Maps embed iframe, which has no styling option
-// and needs a billed API key for a styled JavaScript map.
+// is removed before the map is created — except the road-name layers
+// (2026-12-09, user: street names on the map), so no place names or
+// POI icons/labels are drawn at all. The only place labels on the map
+// are the company marker, the nearby-place dots and the zone labels
+// below. This is not possible with the plain Google Maps embed iframe,
+// which has no styling option and needs a billed API key for a styled
+// JavaScript map.
 //
 // Attribution stays on: MapLibre shows the style's attribution control
 // and the OpenStreetMap ODbL licence requires it.
 const STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
 const LOAD_TIMEOUT_MS = 12000;
 
+// Road-name layers of the Positron style (verified 2026-12-09 against
+// the live style JSON), plus the road-number shield layer so numbered
+// roads show their badge (GP8) even where OSM carries no street name.
+// The minzoom values are the style's own, except minor streets and
+// paths, whose minzoom is lowered — verified live 2026-12-09 that at
+// the default view no street name was readable and minor streets only
+// appeared after 4 zooms in, so they now show from the first zooms.
+// latinOnly: the style shows "FrenchName ArabicName" side by side
+// whenever a non-Latin name exists — the user wants Latin script
+// only, so the Arabic part is dropped (a street with no Latin name
+// at all simply gets no label).
+const ROAD_LABEL_LAYERS: {
+  id: string;
+  minzoom?: number;
+  latinOnly?: boolean;
+}[] = [
+  { id: "highway-name-major", latinOnly: true },
+  { id: "highway-name-minor", minzoom: 13, latinOnly: true },
+  { id: "highway-name-path", minzoom: 13.5, latinOnly: true },
+  { id: "highway-shield-non-us" },
+];
+const ROAD_LABEL_BY_ID = new Map(
+  ROAD_LABEL_LAYERS.map((layer) => [layer.id, layer]),
+);
+
 // Landmarks around the company, shown as small dots (click one to see
 // its name). Coordinates are [longitude, latitude], verified on
-// OpenStreetMap / published sources 2026-11-22. The user listed "la
-// poste" twice — one marker. Notes:
+// OpenStreetMap / published sources 2026-11-22, new pins verified
+// 2026-12-09 (map.geocode + marriott.com for the Marriott). The user
+// listed "la poste" twice — one marker. Notes:
 // - "BMW" is the Ben Jemâa Motors showroom, 16 Rue de l'Artisanat
 //   (Ennakl does not sell BMW); "Ennakl – Volkswagen" is the Ennakl
 //   complex, ~2-4 Rue de l'Artisanat.
@@ -37,6 +65,16 @@ const LOAD_TIMEOUT_MS = 12000;
 //   Chotrana II (Rue Newton, 36.89978, 10.18997) — about 5 km away,
 //   too far to share this map's framing; if the user meant the
 //   campus, swap this entry for it and the bounds below still work.
+// - "Maison Hachicha" was removed 2026-12-09 at the user's request.
+// - New pins 2026-12-09 (user): Tunis Marriott Hotel (5-star, Centre
+//   Urbain Nord, ~1 km), Jumpark (trampoline park, La Soukra, ~1.9 km),
+//   Cité des Sciences (~1.6 km), Stade Olympique El Menzah (~2.5 km),
+//   Borj Louzir (Collège point, ~1.2 km), Chotrana (École point,
+//   ~3.4 km), Mövenpick Hotel du Lac (Lac 2, ~4.4 km). All use the
+//   default label anchor (above) — the space around them is clear.
+// - Hôtel Royal ASBU Tunis (2026-12-09, user): 5-star, Av. Mohamed
+//   Fadhel Ben Achour, Centre Urbain Nord, ~1.6 km; coordinates
+//   verified by geocoder (36.84164, 10.1992), default anchor above.
 const NEARBY_PLACES: {
   name: string;
   lngLat: [number, number];
@@ -60,7 +98,58 @@ const NEARBY_PLACES: {
   { name: "Banque de Tunisie", lngLat: [10.20493, 36.85514], labelAnchor: "right" },
   { name: "Tunisair", lngLat: [10.21038, 36.84885], labelAnchor: "below" },
   { name: "ESPRIT", lngLat: [10.2077839, 36.8522391], labelAnchor: "below" },
-  { name: "Maison Hachicha", lngLat: [10.20424, 36.8563] },
+  // New pins 2026-12-09 (user).
+  { name: "Tunis Marriott Hotel", lngLat: [10.201019, 36.847406] },
+  { name: "Jumpark", lngLat: [10.22156, 36.86668] },
+  { name: "Cité des Sciences", lngLat: [10.18839, 36.84968] },
+  { name: "Stade Olympique El Menzah", lngLat: [10.18525, 36.83983] },
+  { name: "Borj Louzir", lngLat: [10.19574, 36.86251] },
+  { name: "Chotrana", lngLat: [10.22161, 36.8836] },
+  { name: "Mövenpick Hotel du Lac", lngLat: [10.24838, 36.83546] },
+  // Below, so its wide name pill points south, away from the two zone
+  // labels north of it (CENTRE URBAIN NORD and CHARGUIA 1) — with the
+  // default above-anchor the pill covered the start of both zone
+  // labels at the default view (verified live ?v=157).
+  { name: "Hôtel Royal ASBU Tunis", lngLat: [10.1992, 36.84164], labelAnchor: "below" },
+];
+
+// Zone names (2026-12-09, user): area labels in big grey uppercase
+// text, no dot and no click — so a visitor can place the company in
+// its neighbourhood. Coordinates are district centres verified
+// 2026-12-09, except Charguia 2: its centre (36.85547, 10.2075) is
+// 178 m from the company marker, so the label is anchored ~700 m
+// south-east, still inside the zone, clear of the company marker
+// and of La Poste's dot. Full list with distances in
+// ~/workspace/sam-map-places.md.
+const ZONE_LABELS: { name: string; lngLat: [number, number] }[] = [
+  { name: "Charguia 2", lngLat: [10.217, 36.8505] },
+  // Moved 2026-12-09 (user): beside the "Rue d'Énergie" street name,
+  // at its right (east). Rue d'Énergie is in Charguia 1 at
+  // [10.20644, 36.84708]; the label sits east of it, south of
+  // the Tunisair label so the two don't touch. Nudged a touch
+  // further east/south 2026-12-09 after the ?v=157 live check: the
+  // Royal ASBU pin's label was covering the start of the text.
+  // Nudged south again after the ?v=158 live check (2026-12-09):
+  // at the default view the Tunisair label still covered "CHARG" —
+  // the label now sits just below that label, still east of the
+  // street (the street name itself only shows when zoomed in).
+  { name: "Charguia 1", lngLat: [10.216, 36.842] },
+  { name: "Ariana", lngLat: [10.18929, 36.85723] },
+  { name: "La Soukra", lngLat: [10.23108, 36.87805] },
+  { name: "Les Berges du Lac 2", lngLat: [10.23835, 36.83592] },
+  { name: "El Ghazala", lngLat: [10.18083, 36.89038] },
+  { name: "El Menzah", lngLat: [10.16617, 36.84437] },
+  { name: "L'Aouina", lngLat: [10.25681, 36.85998] },
+  // Anchored south-west of the district centre (2026-12-09, user) so
+  // the wide label stays clear of the Marriott pin/label to its east
+  // and the Cité des Sciences label to its west. Nudged a touch
+  // further west 2026-12-09 after the ?v=157 live check: the Royal
+  // ASBU pin was covering the middle of the text. Moved south again
+  // after the ?v=158 live check: at the default view the ESPRIT
+  // label still covered "NORD" — the label now sits in the open
+  // ground south of the district centre, clear of the ESPRIT label
+  // above it and the Royal ASBU pin below it.
+  { name: "Centre Urbain Nord", lngLat: [10.19, 36.844] },
 ];
 
 type CompanyMapProps = {
@@ -124,22 +213,52 @@ export default function CompanyMap({
         const response = await fetch(STYLE_URL);
         if (!response.ok) throw new Error(`map style ${response.status}`);
         const style = (await response.json()) as {
-          layers?: { type?: string }[];
+          layers?: {
+            id?: string;
+            type?: string;
+            minzoom?: number;
+            layout?: Record<string, unknown>;
+          }[];
         } & Record<string, unknown>;
         if (Array.isArray(style.layers)) {
-          style.layers = style.layers.filter(
-            (layer) => layer.type !== "symbol",
-          );
+          // Street names (2026-12-09, user): keep the road-name symbol
+          // layers and the road-number shields — so every street is
+          // named and numbered roads show their badge — with minor
+          // streets and paths lowered to show from the first zooms
+          // in, and Latin script only (no Arabic). All other symbol
+          // layers (place names, POI icons, water labels) stay
+          // removed: the only place names on the map are the company
+          // marker, the nearby-place dots and the zone labels below.
+          style.layers = style.layers.filter((layer) => {
+            if (layer.type !== "symbol") return true;
+            const kept = ROAD_LABEL_BY_ID.get(layer.id ?? "");
+            if (!kept) return false;
+            if (kept.minzoom !== undefined) layer.minzoom = kept.minzoom;
+            if (kept.latinOnly) {
+              layer.layout = {
+                ...(layer.layout ?? {}),
+                "text-field": [
+                  "coalesce",
+                  ["get", "name:latin"],
+                  ["get", "name_en"],
+                ],
+              };
+            }
+            return true;
+          });
         }
         if (cancelled || timedOut) return;
 
-        // Frame the company and every nearby place (the airport is
-        // ~2 km east, so a fixed zoom would either crop it or lose
-        // the neighbourhood). maxZoom keeps the fit from zooming
-        // right in if the points ever end up close together.
+        // Frame the company, every nearby place and every zone label
+        // (the zones stretch the frame: Mövenpick ~4.4 km south-east,
+        // El Ghazala ~4.5 km north, L'Aouina ~4.6 km east — the map
+        // zooms out a bit vs the old airport-bounded frame, which is
+        // what the user asked for). maxZoom keeps the fit from
+        // zooming right in if the points ever end up close together.
         const allPoints: [number, number][] = [
           [longitude, latitude],
           ...NEARBY_PLACES.map((place) => place.lngLat),
+          ...ZONE_LABELS.map((zone) => zone.lngLat),
         ];
         const lngs = allPoints.map(([lng]) => lng);
         const lats = allPoints.map(([, lat]) => lat);
@@ -185,6 +304,21 @@ export default function CompanyMap({
           .setLngLat([longitude, latitude])
           .addTo(map);
 
+        // Company name above all other names (2026-12-09, user): the
+        // marker's z-index (see company-map.css) puts it over every
+        // place dot and zone label. And it grows when zooming out
+        // (same request): the further out the view, the bigger the
+        // company name — 11 px close in, up to 18 px far out — while
+        // every other label keeps its size.
+        const updateCompanyLabelSize = () => {
+          if (!map) return;
+          const zoom = map.getZoom();
+          const t = Math.min(1, Math.max(0, (14 - zoom) / 3));
+          label.style.fontSize = `${11 + 7 * t}px`;
+        };
+        map.on("zoom", updateCompanyLabelSize);
+        updateCompanyLabelSize();
+
         // Nearby places: small dots, one per place, each with its name
         // shown permanently in a label deliberately smaller than the
         // company's (see company-map.css). The name also opens in a
@@ -211,7 +345,12 @@ export default function CompanyMap({
           placeLabel.textContent = place.name;
           placeEl.append(placeLabel, dot);
           const popup = new maplibregl.Popup({
-            offset: 14,
+            // offset 24 + anchor bottom (2026-12-09, after the ?v=157
+            // live check): the Royal ASBU popup's name was masked in
+            // the middle by its own dot at offset 14 — the popup now
+            // sits clearly above the dot and never flips onto it.
+            offset: 24,
+            anchor: "bottom",
             closeButton: false,
           }).setText(place.name);
           popup.on("close", () => {
@@ -242,6 +381,21 @@ export default function CompanyMap({
           });
           new maplibregl.Marker({ element: placeEl, anchor: "center" })
             .setLngLat(place.lngLat)
+            .addTo(map);
+        }
+
+        // Zone names: plain text labels, no dot, no popup, no click.
+        // pointer-events:none (see company-map.css) so a zone name
+        // can never cover a dot.
+        for (const zone of ZONE_LABELS) {
+          const zoneEl = document.createElement("div");
+          zoneEl.className = "mtc-map-zone";
+          const zoneLabel = document.createElement("span");
+          zoneLabel.className = "mtc-map-zone__label";
+          zoneLabel.textContent = zone.name;
+          zoneEl.append(zoneLabel);
+          new maplibregl.Marker({ element: zoneEl, anchor: "center" })
+            .setLngLat(zone.lngLat)
             .addTo(map);
         }
 

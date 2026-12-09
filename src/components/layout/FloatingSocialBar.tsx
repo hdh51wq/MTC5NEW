@@ -46,11 +46,17 @@ export default function FloatingSocialBar() {
         pathname.endsWith("/catalogue") ||
         pathname.endsWith("/catalogue/")),
   );
+  // Stone pages (2026-12-09, user): no social bar on a per-stone
+  // page — /fr/produits/<slug> — the "Demander un devis" button
+  // there takes its place. The /fr/produits listing keeps the bar.
+  const isProductPage = Boolean(
+    pathname && /^\/(fr|en)\/produits\/[^/]+\/?$/.test(pathname),
+  );
 
   const [visible, setVisible] = useState(!isHomePage);
 
   useEffect(() => {
-    if (isCataloguePage) return;
+    if (isCataloguePage || isProductPage) return;
 
     if (isHomePage) {
       const initialPanel = window.location.hash.replace("#", "");
@@ -78,7 +84,7 @@ export default function FloatingSocialBar() {
     );
     observer.observe(footer);
     return () => observer.disconnect();
-  }, [isHomePage, isCataloguePage]);
+  }, [isHomePage, isCataloguePage, isProductPage]);
 
   const scrollToTop = () => {
     if (isHomePage) {
@@ -90,7 +96,7 @@ export default function FloatingSocialBar() {
     }
   };
 
-  if (isCataloguePage) return null;
+  if (isCataloguePage || isProductPage) return null;
 
   return (
     <motion.aside

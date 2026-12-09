@@ -90,20 +90,13 @@ export default function Footer({ className = "" }: { className?: string }) {
           </ul>
         </div>
 
-        {/* Contact column layout from the Footer Editor (user 2026-12-07,
-            saved layout, applied as-is): giant faint logo 449.8px at
-            left -82.6px / top 0.3px, 21.5% opacity, mix-blend-multiply,
-            with the text block overlaid at left 8.3px / top 2.9px.
-            Column is 450px tall so the logo fits. */}
-        <div className="relative h-[450px]">
-          <Image
-            src={siteConfig.assets.logo}
-            alt=""
-            width={450}
-            height={450}
-            className="absolute left-[-82.6px] top-[0.3px] h-[449.8px] w-[449.8px] object-contain opacity-[0.215] mix-blend-multiply"
-          />
-          <div className="absolute left-[8.3px] top-[2.9px]">
+        {/* Contact column: logo sits UNDER the contact text (user
+            2026-12-08, red-square screenshot) — no longer behind it.
+            ~200px wide, centred in the column, 21.5% opacity,
+            mix-blend-multiply, so it fills the space below "Tunisie"
+            without overpowering the column. */}
+        <div className="flex flex-col">
+          <div>
             <h3 className="mb-4 font-display text-lg font-bold text-black">
               {tFooter("contactUs")}
             </h3>
@@ -127,6 +120,13 @@ export default function Footer({ className = "" }: { className?: string }) {
               <li>{siteConfig.address}</li>
             </ul>
           </div>
+          <Image
+            src={siteConfig.assets.logo}
+            alt=""
+            width={286}
+            height={439}
+            className="mt-6 w-[200px] self-center object-contain opacity-[0.215] mix-blend-multiply"
+          />
         </div>
 
         <div className="flex min-h-[24rem] flex-col md:col-span-2 lg:col-span-1 lg:min-h-[30rem]">

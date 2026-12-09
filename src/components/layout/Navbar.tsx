@@ -89,12 +89,20 @@ export default function Navbar() {
   );
   const useBlackAtTop = Boolean(
     pathname &&
-      blackAtTopRoutes.some(
+      (blackAtTopRoutes.some(
         (route) =>
           pathname === route ||
           pathname.endsWith(route) ||
           pathname.endsWith(`${route}/`),
-      ),
+      ) ||
+        // 2026-12-08: article pages (/conseils/[slug]) are white at the
+        // top — without this the nav starts white-on-transparent over
+        // the white page background until you scroll.
+        pathname.includes("/conseils/") ||
+        // 2026-12-09: same omission on the stone pages and the
+        // /produits listing — white nav text over the light page
+        // background until you scroll.
+        pathname.includes("/produits")),
   );
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
