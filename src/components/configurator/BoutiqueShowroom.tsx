@@ -24,12 +24,10 @@ import SideTableSceneComposer from "@/components/configurator/SideTableSceneComp
 // Boutique configurator (2026-12-06) — one photo-only page per
 // Boutique-only product (coffee tables, dining tables, consoles,
 // bathtubs, desk): the user's own photo with the marble swapped in.
-// Most pieces offer the 8 stones each was AI-rendered in; nine
-// pieces offer all 92 catalogue stones — Gordion (new background,
-// 2026-12-08) plus the eight AI re-renders of 2026-12-10 (Aigai,
-// Assos, Kibyra, Laodicea, Limyra, Miletus, Ephesus, Melitene) —
-// with search + type chips like the other 92-stone scenes. The AI
-// versions are full photos, not transparent layers: the composer
+// All seventeen pieces offer all 92 catalogue stones — Gordion
+// (new background, 2026-12-08) plus the sixteen AI re-renders of
+// 2026-12-10 — with search + type chips like the other 92-stone
+// scenes. The AI versions are full photos, not transparent layers: the composer
 // draws the selected photo opaquely over the base, so picking a
 // stone swaps the whole image. Same shared layout as the side-table
 // configurators (narrow 440px scene column + wide panel), same
@@ -246,9 +244,8 @@ const BOUTIQUE_MARBLES: Product[] = BOUTIQUE_SLUGS.map(
 ).filter(Boolean);
 
 // Pieces with all 92 stones live on Pages: Gordion (audited layers,
-// 2026-12-08) plus the 8 AI re-renders of 2026-12-10 (Aigai, Assos,
-// Kibyra, Laodicea, Limyra, Miletus, Ephesus, Melitene). The other
-// 8 pieces keep the 8.
+// 2026-12-08) plus the 16 AI re-renders of 2026-12-10 — all
+// seventeen pieces in this showroom now offer the full pool.
 const FULL_POOL_PRODUCTS: ReadonlySet<BoutiqueShowroomId> = new Set([
   "gordion",
   "aigai",
@@ -259,6 +256,14 @@ const FULL_POOL_PRODUCTS: ReadonlySet<BoutiqueShowroomId> = new Set([
   "miletus",
   "ephesus",
   "melitene",
+  "nicaea",
+  "parion",
+  "patara",
+  "perge",
+  "priene",
+  "selge",
+  "sinope",
+  "xanthos",
 ]);
 
 // All 92 catalogue stones — the full configurator pool, in picker
@@ -310,8 +315,8 @@ export default function BoutiqueShowroom({
   const displayLocale = useLocale() as Locale;
   const config = PRODUCT_CONFIG[product];
 
-  // Nine pieces offer all 92 stones (Gordion + the 8 AI re-renders
-  // of 2026-12-10); the other 8 keep the 8.
+  // All seventeen pieces offer all 92 stones (Gordion + the 16 AI
+  // re-renders of 2026-12-10).
   const hasFullPool = FULL_POOL_PRODUCTS.has(product);
   const MARBLES = hasFullPool ? FULL_POOL_MARBLES : BOUTIQUE_MARBLES;
 
