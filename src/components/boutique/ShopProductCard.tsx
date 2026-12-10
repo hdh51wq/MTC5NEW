@@ -1,25 +1,29 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { configuratorMarbles } from "@/data/configuratorMarbles";
-import {
-  BOUTIQUE_SWATCH_SLUGS,
-  type BoutiqueProduct,
-} from "@/data/boutiqueProducts";
+import type { BoutiqueProduct } from "@/data/boutiqueProducts";
 import type { Locale } from "@/types/content";
 import { localized } from "@/types/content";
 
 // Stone name + texture thumbnail for the swatches, from the catalogue.
-const SWATCH_STONES = BOUTIQUE_SWATCH_SLUGS.map((slug) => {
-  const p = configuratorMarbles.find((m) => m.slug === slug);
-  return {
-    slug,
-    name: p ? localized(p.name, "fr" as Locale) : slug,
-    thumb: p ? p.image : "",
-  };
-}).filter((s) => s.thumb);
+// Per product: 8 stones for most, all 92 for the 17 with full sets
+// (see product.stoneSlugs in boutiqueProducts.ts — audited live,
+// AI re-renders 2026-12-10).
+function swatchStonesFor(product: BoutiqueProduct) {
+  return product.stoneSlugs
+    .map((slug) => {
+      const m = configuratorMarbles.find((x) => x.slug === slug);
+      return {
+        slug,
+        name: m ? localized(m.name, "fr" as Locale) : slug,
+        thumb: m ? m.image : "",
+      };
+    })
+    .filter((s) => s.thumb);
+}
 
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -38,12 +42,20 @@ function loadImage(src: string): Promise<HTMLImageElement> {
  * of round stone swatches. Clicking a swatch re-composites the photo
  * with that stone's marble layer (same Blob layers the configurator
  * uses). Clicking the photo opens the piece's configurator.
+ *
+ * Since 2026-12-10 the AI stone versions are full photos, not
+ * transparent layers: the selected photo is drawn opaquely over the
+ * base, so picking a stone swaps the whole image.
  */
 export default function ShopProductCard({ product }: { product: BoutiqueProduct }) {
   const locale = useLocale() as Locale;
   const t = useTranslations("boutique");
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [slug, setSlug] = useState(product.defaultSlug);
+  const [expanded, setExpanded] = useState(false);
+  const SWATCH_STONES = useMemo(() => swatchStonesFor(product), [product]);
+  // Cards show the first 8 swatches; 92-stone cards get a "+84" expander.
+  const visibleStones = expanded ? SWATCH_STONES : SWATCH_STONES.slice(0, 8);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -163,7 +175,7 @@ export default function ShopProductCard({ product }: { product: BoutiqueProduct 
 
       {/* Stone swatches — click to re-render the photo in that stone. */}
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        {SWATCH_STONES.map((s) => (
+        {visibleStones.map((s) => (
           <button
             key={s.slug}
             type="button"
@@ -181,8 +193,22 @@ export default function ShopProductCard({ product }: { product: BoutiqueProduct 
             <img src={s.thumb} alt="" className="h-full w-full object-cover" />
           </button>
         ))}
+        {SWATCH_STONES.length > 8 ? (
+          <button
+            type="button"
+            onClick={() => setExpanded((v) => !v)}
+            className="ml-1 rounded-full border border-stone-300 px-2.5 py-1 text-xs font-semibold text-stone-700 hover:border-stone-900"
+          >
+            {expanded
+              ? "− moins"
+              : `+${SWATCH_STONES.length - 8} pierres`}
+          </button>
+        ) : null}
         <span className="ml-1 text-xs text-stone-500">
           {selectedStone ? selectedStone.name : ""}
+        </span>
+        <span className="ml-1 text-xs text-stone-400">
+          {SWATCH_STONES.length > 8 ? `(${SWATCH_STONES.length} pierres)` : ""}
         </span>
       </div>
     </article>
