@@ -1,5 +1,5 @@
 import { TABLES_MARBLES_BLOB_BASE } from "@/lib/admin/marbles";
-import type { SideTableId } from "@/components/configurator/SideTableShowroom";
+import type { SideTable3DId } from "@/components/configurator/SideTableShowroom";
 
 /**
  * Side-table AR models — same pattern as the dining table
@@ -27,7 +27,7 @@ export const TABLE_AR_SLUGS: readonly string[] = [
 ];
 
 /** Base size (cm) each table's AR model is generated at. */
-export const TABLE_AR_BASE_SIZE: Record<SideTableId, { a: number; b: number }> = {
+export const TABLE_AR_BASE_SIZE: Record<SideTable3DId, { a: number; b: number }> = {
   // Herakleia: length x width (cube 45 x 40, height 55 stays).
   herakleia: { a: 45, b: 40 },
   // Knidos: diameter x diameter (round 40, height 50 stays).
@@ -37,7 +37,7 @@ export const TABLE_AR_BASE_SIZE: Record<SideTableId, { a: number; b: number }> =
 };
 
 export function tableARUrls(
-  table: SideTableId,
+  table: SideTable3DId,
   slug: string,
 ): { glb: string; usdz: string } {
   return {

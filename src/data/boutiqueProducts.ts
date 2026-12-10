@@ -50,11 +50,12 @@
 // draws the selected photo opaquely over the base, so picking a
 // stone swaps the whole image (user's choice, 2026-12-10).
 // Since 2026-12-10 it also holds the Smyrna and Claros side tables
-// as NEW products (user 2026-12-10) — category "side-tables",
-// BOUTIQUE ONLY, no configurator page yet. Their base photo is the
-// AI version in their original stone (Travertin Classique for
-// Smyrna, Rosso Levanto for Claros) served from the layers host,
-// since no local original photo exists in the repo for them.
+// as NEW products (user 2026-12-10) — category "side-tables", with
+// their own photo-only configurator pages (92 stones) since the
+// same day. Their base photo is the AI version in their original
+// stone (Travertin Classique for Smyrna, Rosso Levanto for Claros)
+// served from the layers host, since no local original photo
+// exists in the repo for them.
 //
 // Layer URL pattern (deterministic, Blob): BLOB_LAYERS_BASE/
 // boutique/sinks/<sink>/marble-<slug>.webp for sinks,
@@ -418,12 +419,14 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     category: "side-tables",
     nameFr: "Table d'appoint Smyrna",
     nameEn: "Smyrna side table",
-    // New product (2026-12-10), BOUTIQUE ONLY, no configurator page
-    // yet. No local original photo in the repo: the base is the AI
-    // version in its original stone (Light Travertine).
+    // New product (2026-12-10); configurator page added the same
+    // day (photo-only, 92 stones). No local original photo in the
+    // repo: the base is the AI version in its original stone
+    // (Light Travertine).
     baseImage: `${BLOB_LAYERS_BASE}/boutique/tables/smyrna/marble-travertin-classique.webp`,
     layerUrl: (slug) =>
       `${BLOB_LAYERS_BASE}/boutique/tables/smyrna/marble-${slug}.webp`,
+    configuratorHref: (locale) => `/${locale}/configurateur-table-smyrna`,
     defaultSlug: "marbre-calacatta",
     stoneSlugs: BOUTIQUE_FULL_SLUGS,
   },
@@ -432,12 +435,16 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     category: "side-tables",
     nameFr: "Table d'appoint Claros",
     nameEn: "Claros side table",
-    // New product (2026-12-10), BOUTIQUE ONLY, no configurator page
-    // yet. No local original photo in the repo: the base is the AI
-    // version in its original stone (Rosso Levanto).
-    baseImage: `${BLOB_LAYERS_BASE}/boutique/tables/claros/marble-rosso-levanto.webp`,
+    // New product (2026-12-10); configurator page added the same
+    // day (photo-only, 92 stones). No local original photo in the
+    // repo: the base is the AI version in its original stone
+    // (Rosso Levanto).
+    // 2026-12-10: base path fixed — the file is
+    // marble-marbre-rosso-levanto.webp (the unprefixed name 404s).
+    baseImage: `${BLOB_LAYERS_BASE}/boutique/tables/claros/marble-marbre-rosso-levanto.webp`,
     layerUrl: (slug) =>
       `${BLOB_LAYERS_BASE}/boutique/tables/claros/marble-${slug}.webp`,
+    configuratorHref: (locale) => `/${locale}/configurateur-table-claros`,
     defaultSlug: "marbre-rosso-levanto",
     stoneSlugs: BOUTIQUE_FULL_SLUGS,
   },

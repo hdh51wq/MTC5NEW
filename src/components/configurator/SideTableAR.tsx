@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { CASCADE_BACKDROP_VARIANTS, CASCADE_ITEM_VARIANTS, CASCADE_PANEL_VARIANTS, CASCADE_TRANSITION } from "@/lib/motion";
 import { TABLE_AR_SLUGS, tableARUrls } from "@/lib/configurator/sideTableAR";
 import { generateSideTableARModel } from "@/lib/configurator/sideTableARGenerate";
-import type { SideTableId } from "@/components/configurator/SideTableShowroom";
+import type { SideTable3DId } from "@/components/configurator/SideTableShowroom";
 
 /**
  * AR ("Voir chez vous") for the side tables — user request 2026-11-30,
@@ -70,7 +70,7 @@ type SideTableARConfig = {
     | "arPreparingNysa";
 };
 
-const TABLE_AR_CONFIG: Record<SideTableId, SideTableARConfig> = {
+const TABLE_AR_CONFIG: Record<SideTable3DId, SideTableARConfig> = {
   herakleia: {
     fields: "lw",
     defaultA: 45,
@@ -119,7 +119,7 @@ function clampSize(
   return Math.min(max, Math.max(min, v));
 }
 
-export default function SideTableAR({ table, slug }: { table: SideTableId; slug: string }) {
+export default function SideTableAR({ table, slug }: { table: SideTable3DId; slug: string }) {
   const t = useTranslations("configuratorSideTable");
   const config = TABLE_AR_CONFIG[table];
   const [isTouch, setIsTouch] = useState(false);

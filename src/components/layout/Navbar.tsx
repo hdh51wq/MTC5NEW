@@ -50,6 +50,10 @@ const blackAtTopRoutes = [
   "/configurateur-table-herakleia",
   "/configurateur-table-knidos",
   "/configurateur-table-nysa",
+  // 2026-12-10: the two new side tables — same light background,
+  // same omission (photo-only showrooms).
+  "/configurateur-table-smyrna",
+  "/configurateur-table-claros",
   // 2026-12-06: the 17 Boutique-only configurator pages — same
   // light background, same omission (photo-only showrooms).
   "/configurateur-table-gordion",
