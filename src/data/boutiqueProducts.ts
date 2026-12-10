@@ -41,7 +41,11 @@
 // on 2026-12-10 (Lystra, Simena, Lagine, Herakleia, Knidos, Nysa,
 // Gordion) plus the 10 products re-rendered by AI on 2026-12-10
 // (Aigai, Assos, Claros, Ephesus, Kibyra, Laodicea, Limyra,
-// Melitene, Miletus, Smyrna) — 17 products with 92, 9 left with 8.
+// Melitene, Miletus, Smyrna) plus the 8 more re-rendered by AI on
+// 2026-12-10 (Nicaea, Parion, Patara, Perge, Priene, Selge, Sinope,
+// Xanthos) plus Kyme, re-rendered by AI on 2026-12-10 from its
+// sunny-beige new-background photo (no new dossier needed — the
+// DLA set already held it) — all 26 products now with 92.
 // The AI versions are FULL PHOTOS, not transparent layers: the card
 // draws the selected photo opaquely over the base, so picking a
 // stone swaps the whole image (user's choice, 2026-12-10).
@@ -94,11 +98,12 @@ export interface BoutiqueProduct {
 }
 
 // The stone swatches shown under each card.
-// 2026-12-10: 17 products offer all 92 stones — the 7 audited with
+// 2026-12-10: all 26 products offer all 92 stones — the 7 audited with
 // 92 layers (Lystra, Simena, Lagine, Herakleia, Knidos, Nysa,
-// Gordion) plus the 10 AI re-renders (Aigai, Assos, Claros, Ephesus,
-// Kibyra, Laodicea, Limyra, Melitene, Miletus, Smyrna), all live on
-// mtc-layers.pages.dev. The other 9 still have only these 8. A
+// Gordion) plus the 19 AI re-renders (Aigai, Assos, Claros, Ephesus,
+// Kibyra, Laodicea, Limyra, Melitene, Miletus, Smyrna, Nicaea,
+// Parion, Patara, Perge, Priene, Selge, Sinope, Xanthos, Kyme), all live on
+// mtc-layers.pages.dev. A
 // product shows only stones that really exist as an image — adding
 // a slug with no image would fall back to the bare photo, so
 // stoneSlugs must match what is live.
@@ -154,7 +159,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BLOB_LAYERS_BASE}/boutique/sinks/kyme/v2/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-vasque-kyme`,
     defaultSlug: "marbre-calacatta",
-    stoneSlugs: BOUTIQUE_SWATCH_SLUGS,
+    stoneSlugs: BOUTIQUE_FULL_SLUGS,
   },
   {
     id: "console-lagine",
@@ -238,7 +243,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BLOB_LAYERS_BASE}/boutique/coffee-tables/nicaea/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-nicaea`,
     defaultSlug: "marbre-calacatta",
-    stoneSlugs: BOUTIQUE_SWATCH_SLUGS,
+    stoneSlugs: BOUTIQUE_FULL_SLUGS,
   },
   {
     id: "table-perge",
@@ -250,7 +255,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BLOB_LAYERS_BASE}/boutique/dining-tables/perge/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-perge`,
     defaultSlug: "marbre-calacatta",
-    stoneSlugs: BOUTIQUE_SWATCH_SLUGS,
+    stoneSlugs: BOUTIQUE_FULL_SLUGS,
   },
   {
     id: "table-assos",
@@ -274,7 +279,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BLOB_LAYERS_BASE}/boutique/coffee-tables/parion/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-parion`,
     defaultSlug: "marbre-calacatta",
-    stoneSlugs: BOUTIQUE_SWATCH_SLUGS,
+    stoneSlugs: BOUTIQUE_FULL_SLUGS,
   },
   {
     id: "table-limyra",
@@ -298,7 +303,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BLOB_LAYERS_BASE}/boutique/dining-tables/priene/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-priene`,
     defaultSlug: "marbre-calacatta",
-    stoneSlugs: BOUTIQUE_SWATCH_SLUGS,
+    stoneSlugs: BOUTIQUE_FULL_SLUGS,
   },
   {
     id: "table-laodicea",
@@ -322,7 +327,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BLOB_LAYERS_BASE}/boutique/consoles/xanthos/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-console-xanthos`,
     defaultSlug: "marbre-rosso-levanto",
-    stoneSlugs: BOUTIQUE_SWATCH_SLUGS,
+    stoneSlugs: BOUTIQUE_FULL_SLUGS,
   },
   {
     id: "console-miletus",
@@ -346,7 +351,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BLOB_LAYERS_BASE}/boutique/consoles/patara/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-console-patara`,
     defaultSlug: "marbre-calacatta",
-    stoneSlugs: BOUTIQUE_SWATCH_SLUGS,
+    stoneSlugs: BOUTIQUE_FULL_SLUGS,
   },
   {
     id: "console-aigai",
@@ -370,7 +375,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BLOB_LAYERS_BASE}/boutique/desks/selge/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-bureau-selge`,
     defaultSlug: "marbre-calacatta",
-    stoneSlugs: BOUTIQUE_SWATCH_SLUGS,
+    stoneSlugs: BOUTIQUE_FULL_SLUGS,
   },
   {
     id: "bathtub-ephesus",
@@ -406,7 +411,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BLOB_LAYERS_BASE}/boutique/bathtubs/sinope/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-baignoire-sinope`,
     defaultSlug: "marbre-calacatta",
-    stoneSlugs: BOUTIQUE_SWATCH_SLUGS,
+    stoneSlugs: BOUTIQUE_FULL_SLUGS,
   },
   {
     id: "table-smyrna",
