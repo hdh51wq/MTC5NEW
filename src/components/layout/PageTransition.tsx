@@ -62,6 +62,14 @@ function prefersReducedMotion(): boolean {
 
 type Phase = "idle" | "covering" | "lifting";
 
+// "Explorer" links (catalogue popup + similar colours, user
+// 2026-12-09) skip the curtain: the click listener sets this flag
+// when it sees data-no-transition on the anchor, and the pathname
+// effect below honours it — otherwise the effect would start a cover
+// of its own on the route change. The 1 s timeout clears a stale
+// flag if the navigation never happens.
+let skipNextCover = false;
+
 export default function PageTransition() {
   const pathname = usePathname();
   const locale = useLocale();
@@ -146,6 +154,16 @@ export default function PageTransition() {
       if (anchor.target === "_blank" || anchor.hasAttribute("download")) {
         return;
       }
+      // "Explorer" links go straight to the stone page with no
+      // curtain (user 2026-12-09): skip the cover here and tell the
+      // pathname effect to skip its own cover too.
+      if (anchor.hasAttribute("data-no-transition")) {
+        skipNextCover = true;
+        window.setTimeout(() => {
+          skipNextCover = false;
+        }, 1000);
+        return;
+      }
       let url: URL;
       try {
         url = new URL(href, window.location.href);
@@ -182,6 +200,12 @@ export default function PageTransition() {
   useEffect(() => {
     if (firstRunRef.current) {
       firstRunRef.current = false;
+      return;
+    }
+    // An "Explorer" click asked for no curtain: the route changed,
+    // but the cover stays down.
+    if (skipNextCover) {
+      skipNextCover = false;
       return;
     }
     if (phase === "covering" && navigatingRef.current) {

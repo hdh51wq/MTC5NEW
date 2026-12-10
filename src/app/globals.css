@@ -10,10 +10,10 @@
   --font-serif: var(--font-jost);
   --font-display: var(--font-bodoni);
   --font-arabic: var(--font-amiri);
-  /* 2026-12-09: script font (Pinyon Script, the free Palace Script twin)
-     for the four homepage section titles, the navbar links and the
+  /* 2026-12-09: script font (real Palace Script MT, local file)
+     for the four homepage section titles and the
      Produit chooser doors — `font-script` utility. */
-  --font-script: var(--font-pinyon);
+  --font-script: var(--font-palace);
 
   /* Body text +20% site-wide (titles use text-2xl and up, left unchanged).
      xs 12→14.4px, sm 14→16.8px, base 16→19.2px, lg 18→21.6px. */

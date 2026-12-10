@@ -20,11 +20,12 @@ type Tip = {
 type FaqItem = { q: string; a: string };
 type FaqGroup = { label: string; items: FaqItem[] };
 
+// Conseils and FAQ used to share one panel (2026-12-08). Split into two
+// panels 2026-12-10 (user request): "Nos conseils et astuces" alone in
+// its own panel, "Questions fréquentes" alone in the next one.
 export default function ConseilsSection({ isActive }: { isActive: boolean }) {
   const t = useTranslations("conseils");
   const tips = t.raw("tips") as Tip[];
-  const faqGroups = t.raw("faqGroups") as FaqGroup[];
-  const [openFaq, setOpenFaq] = useState<string | null>(null);
 
   return (
     <div
@@ -39,7 +40,7 @@ export default function ConseilsSection({ isActive }: { isActive: boolean }) {
             {t("title")}
           </h2>
           <div className="mx-auto mt-4 h-px w-16 bg-brand-orange" />
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-brand-dark/70 md:text-base">
+          <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-brand-dark/70 md:text-base">
             {t("subtitle")}
           </p>
         </div>
@@ -51,7 +52,7 @@ export default function ConseilsSection({ isActive }: { isActive: boolean }) {
               href={`/conseils/${tip.id}`}
               className="group block"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-brand-dark/5">
+              <div className="relative aspect-square w-full overflow-hidden bg-brand-dark/5">
                 <Image
                   src={tip.image}
                   alt={tip.title}
@@ -83,9 +84,25 @@ export default function ConseilsSection({ isActive }: { isActive: boolean }) {
             </Link>
           ))}
         </div>
+      </div>
+    </div>
+  );
+}
 
+export function FaqSection({ isActive }: { isActive: boolean }) {
+  const t = useTranslations("conseils");
+  const faqGroups = t.raw("faqGroups") as FaqGroup[];
+  const [openFaq, setOpenFaq] = useState<string | null>(null);
+
+  return (
+    <div
+      className={`w-full bg-white text-brand-dark transition-opacity duration-500 ${
+        isActive ? "opacity-100" : "opacity-0"
+      }`}
+    >
+      <div className="mx-auto w-full max-w-6xl px-4 pb-20 pt-24 sm:px-8 md:pt-28">
         {/* ---------- Questions fréquentes ---------- */}
-        <div className="mt-20 text-center md:mt-24">
+        <div className="text-center">
           <h2 className="font-display text-4xl uppercase leading-tight tracking-wide md:text-5xl">
             {t("faqTitle")}
           </h2>

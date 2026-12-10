@@ -277,12 +277,15 @@ const CatalogueCard = memo(function CatalogueCard({
             </motion.div>
           ) : null}
         </AnimatePresence>
-        {/* "Voir la couleur" (2026-12-08): opens the stone's product
-            page. Styled exactly like the Couleurs section's link
-            (underlined, dark, orange on hover, → arrow). stopPropagation
-            so it navigates instead of toggling the card open. */}
+        {/* "Explorer" (2026-12-09, user — was "Voir la couleur"):
+            opens the stone's product page, with NO black curtain
+            (data-no-transition, see PageTransition). Styled like the
+            Couleurs section's link (underlined, dark, orange on
+            hover, → arrow). stopPropagation so it navigates instead
+            of toggling the card open. */}
         <Link
           href={`/${locale}/produits/${product.slug}`}
+          data-no-transition
           onClick={(event) => {
             event.stopPropagation();
             // Leaving the popup for the stone page: close it first, so

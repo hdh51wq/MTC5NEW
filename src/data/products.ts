@@ -16,7 +16,7 @@ export const products: Product[] = [
     name: lt("Azul Macaubas", "Azul Macaubas"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Azul Macaubas est un marbre bleu profond aux veines claires et dorées, lumineux et élégant. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Azul Macaubas is a deep blue marble with light and golden veins, bright and elegant. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre bleu profond aux veines claires et dorées.", "Deep blue marble with light and golden veins."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -29,7 +29,7 @@ export const products: Product[] = [
     name: lt("Noir Marquina", "Black Marquina"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Noir Marquina est un marbre noir intense veiné de blanc, au contraste net et graphique. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Black Marquina is an intense black marble with white veining, sharp and graphic in contrast. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre noir intense veiné de blanc, au contraste graphique.", "Intense black marble with white veining, sharp and graphic."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -42,7 +42,7 @@ export const products: Product[] = [
     name: lt("Blanc de Blanc", "Blanc de Blanc"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Blanc de Blanc est un marbre blanc pur et lumineux, presque sans veines, d'une grande élégance. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Blanc de Blanc is a pure, luminous white marble, almost vein-free, of great elegance. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre blanc pur et lumineux, presque sans veines.", "Pure, luminous white marble, almost vein-free."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -58,7 +58,7 @@ export const products: Product[] = [
     name: lt("Blanc Veiné", "Veined White"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Blanc Veiné est un marbre blanc aux fines veines grises, classique et intemporel. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Veined White is a white marble with fine grey veins, classic and timeless. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre blanc aux fines veines grises, classique et intemporel.", "White marble with fine grey veins, classic and timeless."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -71,7 +71,7 @@ export const products: Product[] = [
     name: lt("Botticino", "Botticino"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Botticino est un marbre beige chaud au grain fin et aux nuances douces. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Botticino is a warm beige marble with a fine grain and soft tones. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre beige chaud au grain fin et aux nuances douces.", "Warm beige marble with a fine grain and soft tones."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -84,7 +84,7 @@ export const products: Product[] = [
     name: lt("Bronze Armani", "Bronze Armani"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Bronze Armani est un marbre brun bronze aux veines claires, riche et raffiné. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Bronze Armani is a bronze-brown marble with light veins, rich and refined. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre brun bronze aux veines claires, riche et raffiné.", "Bronze-brown marble with light veins, rich and refined."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -100,7 +100,7 @@ export const products: Product[] = [
     name: lt("Calacatta Caldia 2", "Calacatta Caldia 2"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Calacatta Caldia 2 est un marbre blanc aux grandes veines grises et dorées, le plus emblématique. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Calacatta Caldia 2 is a white marble with large grey and gold veins, the most iconic. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre blanc aux grandes veines grises et dorées.", "White marble with large grey and gold veins."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -113,7 +113,7 @@ export const products: Product[] = [
     name: lt("Crema Marfil", "Crema Marfil"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Crema Marfil est un marbre crème aux tons doux et uniformes, chaleureux et discret. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Crema Marfil is a cream marble with soft, even tones, warm and understated. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre crème aux tons doux et uniformes.", "Cream marble with soft, even tones."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -126,7 +126,7 @@ export const products: Product[] = [
     name: lt("Dark Emperador", "Dark Emperador"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Dark Emperador est un marbre brun foncé aux veines claires, profond et élégant. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Dark Emperador is a dark brown marble with light veins, deep and elegant. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre brun foncé aux veines claires, profond et élégant.", "Dark brown marble with light veins, deep and elegant."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -139,7 +139,7 @@ export const products: Product[] = [
     name: lt("Galaxy", "Galaxy"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Galaxy est un marbre blanc bleuté aux reflets doux, lumineux et frais. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Galaxy is a pale blue-white marble with soft reflections, luminous and fresh. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre blanc bleuté aux reflets doux et lumineux.", "Pale blue-white marble with soft, luminous reflections."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -152,7 +152,7 @@ export const products: Product[] = [
     name: lt("Gioa Blanc", "White Gioa"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Gioa Blanc est un marbre blanc lumineux aux veines discrètes, pur et apaisant. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "White Gioa is a luminous white marble with discreet veins, pure and calming. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre blanc lumineux aux veines discrètes.", "Luminous white marble with discreet veins."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -165,7 +165,7 @@ export const products: Product[] = [
     name: lt("Gioa Classique", "Classic Gioa"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Gioa Classique est un marbre blanc classique aux veines grises fines et régulières. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Classic Gioa is a classic white marble with fine, even grey veins. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre blanc classique aux veines grises fines et régulières.", "Classic white marble with fine, even grey veins."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -178,7 +178,7 @@ export const products: Product[] = [
     name: lt("Green Guatemala", "Green Guatemala"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Green Guatemala est un marbre vert intense aux veines claires, profond et naturel. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Green Guatemala is an intense green marble with light veins, deep and natural. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre vert intense aux veines claires.", "Intense green marble with light veins."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -191,7 +191,7 @@ export const products: Product[] = [
     name: lt("Gris Foussana", "Grey Foussana"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Gris Foussana est un marbre gris doux aux nuances régulières, sobre et élégant. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Grey Foussana is a soft grey marble with even tones, sober and elegant. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre gris doux aux nuances régulières.", "Soft grey marble with even tones."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -204,7 +204,7 @@ export const products: Product[] = [
     name: lt("Gris Bardiglio", "Bardiglio Grey"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Gris Bardiglio est un marbre gris bleuté aux veines douces, raffiné et apaisant. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Bardiglio Grey is a blue-grey marble with soft veins, refined and calming. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre gris bleuté aux veines douces.", "Blue-grey marble with soft veins."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -217,7 +217,7 @@ export const products: Product[] = [
     name: lt("Jaune Imperador", "Imperador Yellow"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Jaune Imperador est un marbre jaune doré aux veines brunes, chaleureux et lumineux. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Imperador Yellow is a golden yellow marble with brown veins, warm and luminous. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre jaune doré aux veines brunes.", "Golden yellow marble with brown veins."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -230,7 +230,7 @@ export const products: Product[] = [
     name: lt("Jaune Sienna", "Sienna Yellow"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Jaune Sienna est un marbre jaune ocre aux tons chauds et naturels. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Sienna Yellow is an ochre yellow marble with warm, natural tones. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre jaune ocre aux tons chauds et naturels.", "Ochre yellow marble with warm, natural tones."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -243,7 +243,7 @@ export const products: Product[] = [
     name: lt("Khadel Clair", "Light Khadel"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Khadel Clair est un marbre beige clair au grain fin, doux et lumineux. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Light Khadel is a light beige marble with a fine grain, soft and luminous. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre beige clair au grain fin, doux et lumineux.", "Light beige marble with a fine grain, soft and luminous."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -256,7 +256,7 @@ export const products: Product[] = [
     name: lt("Khadel Gris", "Grey Khadel"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Khadel Gris est un marbre gris-beige au grain fin, équilibré et discret. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Grey Khadel is a grey-beige marble with a fine grain, balanced and discreet. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre gris-beige au grain fin, équilibré et discret.", "Grey-beige marble with a fine grain, balanced and discreet."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -269,7 +269,7 @@ export const products: Product[] = [
     name: lt("Khadel Gris Clair", "Light Grey Khadel"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Khadel Gris Clair est un marbre gris clair aux reflets beiges, doux et lumineux. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Light Grey Khadel is a light grey marble with beige reflections, soft and luminous. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre gris clair aux reflets beiges.", "Light grey marble with beige reflections."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -282,7 +282,7 @@ export const products: Product[] = [
     name: lt("Kyknos", "Kyknos"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Kyknos est un marbre blanc aux fines veines grises, pur et intemporel. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Kyknos is a white marble with fine grey veins, pure and timeless. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre blanc aux fines veines grises, pur et intemporel.", "White marble with fine grey veins, pure and timeless."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -295,7 +295,7 @@ export const products: Product[] = [
     name: lt("Marron Emperador Foncé", "Dark Emperador Brown"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Marron Emperador Foncé est un marbre brun aux veines claires et dorées, riche et chaleureux. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Dark Emperador Brown is a brown marble with light and golden veins, rich and warm. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre brun aux veines claires et dorées.", "Brown marble with light and golden veins."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -308,7 +308,7 @@ export const products: Product[] = [
     name: lt("Marron Imperador Clair", "Light Imperador Brown"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Marron Imperador Clair est un marbre brun clair aux veines douces, lumineux et élégant. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Light Imperador Brown is a light brown marble with soft veins, luminous and elegant. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre brun clair aux veines douces.", "Light brown marble with soft veins."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -321,7 +321,7 @@ export const products: Product[] = [
     name: lt("Noce", "Noce"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Noce est un marbre brun noyer aux tons chauds et profonds. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Noce is a walnut-brown marble with warm, deep tones. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre brun noyer aux tons chauds et profonds.", "Walnut-brown marble with warm, deep tones."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -334,7 +334,7 @@ export const products: Product[] = [
     name: lt("Noir Aziza", "Aziza Black"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Noir Aziza est un marbre noir profond aux fines veines blanches, intense et chic. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Aziza Black is a deep black marble with fine white veins, intense and chic. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre noir profond aux fines veines blanches.", "Deep black marble with fine white veins."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -350,7 +350,7 @@ export const products: Product[] = [
     name: lt("Noir Portoro", "Portoro Black"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Noir Portoro est un marbre noir profond traversé de veines dorées et blanches. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Noir Portoro is a deep black marble crossed by golden and white veins. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre noir profond traversé de veines dorées et blanches.", "Deep black marble crossed by golden and white veins."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -363,7 +363,7 @@ export const products: Product[] = [
     name: lt("Noir Portoro 2", "Portoro Black 2"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Noir Portoro 2 est un marbre noir aux veines dorées, variante du Noir Portoro. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Portoro Black 2 is a black marble with golden veins, a variant of Noir Portoro. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Variante du Noir Portoro, marbre noir aux veines dorées.", "A variant of Noir Portoro, black marble with golden veins."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -376,7 +376,7 @@ export const products: Product[] = [
     name: lt("Rose Portugal", "Rosa Portugal"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Rose Portugal est un marbre rose tendre aux veines douces, délicat et lumineux. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Rosa Portugal is a soft pink marble with gentle veins, delicate and luminous. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre rose tendre aux veines douces.", "Soft pink marble with gentle veins."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -389,7 +389,7 @@ export const products: Product[] = [
     name: lt("Rouge Alicante", "Alicante Red"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Rouge Alicante est un marbre rouge profond aux veines claires, intense et chaleureux. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Alicante Red is a deep red marble with light veins, intense and warm. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre rouge profond aux veines claires.", "Deep red marble with light veins."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -402,7 +402,7 @@ export const products: Product[] = [
     name: lt("Serpagenti", "Serpagenti"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Serpagenti est un marbre beige aux bandes brun foncé, au dessin naturel et affirmé. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Serpagenti is a beige marble with dark-brown bands, natural and bold in pattern. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre beige aux bandes brun foncé.", "Beige marble with dark-brown bands."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -415,7 +415,7 @@ export const products: Product[] = [
     name: lt("Statuaire", "Statuario"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Statuaire est un marbre blanc aux veines grises marquées, noble et classique. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Statuario is a white marble with marked grey veins, noble and classic. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre blanc aux veines grises marquées, noble et classique.", "White marble with marked grey veins, noble and classic."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -428,7 +428,7 @@ export const products: Product[] = [
     name: lt("Thasos", "Thasos"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Thasos est un marbre blanc pur et cristallin, d'une blancheur éclatante. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Thasos is a pure, crystalline white marble, of dazzling whiteness. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre blanc pur et cristallin, d'une blancheur éclatante.", "Pure, crystalline white marble, of dazzling whiteness."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -441,7 +441,7 @@ export const products: Product[] = [
     name: lt("Thela Beige", "Beige Thela"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Thela Beige est un marbre beige doux aux nuances régulières, calme et chaleureux. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Beige Thela is a soft beige marble with even tones, calm and warm. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre beige doux aux nuances régulières.", "Soft beige marble with even tones."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -454,7 +454,7 @@ export const products: Product[] = [
     name: lt("Thela Gris", "Grey Thela"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Thela Gris est un marbre gris doux aux nuances régulières, sobre et moderne. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Grey Thela is a soft grey marble with even tones, sober and modern. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre gris doux aux nuances régulières.", "Soft grey marble with even tones."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -467,7 +467,7 @@ export const products: Product[] = [
     name: lt("Vert Guatemala", "Guatemala Green"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Vert Guatemala est un marbre vert profond aux veines claires, intense et naturel. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Guatemala Green is a deep green marble with light veins, intense and natural. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre vert profond aux veines claires.", "Deep green marble with light veins."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -480,7 +480,7 @@ export const products: Product[] = [
     name: lt("Zebrino", "Zebrino"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Zebrino est un marbre gris aux rayures contrastées, graphique et original. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Zebrino is a grey marble with contrasting stripes, graphic and original. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre gris aux rayures contrastées, graphique et original.", "Grey marble with contrasting stripes, graphic and original."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -493,7 +493,7 @@ export const products: Product[] = [
     name: lt("Baltic Brown", "Baltic Brown"),
     tag: lt("Granit", "Granite"),
     category: lt("Granit", "Granite"),
-    description: lt("Baltic Brown est un granit brun aux éclats dorés et noirs, chaleureux et résistant. Chaque tranche est unique : le grain que vous voyez ici est celui de la pierre réelle, idéale pour les plans de travail, les sols et les aménagements extérieurs.", "Baltic Brown is a brown granite with golden and black flecks, warm and hard-wearing. Each slab is unique: the grain you see here is that of the real stone, ideal for worktops, floors and outdoor projects."),
+    description: lt("Granit brun aux éclats dorés et noirs.", "Brown granite with golden and black flecks."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -506,7 +506,7 @@ export const products: Product[] = [
     name: lt("Black Cosmic", "Black Cosmic"),
     tag: lt("Granit", "Granite"),
     category: lt("Granit", "Granite"),
-    description: lt("Black Cosmic est un granit noir aux éclats dorés et argentés, profond et scintillant. Chaque tranche est unique : le grain que vous voyez ici est celui de la pierre réelle, idéale pour les plans de travail, les sols et les aménagements extérieurs.", "Black Cosmic is a black granite with golden and silver flecks, deep and sparkling. Each slab is unique: the grain you see here is that of the real stone, ideal for worktops, floors and outdoor projects."),
+    description: lt("Granit noir aux éclats dorés et argentés.", "Black granite with golden and silver flecks."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -519,7 +519,7 @@ export const products: Product[] = [
     name: lt("Black Galaxy", "Black Galaxy"),
     tag: lt("Granit", "Granite"),
     category: lt("Granit", "Granite"),
-    description: lt("Black Galaxy est un granit noir parsemé d'éclats dorés, comme une galaxie. Chaque tranche est unique : le grain que vous voyez ici est celui de la pierre réelle, idéale pour les plans de travail, les sols et les aménagements extérieurs.", "Black Galaxy is a black granite sprinkled with golden flecks, like a galaxy. Each slab is unique: the grain you see here is that of the real stone, ideal for worktops, floors and outdoor projects."),
+    description: lt("Granit noir parsemé d'éclats dorés, comme une galaxie.", "Black granite sprinkled with golden flecks, like a galaxy."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -532,7 +532,7 @@ export const products: Product[] = [
     name: lt("Gris Perla", "Perla Grey"),
     tag: lt("Granit", "Granite"),
     category: lt("Granit", "Granite"),
-    description: lt("Gris Perla est un granit gris perle aux grains fins, doux et lumineux. Chaque tranche est unique : le grain que vous voyez ici est celui de la pierre réelle, idéale pour les plans de travail, les sols et les aménagements extérieurs.", "Perla Grey is a pearl-grey granite with a fine grain, soft and luminous. Each slab is unique: the grain you see here is that of the real stone, ideal for worktops, floors and outdoor projects."),
+    description: lt("Granit gris perle aux grains fins.", "Pearl-grey granite with a fine grain."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -545,7 +545,7 @@ export const products: Product[] = [
     name: lt("Jaune Topaze", "Topaz Yellow"),
     tag: lt("Granit", "Granite"),
     category: lt("Granit", "Granite"),
-    description: lt("Jaune Topaze est un granit jaune doré aux grains fins, lumineux et chaleureux. Chaque tranche est unique : le grain que vous voyez ici est celui de la pierre réelle, idéale pour les plans de travail, les sols et les aménagements extérieurs.", "Topaz Yellow is a golden yellow granite with a fine grain, luminous and warm. Each slab is unique: the grain you see here is that of the real stone, ideal for worktops, floors and outdoor projects."),
+    description: lt("Granit jaune doré aux grains fins.", "Golden yellow granite with a fine grain."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -558,7 +558,7 @@ export const products: Product[] = [
     name: lt("Labrador Bleu", "Blue Labrador"),
     tag: lt("Granit", "Granite"),
     category: lt("Granit", "Granite"),
-    description: lt("Labrador Bleu est un granit bleu aux reflets iridescents, changeant selon la lumière. Chaque tranche est unique : le grain que vous voyez ici est celui de la pierre réelle, idéale pour les plans de travail, les sols et les aménagements extérieurs.", "Blue Labrador is a blue granite with iridescent reflections that shift with the light. Each slab is unique: the grain you see here is that of the real stone, ideal for worktops, floors and outdoor projects."),
+    description: lt("Granit bleu aux reflets iridescents, changeant selon la lumière.", "Blue granite with iridescent reflections that shift with the light."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -571,7 +571,7 @@ export const products: Product[] = [
     name: lt("Labrador Bleu 1", "Blue Labrador 1"),
     tag: lt("Granit", "Granite"),
     category: lt("Granit", "Granite"),
-    description: lt("Labrador Bleu 1 est un granit bleu aux reflets iridescents, variante du Labrador Bleu. Chaque tranche est unique : le grain que vous voyez ici est celui de la pierre réelle, idéale pour les plans de travail, les sols et les aménagements extérieurs.", "Blue Labrador 1 is a blue granite with iridescent reflections, a variant of Labrador Bleu. Each slab is unique: the grain you see here is that of the real stone, ideal for worktops, floors and outdoor projects."),
+    description: lt("Variante du Labrador Bleu, granit bleu aux reflets iridescents.", "A variant of Labrador Bleu, blue granite with iridescent reflections."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -584,7 +584,7 @@ export const products: Product[] = [
     name: lt("Labrador Noir", "Black Labrador"),
     tag: lt("Granit", "Granite"),
     category: lt("Granit", "Granite"),
-    description: lt("Labrador Noir est un granit noir au grain fin et régulier, profond et sobre. Chaque tranche est unique : le grain que vous voyez ici est celui de la pierre réelle, idéale pour les plans de travail, les sols et les aménagements extérieurs.", "Black Labrador is a black granite with a fine, even grain, deep and sober. Each slab is unique: the grain you see here is that of the real stone, ideal for worktops, floors and outdoor projects."),
+    description: lt("Granit noir au grain fin et régulier.", "Black granite with a fine, even grain."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -597,7 +597,7 @@ export const products: Product[] = [
     name: lt("Labrador Noir 2", "Black Labrador 2"),
     tag: lt("Granit", "Granite"),
     category: lt("Granit", "Granite"),
-    description: lt("Labrador Noir 2 est un granit noir au grain fin, variante du Labrador Noir. Chaque tranche est unique : le grain que vous voyez ici est celui de la pierre réelle, idéale pour les plans de travail, les sols et les aménagements extérieurs.", "Black Labrador 2 is a black granite with a fine grain, a variant of Labrador Noir. Each slab is unique: the grain you see here is that of the real stone, ideal for worktops, floors and outdoor projects."),
+    description: lt("Variante du Labrador Noir, granit noir au grain fin.", "A variant of Labrador Noir, black granite with a fine grain."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -610,7 +610,7 @@ export const products: Product[] = [
     name: lt("Noir Absolu", "Absolute Black"),
     tag: lt("Granit", "Granite"),
     category: lt("Granit", "Granite"),
-    description: lt("Noir Absolu est un granit noir absolu, uniforme et profond. Chaque tranche est unique : le grain que vous voyez ici est celui de la pierre réelle, idéale pour les plans de travail, les sols et les aménagements extérieurs.", "Absolute Black is an absolute black granite, even and deep. Each slab is unique: the grain you see here is that of the real stone, ideal for worktops, floors and outdoor projects."),
+    description: lt("Granit noir absolu, uniforme et profond.", "Absolute black granite, even and deep."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -623,7 +623,7 @@ export const products: Product[] = [
     name: lt("Orissa Bleu", "Blue Orissa"),
     tag: lt("Granit", "Granite"),
     category: lt("Granit", "Granite"),
-    description: lt("Orissa Bleu est un granit bleu aux grains contrastés, lumineux et original. Chaque tranche est unique : le grain que vous voyez ici est celui de la pierre réelle, idéale pour les plans de travail, les sols et les aménagements extérieurs.", "Blue Orissa is a blue granite with contrasting grains, luminous and original. Each slab is unique: the grain you see here is that of the real stone, ideal for worktops, floors and outdoor projects."),
+    description: lt("Granit bleu aux grains contrastés.", "Blue granite with contrasting grains."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -636,7 +636,7 @@ export const products: Product[] = [
     name: lt("Rosa Porrino", "Rosa Porrino"),
     tag: lt("Granit", "Granite"),
     category: lt("Granit", "Granite"),
-    description: lt("Rosa Porrino est un granit rose aux grains fins, doux et chaleureux. Chaque tranche est unique : le grain que vous voyez ici est celui de la pierre réelle, idéale pour les plans de travail, les sols et les aménagements extérieurs.", "Rosa Porrino is a pink granite with a fine grain, soft and warm. Each slab is unique: the grain you see here is that of the real stone, ideal for worktops, floors and outdoor projects."),
+    description: lt("Granit rose aux grains fins, doux et chaleureux.", "Pink granite with a fine grain, soft and warm."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -649,7 +649,7 @@ export const products: Product[] = [
     name: lt("Travertin Romain Navona mastiqué", "Roman Navona Travertine Filled"),
     tag: lt("Travertin", "Travertine"),
     category: lt("Travertin", "Travertine"),
-    description: lt("Travertin Romain Navona mastiqué est un travertin beige aux pores naturels et aux tons doux. Chaque tranche est unique : les pores et les tons que vous voyez ici sont ceux de la pierre réelle, idéale pour les sols, les salles de bain et les revêtements muraux.", "Roman Navona Travertine Filled is a beige travertine with natural pores and soft tones. Each slab is unique: the pores and tones you see here are those of the real stone, ideal for floors, bathrooms and wall cladding."),
+    description: lt("Travertin beige aux pores naturels et aux tons doux.", "Beige travertine with natural pores and soft tones."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -662,7 +662,7 @@ export const products: Product[] = [
     name: lt("Travertin Romain Navona Résine Transparente", "Roman Navona Travertine Transparent Resin"),
     tag: lt("Travertin", "Travertine"),
     category: lt("Travertin", "Travertine"),
-    description: lt("Travertin Romain Navona Résine Transparente est un travertin beige aux pores naturels, variante du Navona. Chaque tranche est unique : les pores et les tons que vous voyez ici sont ceux de la pierre réelle, idéale pour les sols, les salles de bain et les revêtements muraux.", "Roman Navona Travertine Transparent Resin is a beige travertine with natural pores, a variant of Navona. Each slab is unique: the pores and tones you see here are those of the real stone, ideal for floors, bathrooms and wall cladding."),
+    description: lt("Variante du Navona, travertin beige aux pores naturels.", "A variant of Navona, beige travertine with natural pores."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -675,7 +675,7 @@ export const products: Product[] = [
     name: lt("Travertin Navona Résine Transparente", "Navona Travertine Transparent Resin"),
     tag: lt("Travertin", "Travertine"),
     category: lt("Travertin", "Travertine"),
-    description: lt("Travertin Navona Résine Transparente est un travertin beige aux pores comblés de résine transparente, lisse et lumineux. Chaque tranche est unique : les pores et les tons que vous voyez ici sont ceux de la pierre réelle, idéale pour les sols, les salles de bain et les revêtements muraux.", "Navona Travertine Transparent Resin is a beige travertine with pores filled in transparent resin, smooth and luminous. Each slab is unique: the pores and tones you see here are those of the real stone, ideal for floors, bathrooms and wall cladding."),
+    description: lt("Travertin beige aux pores comblés de résine transparente.", "Beige travertine with pores filled in transparent resin."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -688,7 +688,7 @@ export const products: Product[] = [
     name: lt("Travertin Noce", "Walnut Travertine"),
     tag: lt("Travertin", "Travertine"),
     category: lt("Travertin", "Travertine"),
-    description: lt("Travertin Noce est un travertin brun noyer aux tons chauds, au grain minéral. Chaque tranche est unique : les pores et les tons que vous voyez ici sont ceux de la pierre réelle, idéale pour les sols, les salles de bain et les revêtements muraux.", "Walnut Travertine is a walnut-brown travertine with warm tones and a mineral grain. Each slab is unique: the pores and tones you see here are those of the real stone, ideal for floors, bathrooms and wall cladding."),
+    description: lt("Travertin brun noyer aux tons chauds, au grain minéral.", "Walnut-brown travertine with warm tones and a mineral grain."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -701,7 +701,7 @@ export const products: Product[] = [
     name: lt("Travertin Romain Classique mastiqué", "Classic Roman Travertine Filled"),
     tag: lt("Travertin", "Travertine"),
     category: lt("Travertin", "Travertine"),
-    description: lt("Travertin Romain Classique mastiqué est un travertin beige classique aux pores comblés au ciment, authentique et robuste. Chaque tranche est unique : les pores et les tons que vous voyez ici sont ceux de la pierre réelle, idéale pour les sols, les salles de bain et les revêtements muraux.", "Classic Roman Travertine Filled is a classic beige travertine with cement-filled pores, authentic and robust. Each slab is unique: the pores and tones you see here are those of the real stone, ideal for floors, bathrooms and wall cladding."),
+    description: lt("Travertin beige classique aux pores comblés au ciment.", "Classic beige travertine with cement-filled pores."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -714,7 +714,7 @@ export const products: Product[] = [
     name: lt("Travertin Romain Classique Résine Transparente", "Classic Roman Travertine Transparent Resin"),
     tag: lt("Travertin", "Travertine"),
     category: lt("Travertin", "Travertine"),
-    description: lt("Travertin Romain Classique Résine Transparente est un travertin beige classique aux pores comblés de résine transparente, lisse et élégant. Chaque tranche est unique : les pores et les tons que vous voyez ici sont ceux de la pierre réelle, idéale pour les sols, les salles de bain et les revêtements muraux.", "Classic Roman Travertine Transparent Resin is a classic beige travertine with transparent resin-filled pores, smooth and elegant. Each slab is unique: the pores and tones you see here are those of the real stone, ideal for floors, bathrooms and wall cladding."),
+    description: lt("Travertin beige classique aux pores comblés de résine transparente.", "Classic beige travertine with transparent resin-filled pores."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -727,7 +727,7 @@ export const products: Product[] = [
     name: lt("Patagonia", "Patagonia"),
     tag: lt("Quartzite", "Quartzite"),
     category: lt("Quartzite", "Quartzite"),
-    description: lt("Patagonia est une pierre translucide aux tons dorés et ambrés, veinée de noir. Chaque tranche est unique : les cristaux et le veinage que vous voyez ici sont ceux de la pierre réelle, idéale pour les plans de travail, les cuisines et les sols.", "Patagonia is a translucent stone in golden and amber tones, veined with black. Each slab is unique: the crystals and veining you see here are those of the real stone, ideal for worktops, kitchens and floors."),
+    description: lt("Pierre translucide aux tons dorés et ambrés, veinée de noir.", "Translucent stone in golden and amber tones, veined with black."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -740,7 +740,7 @@ export const products: Product[] = [
     name: lt("Onyx Blanc", "White Onyx"),
     tag: lt("Onyx", "Onyx"),
     category: lt("Onyx", "Onyx"),
-    description: lt("Onyx Blanc est un onyx blanc translucide, lumineux et délicat. Chaque tranche est unique : les bandes et les nuances que vous voyez ici sont celles de la pierre réelle, idéale pour les plans rétroéclairés, les salles de bain et les pièces d'exception.", "White Onyx is a translucent white onyx, luminous and delicate. Each slab is unique: the bands and tones you see here are those of the real stone, ideal for backlit surfaces, bathrooms and exceptional pieces."),
+    description: lt("Onyx blanc translucide, lumineux et délicat.", "Translucent white onyx, luminous and delicate."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -753,7 +753,7 @@ export const products: Product[] = [
     name: lt("Onyx Bleu", "Blue Onyx"),
     tag: lt("Onyx", "Onyx"),
     category: lt("Onyx", "Onyx"),
-    description: lt("Onyx Bleu est un onyx bleu translucide aux nuances profondes. Chaque tranche est unique : les bandes et les nuances que vous voyez ici sont celles de la pierre réelle, idéale pour les plans rétroéclairés, les salles de bain et les pièces d'exception.", "Blue Onyx is a translucent blue onyx with deep tones. Each slab is unique: the bands and tones you see here are those of the real stone, ideal for backlit surfaces, bathrooms and exceptional pieces."),
+    description: lt("Onyx bleu translucide aux nuances profondes.", "Translucent blue onyx with deep tones."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -766,7 +766,7 @@ export const products: Product[] = [
     name: lt("Onyx Fantastique", "Fantastic Onyx"),
     tag: lt("Onyx", "Onyx"),
     category: lt("Onyx", "Onyx"),
-    description: lt("Onyx Fantastique est un onyx aux bandes rouges, rouille et orange, spectaculaire et chaleureux. Chaque tranche est unique : les bandes et les nuances que vous voyez ici sont celles de la pierre réelle, idéale pour les plans rétroéclairés, les salles de bain et les pièces d'exception.", "Fantastic Onyx is an onyx with red, rust and orange bands, spectacular and warm. Each slab is unique: the bands and tones you see here are those of the real stone, ideal for backlit surfaces, bathrooms and exceptional pieces."),
+    description: lt("Onyx aux bandes rouges, rouille et orange.", "Onyx with red, rust and orange bands."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -779,7 +779,7 @@ export const products: Product[] = [
     name: lt("Onyx Miel", "Honey Onyx"),
     tag: lt("Onyx", "Onyx"),
     category: lt("Onyx", "Onyx"),
-    description: lt("Onyx Miel est un onyx couleur miel, translucide et chaleureux. Chaque tranche est unique : les bandes et les nuances que vous voyez ici sont celles de la pierre réelle, idéale pour les plans rétroéclairés, les salles de bain et les pièces d'exception.", "Honey Onyx is a honey-coloured onyx, translucent and warm. Each slab is unique: the bands and tones you see here are those of the real stone, ideal for backlit surfaces, bathrooms and exceptional pieces."),
+    description: lt("Onyx couleur miel, translucide et chaleureux.", "Honey-coloured onyx, translucent and warm."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -792,7 +792,7 @@ export const products: Product[] = [
     name: lt("Onyx Rose", "Pink Onyx"),
     tag: lt("Onyx", "Onyx"),
     category: lt("Onyx", "Onyx"),
-    description: lt("Onyx Rose est un onyx rose translucide, doux et lumineux. Chaque tranche est unique : les bandes et les nuances que vous voyez ici sont celles de la pierre réelle, idéale pour les plans rétroéclairés, les salles de bain et les pièces d'exception.", "Pink Onyx is a translucent pink onyx, soft and luminous. Each slab is unique: the bands and tones you see here are those of the real stone, ideal for backlit surfaces, bathrooms and exceptional pieces."),
+    description: lt("Onyx rose translucide, doux et lumineux.", "Translucent pink onyx, soft and luminous."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -805,7 +805,7 @@ export const products: Product[] = [
     name: lt("Onyx Vert du Pakistan (crosscut)", "Pakistani Green Onyx (crosscut)"),
     tag: lt("Onyx", "Onyx"),
     category: lt("Onyx", "Onyx"),
-    description: lt("Onyx Vert du Pakistan (crosscut) est un onyx vert du Pakistan, translucide et profond. Chaque tranche est unique : les bandes et les nuances que vous voyez ici sont celles de la pierre réelle, idéale pour les plans rétroéclairés, les salles de bain et les pièces d'exception.", "Pakistani Green Onyx (crosscut) is a green onyx from Pakistan, translucent and deep. Each slab is unique: the bands and tones you see here are those of the real stone, ideal for backlit surfaces, bathrooms and exceptional pieces."),
+    description: lt("Onyx vert du Pakistan (crosscut), translucide et profond.", "Pakistani green onyx (crosscut), translucent and deep."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -818,7 +818,7 @@ export const products: Product[] = [
     name: lt("Onyx Jade", "Jade Onyx"),
     tag: lt("Onyx", "Onyx"),
     category: lt("Onyx", "Onyx"),
-    description: lt("Onyx Jade est un onyx vert translucide, élégant et profond. Chaque tranche est unique : les bandes et les nuances que vous voyez ici sont celles de la pierre réelle, idéale pour les plans rétroéclairés, les salles de bain et les pièces d'exception.", "Onyx Jade is a translucent green onyx, elegant and deep. Each slab is unique: the bands and tones you see here are those of the real stone, ideal for backlit surfaces, bathrooms and exceptional pieces."),
+    description: lt("Onyx vert translucide, élégant et profond.", "Translucent green onyx, elegant and deep."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -831,7 +831,7 @@ export const products: Product[] = [
     name: lt("Bleu Sodalite", "Sodalite Blue"),
     tag: lt("Granit", "Granite"),
     category: lt("Granit", "Granite"),
-    description: lt("Bleu Sodalite est un granit bleu profond et intense, presque minéral. Chaque tranche est unique : le grain que vous voyez ici est celui de la pierre réelle, idéale pour les plans de travail, les sols et les aménagements extérieurs.", "Sodalite Blue is a deep, intense blue granite, almost mineral. Each slab is unique: the grain you see here is that of the real stone, ideal for worktops, floors and outdoor projects."),
+    description: lt("Granit bleu profond et intense, presque minéral.", "Deep, intense blue granite, almost mineral."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -844,7 +844,7 @@ export const products: Product[] = [
     name: lt("Brown Forest", "Brown Forest"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Brown Forest est un marbre brun aux veines naturelles, profond et chaleureux. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Brown Forest is a brown marble with natural veins, deep and warm. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre brun aux veines naturelles, profond et chaleureux.", "Brown marble with natural veins, deep and warm."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -857,7 +857,7 @@ export const products: Product[] = [
     name: lt("Calacatta Caldia", "Calacatta Caldia"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Calacatta Caldia est un marbre blanc Calacatta aux veines grises et dorées, variante Caldia. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Calacatta Caldia is a white Calacatta marble with grey and gold veins, Caldia variant. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Variante Caldia, marbre blanc aux veines grises et dorées.", "Caldia variant, white marble with grey and gold veins."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -870,7 +870,7 @@ export const products: Product[] = [
     name: lt("Calacatta Gold", "Calacatta Gold"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Calacatta Gold est un marbre blanc aux veines dorées, luxueux et lumineux. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Calacatta Gold is a white marble with golden veins, luxurious and luminous. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre blanc aux veines dorées, luxueux et lumineux.", "White marble with golden veins, luxurious and luminous."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -883,7 +883,7 @@ export const products: Product[] = [
     name: lt("Calacatta Macchia Vecchia", "Calacatta Macchia Vecchia"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Calacatta Macchia Vecchia est un marbre blanc Calacatta aux taches anciennes, au charme patiné. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Calacatta Macchia Vecchia is a white Calacatta marble with old-style markings, of patinated charm. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre blanc aux taches anciennes, au charme patiné.", "White marble with old-style markings, of patinated charm."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -896,7 +896,7 @@ export const products: Product[] = [
     name: lt("Calacatta Micheal Angelo", "Calacatta Micheal Angelo"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Calacatta Micheal Angelo est un marbre blanc Calacatta aux veines fines et élégantes. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Calacatta Micheal Angelo is a white Calacatta marble with fine, elegant veins. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre blanc aux veines fines et élégantes.", "White marble with fine, elegant veins."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -909,7 +909,7 @@ export const products: Product[] = [
     name: lt("Calacatta Vagli", "Calacatta Vagli"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Calacatta Vagli est un marbre blanc Calacatta aux nuages gris-vert, doux et poétique. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Calacatta Vagli is a white Calacatta marble with grey-green clouds, soft and poetic. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre blanc aux nuages gris-vert, doux et poétique.", "White marble with grey-green clouds, soft and poetic."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -922,7 +922,7 @@ export const products: Product[] = [
     name: lt("Green Forest", "Green Forest"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Green Forest est un marbre vert forêt aux veines naturelles, profond et apaisant. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Green Forest is a forest-green marble with natural veins, deep and calming. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre vert forêt aux veines naturelles.", "Forest-green marble with natural veins."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -935,7 +935,7 @@ export const products: Product[] = [
     name: lt("Jaune de Valence", "Valence Yellow"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Jaune de Valence est un marbre jaune de Valence aux tons dorés et chauds. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Valence Yellow is a yellow marble from Valencia with golden, warm tones. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre jaune aux tons dorés et chauds.", "Yellow marble with golden, warm tones."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -948,7 +948,7 @@ export const products: Product[] = [
     name: lt("Jurassic", "Jurassic"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Jurassic est un marbre gris sombre aux bandes ondulées noires, profond et minéral. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Jurassic is a dark grey marble with wavy black bands, deep and mineral. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre gris sombre aux bandes ondulées noires.", "Dark grey marble with wavy black bands."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -961,7 +961,7 @@ export const products: Product[] = [
     name: lt("Laza", "Laza"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Laza est un marbre blanc lumineux aux veines douces, pur et apaisant. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Laza is a luminous white marble with soft veins, pure and calming. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre blanc lumineux aux veines douces.", "Luminous white marble with soft veins."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -974,7 +974,7 @@ export const products: Product[] = [
     name: lt("Panda", "Panda"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Panda est un marbre blanc aux grandes veines noires, audacieux et graphique. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Panda is a white marble with large black veins, bold and graphic. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre blanc aux grandes veines noires, audacieux et graphique.", "White marble with large black veins, bold and graphic."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -987,7 +987,7 @@ export const products: Product[] = [
     name: lt("Rosso Levanto", "Rosso Levanto"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Rosso Levanto est un marbre rouge profond aux veines blanches, intense et noble. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Rosso Levanto is a deep red marble with white veins, intense and noble. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre rouge profond aux veines blanches.", "Deep red marble with white veins."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -1000,7 +1000,7 @@ export const products: Product[] = [
     name: lt("Tabacco", "Tabacco"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Tabacco est un marbre brun tabac aux tons chauds et profonds. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Tabacco is a tobacco-brown marble with warm, deep tones. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre brun tabac aux tons chauds et profonds.", "Tobacco-brown marble with warm, deep tones."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -1013,7 +1013,7 @@ export const products: Product[] = [
     name: lt("Vert Alpin", "Alpin Green"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Vert Alpin est un marbre vert alpin aux tons frais et naturels. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Alpin Green is an alpine green marble with fresh, natural tones. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre vert alpin aux tons frais et naturels.", "Alpine green marble with fresh, natural tones."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -1026,7 +1026,7 @@ export const products: Product[] = [
     name: lt("Vert Antigua", "Antigua Green"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Vert Antigua est un marbre vert Antigua aux nuances profondes et lumineuses. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Antigua Green is an antigua green marble with deep, luminous tones. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre vert aux nuances profondes et lumineuses.", "Green marble with deep, luminous tones."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -1039,7 +1039,7 @@ export const products: Product[] = [
     name: lt("Vert Ming", "Ming Green"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Vert Ming est un marbre vert Ming aux tons profonds et raffinés. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Ming Green is a ming green marble with deep, refined tones. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre vert aux tons profonds et raffinés.", "Green marble with deep, refined tones."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -1052,7 +1052,7 @@ export const products: Product[] = [
     name: lt("Volakas", "Volakas"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("Volakas est un marbre blanc Volakas aux veines grises douces, lumineux et classique. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "Volakas is a white Volakas marble with soft grey veins, luminous and classic. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre blanc aux veines grises douces, lumineux et classique.", "White marble with soft grey veins, luminous and classic."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -1071,7 +1071,7 @@ export const products: Product[] = [
     name: lt("White Beauty", "White Beauty"),
     tag: lt("Marbre", "Marble"),
     category: lt("Marbre", "Marble"),
-    description: lt("White Beauty est un marbre blanc aux veines multicolores, lumineux et original. Chaque tranche est unique : le veinage que vous voyez ici est celui de la pierre réelle, idéale pour les cuisines, salles de bain et pièces de mobilier d'exception.", "White Beauty is a white marble with multicoloured veins, luminous and original. Each slab is unique: the veining you see here is that of the real stone, ideal for kitchens, bathrooms and exceptional furniture pieces."),
+    description: lt("Marbre blanc aux veines multicolores.", "White marble with multicoloured veins."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -1084,7 +1084,7 @@ export const products: Product[] = [
     name: lt("Travertin Romain Alabastrino", "Roman Alabastrino Travertine"),
     tag: lt("Travertin", "Travertine"),
     category: lt("Travertin", "Travertine"),
-    description: lt("Travertin Romain Alabastrino est un travertin beige classique aux pores naturels, authentique et intemporel. Chaque tranche est unique : les pores et les tons que vous voyez ici sont ceux de la pierre réelle, idéale pour les sols, les salles de bain et les revêtements muraux.", "Roman Alabastrino Travertine is a classic beige travertine with natural pores, authentic and timeless. Each slab is unique: the pores and tones you see here are those of the real stone, ideal for floors, bathrooms and wall cladding."),
+    description: lt("Travertin beige classique aux pores naturels.", "Classic beige travertine with natural pores."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -1097,7 +1097,7 @@ export const products: Product[] = [
     name: lt("Onyx Mangue", "Mango Onyx"),
     tag: lt("Onyx", "Onyx"),
     category: lt("Onyx", "Onyx"),
-    description: lt("Onyx Mangue est un onyx couleur mangue, translucide et chaleureux. Chaque tranche est unique : les bandes et les nuances que vous voyez ici sont celles de la pierre réelle, idéale pour les plans rétroéclairés, les salles de bain et les pièces d'exception.", "Mango Onyx is a mango-coloured onyx, translucent and warm. Each slab is unique: the bands and tones you see here are those of the real stone, ideal for backlit surfaces, bathrooms and exceptional pieces."),
+    description: lt("Onyx couleur mangue, translucide et chaleureux.", "Mango-coloured onyx, translucent and warm."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -1110,7 +1110,7 @@ export const products: Product[] = [
     name: lt("Onyx Orange Rainbow", "Orange Rainbow Onyx"),
     tag: lt("Onyx", "Onyx"),
     category: lt("Onyx", "Onyx"),
-    description: lt("Onyx Orange Rainbow est un onyx orange aux bandes arc-en-ciel, spectaculaire et lumineux. Chaque tranche est unique : les bandes et les nuances que vous voyez ici sont celles de la pierre réelle, idéale pour les plans rétroéclairés, les salles de bain et les pièces d'exception.", "Orange Rainbow Onyx is an orange onyx with rainbow bands, spectacular and luminous. Each slab is unique: the bands and tones you see here are those of the real stone, ideal for backlit surfaces, bathrooms and exceptional pieces."),
+    description: lt("Onyx orange aux bandes arc-en-ciel.", "Orange onyx with rainbow bands."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -1123,7 +1123,7 @@ export const products: Product[] = [
     name: lt("Onyx Orange", "Orange Onyx"),
     tag: lt("Onyx", "Onyx"),
     category: lt("Onyx", "Onyx"),
-    description: lt("Onyx Orange est un onyx orange translucide, chaleureux et lumineux. Chaque tranche est unique : les bandes et les nuances que vous voyez ici sont celles de la pierre réelle, idéale pour les plans rétroéclairés, les salles de bain et les pièces d'exception.", "Orange Onyx is a translucent orange onyx, warm and luminous. Each slab is unique: the bands and tones you see here are those of the real stone, ideal for backlit surfaces, bathrooms and exceptional pieces."),
+    description: lt("Onyx orange translucide, chaleureux et lumineux.", "Translucent orange onyx, warm and luminous."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -1136,7 +1136,7 @@ export const products: Product[] = [
     name: lt("Onyx Vert du Pakistan (vein cut)", "Pakistani Green Onyx (vein cut)"),
     tag: lt("Onyx", "Onyx"),
     category: lt("Onyx", "Onyx"),
-    description: lt("Onyx Vert du Pakistan (vein cut) est un onyx vert translucide, frais et lumineux. Chaque tranche est unique : les bandes et les nuances que vous voyez ici sont celles de la pierre réelle, idéale pour les plans rétroéclairés, les salles de bain et les pièces d'exception.", "Pakistani Green Onyx (vein cut) is a translucent green onyx, fresh and luminous. Each slab is unique: the bands and tones you see here are those of the real stone, ideal for backlit surfaces, bathrooms and exceptional pieces."),
+    description: lt("Onyx vert du Pakistan (vein cut), translucide et lumineux.", "Pakistani green onyx (vein cut), translucent and luminous."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -1149,7 +1149,7 @@ export const products: Product[] = [
     name: lt("Onyx Vert", "Green Onyx"),
     tag: lt("Onyx", "Onyx"),
     category: lt("Onyx", "Onyx"),
-    description: lt("Onyx Vert est un onyx vert translucide aux nuances variées, variante de l'Onyx Vert. Chaque tranche est unique : les bandes et les nuances que vous voyez ici sont celles de la pierre réelle, idéale pour les plans rétroéclairés, les salles de bain et les pièces d'exception.", "Green Onyx is a translucent green onyx with varied tones, a variant of Onyx Vert. Each slab is unique: the bands and tones you see here are those of the real stone, ideal for backlit surfaces, bathrooms and exceptional pieces."),
+    description: lt("Variante de l'Onyx Vert, onyx vert translucide.", "A variant of Onyx Vert, translucent green onyx."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -1162,7 +1162,7 @@ export const products: Product[] = [
     name: lt("Onyx Blanc Cristal", "White Crystal Onyx"),
     tag: lt("Onyx", "Onyx"),
     category: lt("Onyx", "Onyx"),
-    description: lt("Onyx Blanc Cristal est un onyx blanc cristal, translucide et pur. Chaque tranche est unique : les bandes et les nuances que vous voyez ici sont celles de la pierre réelle, idéale pour les plans rétroéclairés, les salles de bain et les pièces d'exception.", "White Crystal Onyx is a white crystal onyx, translucent and pure. Each slab is unique: the bands and tones you see here are those of the real stone, ideal for backlit surfaces, bathrooms and exceptional pieces."),
+    description: lt("Onyx blanc cristal, translucide et pur.", "White crystal onyx, translucent and pure."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -1175,7 +1175,7 @@ export const products: Product[] = [
     name: lt("Alpinus White", "Alpinus White"),
     tag: lt("Quartzite", "Quartzite"),
     category: lt("Quartzite", "Quartzite"),
-    description: lt("Alpinus White est un quartzite blanc aux cristaux ambrés, lumineux et minéral. Chaque tranche est unique : les cristaux et le veinage que vous voyez ici sont ceux de la pierre réelle, idéale pour les plans de travail, les cuisines et les sols.", "Alpinus White is a white quartzite with amber crystals, luminous and mineral. Each slab is unique: the crystals and veining you see here are those of the real stone, ideal for worktops, kitchens and floors."),
+    description: lt("Quartzite blanc aux cristaux ambrés.", "White quartzite with amber crystals."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -1188,7 +1188,7 @@ export const products: Product[] = [
     name: lt("Alpinus", "Alpinus"),
     tag: lt("Quartzite", "Quartzite"),
     category: lt("Quartzite", "Quartzite"),
-    description: lt("Alpinus est un quartzite blanc aux cristaux ambrés, variante de l'Alpinus. Chaque tranche est unique : les cristaux et le veinage que vous voyez ici sont ceux de la pierre réelle, idéale pour les plans de travail, les cuisines et les sols.", "Alpinus is a white quartzite with amber crystals, a variant of Alpinus. Each slab is unique: the crystals and veining you see here are those of the real stone, ideal for worktops, kitchens and floors."),
+    description: lt("Variante de l'Alpinus, quartzite blanc aux cristaux ambrés.", "A variant of Alpinus, white quartzite with amber crystals."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -1201,7 +1201,7 @@ export const products: Product[] = [
     name: lt("Crystalus", "Crystalus"),
     tag: lt("Quartzite", "Quartzite"),
     category: lt("Quartzite", "Quartzite"),
-    description: lt("Crystalus est un quartzite blanc cristallin, pur et lumineux. Chaque tranche est unique : les cristaux et le veinage que vous voyez ici sont ceux de la pierre réelle, idéale pour les plans de travail, les cuisines et les sols.", "Crystalus is a crystalline white quartzite, pure and luminous. Each slab is unique: the crystals and veining you see here are those of the real stone, ideal for worktops, kitchens and floors."),
+    description: lt("Quartzite blanc cristallin, pur et lumineux.", "Crystalline white quartzite, pure and luminous."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
   {
@@ -1214,7 +1214,7 @@ export const products: Product[] = [
     name: lt("Taj Mahal", "Taj Mahal"),
     tag: lt("Quartzite", "Quartzite"),
     category: lt("Quartzite", "Quartzite"),
-    description: lt("Taj Mahal est un quartzite beige aux tons doux et chauds, élégant et résistant. Chaque tranche est unique : les cristaux et le veinage que vous voyez ici sont ceux de la pierre réelle, idéale pour les plans de travail, les cuisines et les sols.", "Taj Mahal is a beige quartzite with soft, warm tones, elegant and hard-wearing. Each slab is unique: the crystals and veining you see here are those of the real stone, ideal for worktops, kitchens and floors."),
+    description: lt("Quartzite beige aux tons doux et chauds.", "Beige quartzite with soft, warm tones."),
     finish: lt("Finition sur demande", "Finish on request"),
   },
 ];

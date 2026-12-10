@@ -12,6 +12,7 @@ import ModalPortal from "@/components/common/ModalPortal";
 import { CASCADE_BACKDROP_VARIANTS, CASCADE_ITEM_VARIANTS, CASCADE_PANEL_VARIANTS, CASCADE_TRANSITION } from "@/lib/motion";
 import { siteConfig } from "@/data/siteConfig";
 import ProductsCataloguePopup from "./ProductsCataloguePopup";
+import FinitionsPopup from "./FinitionsPopup";
 import { OPEN_CATALOGUE_SESSION_KEY } from "@/components/devis/QuoteBasketContext";
 import type { Locale } from "@/types/content";
 
@@ -28,6 +29,9 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
   // True when the catalogue was opened from the chooser — then its
   // "Retour" button goes back to the chooser instead of just closing.
   const [catalogueFromChooser, setCatalogueFromChooser] = useState(false);
+  // Same pattern for the finitions popup (2026-12-10).
+  const [finitionsOpen, setFinitionsOpen] = useState(false);
+  const [finitionsFromChooser, setFinitionsFromChooser] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const bgUrl = siteConfig.assets.productsSectionBackground;
 
@@ -100,7 +104,7 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
               as="h2"
               preset="slide"
               trigger={isActive}
-              className="mb-6 font-script text-4xl font-bold text-white max-md:text-3xl max-[480px]:text-2xl sm:text-5xl"
+              className="mb-6 font-display text-4xl font-bold text-white max-md:text-3xl max-[480px]:text-2xl sm:text-5xl"
               style={{ textShadow: "0 4px 6px rgba(0, 0, 0, 0.3)" }}
             >
               {t("title")}
@@ -183,7 +187,7 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
                 </p>
               </motion.header>
 
-              <motion.div variants={CASCADE_ITEM_VARIANTS} className="grid min-h-0 flex-1 gap-4 overflow-y-auto px-4 pb-6 sm:grid-cols-2 sm:grid-rows-[1fr] md:px-6 md:pb-8">
+              <motion.div variants={CASCADE_ITEM_VARIANTS} className="grid min-h-0 flex-1 gap-4 overflow-y-auto px-4 pb-6 sm:grid-cols-3 sm:grid-rows-[1fr] md:px-6 md:pb-8">
                 {/* Notre Collection — Noir Portoro (user's pick) is the panel's
                     full background; the text and button sit on top of it. */}
                 <button
@@ -211,7 +215,7 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
                     aria-hidden
                   />
                   <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
-                    <h3 className="font-script text-[3.4749rem] font-bold text-white md:text-[4.343625rem]">
+                    <h3 className="font-script text-[3.74038236rem] font-bold text-white md:text-[4.67589395rem]">
                       {tb("chooserCollectionTitle")}
                     </h3>
                     <p className="mt-2 max-w-md text-sm leading-relaxed text-white/90 md:text-base">
@@ -219,6 +223,47 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
                     </p>
                     <span className="mt-5 inline-block bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-stone-900 transition group-hover:bg-brand-orange group-hover:text-white">
                       {tb("chooserCollectionButton")}
+                    </span>
+                  </div>
+                </button>
+
+                {/* Les Finitions (2026-12-10, user request) — third door
+                    after La Collection, same layout; the Sablé slab is
+                    the panel's full background. Opens the finitions
+                    popup (title + photos only). */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setChooserOpen(false);
+                    setFinitionsFromChooser(true);
+                    setFinitionsOpen(true);
+                  }}
+                  className="group relative block overflow-hidden rounded-2xl text-left"
+                >
+                  <Image
+                    src="/finitions/sable-1.webp"
+                    alt=""
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width: 640px) 100vw, 560px"
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0.05) 100%)",
+                    }}
+                    aria-hidden
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
+                    <h3 className="font-script text-[3.74038236rem] font-bold text-white md:text-[4.67589395rem]">
+                      {tb("chooserFinitionsTitle")}
+                    </h3>
+                    <p className="mt-2 max-w-md text-sm leading-relaxed text-white/90 md:text-base">
+                      {tb("chooserFinitionsText")}
+                    </p>
+                    <span className="mt-5 inline-block bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-stone-900 transition group-hover:bg-brand-orange group-hover:text-white">
+                      {tb("chooserFinitionsButton")}
                     </span>
                   </div>
                 </button>
@@ -248,7 +293,7 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
                     aria-hidden
                   />
                   <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
-                    <h3 className="font-script text-2xl font-bold text-white md:text-3xl">
+                    <h3 className="font-script text-[3.74038236rem] font-bold text-white md:text-[4.67589395rem]">
                       {tb("chooserShopTitle")}
                     </h3>
                     <p className="mt-2 max-w-md text-sm leading-relaxed text-white/90 md:text-base">
@@ -277,6 +322,23 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
             ? () => {
                 setCatalogueOpen(false);
                 setCatalogueFromChooser(false);
+                setChooserOpen(true);
+              }
+            : undefined
+        }
+      />
+
+      <FinitionsPopup
+        open={finitionsOpen}
+        onClose={() => {
+          setFinitionsOpen(false);
+          setFinitionsFromChooser(false);
+        }}
+        onBack={
+          finitionsFromChooser
+            ? () => {
+                setFinitionsOpen(false);
+                setFinitionsFromChooser(false);
                 setChooserOpen(true);
               }
             : undefined

@@ -24,7 +24,18 @@ const socialItems = [
   { key: "linkedin", href: siteConfig.social.linkedin },
 ] as const;
 
-export default function Footer({ className = "" }: { className?: string }) {
+export default function Footer({
+  className = "",
+  fillHeight = false,
+}: {
+  className?: string;
+  // fillHeight (homepage footer panel only): the footer stretches to
+  // fill the whole 100dvh panel — map and logo shrink/grow with the
+  // viewport (desktop only, lg+) — so everything is visible on one
+  // fixed section with no internal scroll. Other pages render the
+  // footer at its natural height (fillHeight false).
+  fillHeight?: boolean;
+}) {
   const pathname = usePathname();
   const locale = useLocale();
   const tNav = useTranslations("nav");
@@ -55,13 +66,18 @@ export default function Footer({ className = "" }: { className?: string }) {
   };
 
   return (
-    <footer id="site-footer" className={`relative isolate overflow-hidden border-t border-stone-200 bg-white text-black ${className}`}>
+    <footer
+      id="site-footer"
+      className={`relative isolate overflow-hidden border-t border-stone-200 bg-white text-black ${fillHeight ? "lg:flex lg:h-full lg:flex-col" : ""} ${className}`}
+    >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-brand-orange/10 blur-3xl" />
         <div className="absolute -bottom-28 left-10 h-80 w-80 rounded-full bg-brand-orange/5 blur-3xl" />
       </div>
 
-      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-x-12 gap-y-12 px-4 py-16 md:grid-cols-2 lg:grid-cols-[0.85fr_1fr_1.65fr] lg:gap-x-16 lg:px-8">
+      <div
+        className={`relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-x-12 gap-y-12 px-4 py-16 md:grid-cols-2 lg:grid-cols-[0.85fr_1fr_1.65fr] lg:gap-x-16 lg:px-8 ${fillHeight ? "lg:min-h-0 lg:flex-1 lg:py-8" : ""}`}
+      >
         <div>
           <h3 className="mb-4 font-display text-lg font-bold text-black">
             {tFooter("usefulLinks")}
@@ -92,10 +108,14 @@ export default function Footer({ className = "" }: { className?: string }) {
 
         {/* Contact column: logo sits UNDER the contact text (user
             2026-12-08, red-square screenshot) — no longer behind it.
-            ~200px wide, centred in the column, 21.5% opacity,
+            ~200px wide, left-aligned with the contact text (user
+            2026-12-10 — starts at the same side as "Contactez-nous"
+            and the lines under it), 21.5% opacity,
             mix-blend-multiply, so it fills the space below "Tunisie"
-            without overpowering the column. */}
-        <div className="flex flex-col">
+            without overpowering the column. (The 300px left-aligned
+            version from 2026-12-09 was reverted at the user's word
+            the same evening — "get it back like it was first".) */}
+        <div className={`flex flex-col ${fillHeight ? "lg:min-h-0" : ""}`}>
           <div>
             <h3 className="mb-4 font-display text-lg font-bold text-black">
               {tFooter("contactUs")}
@@ -120,20 +140,50 @@ export default function Footer({ className = "" }: { className?: string }) {
               <li>{siteConfig.address}</li>
             </ul>
           </div>
-          <Image
-            src={siteConfig.assets.logo}
-            alt=""
-            width={286}
-            height={439}
-            className="mt-6 w-[200px] self-center object-contain opacity-[0.215] mix-blend-multiply"
-          />
+          {/* In fill mode the logo fills the column height (user
+              2026-12-10: bigger, so its bottom touches exactly the
+              divider line above the bottom bar) and sits at the
+              bottom-left of the column, aligned with the contact
+              text. Width follows the height, capped at the column
+              width so it never overflows. */}
+          <div
+            className={
+              fillHeight
+                ? "mt-6 flex justify-start lg:min-h-0 lg:flex-1 lg:items-end"
+                : "mt-6 flex justify-start"
+            }
+          >
+            <Image
+              src={siteConfig.assets.logo}
+              alt=""
+              width={286}
+              height={439}
+              className={
+                fillHeight
+                  ? "w-[200px] object-contain opacity-[0.215] mix-blend-multiply lg:h-full lg:w-auto lg:max-w-full lg:object-left-bottom"
+                  : "w-[200px] object-contain opacity-[0.215] mix-blend-multiply"
+              }
+            />
+          </div>
         </div>
 
-        <div className="flex min-h-[24rem] flex-col md:col-span-2 lg:col-span-1 lg:min-h-[30rem]">
+        <div
+          className={
+            fillHeight
+              ? "flex min-h-[24rem] flex-col md:col-span-2 lg:col-span-1 lg:min-h-0"
+              : "flex min-h-[24rem] flex-col md:col-span-2 lg:col-span-1 lg:min-h-[30rem]"
+          }
+        >
           <h3 className="mb-4 font-display text-lg font-bold text-black">
             {tFooter("mapTitle")}
           </h3>
-          <div className="min-h-[22rem] flex-1 overflow-hidden rounded-xl border border-stone-200 bg-white/70 shadow-sm md:min-h-[26rem] lg:min-h-0">
+          <div
+            className={
+              fillHeight
+                ? "min-h-[22rem] flex-1 overflow-hidden rounded-xl border border-stone-200 bg-white/70 shadow-sm md:min-h-[26rem] lg:min-h-[10rem]"
+                : "min-h-[22rem] flex-1 overflow-hidden rounded-xl border border-stone-200 bg-white/70 shadow-sm md:min-h-[26rem] lg:min-h-0"
+            }
+          >
             <CompanyMap
               className="h-full w-full"
               directionsLabel={tFooter("directions")}
@@ -142,8 +192,10 @@ export default function Footer({ className = "" }: { className?: string }) {
         </div>
       </div>
 
-      <div className="border-t border-stone-200">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 md:flex-row lg:px-8">
+      <div className={`border-t border-stone-200 ${fillHeight ? "shrink-0" : ""}`}>
+        <div
+          className={`mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 md:flex-row lg:px-8 ${fillHeight ? "lg:py-4" : ""}`}
+        >
           <div className="flex gap-4">
             {socialItems.map(({ key, href }) => (
               <a

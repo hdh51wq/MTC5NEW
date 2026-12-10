@@ -7,7 +7,7 @@ import UsineShowcase from "./UsineShowcase";
 import ProductsPreview from "./ProductsPreview";
 import ConfiguratorTeaser from "./ConfiguratorTeaser";
 import ProjetsShowcase from "./ProjetsShowcase";
-import ConseilsSection from "./ConseilsSection";
+import ConseilsSection, { FaqSection } from "./ConseilsSection";
 import Footer from "@/components/layout/Footer";
 import PanelIndicator, { PanelInfo } from "./PanelIndicator";
 import { lockBodyScroll } from "@/lib/scrollLock";
@@ -22,6 +22,13 @@ export const HOME_PANELS: PanelInfo[] = [
   { id: "configurateur", nameKey: "configurateur", defaultLabel: "Configurateur 3D", isLight: false },
   { id: "projets", nameKey: "projets", defaultLabel: "Nos Projets", isLight: false },
   { id: "conseils", nameKey: "blog", defaultLabel: "Blog & Conseil", isLight: true },
+  // FAQ split out of the conseils panel 2026-12-10 (user request):
+  // "Nos conseils et astuces" and "Questions fréquentes" are two
+  // panels now. The navbar "Blog & Conseil" link still points at
+  // #conseils; the FAQ panel is reached by scrolling one panel down.
+  // nameKey "faq" has no nav-dictionary entry — PanelIndicator falls
+  // back to defaultLabel ("Questions fréquentes").
+  { id: "faq", nameKey: "faq", defaultLabel: "Questions fréquentes", isLight: true },
   { id: "footer", nameKey: "footer", defaultLabel: "Contact & Liens", isLight: true },
 ];
 
@@ -32,6 +39,7 @@ const TOTAL_PANELS = HOME_PANELS.length;
 const CONFIGURATEUR_INDEX = HOME_PANELS.findIndex((p) => p.id === "configurateur");
 const PROJETS_INDEX = HOME_PANELS.findIndex((p) => p.id === "projets");
 const CONSEILS_INDEX = HOME_PANELS.findIndex((p) => p.id === "conseils");
+const FAQ_INDEX = HOME_PANELS.findIndex((p) => p.id === "faq");
 const FOOTER_INDEX = HOME_PANELS.findIndex((p) => p.id === "footer");
 const TRANSITION_DURATION = 0.85; // seconds
 const LOCK_TIME_MS = 850; // ms fallback unlock timeout
@@ -70,14 +78,16 @@ export default function HomePanelManager() {
   const containerRef = useRef<HTMLDivElement>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
   const conseilsPanelRef = useRef<HTMLDivElement>(null);
+  const faqPanelRef = useRef<HTMLDivElement>(null);
   const footerPanelRef = useRef<HTMLDivElement>(null);
 
-  // Tall panels with their own internal scroll (conseils, footer):
+  // Tall panels with their own internal scroll (conseils, faq, footer):
   // wheel / touch / keyboard gestures scroll the content first and
   // only move to the next panel once the content is at its edge.
   const getScrollablePanelEl = useCallback((): HTMLElement | null => {
     const panelId = HOME_PANELS[activePanelIndexRef.current]?.id;
     if (panelId === "conseils") return conseilsPanelRef.current;
+    if (panelId === "faq") return faqPanelRef.current;
     if (panelId === "footer") return footerPanelRef.current;
     return null;
   }, []);
@@ -142,6 +152,11 @@ export default function HomePanelManager() {
     // Reset conseils scroll position when moving to the conseils panel
     if (nextIndex === CONSEILS_INDEX && conseilsPanelRef.current) {
       conseilsPanelRef.current.scrollTop = 0;
+    }
+
+    // Reset faq scroll position when moving to the faq panel
+    if (nextIndex === FAQ_INDEX && faqPanelRef.current) {
+      faqPanelRef.current.scrollTop = 0;
     }
 
     // Reset footer scroll position when moving to footer panel
@@ -251,19 +266,31 @@ export default function HomePanelManager() {
         return;
       }
 
+      // Normalize the wheel delta to pixels: some devices and synthetic
+      // scrolls report lines (deltaMode 1) or pages (deltaMode 2) instead
+      // of pixels, which made one gesture count as many panels (or
+      // almost nothing) depending on the source.
+      const deltaY =
+        e.deltaMode === 1
+          ? e.deltaY * 40
+          : e.deltaMode === 2
+            ? e.deltaY * window.innerHeight
+            : e.deltaY;
+      if (deltaY === 0) return;
+
       // Check if active panel has internal scrollable content
       // (footer) and let the gesture scroll it first.
       const scrollEl = getScrollablePanelEl();
 
       if (scrollEl && scrollEl.scrollHeight > scrollEl.clientHeight + 4) {
-        if (e.deltaY > 0) {
+        if (deltaY > 0) {
           // Scrolling down
           const atBottom = scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 6;
           if (!atBottom) {
             // Allow native internal scroll inside the panel
             return;
           }
-        } else if (e.deltaY < 0) {
+        } else if (deltaY < 0) {
           // Scrolling up
           const atTop = scrollEl.scrollTop <= 6;
           if (!atTop) {
@@ -276,7 +303,18 @@ export default function HomePanelManager() {
       // Prevent default document vertical scroll
       e.preventDefault();
 
-      accumulatedDelta += e.deltaY;
+      // One gesture, one direction: a fast flick (trackpad / free-spinning
+      // wheel) can end with tiny deltas in the opposite direction as it
+      // settles. If the incoming delta flips sign against what has been
+      // accumulated so far, drop the old accumulation instead of letting
+      // the recoil build a move backwards.
+      if (
+        accumulatedDelta !== 0 &&
+        Math.sign(deltaY) !== Math.sign(accumulatedDelta)
+      ) {
+        accumulatedDelta = 0;
+      }
+      accumulatedDelta += deltaY;
 
       if (resetTimer) clearTimeout(resetTimer);
       resetTimer = setTimeout(() => {
@@ -409,14 +447,23 @@ export default function HomePanelManager() {
       const scrollEl = getScrollablePanelEl();
 
       if (scrollEl && scrollEl.scrollHeight > scrollEl.clientHeight + 4) {
-        if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
+        // Shift+Space scrolls up in every browser — same here.
+        const isDownKey =
+          e.key === "ArrowDown" ||
+          e.key === "PageDown" ||
+          (e.key === " " && !e.shiftKey);
+        const isUpKey =
+          e.key === "ArrowUp" ||
+          e.key === "PageUp" ||
+          (e.key === " " && e.shiftKey);
+        if (isDownKey) {
           const atBottom = scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 10;
           if (!atBottom) {
             scrollEl.scrollBy({ top: 120, behavior: "smooth" });
             e.preventDefault();
             return;
           }
-        } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+        } else if (isUpKey) {
           const atTop = scrollEl.scrollTop <= 10;
           if (!atTop) {
             scrollEl.scrollBy({ top: -120, behavior: "smooth" });
@@ -429,9 +476,13 @@ export default function HomePanelManager() {
       switch (e.key) {
         case "ArrowDown":
         case "PageDown":
-        case " ":
           e.preventDefault();
           goToNext();
+          break;
+        case " ":
+          e.preventDefault();
+          if (e.shiftKey) goToPrev();
+          else goToNext();
           break;
         case "ArrowUp":
         case "PageUp":
@@ -560,7 +611,7 @@ export default function HomePanelManager() {
           <ProjetsShowcase isActive={activePanelIndex === PROJETS_INDEX} />
         </section>
 
-        {/* Panel 6: Conseils & FAQ */}
+        {/* Panel 6: Conseils */}
         <section
           id="conseils"
           ref={conseilsPanelRef}
@@ -570,15 +621,36 @@ export default function HomePanelManager() {
           <ConseilsSection isActive={activePanelIndex === CONSEILS_INDEX} />
         </section>
 
-        {/* Panel 7: Footer */}
+        {/* Panel 7: Questions fréquentes (split from conseils 2026-12-10) */}
+        <section
+          id="faq"
+          ref={faqPanelRef}
+          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-y-auto overflow-x-hidden bg-white flex flex-col select-text overscroll-contain"
+          aria-hidden={activePanelIndex !== FAQ_INDEX}
+        >
+          <FaqSection isActive={activePanelIndex === FAQ_INDEX} />
+        </section>
+
+        {/* Panel 8: Footer */}
         <section
           id="footer"
           ref={footerPanelRef}
-          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-y-auto overflow-x-hidden bg-white flex flex-col justify-end select-text overscroll-contain"
+          // NOTE (2026-12-10): no `justify-end` here. With justify-end an
+          // overflowing footer (taller than a short viewport) packed to
+          // the bottom, so its top — the "Liens utiles" /
+          // "Contactez-nous" headings — slid up behind the fixed navbar
+          // and could never be scrolled to. `mt-auto` on the wrapper
+          // below bottom-aligns the footer when it fits, and collapses
+          // to 0 when it overflows, so the top stays reachable. `pt-20`
+          // keeps that top below the fixed navbar (~72px). On desktop
+          // the footer fills the whole panel (fillHeight: map and logo
+          // stretch/shrink with the viewport, one fixed section, no
+          // internal scroll); on mobile it keeps scrolling as before.
+          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-y-auto overflow-x-hidden bg-white flex flex-col select-text overscroll-contain pt-20 lg:overflow-y-hidden"
           aria-hidden={activePanelIndex !== FOOTER_INDEX}
         >
-          <div className="w-full mt-auto">
-            <Footer />
+          <div className="w-full mt-auto lg:mt-0 lg:flex-1 lg:min-h-0">
+            <Footer fillHeight />
           </div>
         </section>
       </div>

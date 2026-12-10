@@ -227,7 +227,7 @@
       "subtitle": "Toutes nos pierres naturelles, à parcourir du haut vers le bas.",
       "filterLabel": "Matières",
       "allStones": "Toutes les pierres",
-      "viewColor": "Voir la couleur",
+      "viewColor": "Explorer",
       "backToTop": "Retour en haut"
     },
     "detail": {
@@ -283,6 +283,9 @@
     "chooserCollectionTitle": "La Collection",
     "chooserCollectionText": "Nos 82 pierres naturelles — marbre, granit, travertin, onyx, quartzite — à parcourir et à comparer.",
     "chooserCollectionButton": "Explorer la collection",
+    "chooserFinitionsTitle": "Les Finitions",
+    "chooserFinitionsText": "Sept finitions pour sublimer chaque pierre : sablé, rainuré, effet cuir, split, vieilli, poncé mat et lustré.",
+    "chooserFinitionsButton": "EXPLORER LES FINITIONS",
     "filter_media-consoles": "Consoles média",
     "category_media-consoles": "Consoles média",
     "filter_side-tables": "Tables d'appoint",

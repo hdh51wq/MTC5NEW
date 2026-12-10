@@ -174,7 +174,7 @@ export default function UsineShowcase({ isActive }: UsineShowcaseProps) {
 
         <div className="relative z-10 mx-auto max-w-4xl px-4 text-center text-white lg:px-8">
           <h2
-            className="usine-heading font-script text-3xl font-bold sm:text-4xl md:text-5xl"
+            className="usine-heading font-display text-3xl font-bold sm:text-4xl md:text-5xl"
             style={{ textShadow: "0 4px 6px rgba(0, 0, 0, 0.3)" }}
           >
             {t("title")}

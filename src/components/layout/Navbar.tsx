@@ -24,6 +24,14 @@ const navItems = [
   { key: "contact", href: "/contact" },
 ] as const;
 
+// Homepage panels with a light (white) background — keep in sync with
+// HOME_PANELS in HomePanelManager.tsx (isLight: true). Used to colour
+// the navbar correctly on a refresh landing directly on one of them
+// (/#conseils, /#faq, /#footer): the initial hash landing fires no
+// panel-change event, so without this the navbar starts with white
+// text over the white panel.
+const LIGHT_PANEL_IDS = new Set(["conseils", "faq", "footer"]);
+
 const blackAtTopRoutes = [
   "/devis",
   "/contact",
@@ -128,18 +136,35 @@ export default function Navbar() {
       }
     };
 
-    window.addEventListener("mtc-panel-change", onPanelChange);
-
     // Sync from the current URL hash in case the panel manager's
     // initial broadcast fired before this listener was attached
     // (e.g. landing on /#produits from another page) — otherwise the
     // navbar keeps underlining "Accueil" while another panel is shown.
-    const hash = window.location.hash.replace("#", "");
-    if (hash) {
-      setActivePanelId(hash);
-    }
+    // 2026-12-10: same gap for the panel's lightness — a refresh on
+    // /#footer (or /#conseils /#faq) left the navbar with white text
+    // over the white panel until you moved panels.
+    const syncFromHash = () => {
+      const hash = window.location.hash.replace("#", "");
+      if (hash) {
+        setActivePanelId(hash);
+        setIsPanelLight(LIGHT_PANEL_IDS.has(hash));
+      }
+    };
 
-    return () => window.removeEventListener("mtc-panel-change", onPanelChange);
+    window.addEventListener("mtc-panel-change", onPanelChange);
+    window.addEventListener("hashchange", syncFromHash);
+    syncFromHash();
+    // Re-sync on the next frame: on a refresh landing on /#footer the
+    // first read can arrive before the hash / panel state has settled,
+    // so the navbar stayed on its initial white text. By the next
+    // frame the URL hash is final and this corrects it.
+    const raf = requestAnimationFrame(syncFromHash);
+
+    return () => {
+      window.removeEventListener("mtc-panel-change", onPanelChange);
+      window.removeEventListener("hashchange", syncFromHash);
+      cancelAnimationFrame(raf);
+    };
   }, [isHomePage]);
 
   // Mobile menu scroll lock (ref-counted with the homepage/popup

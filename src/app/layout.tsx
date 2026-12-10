@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Amiri, Bodoni_Moda, Caveat, Cinzel, Jost, Pinyon_Script } from "next/font/google";
+import { Amiri, Bodoni_Moda, Caveat, Cinzel, Jost } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 // TRIAL 2026-11-25 (user request): Dlastone's fonts — Bodoni Moda for
@@ -41,15 +42,17 @@ const caveat = Caveat({
   display: "swap",
 });
 
-// 2026-12-09 (user): Palace Script for the section titles + navbar.
-// Palace Script MT is a licensed Monotype font with no free webfont, so
-// the live site uses Pinyon Script, the closest free copperplate match
-// on Google Fonts — same look. A Palace Script web licence would swap
-// this one definition (and the --font-script var in globals.css).
-const pinyon = Pinyon_Script({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-pinyon",
+// 2026-12-09 (user): the real Palace Script MT, supplied by the user as
+// "Palace script.ttf" — live at ?v=166–168 (SemiBold tried at ?v=167,
+// reverted), then Pinyon Script at ?v=169, then back to Palace at
+// ?v=170 by the user's call after seeing the side-by-side comparison.
+// Loaded locally; the --font-script var in globals.css points at
+// --font-palace. The SemiBold cut is kept at
+// ~/workspace/user/files/Palace_Script_SemiBold.ttf.
+const palaceScript = localFont({
+  src: "./fonts/PalaceScriptMT.ttf",
+  weight: "400",
+  variable: "--font-palace",
   display: "swap",
 });
 
@@ -78,7 +81,7 @@ export default function RootLayout({
   return (
     <html lang="fr" suppressHydrationWarning>
       <body
-        className={`${jost.variable} ${bodoni.variable} ${amiri.variable} ${cinzel.variable} ${caveat.variable} ${pinyon.variable} bg-brand-light text-brand-dark antialiased`}
+        className={`${jost.variable} ${bodoni.variable} ${amiri.variable} ${cinzel.variable} ${caveat.variable} ${palaceScript.variable} bg-brand-light text-brand-dark antialiased`}
       >
         {children}
       </body>

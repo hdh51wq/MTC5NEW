@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -48,7 +48,34 @@ export default function ProductDetailContent({
   // Thickness (2026-12-08): the test page's 1,2 / 2,0 / 3,0 cm
   // buttons; 2,0 cm is the default and drives the 3D slab depth.
   const [thickness, setThickness] = useState(2.0);
-  const [bimNote, setBimNote] = useState(false);
+  // "Demander un devis" height (2026-12-09, user): the floating pill
+  // sits exactly at the stone name's level. The name's height moves
+  // with the layout (on mobile it sits below the photo), so it is
+  // measured from the h1 itself on mount, load and resize; 232px is
+  // the desktop starting value. The pill stays fixed at that spot
+  // while scrolling, on desktop and on mobile.
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const [quoteTop, setQuoteTop] = useState(232);
+  useEffect(() => {
+    const measure = () => {
+      const el = titleRef.current;
+      if (!el) return;
+      setQuoteTop(
+        Math.round(
+          el.getBoundingClientRect().top +
+            window.scrollY +
+            el.offsetHeight / 2,
+        ),
+      );
+    };
+    measure();
+    window.addEventListener("load", measure);
+    window.addEventListener("resize", measure);
+    return () => {
+      window.removeEventListener("load", measure);
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
   const {
     ready: basketReady,
     isCatalogueProductSelected,
@@ -95,15 +122,17 @@ export default function ProductDetailContent({
   return (
     <div className="min-h-screen bg-brand-light selection:bg-brand-orange/20 selection:text-brand-dark">
       {/* Floating "Demander un devis" (2026-12-09, user — like the
-          reference screenshot): fixed at the right edge, vertically
-          centred, it stays in view while scrolling. It takes the
+          reference screenshot): fixed at the right edge, exactly at
+          the stone name's level (top comes from the h1 measurement
+          above), it stays in view while scrolling. It takes the
           spot the floating social bar used to have on stone pages.
           It is the only quote button on stone pages — the in-page
           one was removed — so it shows on mobile too, smaller. */}
       <button
         type="button"
         onClick={requestQuote}
-        className="fixed right-2 top-1/2 z-40 flex -translate-y-1/2 cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-orange px-4 py-2.5 font-sans text-xs font-bold text-white shadow-xl transition-colors hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-orange/50 sm:right-4 sm:gap-3 sm:px-6 sm:py-3 sm:text-sm"
+        style={{ top: quoteTop }}
+        className="fixed right-2 z-40 flex -translate-y-1/2 cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-orange px-4 py-2.5 font-sans text-xs font-bold text-white shadow-xl transition-colors hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-orange/50 sm:right-4 sm:gap-3 sm:px-6 sm:py-3 sm:text-sm"
       >
         {t("detail.requestQuote")}
         <span
@@ -113,23 +142,30 @@ export default function ProductDetailContent({
           →
         </span>
       </button>
+      {/* "Retour à la collection" (2026-12-09, user): fixed at the
+          same place it always was — top-left under the navbar, at
+          the container's left edge — and always visible, scrolling
+          down and up, never hidden. The fixed wrapper takes no
+          space in the flow, so the h-5 spacer below keeps the
+          layout exactly as it was. Same click as before: the
+          homepage with the Collection popup open (session key +
+          #produits, see 2026-12-08). */}
+      <div className="pointer-events-none fixed inset-x-0 top-24 z-30 md:top-32">
+        <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+          <Link
+            href={`/${locale}/#produits`}
+            onClick={() =>
+              window.sessionStorage.setItem(OPEN_CATALOGUE_SESSION_KEY, "1")
+            }
+            className="pointer-events-auto inline-flex items-center gap-2 text-sm font-semibold text-brand-dark/70 transition-colors hover:text-brand-orange"
+          >
+            <span aria-hidden>←</span>
+            {t("detail.backToCollection")}
+          </Link>
+        </div>
+      </div>
       <div className="mx-auto max-w-7xl px-4 pt-24 md:px-6 md:pt-32 lg:px-8">
-        {/* "Retour à la collection" opens the Notre Collection popup
-            on the homepage (2026-12-08, user request — not the full
-            /produits listing): the session key tells ProductsPreview
-            to open the catalogue popup on mount, and #produits lands
-            on the Produits panel behind it. Same mechanism as the
-            devis form's "back to catalogue" link. */}
-        <Link
-          href={`/${locale}/#produits`}
-          onClick={() =>
-            window.sessionStorage.setItem(OPEN_CATALOGUE_SESSION_KEY, "1")
-          }
-          className="inline-flex items-center gap-2 text-sm font-semibold text-brand-dark/70 transition-colors hover:text-brand-orange"
-        >
-          <span aria-hidden>←</span>
-          {t("detail.backToCollection")}
-        </Link>
+        <div aria-hidden className="h-5" />
 
         {/* Gallery + info */}
         <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:gap-14">
@@ -210,12 +246,83 @@ export default function ProductDetailContent({
             <span className="mb-3 inline-block rounded-full bg-brand-orange px-3 py-1 font-serif text-xs text-white">
               {category}
             </span>
-            <h1 className="font-display text-3xl font-bold text-brand-dark md:text-5xl">
+            <h1
+              ref={titleRef}
+              className="font-display text-3xl font-bold text-brand-dark md:text-5xl"
+            >
               {name}
             </h1>
             <p className="mt-4 font-serif text-base leading-relaxed text-text-muted md:text-lg">
               {description}
             </p>
+
+            {/* Specs (2026-12-08 Cosentino style, reworked 2026-12-09,
+                user): Finitions disponibles beside Épaisseurs, Format
+                underneath spanning both columns; "Ressources
+                professionnelles" removed (with it the Fichier HD download
+                and the BIM button). The thickness rows are dash + value
+                with the active one gold and bold, and they still drive
+                the 3D slab depth. The values are the test page's shared
+                placeholders: the catalogue carries no per-stone thickness
+                or format, so the same Suede finish and 327 x 159 cm format
+                show for every stone until the client supplies real values.
+                Moved 2026-12-10 (user): it now sits directly under the
+                description text in the right column, not under the stone's
+                image — same content and layout, only the place changed. */}
+            <div className="mt-10 md:mt-12">
+              <h2 className="mb-8 text-sm font-semibold uppercase tracking-[0.18em] text-brand-dark">
+                {t("detail.specsTitle")}
+              </h2>
+              <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:gap-14">
+                <div>
+                  <h3 className="border-b border-black pb-3 text-[13px] font-medium uppercase tracking-[0.06em] text-brand-dark">
+                    {t("detail.finishTitle")}
+                  </h3>
+                  <p className="mt-5 text-[15px] font-bold uppercase tracking-wide text-brand-dark">
+                    {t("detail.finishName")}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-text-muted">
+                    {t("detail.finishDesc")}
+                  </p>
+                </div>
+                <div>
+                  <h3 className="border-b border-black pb-3 text-[13px] font-medium uppercase tracking-[0.06em] text-brand-dark">
+                    {t("detail.thicknessTitle")}
+                  </h3>
+                  <div className="mt-5 space-y-3">
+                    {[1.2, 2.0, 3.0].map((value) => (
+                      <button
+                        key={value}
+                        type="button"
+                        onClick={() => setThickness(value)}
+                        aria-pressed={thickness === value}
+                        className={`flex items-center gap-3 text-[15px] transition-colors focus:outline-none focus:ring-2 focus:ring-brand-orange/30 ${
+                          thickness === value
+                            ? "font-bold text-brand-dark"
+                            : "font-normal text-brand-dark hover:text-brand-orange"
+                        }`}
+                      >
+                        <span
+                          aria-hidden
+                          className={`h-[2px] w-7 shrink-0 ${
+                            thickness === value ? "bg-[#B08D3C]" : "bg-black"
+                          }`}
+                        />
+                        {thicknessLabel(value, locale)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="sm:col-span-2">
+                  <h3 className="border-b border-black pb-3 text-[13px] font-medium uppercase tracking-[0.06em] text-brand-dark">
+                    {t("detail.formatTitle")}
+                  </h3>
+                  <p className="mt-5 text-[15px] text-brand-dark">
+                    {t("detail.formatValue")}
+                  </p>
+                </div>
+              </div>
+            </div>
 
 
             {/* "Demander un devis" (2026-12-09, user): replaces the
@@ -225,97 +332,6 @@ export default function ProductDetailContent({
                 then opens the devis form with it already selected. */}
             {/* "Demander un devis" lives only as the floating button
                 (2026-12-09, user) — the in-page button was removed. */}
-          </div>
-        </div>
-      </div>
-
-      {/* Specs — 4 columns in the Cosentino Clay Veil style (2026-12-08):
-          uppercase column headers with a full-width black rule,
-          thickness rows as dash + value with the active one gold and
-          bold. The values are the test page's shared placeholders:
-          the catalogue carries no per-stone thickness or format, so
-          the same Suede finish and 327 x 159 cm format show for
-          every stone until the client supplies real values. */}
-      <div className="mx-auto max-w-7xl px-4 py-14 md:px-6 md:py-16 lg:px-8">
-        <h2 className="mb-8 text-sm font-semibold uppercase tracking-[0.18em] text-brand-dark">
-          {t("detail.specsTitle")}
-        </h2>
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-14">
-          <div>
-            <h3 className="border-b border-black pb-3 text-[13px] font-medium uppercase tracking-[0.06em] text-brand-dark">
-              {t("detail.finishTitle")}
-            </h3>
-            <p className="mt-5 text-[15px] font-bold uppercase tracking-wide text-brand-dark">
-              {t("detail.finishName")}
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-text-muted">
-              {t("detail.finishDesc")}
-            </p>
-          </div>
-          <div>
-            <h3 className="border-b border-black pb-3 text-[13px] font-medium uppercase tracking-[0.06em] text-brand-dark">
-              {t("detail.thicknessTitle")}
-            </h3>
-            <div className="mt-5 space-y-3">
-              {[1.2, 2.0, 3.0].map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() => setThickness(value)}
-                  aria-pressed={thickness === value}
-                  className={`flex items-center gap-3 text-[15px] transition-colors focus:outline-none focus:ring-2 focus:ring-brand-orange/30 ${
-                    thickness === value
-                      ? "font-bold text-brand-dark"
-                      : "font-normal text-brand-dark hover:text-brand-orange"
-                  }`}
-                >
-                  <span
-                    aria-hidden
-                    className={`h-[2px] w-7 shrink-0 ${
-                      thickness === value ? "bg-[#B08D3C]" : "bg-black"
-                    }`}
-                  />
-                  {thicknessLabel(value, locale)}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div>
-            <h3 className="border-b border-black pb-3 text-[13px] font-medium uppercase tracking-[0.06em] text-brand-dark">
-              {t("detail.formatTitle")}
-            </h3>
-            <p className="mt-5 text-[15px] text-brand-dark">
-              {t("detail.formatValue")}
-            </p>
-          </div>
-          <div>
-            <h3 className="border-b border-black pb-3 text-[13px] font-medium uppercase tracking-[0.06em] text-brand-dark">
-              {t("detail.resourcesTitle")}
-            </h3>
-            <div className="mt-5 space-y-3">
-              <a
-                href={product.image}
-                download
-                className="block text-[15px] text-brand-dark transition-colors hover:text-brand-orange"
-              >
-                {t("detail.hdDownload")}
-              </a>
-              <button
-                type="button"
-                onClick={() => {
-                  setBimNote(true);
-                  window.setTimeout(() => setBimNote(false), 3000);
-                }}
-                className="block text-left text-[15px] text-brand-dark transition-colors hover:text-brand-orange"
-              >
-                {t("detail.bimDownload")}
-              </button>
-              {bimNote ? (
-                <p className="text-sm text-text-muted">
-                  {t("detail.bimSoon")}
-                </p>
-              ) : null}
-            </div>
           </div>
         </div>
       </div>
@@ -365,6 +381,7 @@ export default function ProductDetailContent({
                 <Link
                   key={item.id}
                   href={`/${locale}/produits/${item.slug}`}
+                  data-no-transition
                   className="group block"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-white">

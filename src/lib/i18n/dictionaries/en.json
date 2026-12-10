@@ -259,7 +259,7 @@
       "subtitle": "All our natural stones, to browse from top to bottom.",
       "filterLabel": "Materials",
       "allStones": "All stones",
-      "viewColor": "View the colour",
+      "viewColor": "Explore",
       "backToTop": "Back to top"
     },
     "detail": {
@@ -315,6 +315,9 @@
     "chooserCollectionTitle": "The Collection",
     "chooserCollectionText": "Our 82 natural stones — marble, granite, travertine, onyx, quartzite — to browse and compare.",
     "chooserCollectionButton": "Explore the collection",
+    "chooserFinitionsTitle": "The Finishes",
+    "chooserFinitionsText": "Seven finishes to enhance every stone: sandblasted, grooved, leather effect, split, aged, honed matte and polished.",
+    "chooserFinitionsButton": "EXPLORE THE FINISHES",
     "filter_media-consoles": "Media consoles",
     "category_media-consoles": "Media consoles",
     "filter_side-tables": "Side tables",
