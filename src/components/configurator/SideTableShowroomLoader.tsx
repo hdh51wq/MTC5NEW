@@ -23,7 +23,7 @@ export default function SideTableShowroomLoader({
   table,
 }: {
   locale: Locale;
-  table: "herakleia" | "knidos" | "nysa";
+  table: "herakleia" | "knidos" | "nysa" | "smyrna" | "claros";
 }) {
   return <SideTableShowroom locale={locale} table={table} />;
 }

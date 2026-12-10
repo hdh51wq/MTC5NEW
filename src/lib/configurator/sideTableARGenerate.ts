@@ -1,5 +1,5 @@
 import { tableARUrls, TABLE_AR_BASE_SIZE } from "./sideTableAR";
-import type { SideTableId } from "@/components/configurator/SideTableShowroom";
+import type { SideTable3DId } from "@/components/configurator/SideTableShowroom";
 
 /**
  * Builds a side-table AR model at an arbitrary size, IN THE BROWSER
@@ -23,7 +23,7 @@ import type { SideTableId } from "@/components/configurator/SideTableShowroom";
  * (needs canvas / FileReader / blob URLs).
  */
 export async function generateSideTableARModel(
-  table: SideTableId,
+  table: SideTable3DId,
   slug: string,
   sizeAcm: number,
   sizeBcm: number,

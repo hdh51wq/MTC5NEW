@@ -23,13 +23,16 @@ import SideTable3DViewer from "@/components/configurator/SideTable3DViewer";
 
 // ---------------------------------------------------------------------------
 // Side-table configurator (2026-11-30) — one page per table
-// (Herakleia, Knidos, Nysa), same shared layout as the other photographic showrooms:
+// (Herakleia, Knidos, Nysa, Smyrna, Claros), same shared layout as the other photographic showrooms:
 // a narrow scene column (440px) and a wide panel. One surface only
-// (the marble), 8 stones — the same 8 each table was AI-rendered in.
-// The composer draws the original photo, then the selected marble's
-// transparent Blob layer on top (SideTableSceneComposer). Quote, download
-// (watermarked) and share (lecture mode) work exactly like the other
-// scenes.
+// (the marble), all 92 stones since 2026-12-10. The composer draws the
+// original photo, then the selected marble's layer on top
+// (SideTableSceneComposer). Quote, download (watermarked) and share
+// (lecture mode) work exactly like the other scenes.
+// Herakleia, Knidos and Nysa have a real 3D model (Photo/3D toggle +
+// "Voir chez vous"); Smyrna and Claros are PHOTO ONLY — their layers
+// are full AI photos, no 3D model exists yet, so the 3D tile is
+// hidden for them.
 // ---------------------------------------------------------------------------
 
 const TABLE_CONFIG: Record<
@@ -37,12 +40,24 @@ const TABLE_CONFIG: Record<
   {
     baseImage: string;
     size: number;
-    titleKey: "herakleiaTitle" | "knidosTitle" | "nysaTitle";
+    titleKey:
+      | "herakleiaTitle"
+      | "knidosTitle"
+      | "nysaTitle"
+      | "smyrnaTitle"
+      | "clarosTitle";
     descriptionKey:
       | "herakleiaDescription"
       | "knidosDescription"
-      | "nysaDescription";
-    altKey: "herakleiaAlt" | "knidosAlt" | "nysaAlt";
+      | "nysaDescription"
+      | "smyrnaDescription"
+      | "clarosDescription";
+    altKey:
+      | "herakleiaAlt"
+      | "knidosAlt"
+      | "nysaAlt"
+      | "smyrnaAlt"
+      | "clarosAlt";
     downloadSlug: string;
   }
 > = {
@@ -70,14 +85,57 @@ const TABLE_CONFIG: Record<
     altKey: "nysaAlt",
     downloadSlug: "table-nysa",
   },
+  smyrna: {
+    // New product (2026-12-10): no local original photo — the base
+    // is the AI version in Light Travertine, served from the layers
+    // host, same URL as the Boutique card's base image. 1600px.
+    baseImage: `${BLOB_LAYERS_BASE}/boutique/tables/smyrna/marble-travertin-classique.webp`,
+    size: 1600,
+    titleKey: "smyrnaTitle",
+    descriptionKey: "smyrnaDescription",
+    altKey: "smyrnaAlt",
+    downloadSlug: "table-smyrna",
+  },
+  claros: {
+    // New product (2026-12-10): no local original photo — the base
+    // is the AI version in Rosso Levanto, served from the layers
+    // host (prefixed file name — the unprefixed one 404s). 1600px.
+    baseImage: `${BLOB_LAYERS_BASE}/boutique/tables/claros/marble-marbre-rosso-levanto.webp`,
+    size: 1600,
+    titleKey: "clarosTitle",
+    descriptionKey: "clarosDescription",
+    altKey: "clarosAlt",
+    downloadSlug: "table-claros",
+  },
 };
 
-export type SideTableId = "herakleia" | "knidos" | "nysa";
+export type SideTableId =
+  | "herakleia"
+  | "knidos"
+  | "nysa"
+  | "smyrna"
+  | "claros";
+
+/** The tables with a real 3D model (Photo/3D toggle + "Voir chez
+ * vous" inside the 3D view). Smyrna and Claros are photo-only until
+ * a 3D model exists for them. */
+export type SideTable3DId = "herakleia" | "knidos" | "nysa";
+
+const HAS_3D: ReadonlySet<SideTableId> = new Set([
+  "herakleia",
+  "knidos",
+  "nysa",
+]);
+
+/** Narrows a table id to the 3D tables, for the 3D viewer call site. */
+function is3DTable(t: SideTableId): t is SideTable3DId {
+  return HAS_3D.has(t);
+}
 
 // The 8 stones each table was rendered in (same list as the boutique
-// swatches) — except Herakleia, which offers all 92 on its new
-// background (2026-12-08). Resolved through configuratorMarbles, like
-// every other scene's picker — a slug missing from that pool is
+// swatches) — kept for the record; every table now offers all 92
+// (see FULL_POOL_TABLES below). Resolved through configuratorMarbles,
+// like every other scene's picker — a slug missing from that pool is
 // silently dropped.
 const TABLE_SLUGS = [
   "marbre-calacatta",
@@ -94,12 +152,21 @@ const TABLE_MARBLES: Product[] = TABLE_SLUGS.map(
   (slug) => configuratorMarbles.find((product) => product.slug === slug)!,
 ).filter(Boolean);
 
-// Herakleia and Knidos offer all 92 stones on their new backgrounds
-// (2026-12-08); Nysa keeps the 8. The full pool is in picker order
-// (Marbre → Granit → Onyx → Quartzite → Travertin), including the 3
-// with no card home (Dark Emperador, Khadel Gris Clair, Travertin
-// Navona Résine Transparente).
+// All 5 tables offer all 92 stones (Herakleia, Knidos and Nysa
+// since 2026-12-08; Smyrna and Claros since 2026-12-10). The full
+// pool is in picker order (Marbre → Granit → Onyx → Quartzite →
+// Travertin), including the 3 with no card home (Dark Emperador,
+// Khadel Gris Clair, Travertin Navona Résine Transparente).
 const FULL_POOL_MARBLES: Product[] = configuratorMarbles;
+
+// The tables with all 92 stones — all of them, since 2026-12-10.
+const FULL_POOL_TABLES: ReadonlySet<SideTableId> = new Set([
+  "herakleia",
+  "knidos",
+  "nysa",
+  "smyrna",
+  "claros",
+]);
 
 // Type chips for the 92-stone pickers (same pattern as the living-room
 // and bathroom scenes): no "Tous" chip, defaults to Marbre.
@@ -144,11 +211,10 @@ export default function SideTableShowroom({
   const displayLocale = useLocale() as Locale;
   const config = TABLE_CONFIG[table];
 
-  // Herakleia, Knidos and Nysa offer all 92 stones.
-  const MARBLES =
-    table === "herakleia" || table === "knidos" || table === "nysa"
-      ? FULL_POOL_MARBLES
-      : TABLE_MARBLES;
+  // All 5 tables offer all 92 stones.
+  const MARBLES = FULL_POOL_TABLES.has(table)
+    ? FULL_POOL_MARBLES
+    : TABLE_MARBLES;
 
   // Search + type filter for the 92-stone pickers; the
   // 8-stone picker keeps its plain swatch flow.
@@ -169,7 +235,7 @@ export default function SideTableShowroom({
   }, [MARBLES]);
 
   const pickerMarbles = useMemo(() => {
-    if (table !== "herakleia" && table !== "knidos" && table !== "nysa") return MARBLES;
+    if (!FULL_POOL_TABLES.has(table)) return MARBLES;
     const q = query.trim().toLowerCase();
     const filtered = MARBLES.filter((product) => {
       if (typeFilter !== "all" && product.productType !== typeFilter) {
@@ -329,7 +395,11 @@ export default function SideTableShowroom({
                   alt={t(config.altKey)}
                 />
               </div>
-              {mounted3d ? (
+              {/* The 3D viewer only exists for the 3D tables —
+                  is3DTable narrows the id so the viewer gets a
+                  SideTable3DId. Smyrna/Claros never mount it (the
+                  3D tile is hidden for them). */}
+              {mounted3d && is3DTable(table) ? (
                 <div
                   className={`absolute inset-0 ${
                     view === "3d" ? "" : "hidden"
@@ -377,36 +447,40 @@ export default function SideTableShowroom({
                   className="h-full w-full object-cover"
                 />
               </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={view === "3d"}
-                aria-label={t("view3d")}
-                title={t("view3d")}
-                onClick={open3d}
-                className={`relative flex h-14 w-14 items-center justify-center rounded-lg bg-white transition ${
-                  view === "3d"
-                    ? "ring-[3px] ring-black"
-                    : "ring-1 ring-black/15 hover:ring-2 hover:ring-black/40"
-                }`}
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="absolute inset-0 h-full w-full p-1 text-brand-dark/60"
-                  aria-hidden="true"
+              {/* No 3D model for Smyrna/Claros yet — photo only, so
+                  the 3D tile is hidden for them. */}
+              {HAS_3D.has(table) ? (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={view === "3d"}
+                  aria-label={t("view3d")}
+                  title={t("view3d")}
+                  onClick={open3d}
+                  className={`relative flex h-14 w-14 items-center justify-center rounded-lg bg-white transition ${
+                    view === "3d"
+                      ? "ring-[3px] ring-black"
+                      : "ring-1 ring-black/15 hover:ring-2 hover:ring-black/40"
+                  }`}
                 >
-                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
-                  <path d="M21 3v5h-5" />
-                </svg>
-                <span className="relative text-[11px] font-bold text-brand-dark">
-                  360
-                </span>
-              </button>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="absolute inset-0 h-full w-full p-1 text-brand-dark/60"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                    <path d="M21 3v5h-5" />
+                  </svg>
+                  <span className="relative text-[11px] font-bold text-brand-dark">
+                    360
+                  </span>
+                </button>
+              ) : null}
             </div>
           ) : null}
           {!lecture ? (
@@ -433,7 +507,7 @@ export default function SideTableShowroom({
               {/* Search + type chips for the 92-stone pickers;
                   the 8-stone picker keeps its plain
                   swatch flow. */}
-              {table === "herakleia" || table === "knidos" || table === "nysa" ? (
+              {FULL_POOL_TABLES.has(table) ? (
                 <>
                   <input
                     type="search"
@@ -561,7 +635,11 @@ export default function SideTableShowroom({
                   ? t("knidosSurfacesNote")
                   : table === "nysa"
                     ? t("nysaSurfacesNote")
-                    : t("surfacesNote")}
+                    : table === "smyrna"
+                      ? t("smyrnaSurfacesNote")
+                      : table === "claros"
+                        ? t("clarosSurfacesNote")
+                        : t("surfacesNote")}
             </p>
           </aside>
         ) : null}

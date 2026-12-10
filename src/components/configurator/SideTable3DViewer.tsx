@@ -7,11 +7,11 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { useLocale, useTranslations } from "next-intl";
 import type { Product } from "@/types/content";
 import SideTableAR from "./SideTableAR";
-import type { SideTableId } from "./SideTableShowroom";
+import type { SideTable3DId } from "./SideTableShowroom";
 
 type SideTable3DViewerProps = {
   product: Product;
-  table: SideTableId;
+  table: SideTable3DId;
   active: boolean;
   fallbackImage: string;
 };
@@ -42,7 +42,7 @@ type SideTableViewConfig = {
   shadowBound: number;
 };
 
-const TABLE_VIEW_CONFIG: Record<SideTableId, SideTableViewConfig> = {
+const TABLE_VIEW_CONFIG: Record<SideTable3DId, SideTableViewConfig> = {
   herakleia: {
     homePosition: new THREE.Vector3(60, 55, 85),
     homeTarget: new THREE.Vector3(0, 27, 0),
@@ -70,7 +70,7 @@ const TABLE_VIEW_CONFIG: Record<SideTableId, SideTableViewConfig> = {
 };
 
 const TABLE_ALT_KEY: Record<
-  SideTableId,
+  SideTable3DId,
   "herakleiaAlt" | "knidosAlt" | "nysaAlt"
 > = {
   herakleia: "herakleiaAlt",
@@ -147,7 +147,7 @@ function smoothstep01(t: number): number {
  * as a dark shadow gap, like the photo.
  */
 function buildTableMeshes(
-  table: SideTableId,
+  table: SideTable3DId,
   marble: THREE.MeshPhysicalMaterial,
 ): THREE.Mesh[] {
   const meshes: THREE.Mesh[] = [];
