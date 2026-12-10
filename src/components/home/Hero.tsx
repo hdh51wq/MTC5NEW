@@ -45,6 +45,15 @@ export default function Hero({ isActive = true }: HeroProps) {
     window.dispatchEvent(new CustomEvent("mtc-open-collection"));
   };
 
+  // Cursor Bloom (2026-12-10, luxury buttons): tracks the mouse
+  // inside the hero button so the gold glow blooms from the cursor
+  // position (CSS vars --mx/--my, see .lux-bloom in globals.css).
+  const handleBloomMove = (event: React.MouseEvent<HTMLButtonElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+    event.currentTarget.style.setProperty("--my", `${event.clientY - rect.top}px`);
+  };
+
   return (
     <div
       className="relative flex h-full min-h-[100dvh] w-full items-center justify-center overflow-hidden"
@@ -97,16 +106,19 @@ export default function Hero({ isActive = true }: HeroProps) {
 
       {/* Button + slide timer, grouped at the bottom centre (2026-11-29):
           the button sits 1cm above the timer segments (2026-12-05).
-          Button — Art of Marble shape (square corners, thin arrow) in
-          the site's own display font (Bodoni Moda): transparent with
-          orange border + orange text, orange background + white text
-          on hover (2026-12-05). */}
+          Button — test-page look (2026-12-10, luxury buttons):
+          Jost 12px, tracking .24em, uppercase, ivory text, 1px ivory
+          border at 40%, square, 19px 36px; Cursor Bloom orange circle
+          on hover (border turns orange, label turns white) — the gold
+          bloom became orange 2026-12-10, user request. */}
       <div className="absolute bottom-20 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-[1cm]">
         <button
           type="button"
           onClick={handleBrowseCollection}
-          className="flex items-center justify-center border border-brand-orange bg-transparent px-6 py-3 font-display text-[16.5px] font-normal text-brand-orange transition-all duration-300 ease-in-out hover:border-brand-orange hover:bg-brand-orange hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          onMouseMove={handleBloomMove}
+          className="lux-btn lux-cursor-bloom flex items-center justify-center transition-all duration-300 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
+          <span aria-hidden="true" className="lux-bloom" />
           {t("browseCollection")}
           <span aria-hidden="true" className="ml-2">→</span>
         </button>

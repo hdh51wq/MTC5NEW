@@ -238,10 +238,12 @@ export default function Configurator3D({ locale }: { locale: Locale }) {
 
           <div>
             <GhostButton
-              variant="orange"
+              variant="black"
               size="lg"
               fullWidth
               disabled={inQuote || !canAdd}
+              fillEffect="none"
+              className="lux-double-frame"
               onClick={handleAdd}
             >
               {inQuote ? t("addedToQuote") : t("addToQuote")}

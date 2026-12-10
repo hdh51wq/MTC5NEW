@@ -18,8 +18,8 @@ export const PRODUCT_TYPES: { value: ProductTypeValue; labelKey: ProductTypeValu
 // Patagonia used to be its own group; since 2026-12-06 it sits
 // inside Quartzite, so it is no longer listed here. "autre" is not
 // listed: no catalogue product uses it. This order drives the
-// Notre Collection popup and the collection page only — the
-// configurator pickers keep their own order.
+// Notre Collection popup and the collection page — and, since
+// 2026-12-10, the configurator pickers too (same order).
 export const CATALOGUE_TYPE_ORDER: ProductTypeValue[] = [
   "marbre",
   "travertin",

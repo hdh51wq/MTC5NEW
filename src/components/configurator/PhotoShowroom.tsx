@@ -208,7 +208,6 @@ const WHITE_LAYER_VERSIONS: Record<string, string> = {
   "marbre-azul-macaubas": "-v2",
   "marbre-bronze-armani": "-v2",
   "marbre-dark-emperador": "-v2",
-  "marbre-green-guatemala": "-v2",
   "marbre-grey-foussana": "-v2",
   "marbre-jaune-imperador": "-v2",
   "marbre-jaune-sienna": "-v2",
@@ -469,7 +468,6 @@ const PROTOTYPE_SLUGS = [
   "marbre-azul-macaubas",
   "marbre-calacatta-caldia",
   "marbre-green-forest",
-  "marbre-green-guatemala",
   "marbre-gris-bardiglio",
   "marbre-grey-foussana",
   "marbre-jaune-de-valence",
@@ -566,7 +564,6 @@ const TABLES_SLUGS = [
   "marbre-azul-macaubas",
   "marbre-calacatta-caldia",
   "marbre-green-forest",
-  "marbre-green-guatemala",
   "marbre-gris-bardiglio",
   "marbre-grey-foussana",
   "marbre-jaune-de-valence",
@@ -671,7 +668,6 @@ const OVAL_SLUGS = [
   "marbre-azul-macaubas",
   "marbre-calacatta-caldia",
   "marbre-green-forest",
-  "marbre-green-guatemala",
   "marbre-gris-bardiglio",
   "marbre-grey-foussana",
   "marbre-jaune-de-valence",
@@ -772,7 +768,6 @@ const WHITE_SLUGS = [
   "marbre-azul-macaubas",
   "marbre-calacatta-caldia",
   "marbre-green-forest",
-  "marbre-green-guatemala",
   "marbre-gris-bardiglio",
   "marbre-grey-foussana",
   "marbre-jaune-de-valence",
@@ -870,7 +865,6 @@ const WOOD_SLUGS = [
   "marbre-azul-macaubas",
   "marbre-calacatta-caldia",
   "marbre-green-forest",
-  "marbre-green-guatemala",
   "marbre-gris-bardiglio",
   "marbre-grey-foussana",
   "marbre-jaune-de-valence",
@@ -939,7 +933,6 @@ const WOOD_SLUGS = [
 // useMemo deps that use them stay stable.
 const MARBLE_TYPE_ORDER: Array<Product["productType"]> = [
   "marbre",
-  "granit",
   "travertin",
   "onyx",
   // Quartzite added 2026-11-22 with the 30 new stones. The picker groups
@@ -947,6 +940,7 @@ const MARBLE_TYPE_ORDER: Array<Product["productType"]> = [
   // shown in any group (the bl5814 92-vs-88 incident: the 4 quartzite
   // stones resolved fine but had no group, so the page showed 88).
   "quartzite",
+  "granit",
   "patagonia",
   "autre",
 ];
@@ -1876,18 +1870,24 @@ export default function PhotoShowroom({
         className={
           lecture
             ? "mt-5 grid items-start gap-5"
-            : isTablesScene || isWhiteKitchen || isWoodKitchen || isBl5814Kitchen
-              ? // Tables scenes + white + wood + bl5814 kitchens (2026-11-24,
+            : isBl5814Kitchen
+              ? // Kitchen 1 bl5814 (2026-12-10, user request): the
+                // scene column is 506px (440px + 15%), like the
+                // salon. (bl5814 was widened to 550px on 2026-12-05
+                // and reverted the same evening at the user's
+                // request — "get it back to the normal" — this is
+                // the smaller 15% widening he asked for now.)
+                "mt-5 grid items-start gap-5 gap-x-[30px] lg:grid-cols-[minmax(0,506px)_minmax(0,1fr)]"
+              : isTablesScene || isWhiteKitchen || isWoodKitchen
+              ? // Tables scenes + white + wood kitchens (2026-11-24,
                 // prototype layout; dining 2026-11-24, white
-                // 2026-11-24, wood 2026-11-24, bl5814 2026-11-24): a narrow scene column
+                // 2026-11-24, wood 2026-11-24): a narrow scene column
                 // (440px) and a wide panel, like the prototype's
                 // "Table Ovale" page — the scene is small and
                 // centred, the marble list flows in rows across the
                 // wide panel. Column gap 30px between the scene and
                 // the marble selection (2026-11-24, user request; was
-                // 20px). (bl5814 was widened to 550px on 2026-12-05
-                // and reverted the same evening at the user's
-                // request — "get it back to the normal".)
+                // 20px).
                 "mt-5 grid items-start gap-5 gap-x-[30px] lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)]"
               : "mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_360px]"
         }
@@ -1922,9 +1922,9 @@ export default function PhotoShowroom({
                 // fills the 440px column exactly; the wood photo is
                 // portrait (896×1200), so it fills the column width
                 // and stands ~587px tall; the bl5814 photo is
-                // landscape (1824×1376), so it fills the column
-                // width and stands ~332px tall (both old viewport
-                // caps are gone).
+                // landscape (1824×1376), so it fills its 506px
+                // column (2026-12-10, +15%) and stands ~382px tall
+                // (both old viewport caps are gone).
                 " mx-auto w-full"
               : // Kitchen (2026-11-15): cap the scene so it fills the
                 // viewport — its height (width / 1.3256, the
@@ -2492,7 +2492,7 @@ export default function PhotoShowroom({
               2026-11-24): one list at a time — Marbre / Mur / Sol —
               instead of all sections stacked. Dlastone style (serif
               small caps); the lists below keep the live page's full
-              content (92 marbles with search + filters, Finition,
+              content (91 marbles with search + filters, Finition,
               quote). */}
           {isTablesScene ? (
             <div
@@ -2856,7 +2856,7 @@ export default function PhotoShowroom({
               tabletop list — one continuous flow of round swatches,
               no group titles, filtered by the Marbre section's
               search + type chips above, since both pickers share
-              the same 92 stones. It lives in the Marbre tab with
+              the same 91 stones. It lives in the Marbre tab with
               the tabletop list. */}
           {isTables ? (
             <div
@@ -3912,16 +3912,18 @@ export default function PhotoShowroom({
                 type="button"
                 disabled={inQuote || !canAdd}
                 onClick={handleAdd}
-                className="w-full rounded-full bg-black px-10 py-4 text-sm font-bold uppercase tracking-widest text-white transition hover:bg-black/80 disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
+                className="lux-btn lux-double-frame w-full transition disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {inQuote ? t("addedToQuote") : t("addToQuote")}
               </button>
             ) : (
               <GhostButton
-                variant="orange"
+                variant="black"
                 size="lg"
                 fullWidth
                 disabled={inQuote || !canAdd}
+                fillEffect="none"
+                className="lux-double-frame"
                 onClick={handleAdd}
               >
                 {inQuote ? t("addedToQuote") : t("addToQuote")}

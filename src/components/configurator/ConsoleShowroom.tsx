@@ -15,6 +15,12 @@ import {
   readSceneSearch,
 } from "@/lib/configurator/sceneShare";
 import { configuratorMarbles } from "@/data/configuratorMarbles";
+import {
+  BOUTIQUE_DIMENSIONS,
+  formatDimensionValue,
+  type BoutiqueDimensionValue,
+} from "@/data/boutiqueDimensions";
+import BoutiqueDimensionsSelector from "@/components/configurator/BoutiqueDimensionsSelector";
 import { BLOB_LAYERS_BASE } from "@/lib/admin/marbles";
 import type { Locale, Product } from "@/types/content";
 import { localized } from "@/types/content";
@@ -24,7 +30,7 @@ import Console3DViewer from "@/components/configurator/Console3DViewer";
 // ---------------------------------------------------------------------------
 // Console configurator (2026-11-30) — the Lagine media console page,
 // same shared layout as the sink configurators: a narrow scene column
-// (440px) and a wide panel. One surface only (the marble), 92 stones
+// (440px) and a wide panel. One surface only (the marble), 91 stones
 // since the new background (2026-12-08). The composer draws the
 // original photo, then the selected marble's transparent Blob layer
 // on top (ConsoleSceneComposer). Quote, download (watermarked) and
@@ -35,8 +41,8 @@ import Console3DViewer from "@/components/configurator/Console3DViewer";
 const BASE_IMAGE = "/boutique/consoles/lagine-original.webp";
 const SIZE = 1254;
 
-// The full configurator pool — all 92 stones, in picker order
-// (Marbre → Granit → Onyx → Quartzite → Travertin), including the 3
+// The full configurator pool — all 91 stones, in picker order
+// (Marbre → Travertin → Onyx → Quartzite → Granit), including the 3
 // with no card home (Dark Emperador, Khadel Gris Clair, Travertin
 // Navona Résine Transparente). The new background (2026-12-08) was
 // rendered in all 92, like Simena, Gordion and Lystra.
@@ -46,10 +52,10 @@ const CONSOLE_MARBLES: Product[] = configuratorMarbles;
 // and bathroom scenes): no "Tous" chip, defaults to Marbre.
 const CONSOLE_TYPE_ORDER: Array<Product["productType"]> = [
   "marbre",
-  "granit",
+  "travertin",
   "onyx",
   "quartzite",
-  "travertin",
+  "granit",
 ];
 
 const CONSOLE_TYPE_LABELS: Record<
@@ -78,7 +84,7 @@ export default function ConsoleShowroom({ locale }: { locale: Locale }) {
   const toolT = useTranslations("configurator.tool");
   const displayLocale = useLocale() as Locale;
 
-  // Search + type filter for the console picker (92 stones).
+  // Search + type filter for the console picker (91 stones).
   const [query, setQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState<
     "all" | Product["productType"]
@@ -108,7 +114,7 @@ export default function ConsoleShowroom({ locale }: { locale: Locale }) {
       );
     });
     // One continuous flow in catalogue order, like the other
-    // 92-stone scenes — no group titles.
+    // 91-stone scenes — no group titles.
     return CONSOLE_TYPE_ORDER.map((type) =>
       filtered.filter((product) => product.productType === type),
     ).flat();
@@ -133,6 +139,12 @@ export default function ConsoleShowroom({ locale }: { locale: Locale }) {
   const composerRef = useRef<HTMLDivElement>(null);
   const [lecture, setLecture] = useState(false);
   const [downloading, setDownloading] = useState(false);
+
+  // The dimension the user picked (catalogue size or custom W/D/H).
+  const [dimension, setDimension] = useState<BoutiqueDimensionValue>({
+    kind: "standard",
+    size: BOUTIQUE_DIMENSIONS.lagine?.[0] ?? "",
+  });
 
   const {
     addCatalogueProduct,
@@ -441,6 +453,15 @@ export default function ConsoleShowroom({ locale }: { locale: Locale }) {
                   {localized(selected.tag, displayLocale)}
                 </span>
               </p>
+              {/* DLA Stone dimensions selector (user, 2026-12-10) —
+                  directly above the add-to-quote button. */}
+              {BOUTIQUE_DIMENSIONS.lagine ? (
+                <BoutiqueDimensionsSelector
+                  sizes={BOUTIQUE_DIMENSIONS.lagine}
+                  value={dimension}
+                  onChange={setDimension}
+                />
+              ) : null}
               <div className="mt-4">
                 <button
                   type="button"
@@ -470,6 +491,16 @@ export default function ConsoleShowroom({ locale }: { locale: Locale }) {
                     {localized(selected.name, displayLocale)}
                   </dd>
                 </div>
+                {BOUTIQUE_DIMENSIONS.lagine ? (
+                  <div className="flex items-baseline justify-between gap-3">
+                    <dt className="text-xs uppercase tracking-wide text-brand-dark/60">
+                      Dimensions
+                    </dt>
+                    <dd className="text-right font-display text-sm font-bold text-brand-dark">
+                      {formatDimensionValue(dimension)}
+                    </dd>
+                  </div>
+                ) : null}
               </dl>
             </div>
             <p className="text-xs leading-relaxed text-brand-dark/65">

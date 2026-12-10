@@ -36,8 +36,8 @@
 // + mask, AI-swapped into the same 8 marbles) — category "desks".
 // BOUTIQUE ONLY for now (user 2026-12-06): no configurator page,
 // no 3D model yet.
-// Since 2026-12-10 the Boutique offers all 92 stones per card
-// wherever the images exist: the 7 products audited with 92 layers
+// Since 2026-12-10 the Boutique offers all 91 stones per card
+// wherever the images exist: the 7 products audited with 91 layers
 // on 2026-12-10 (Lystra, Simena, Lagine, Herakleia, Knidos, Nysa,
 // Gordion) plus the 10 products re-rendered by AI on 2026-12-10
 // (Aigai, Assos, Claros, Ephesus, Kibyra, Laodicea, Limyra,
@@ -45,13 +45,13 @@
 // 2026-12-10 (Nicaea, Parion, Patara, Perge, Priene, Selge, Sinope,
 // Xanthos) plus Kyme, re-rendered by AI on 2026-12-10 from its
 // sunny-beige new-background photo (no new dossier needed — the
-// DLA set already held it) — all 26 products now with 92.
+// DLA set already held it) — all 26 products now with 91.
 // The AI versions are FULL PHOTOS, not transparent layers: the card
 // draws the selected photo opaquely over the base, so picking a
 // stone swaps the whole image (user's choice, 2026-12-10).
 // Since 2026-12-10 it also holds the Smyrna and Claros side tables
 // as NEW products (user 2026-12-10) — category "side-tables", with
-// their own photo-only configurator pages (92 stones) since the
+// their own photo-only configurator pages (91 stones) since the
 // same day. Their base photo is the AI version in their original
 // stone (Travertin Classique for Smyrna, Rosso Levanto for Claros)
 // served from the layers host, since no local original photo
@@ -99,7 +99,7 @@ export interface BoutiqueProduct {
 }
 
 // The stone swatches shown under each card.
-// 2026-12-10: all 26 products offer all 92 stones — the 7 audited with
+// 2026-12-10: all 26 products offer all 91 stones — the 7 audited with
 // 92 layers (Lystra, Simena, Lagine, Herakleia, Knidos, Nysa,
 // Gordion) plus the 19 AI re-renders (Aigai, Assos, Claros, Ephesus,
 // Kibyra, Laodicea, Limyra, Melitene, Miletus, Smyrna, Nicaea,
@@ -119,7 +119,7 @@ export const BOUTIQUE_SWATCH_SLUGS = [
   "marbre-jaune-imperador",
 ] as const;
 
-/** All 92 catalogue stones, in catalogue order. */
+/** All 91 catalogue stones, in catalogue order. */
 export const BOUTIQUE_FULL_SLUGS = CONFIGURATOR_MARBLE_SLUGS;
 
 export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
@@ -420,7 +420,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameFr: "Table d'appoint Smyrna",
     nameEn: "Smyrna side table",
     // New product (2026-12-10); configurator page added the same
-    // day (photo-only, 92 stones). No local original photo in the
+    // day (photo-only, 91 stones). No local original photo in the
     // repo: the base is the AI version in its original stone
     // (Light Travertine).
     baseImage: `${BLOB_LAYERS_BASE}/boutique/tables/smyrna/marble-travertin-classique.webp`,
@@ -436,7 +436,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameFr: "Table d'appoint Claros",
     nameEn: "Claros side table",
     // New product (2026-12-10); configurator page added the same
-    // day (photo-only, 92 stones). No local original photo in the
+    // day (photo-only, 91 stones). No local original photo in the
     // repo: the base is the AI version in its original stone
     // (Rosso Levanto).
     // 2026-12-10: base path fixed — the file is

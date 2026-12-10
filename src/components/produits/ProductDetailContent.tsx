@@ -52,8 +52,11 @@ export default function ProductDetailContent({
   // sits exactly at the stone name's level. The name's height moves
   // with the layout (on mobile it sits below the photo), so it is
   // measured from the h1 itself on mount, load and resize; 232px is
-  // the desktop starting value. The pill stays fixed at that spot
-  // while scrolling, on desktop and on mobile.
+  // the desktop starting value. The pill is FIXED (stays visible at
+  // the stone name's height while scrolling, right edge) — its
+  // position is set inline below, because .lux-double-frame in
+  // globals.css sets position: relative, and that unlayered rule
+  // beats Tailwind's `fixed`/`absolute` utilities.
   const titleRef = useRef<HTMLHeadingElement>(null);
   const [quoteTop, setQuoteTop] = useState(232);
   useEffect(() => {
@@ -122,22 +125,28 @@ export default function ProductDetailContent({
   return (
     <div className="min-h-screen bg-brand-light selection:bg-brand-orange/20 selection:text-brand-dark">
       {/* Floating "Demander un devis" (2026-12-09, user — like the
-          reference screenshot): fixed at the right edge, exactly at
+          reference screenshot): fixed at the RIGHT edge, exactly at
           the stone name's level (top comes from the h1 measurement
-          above), it stays in view while scrolling. It takes the
-          spot the floating social bar used to have on stone pages.
-          It is the only quote button on stone pages — the in-page
-          one was removed — so it shows on mobile too, smaller. */}
+          above). It STAYS visible while scrolling — it does not move
+          away with the page (user 2026-12-10 23:00: "Scrolls with
+          the page fix it"). NOTE: `position: fixed` is set INLINE
+          on the button, not only via the class — the
+          `.lux-double-frame` rule in globals.css sets
+          `position: relative` and beats Tailwind's `fixed`
+          utility, which is why the pill sat on the left edge in
+          normal flow until 2026-12-10 ?v=217. It is the only quote
+          button on stone pages — the in-page one was removed — so
+          it shows on mobile too, smaller. */}
       <button
         type="button"
         onClick={requestQuote}
-        style={{ top: quoteTop }}
-        className="fixed right-2 z-40 flex -translate-y-1/2 cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-orange px-4 py-2.5 font-sans text-xs font-bold text-white shadow-xl transition-colors hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-orange/50 sm:right-4 sm:gap-3 sm:px-6 sm:py-3 sm:text-sm"
+        style={{ top: quoteTop, position: "fixed" }}
+        className="lux-btn lux-double-frame absolute right-2 z-40 flex -translate-y-1/2 cursor-pointer items-center justify-center gap-2 shadow-xl transition-all focus:outline-none focus:ring-2 focus:ring-brand-orange/50 sm:right-4 sm:gap-3"
       >
         {t("detail.requestQuote")}
         <span
           aria-hidden
-          className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-white/90 text-sm leading-none sm:h-7 sm:w-7 sm:text-base"
+          className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-current text-sm leading-none sm:h-7 sm:w-7 sm:text-base"
         >
           →
         </span>

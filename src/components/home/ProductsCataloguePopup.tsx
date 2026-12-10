@@ -13,8 +13,6 @@ import {
 import type { Locale, Product, ProductColor } from "@/types/content";
 import { localized } from "@/types/content";
 import ModalPortal from "@/components/common/ModalPortal";
-import { useQuoteBasket } from "@/components/devis/QuoteBasketContext";
-import { flyQuoteArrow } from "@/lib/flyQuoteArrow";
 import CatalogueImageCarousel, {
   shouldUseBakedWatermark,
   shouldUseBlackWatermark,
@@ -98,19 +96,11 @@ const CatalogueCard = memo(function CatalogueCard({
   product,
   expanded,
   onToggle,
-  inQuote,
-  canAddToQuote,
-  basketReady,
-  onToggleQuote,
   onNavigate,
 }: {
   product: Product;
   expanded: boolean;
   onToggle: (id: string) => void;
-  inQuote: boolean;
-  canAddToQuote: boolean;
-  basketReady: boolean;
-  onToggleQuote: (product: Product) => void;
   onNavigate: () => void;
 }) {
   const t = useTranslations("products");
@@ -216,28 +206,6 @@ const CatalogueCard = memo(function CatalogueCard({
             watermarkBlack={shouldUseBlackWatermark(product.id)}
           />
         )}
-        <button
-          type="button"
-          onClick={(event) => {
-            event.stopPropagation();
-            if (!inQuote && canAddToQuote && basketReady) {
-              flyQuoteArrow(event.currentTarget);
-            }
-            onToggleQuote(product);
-          }}
-          disabled={!basketReady || (!inQuote && !canAddToQuote)}
-          aria-pressed={inQuote}
-          aria-label={`${inQuote ? t("addedToQuote") : canAddToQuote ? t("addToQuote") : t("maximumQuoteProducts")} — ${copy.name}`}
-          className={`absolute bottom-3 right-3 z-20 inline-flex min-h-11 max-w-[calc(100%-1.5rem)] items-center justify-center whitespace-normal rounded-full px-4 py-2 text-center font-sans text-xs font-semibold text-white shadow-lg transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-brand-orange sm:text-sm ${
-            inQuote
-              ? "bg-brand-dark hover:bg-brand-orange"
-              : canAddToQuote && basketReady
-                ? "bg-brand-orange hover:bg-brand-dark"
-                : "cursor-not-allowed bg-brand-dark/70"
-          }`}
-        >
-          {inQuote ? t("addedToQuote") : canAddToQuote ? t("addToQuote") : t("maximumQuoteProducts")}
-        </button>
       </div>
 
       <div className={`p-4 ${expanded ? "md:p-6" : ""}`}>
@@ -344,12 +312,6 @@ export default function ProductsCataloguePopup({
   const [activeColor, setActiveColor] = useState<ProductColor | "all">("all");
   const [scrolledDown, setScrolledDown] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const {
-    ready: basketReady,
-    isCatalogueProductSelected,
-    canAddCatalogueProduct,
-    toggleCatalogueProduct,
-  } = useQuoteBasket();
 
   // Couleurs layout (2026-12-08): the popup shows the same browse set
   // as the old Couleurs section — all 82 stones, grouped by material
@@ -416,10 +378,6 @@ export default function ProductsCataloguePopup({
     }
     return false;
   }, [expandedId, visibleGroups, gridCols]);
-  const handleToggleQuote = useCallback((product: Product) => {
-    toggleCatalogueProduct(product);
-  }, [toggleCatalogueProduct]);
-
   const handleClose = useCallback(() => {
     setExpandedId(null);
     setSearchTerm("");
@@ -582,10 +540,11 @@ export default function ProductsCataloguePopup({
                     </p>
                   </motion.header>
 
-                  {/* Search + colour filter (restored 2026-12-08 — the
-                      old popup's collapsible panel, search + colour
-                      only; the material filter lives in the left
-                      column, Couleurs layout). */}
+                  {/* Filter (restored 2026-12-08 — the old popup's
+                      collapsible panel, search + colour only).
+                      Matières moved here 2026-12-10 (user request):
+                      horizontal row under the filter button, always
+                      visible — no more left column. */}
                   <motion.div variants={CASCADE_ITEM_VARIANTS} className="mb-6">
                     <button
                       type="button"
@@ -597,6 +556,47 @@ export default function ProductsCataloguePopup({
                       <FilterIcon />
                       {t("filterButton")}
                     </button>
+
+                    {/* Matières — horizontal row under the filter button. */}
+                    <div className="mt-4">
+                      <p className="mb-2 text-sm font-semibold text-brand-dark">
+                        {t("couleurs.filterLabel")}
+                      </p>
+                      <ul className="flex flex-wrap gap-2" role="group" aria-label={t("couleurs.filterLabel")}>
+                        {(["all", ...CATALOGUE_TYPE_ORDER] as const).map((type) => (
+                          <li key={type}>
+                            <button
+                              type="button"
+                              aria-pressed={activeType === type}
+                              onClick={() => {
+                                setActiveType(type);
+                                setExpandedId(null);
+                              }}
+                              className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-brand-orange/30 ${
+                                activeType === type
+                                  ? "border-brand-orange bg-brand-orange text-white"
+                                  : "border-brand-dark/15 bg-white text-brand-dark hover:border-brand-orange"
+                              }`}
+                            >
+                              <span>
+                                {type === "all"
+                                  ? t("couleurs.allStones")
+                                  : tType(type)}
+                              </span>
+                              <span
+                                className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+                                  activeType === type
+                                    ? "bg-white/20 text-white"
+                                    : "bg-brand-dark/5 text-text-muted"
+                                }`}
+                              >
+                                {countFor(type)}
+                              </span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
 
                     <div
                       id="products-filter-panel"
@@ -678,53 +678,10 @@ export default function ProductsCataloguePopup({
                     </div>
                   </motion.div>
 
-                  {/* Couleurs layout (2026-12-08): MATIÈRES filter in a
-                      left column, stone groups scrolling vertically. */}
+                  {/* Stone groups, full width now that Matières lives
+                      in the horizontal row under the filter button. */}
                   <motion.div variants={CASCADE_ITEM_VARIANTS}>
-                    <div className="lg:grid lg:grid-cols-[220px_1fr] lg:gap-8 xl:grid-cols-[240px_1fr]">
-                      <aside className="mb-8 lg:mb-0">
-                        <div className="lg:sticky lg:top-0">
-                          <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-brand-dark">
-                            {t("couleurs.filterLabel")}
-                          </h3>
-                          <ul className="flex flex-wrap gap-2 lg:flex-col lg:flex-nowrap lg:gap-1">
-                            {(["all", ...CATALOGUE_TYPE_ORDER] as const).map((type) => (
-                              <li key={type}>
-                                <button
-                                  type="button"
-                                  aria-pressed={activeType === type}
-                                  onClick={() => {
-                                    setActiveType(type);
-                                    setExpandedId(null);
-                                  }}
-                                  className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-brand-orange/30 lg:w-full lg:justify-between lg:rounded-xl lg:px-3 ${
-                                    activeType === type
-                                      ? "border-brand-orange bg-brand-orange text-white"
-                                      : "border-brand-dark/15 bg-white text-brand-dark hover:border-brand-orange"
-                                  }`}
-                                >
-                                  <span>
-                                    {type === "all"
-                                      ? t("couleurs.allStones")
-                                      : tType(type)}
-                                  </span>
-                                  <span
-                                    className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-                                      activeType === type
-                                        ? "bg-white/20 text-white"
-                                        : "bg-brand-dark/5 text-text-muted"
-                                    }`}
-                                  >
-                                    {countFor(type)}
-                                  </span>
-                                </button>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      </aside>
-
-                      <div className="space-y-9 pb-2">
+                    <div className="space-y-9 pb-2">
                         {visibleGroups.length > 0 ? (
                           visibleGroups.map((group) => (
                             <section key={group.type} aria-labelledby={`products-group-${group.type}`}>
@@ -747,10 +704,6 @@ export default function ProductsCataloguePopup({
                                     product={product}
                                     expanded={expandedId === product.id}
                                     onToggle={toggleExpanded}
-                                    inQuote={isCatalogueProductSelected(product)}
-                                    canAddToQuote={canAddCatalogueProduct(product)}
-                                    basketReady={basketReady}
-                                    onToggleQuote={handleToggleQuote}
                                     onNavigate={handleClose}
                                   />
                                 ))}
@@ -762,7 +715,6 @@ export default function ProductsCataloguePopup({
                             {t("noResults")}
                           </p>
                         )}
-                      </div>
                     </div>
                   </motion.div>
                 </motion.div>

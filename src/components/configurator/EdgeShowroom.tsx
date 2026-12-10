@@ -455,7 +455,7 @@ export default function EdgeShowroom({ locale }: { locale: Locale }) {
                 type="button"
                 disabled={inQuote || !canAdd}
                 onClick={handleAdd}
-                className="w-full rounded-full bg-black px-10 py-4 text-sm font-bold uppercase tracking-widest text-white transition hover:bg-black/80 disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
+                className="lux-btn lux-double-frame w-full transition disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {inQuote ? toolT("addedToQuote") : toolT("addToQuote")}
               </button>

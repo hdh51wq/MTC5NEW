@@ -189,7 +189,7 @@ export default function UsineShowcase({ isActive }: UsineShowcaseProps) {
 
           <div className="usine-animate mt-8 inline-block sm:mt-10">
             <GhostButton
-              variant="orange"
+              variant="orangeWhite"
               size="lg"
               onClick={() => setCatalogueOpen(true)}
             >

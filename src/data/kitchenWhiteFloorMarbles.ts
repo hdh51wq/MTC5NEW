@@ -36,7 +36,6 @@ export const WHITE_FLOOR_MARBLE_SLUGS: string[] = [
   "marbre-gioa-blanc",
   "marbre-gioa-classique",
   "marbre-green-forest",
-  "marbre-green-guatemala",
   "marbre-grey-foussana",
   "marbre-gris-bardiglio",
   "marbre-jaune-de-valence",

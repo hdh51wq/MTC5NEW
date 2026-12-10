@@ -33,10 +33,53 @@ function CloseIcon({ className }: { className?: string }) {
   );
 }
 
+function ChevronLeftIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <polyline points="15 18 9 12 15 6" />
+    </svg>
+  );
+}
+
+function ChevronRightIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <polyline points="9 18 15 12 9 6" />
+    </svg>
+  );
+}
+
 // Same card as the Projects / Usine popups (2026-12-10, user request):
 // one photo shown, arrows/dots to flip through the finish's other
 // photos once expanded, click to expand. Card shows only the finish
-// name below the photo — no category pill, no description.
+// name below the photo — no category pill, no description. Two
+// arrow buttons sit on the photo when collapsed (2026-12-10, user
+// request) — previous/next, mid-height left and right, cycling the
+// photo without expanding the card.
 const FinitionsCard = memo(function FinitionsCard({
   finition,
   expanded,
@@ -47,8 +90,22 @@ const FinitionsCard = memo(function FinitionsCard({
   onToggle: (id: string) => void;
 }) {
   const locale = useLocale() as Locale;
+  const tb = useTranslations("boutique");
   const title = localized(finition.name, locale);
   const handleToggle = useCallback(() => onToggle(finition.id), [onToggle, finition.id]);
+  // Photo shown on the card (2026-12-10, user request): the arrow
+  // button below cycles it without expanding the card. The index
+  // lives here and drives the carousel in controlled mode, so the
+  // card keeps the photo the user picked — the carousel's own
+  // arrows (expanded) update the same index.
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const hasMultiple = finition.images.length > 1;
+  const prevPhoto = useCallback(() => {
+    setPhotoIndex((value) => (value - 1 + finition.images.length) % finition.images.length);
+  }, [finition.images.length]);
+  const nextPhoto = useCallback(() => {
+    setPhotoIndex((value) => (value + 1) % finition.images.length);
+  }, [finition.images.length]);
 
   return (
     <motion.article
@@ -57,7 +114,29 @@ const FinitionsCard = memo(function FinitionsCard({
       className={`relative overflow-hidden bg-white ${expanded ? "z-10 md:col-span-2 lg:col-span-2" : "cursor-pointer"}`}
       onClick={() => { if (!expanded) handleToggle(); }}
     >
-      <CatalogueImageCarousel images={finition.images} alt={title} expanded={expanded} onToggle={handleToggle} />
+      <div className="relative">
+        <CatalogueImageCarousel images={finition.images} alt={title} expanded={expanded} onToggle={handleToggle} index={photoIndex} onIndexChange={setPhotoIndex} />
+        {!expanded && hasMultiple ? (
+          <>
+            <button
+              type="button"
+              onClick={(e) => { e.stopPropagation(); prevPhoto(); }}
+              className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-white/90 text-brand-dark shadow-sm transition-colors hover:bg-brand-orange hover:text-white active:bg-brand-orange active:text-white focus:outline-none focus:ring-2 focus:ring-brand-orange/60"
+              aria-label={tb("finitionsPreviousPhoto")}
+            >
+              <ChevronLeftIcon />
+            </button>
+            <button
+              type="button"
+              onClick={(e) => { e.stopPropagation(); nextPhoto(); }}
+              className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-white/90 text-brand-dark shadow-sm transition-colors hover:bg-brand-orange hover:text-white active:bg-brand-orange active:text-white focus:outline-none focus:ring-2 focus:ring-brand-orange/60"
+              aria-label={tb("finitionsNextPhoto")}
+            >
+              <ChevronRightIcon />
+            </button>
+          </>
+        ) : null}
+      </div>
       <div className={`p-4 ${expanded ? "md:p-6" : ""}`}>
         <h3 className={`font-display font-bold text-brand-dark ${expanded ? "mb-3 text-xl md:text-2xl" : "mb-1 text-base md:text-lg"}`}>{title}</h3>
       </div>

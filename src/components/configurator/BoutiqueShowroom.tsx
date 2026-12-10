@@ -15,6 +15,12 @@ import {
   readSceneSearch,
 } from "@/lib/configurator/sceneShare";
 import { configuratorMarbles } from "@/data/configuratorMarbles";
+import {
+  BOUTIQUE_DIMENSIONS,
+  formatDimensionValue,
+  type BoutiqueDimensionValue,
+} from "@/data/boutiqueDimensions";
+import BoutiqueDimensionsSelector from "@/components/configurator/BoutiqueDimensionsSelector";
 import { BLOB_LAYERS_BASE } from "@/lib/admin/marbles";
 import type { Locale, Product } from "@/types/content";
 import { localized } from "@/types/content";
@@ -24,9 +30,9 @@ import SideTableSceneComposer from "@/components/configurator/SideTableSceneComp
 // Boutique configurator (2026-12-06) — one photo-only page per
 // Boutique-only product (coffee tables, dining tables, consoles,
 // bathtubs, desk): the user's own photo with the marble swapped in.
-// All seventeen pieces offer all 92 catalogue stones — Gordion
+// All seventeen pieces offer all 91 catalogue stones — Gordion
 // (new background, 2026-12-08) plus the sixteen AI re-renders of
-// 2026-12-10 — with search + type chips like the other 92-stone
+// 2026-12-10 — with search + type chips like the other 91-stone
 // scenes. The AI versions are full photos, not transparent layers: the composer
 // draws the selected photo opaquely over the base, so picking a
 // stone swaps the whole image. Same shared layout as the side-table
@@ -243,7 +249,7 @@ const BOUTIQUE_MARBLES: Product[] = BOUTIQUE_SLUGS.map(
   (slug) => configuratorMarbles.find((product) => product.slug === slug)!,
 ).filter(Boolean);
 
-// Pieces with all 92 stones live on Pages: Gordion (audited layers,
+// Pieces with all 91 stones live on Pages: Gordion (audited layers,
 // 2026-12-08) plus the 16 AI re-renders of 2026-12-10 — all
 // seventeen pieces in this showroom now offer the full pool.
 const FULL_POOL_PRODUCTS: ReadonlySet<BoutiqueShowroomId> = new Set([
@@ -266,20 +272,20 @@ const FULL_POOL_PRODUCTS: ReadonlySet<BoutiqueShowroomId> = new Set([
   "xanthos",
 ]);
 
-// All 92 catalogue stones — the full configurator pool, in picker
-// order (Marbre → Granit → Onyx → Quartzite → Travertin), including
+// All 91 catalogue stones — the full configurator pool, in picker
+// order (Marbre → Travertin → Onyx → Quartzite → Granit), including
 // the 3 with no card home (Dark Emperador, Khadel Gris Clair,
 // Travertin Navona Résine Transparente).
 const FULL_POOL_MARBLES: Product[] = configuratorMarbles;
 
-// Type chips for the 92-stone pickers (same pattern as the living-room
+// Type chips for the 91-stone pickers (same pattern as the living-room
 // and bathroom scenes): no "Tous" chip, defaults to Marbre.
 const FULL_POOL_TYPE_ORDER: Array<Product["productType"]> = [
   "marbre",
-  "granit",
+  "travertin",
   "onyx",
   "quartzite",
-  "travertin",
+  "granit",
 ];
 
 const FULL_POOL_TYPE_LABELS: Record<
@@ -315,12 +321,12 @@ export default function BoutiqueShowroom({
   const displayLocale = useLocale() as Locale;
   const config = PRODUCT_CONFIG[product];
 
-  // All seventeen pieces offer all 92 stones (Gordion + the 16 AI
+  // All seventeen pieces offer all 91 stones (Gordion + the 16 AI
   // re-renders of 2026-12-10).
   const hasFullPool = FULL_POOL_PRODUCTS.has(product);
   const MARBLES = hasFullPool ? FULL_POOL_MARBLES : BOUTIQUE_MARBLES;
 
-  // Search + type filter for the 92-stone pickers; the
+  // Search + type filter for the 91-stone pickers; the
   // 8-stone pickers keep their plain swatch flow.
   const [query, setQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState<
@@ -349,7 +355,7 @@ export default function BoutiqueShowroom({
       );
     });
     // One continuous flow in catalogue order, like the other
-    // 92-stone scenes — no group titles.
+    // 91-stone scenes — no group titles.
     return FULL_POOL_TYPE_ORDER.map((type) =>
       filtered.filter((marble) => marble.productType === type),
     ).flat();
@@ -375,6 +381,13 @@ export default function BoutiqueShowroom({
   const composerRef = useRef<HTMLDivElement>(null);
   const [lecture, setLecture] = useState(false);
   const [downloading, setDownloading] = useState(false);
+
+  // The dimension the user picked (catalogue size or custom W/D/H).
+  // Shown in "Votre scène" and passed to the dimensions selector.
+  const [dimension, setDimension] = useState<BoutiqueDimensionValue>({
+    kind: "standard",
+    size: BOUTIQUE_DIMENSIONS[product]?.[0] ?? "",
+  });
 
   const {
     addCatalogueProduct,
@@ -511,8 +524,8 @@ export default function BoutiqueShowroom({
               <h2 className="font-display text-lg font-bold text-brand-dark">
                 {t("marbleLabel")}
               </h2>
-              {/* 92-stone pieces: search + type chips, like the
-                  other 92-stone scenes. The other pieces (8 stones):
+              {/* 91-stone pieces: search + type chips, like the
+                  other 91-stone scenes. The other pieces (8 stones):
                   plain swatch flow, as before. */}
               {hasFullPool ? (
                 <>
@@ -604,6 +617,15 @@ export default function BoutiqueShowroom({
                   {localized(selected.tag, displayLocale)}
                 </span>
               </p>
+              {/* DLA Stone dimensions selector (user, 2026-12-10) —
+                  directly above the add-to-quote button. */}
+              {BOUTIQUE_DIMENSIONS[product] ? (
+                <BoutiqueDimensionsSelector
+                  sizes={BOUTIQUE_DIMENSIONS[product]}
+                  value={dimension}
+                  onChange={setDimension}
+                />
+              ) : null}
               <div className="mt-4">
                 <button
                   type="button"
@@ -633,6 +655,16 @@ export default function BoutiqueShowroom({
                     {localized(selected.name, displayLocale)}
                   </dd>
                 </div>
+                {BOUTIQUE_DIMENSIONS[product] ? (
+                  <div className="flex items-baseline justify-between gap-3">
+                    <dt className="text-xs uppercase tracking-wide text-brand-dark/60">
+                      Dimensions
+                    </dt>
+                    <dd className="text-right font-display text-sm font-bold text-brand-dark">
+                      {formatDimensionValue(dimension)}
+                    </dd>
+                  </div>
+                ) : null}
               </dl>
             </div>
             <p className="text-xs leading-relaxed text-brand-dark/65">

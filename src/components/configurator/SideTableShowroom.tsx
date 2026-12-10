@@ -15,6 +15,12 @@ import {
   readSceneSearch,
 } from "@/lib/configurator/sceneShare";
 import { configuratorMarbles } from "@/data/configuratorMarbles";
+import {
+  BOUTIQUE_DIMENSIONS,
+  formatDimensionValue,
+  type BoutiqueDimensionValue,
+} from "@/data/boutiqueDimensions";
+import BoutiqueDimensionsSelector from "@/components/configurator/BoutiqueDimensionsSelector";
 import { BLOB_LAYERS_BASE } from "@/lib/admin/marbles";
 import type { Locale, Product } from "@/types/content";
 import { localized } from "@/types/content";
@@ -25,7 +31,7 @@ import SideTable3DViewer from "@/components/configurator/SideTable3DViewer";
 // Side-table configurator (2026-11-30) — one page per table
 // (Herakleia, Knidos, Nysa, Smyrna, Claros), same shared layout as the other photographic showrooms:
 // a narrow scene column (440px) and a wide panel. One surface only
-// (the marble), all 92 stones since 2026-12-10. The composer draws the
+// (the marble), all 91 stones since 2026-12-10. The composer draws the
 // original photo, then the selected marble's layer on top
 // (SideTableSceneComposer). Quote, download (watermarked) and share
 // (lecture mode) work exactly like the other scenes.
@@ -152,14 +158,14 @@ const TABLE_MARBLES: Product[] = TABLE_SLUGS.map(
   (slug) => configuratorMarbles.find((product) => product.slug === slug)!,
 ).filter(Boolean);
 
-// All 5 tables offer all 92 stones (Herakleia, Knidos and Nysa
+// All 5 tables offer all 91 stones (Herakleia, Knidos and Nysa
 // since 2026-12-08; Smyrna and Claros since 2026-12-10). The full
-// pool is in picker order (Marbre → Granit → Onyx → Quartzite →
-// Travertin), including the 3 with no card home (Dark Emperador,
+// pool is in picker order (Marbre → Travertin → Onyx → Quartzite →
+// Granit), including the 3 with no card home (Dark Emperador,
 // Khadel Gris Clair, Travertin Navona Résine Transparente).
 const FULL_POOL_MARBLES: Product[] = configuratorMarbles;
 
-// The tables with all 92 stones — all of them, since 2026-12-10.
+// The tables with all 91 stones — all of them, since 2026-12-10.
 const FULL_POOL_TABLES: ReadonlySet<SideTableId> = new Set([
   "herakleia",
   "knidos",
@@ -168,14 +174,14 @@ const FULL_POOL_TABLES: ReadonlySet<SideTableId> = new Set([
   "claros",
 ]);
 
-// Type chips for the 92-stone pickers (same pattern as the living-room
+// Type chips for the 91-stone pickers (same pattern as the living-room
 // and bathroom scenes): no "Tous" chip, defaults to Marbre.
 const FULL_POOL_TYPE_ORDER: Array<Product["productType"]> = [
   "marbre",
-  "granit",
+  "travertin",
   "onyx",
   "quartzite",
-  "travertin",
+  "granit",
 ];
 
 const FULL_POOL_TYPE_LABELS: Record<
@@ -211,12 +217,12 @@ export default function SideTableShowroom({
   const displayLocale = useLocale() as Locale;
   const config = TABLE_CONFIG[table];
 
-  // All 5 tables offer all 92 stones.
+  // All 5 tables offer all 91 stones.
   const MARBLES = FULL_POOL_TABLES.has(table)
     ? FULL_POOL_MARBLES
     : TABLE_MARBLES;
 
-  // Search + type filter for the 92-stone pickers; the
+  // Search + type filter for the 91-stone pickers; the
   // 8-stone picker keeps its plain swatch flow.
   const [query, setQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState<
@@ -248,7 +254,7 @@ export default function SideTableShowroom({
       );
     });
     // One continuous flow in catalogue order, like the other
-    // 92-stone scenes — no group titles.
+    // 91-stone scenes — no group titles.
     return FULL_POOL_TYPE_ORDER.map((type) =>
       filtered.filter((product) => product.productType === type),
     ).flat();
@@ -273,6 +279,12 @@ export default function SideTableShowroom({
   const composerRef = useRef<HTMLDivElement>(null);
   const [lecture, setLecture] = useState(false);
   const [downloading, setDownloading] = useState(false);
+
+  // The dimension the user picked (catalogue size or custom W/D/H).
+  const [dimension, setDimension] = useState<BoutiqueDimensionValue>({
+    kind: "standard",
+    size: BOUTIQUE_DIMENSIONS[table]?.[0] ?? "",
+  });
 
   const {
     addCatalogueProduct,
@@ -504,7 +516,7 @@ export default function SideTableShowroom({
               <h2 className="font-display text-lg font-bold text-brand-dark">
                 {t("marbleLabel")}
               </h2>
-              {/* Search + type chips for the 92-stone pickers;
+              {/* Search + type chips for the 91-stone pickers;
                   the 8-stone picker keeps its plain
                   swatch flow. */}
               {FULL_POOL_TABLES.has(table) ? (
@@ -597,6 +609,15 @@ export default function SideTableShowroom({
                   {localized(selected.tag, displayLocale)}
                 </span>
               </p>
+              {/* DLA Stone dimensions selector (user, 2026-12-10) —
+                  directly above the add-to-quote button. */}
+              {BOUTIQUE_DIMENSIONS[table] ? (
+                <BoutiqueDimensionsSelector
+                  sizes={BOUTIQUE_DIMENSIONS[table]}
+                  value={dimension}
+                  onChange={setDimension}
+                />
+              ) : null}
               <div className="mt-4">
                 <button
                   type="button"
@@ -626,6 +647,16 @@ export default function SideTableShowroom({
                     {localized(selected.name, displayLocale)}
                   </dd>
                 </div>
+                {BOUTIQUE_DIMENSIONS[table] ? (
+                  <div className="flex items-baseline justify-between gap-3">
+                    <dt className="text-xs uppercase tracking-wide text-brand-dark/60">
+                      Dimensions
+                    </dt>
+                    <dd className="text-right font-display text-sm font-bold text-brand-dark">
+                      {formatDimensionValue(dimension)}
+                    </dd>
+                  </div>
+                ) : null}
               </dl>
             </div>
             <p className="text-xs leading-relaxed text-brand-dark/65">

@@ -170,7 +170,7 @@ const CatalogueCard = memo(function CatalogueCard({
           disabled={!basketReady || (!inQuote && !canAddToQuote)}
           aria-pressed={inQuote}
           aria-label={`${inQuote ? t("addedToQuote") : canAddToQuote ? t("addToQuote") : t("maximumQuoteProducts")} — ${name}`}
-          className={`absolute bottom-3 right-3 z-20 inline-flex min-h-11 max-w-[calc(100%-1.5rem)] items-center justify-center whitespace-normal rounded-full px-4 py-2 text-center font-sans text-xs font-semibold text-white shadow-lg transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-brand-orange sm:text-sm ${
+          className={`lux-double-frame-keep absolute bottom-3 right-3 z-20 inline-flex min-h-11 max-w-[calc(100%-1.5rem)] items-center justify-center whitespace-normal px-4 py-2 text-center font-sans text-[12px] font-normal uppercase tracking-[0.24em] text-white shadow-lg transition-all hover:tracking-[0.3em] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-brand-orange sm:text-[12px] ${
             inQuote
               ? "bg-brand-dark hover:bg-brand-orange"
               : canAddToQuote && basketReady

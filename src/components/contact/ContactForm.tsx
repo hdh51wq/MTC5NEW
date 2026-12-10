@@ -295,7 +295,8 @@ export default function ContactForm({ locale }: ContactFormProps) {
           size="md"
           isLoading={isSubmitting}
           disabled={isSubmitting}
-          className="w-full md:w-auto md:min-w-[200px]"
+          fillEffect="none"
+          className="w-full md:w-auto md:min-w-[200px] lux-double-frame"
         >
           {isSubmitting ? t("submitting") : t("submit")}
         </GhostButton>

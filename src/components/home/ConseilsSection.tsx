@@ -96,26 +96,42 @@ export function FaqSection({ isActive }: { isActive: boolean }) {
 
   return (
     <div
-      className={`w-full bg-white text-brand-dark transition-opacity duration-500 ${
+      className={`relative w-full bg-white text-brand-dark transition-opacity duration-500 ${
         isActive ? "opacity-100" : "opacity-0"
       }`}
     >
-      <div className="mx-auto w-full max-w-6xl px-4 pb-20 pt-24 sm:px-8 md:pt-28">
+      {/* Watermark logo (user 2026-12-10, live site): the company
+          column logo, very faint, centred behind the questions like
+          a ghost image. Clipped to the section, never clickable, and
+          it takes no space — the content below sits above it. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 select-none overflow-hidden"
+      >
+        <Image
+          src="/logo.png"
+          alt=""
+          width={320}
+          height={491}
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.06]"
+        />
+      </div>
+      <div className="relative mx-auto w-full max-w-6xl px-4 pb-4 pt-20 sm:px-8">
         {/* ---------- Questions fréquentes ---------- */}
         <div className="text-center">
-          <h2 className="font-display text-4xl uppercase leading-tight tracking-wide md:text-5xl">
+          <h2 className="font-display text-3xl uppercase leading-tight tracking-wide md:text-4xl">
             {t("faqTitle")}
           </h2>
-          <div className="mx-auto mt-4 h-px w-16 bg-brand-orange" />
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-brand-dark/70 md:text-base">
+          <div className="mx-auto mt-3 h-px w-16 bg-brand-orange" />
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-brand-dark/70">
             {t("faqSubtitle")}
           </p>
         </div>
 
-        <div className="mx-auto mt-10 max-w-3xl">
+        <div className="mx-auto mt-6 max-w-3xl">
           {faqGroups.map((group) => (
             <div key={group.label}>
-              <p className="mt-10 text-xs font-bold uppercase tracking-[0.2em] text-brand-orange first:mt-0">
+              <p className="mt-5 text-xs font-bold uppercase tracking-[0.2em] text-brand-orange first:mt-0">
                 {group.label}
               </p>
               {group.items.map((item) => {
@@ -127,10 +143,10 @@ export function FaqSection({ isActive }: { isActive: boolean }) {
                       type="button"
                       onClick={() => setOpenFaq(open ? null : key)}
                       aria-expanded={open}
-                      className="flex w-full items-center justify-between gap-4 py-5 text-left"
+                      className="flex w-full items-center justify-between gap-4 py-3 text-left"
                     >
                       <span
-                        className={`font-display text-lg leading-snug md:text-xl ${
+                        className={`font-display text-lg leading-snug ${
                           open ? "text-brand-orange" : ""
                         }`}
                       >
@@ -153,7 +169,7 @@ export function FaqSection({ isActive }: { isActive: boolean }) {
                           transition={{ duration: 0.3, ease: "easeInOut" }}
                           className="overflow-hidden"
                         >
-                          <p className="pb-6 text-sm leading-relaxed text-brand-dark/70 md:text-base">
+                          <p className="pb-5 text-sm leading-relaxed text-brand-dark/70">
                             {item.a}
                           </p>
                         </motion.div>

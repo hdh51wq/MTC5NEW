@@ -78,7 +78,6 @@ const BATHROOM_SLUGS = [
   "marbre-azul-macaubas",
   "marbre-calacatta-caldia",
   "marbre-green-forest",
-  "marbre-green-guatemala",
   "marbre-gris-bardiglio",
   "marbre-grey-foussana",
   "marbre-jaune-de-valence",
@@ -171,7 +170,6 @@ const countertopLayerFor = (slug: string) =>
 
 const MARBLE_TYPE_ORDER: Array<Product["productType"]> = [
   "marbre",
-  "granit",
   "travertin",
   "onyx",
   // Quartzite added 2026-11-22 with the 30 new stones. The picker groups
@@ -179,6 +177,7 @@ const MARBLE_TYPE_ORDER: Array<Product["productType"]> = [
   // shown in any group (the bl5814 92-vs-88 incident). No quartzite
   // slugs in this scene's list yet, so no visible change until rollout.
   "quartzite",
+  "granit",
   "patagonia",
   "autre",
 ];

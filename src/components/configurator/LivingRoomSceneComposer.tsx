@@ -3,16 +3,20 @@
 import { useEffect, useRef } from "react";
 
 // ---------------------------------------------------------------------------
-// Living-room 2 (2026-11-21) — one independent image layer.
+// Living-room 2 (2026-11-21) — two independent image layers.
 // The base is the ORIGINAL top-view living-room photo (581x499);
-// the single surface is a transparent WebP layer drawn on top of
-// it, extracted from AI photos with the user's own v2 mask:
-//   - floor: red (the whole marble floor, 190,924 px)
-// The floor takes one marble at a time (the picker). Unlike the
-// kitchen/tables composers there is NO ratio tint here — the
-// surface is a pre-rendered transparent layer, so the compose is
-// just drawImage (base, floor) with no getImageData at all. The
-// layer comes from Vercel Blob, so it loads with
+// the two surfaces are transparent WebP layers drawn on top of
+// it, extracted from AI photos with masks:
+//   - floor: the user's v2 mask (the whole marble floor, 190,924 px)
+//   - sofa: the user's own mask (2026-12-10, from the Sofa Mask
+//     Editor — the sectional + throw blanket, tables holed out)
+// The floor takes one marble at a time (the picker); the sofa takes
+// one fabric at a time (beige, blanc, écru, ivoire) or none, which
+// leaves the original grey sofa. Unlike the kitchen/tables
+// composers there is NO ratio tint here — the surfaces are
+// pre-rendered transparent layers, so the compose is just
+// drawImage (base, floor, sofa) with no getImageData at all. The
+// layers come from the Pages host, so they load with
 // crossOrigin="anonymous" (the Blob migration lesson, 2026-11-18).
 // The photo is only 581x499 — it works but looks softer than the
 // other scenes; the user was told and sent the corrected mask
@@ -38,12 +42,16 @@ type LivingRoomSceneComposerProps = {
   baseImage: string;
   /** Transparent layer for the selected floor marble. */
   floorLayer: string;
+  /** Transparent layer for the selected sofa fabric (null = the
+      original grey sofa, no layer). */
+  sofaLayer?: string | null;
   alt: string;
 };
 
 export default function LivingRoomSceneComposer({
   baseImage,
   floorLayer,
+  sofaLayer,
   alt,
 }: LivingRoomSceneComposerProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -86,6 +94,18 @@ export default function LivingRoomSceneComposer({
           // A missing layer leaves the floor as the original photo.
         }
 
+        // Sofa fabric (2026-12-10): drawn after the floor, so the
+        // sofa sits on top of the floor. Null = original grey sofa.
+        if (sofaLayer) {
+          try {
+            const sofa = await getCached(sofaLayer);
+            if (seq !== seqRef.current) return;
+            octx.drawImage(sofa, 0, 0, LIVINGROOM2_SIZE, LIVINGROOM2_HEIGHT);
+          } catch {
+            // A missing sofa layer leaves the original grey sofa.
+          }
+        }
+
         if (seq !== seqRef.current) return;
         ctx.clearRect(0, 0, LIVINGROOM2_SIZE, LIVINGROOM2_HEIGHT);
         ctx.drawImage(off, 0, 0);
@@ -96,7 +116,7 @@ export default function LivingRoomSceneComposer({
     };
 
     compose();
-  }, [baseImage, floorLayer]);
+  }, [baseImage, floorLayer, sofaLayer]);
 
   return (
     <canvas

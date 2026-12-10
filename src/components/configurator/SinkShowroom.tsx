@@ -15,6 +15,12 @@ import {
   readSceneSearch,
 } from "@/lib/configurator/sceneShare";
 import { configuratorMarbles } from "@/data/configuratorMarbles";
+import {
+  BOUTIQUE_DIMENSIONS,
+  formatDimensionValue,
+  type BoutiqueDimensionValue,
+} from "@/data/boutiqueDimensions";
+import BoutiqueDimensionsSelector from "@/components/configurator/BoutiqueDimensionsSelector";
 import { BLOB_LAYERS_BASE } from "@/lib/admin/marbles";
 import type { Locale, Product } from "@/types/content";
 import { localized } from "@/types/content";
@@ -26,9 +32,9 @@ import Sink3DViewer from "@/components/configurator/Sink3DViewer";
 // Simena), same shared layout as the other photographic showrooms:
 // a narrow scene column (440px) and a wide panel. One surface only
 // (the marble). Lystra/Kyme offer the 8 stones each sink was
-// AI-rendered in; Simena offers all 92 catalogue stones, rendered
+// AI-rendered in; Simena offers all 91 catalogue stones, rendered
 // on its new background (2026-12-08), with search + type chips
-// like the other 92-stone scenes. The composer draws the original
+// like the other 91-stone scenes. The composer draws the original
 // photo, then the selected marble's transparent Blob layer on top
 // (SinkSceneComposer). Quote, download (watermarked) and share
 // (lecture mode) work exactly like the other scenes.
@@ -94,9 +100,9 @@ const SINK_MARBLES: Product[] = SINK_SLUGS.map(
   (slug) => configuratorMarbles.find((product) => product.slug === slug)!,
 ).filter(Boolean);
 
-// Simena and Lystra (2026-12-08): all 92 catalogue stones, rendered
+// Simena and Lystra (2026-12-08): all 91 catalogue stones, rendered
 // on their new backgrounds and layer-cut — the full configurator pool,
-// in picker order (Marbre → Granit → Onyx → Quartzite → Travertin),
+// in picker order (Marbre → Travertin → Onyx → Quartzite → Granit),
 // including the 3 with no card home (Dark Emperador, Khadel Gris
 // Clair, Travertin Navona Résine Transparente). Kyme keeps the 8.
 const SIMENA_MARBLES: Product[] = configuratorMarbles;
@@ -105,10 +111,10 @@ const SIMENA_MARBLES: Product[] = configuratorMarbles;
 // and bathroom scenes): no "Tous" chip, defaults to Marbre.
 const SIMENA_TYPE_ORDER: Array<Product["productType"]> = [
   "marbre",
-  "granit",
+  "travertin",
   "onyx",
   "quartzite",
-  "travertin",
+  "granit",
 ];
 
 const SIMENA_TYPE_LABELS: Record<
@@ -155,11 +161,11 @@ export default function SinkShowroom({
   const displayLocale = useLocale() as Locale;
   const config = SINK_CONFIG[sink];
 
-  // Simena and Lystra offer all 92 stones; Kyme keeps the 8.
+  // Simena and Lystra offer all 91 stones; Kyme keeps the 8.
   const MARBLES =
     sink === "simena" || sink === "lystra" ? SIMENA_MARBLES : SINK_MARBLES;
 
-  // Search + type filter for the Simena and Lystra pickers (92 stones);
+  // Search + type filter for the Simena and Lystra pickers (91 stones);
   // the 8-stone picker keeps its plain swatch flow.
   const [query, setQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState<
@@ -188,7 +194,7 @@ export default function SinkShowroom({
       );
     });
     // One continuous flow in catalogue order, like the other
-    // 92-stone scenes — no group titles.
+    // 91-stone scenes — no group titles.
     return SIMENA_TYPE_ORDER.map((type) =>
       filtered.filter((product) => product.productType === type),
     ).flat();
@@ -213,6 +219,12 @@ export default function SinkShowroom({
   const composerRef = useRef<HTMLDivElement>(null);
   const [lecture, setLecture] = useState(false);
   const [downloading, setDownloading] = useState(false);
+
+  // The dimension the user picked (catalogue size or custom W/D/H).
+  const [dimension, setDimension] = useState<BoutiqueDimensionValue>({
+    kind: "standard",
+    size: BOUTIQUE_DIMENSIONS[sink]?.[0] ?? "",
+  });
 
   const {
     addCatalogueProduct,
@@ -436,8 +448,8 @@ export default function SinkShowroom({
               <h2 className="font-display text-lg font-bold text-brand-dark">
                 {t("marbleLabel")}
               </h2>
-              {/* Simena and Lystra (92 stones): search + type chips,
-                  like the other 92-stone scenes. Kyme (8 stones):
+              {/* Simena and Lystra (91 stones): search + type chips,
+                  like the other 91-stone scenes. Kyme (8 stones):
                   plain swatch flow, as before. */}
               {sink === "simena" || sink === "lystra" ? (
                 <>
@@ -529,6 +541,15 @@ export default function SinkShowroom({
                   {localized(selected.tag, displayLocale)}
                 </span>
               </p>
+              {/* DLA Stone dimensions selector (user, 2026-12-10) —
+                  directly above the add-to-quote button. */}
+              {BOUTIQUE_DIMENSIONS[sink] ? (
+                <BoutiqueDimensionsSelector
+                  sizes={BOUTIQUE_DIMENSIONS[sink]}
+                  value={dimension}
+                  onChange={setDimension}
+                />
+              ) : null}
               <div className="mt-4">
                 <button
                   type="button"
@@ -558,6 +579,16 @@ export default function SinkShowroom({
                     {localized(selected.name, displayLocale)}
                   </dd>
                 </div>
+                {BOUTIQUE_DIMENSIONS[sink] ? (
+                  <div className="flex items-baseline justify-between gap-3">
+                    <dt className="text-xs uppercase tracking-wide text-brand-dark/60">
+                      Dimensions
+                    </dt>
+                    <dd className="text-right font-display text-sm font-bold text-brand-dark">
+                      {formatDimensionValue(dimension)}
+                    </dd>
+                  </div>
+                ) : null}
               </dl>
             </div>
             <p className="text-xs leading-relaxed text-brand-dark/65">

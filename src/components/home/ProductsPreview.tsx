@@ -123,7 +123,7 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
           <FadeInSection trigger={isActive} delay={0.4}>
             <div className="inline-block">
               <GhostButton
-                variant="orange"
+                variant="orangeWhite"
                 size="lg"
                 onClick={() => setChooserOpen(true)}
               >
@@ -187,7 +187,7 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
                 </p>
               </motion.header>
 
-              <motion.div variants={CASCADE_ITEM_VARIANTS} className="grid min-h-0 flex-1 gap-4 overflow-y-auto px-4 pb-6 sm:grid-cols-3 sm:grid-rows-[1fr] md:px-6 md:pb-8">
+              <motion.div variants={CASCADE_ITEM_VARIANTS} className="grid min-h-0 w-full flex-1 gap-4 overflow-y-auto px-4 pb-6 auto-rows-[50%] sm:grid-cols-2 sm:grid-rows-[100%_100%] md:px-6 md:pb-8">
                 {/* Notre Collection — Noir Portoro (user's pick) is the panel's
                     full background; the text and button sit on top of it. */}
                 <button
@@ -228,9 +228,10 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
                 </button>
 
                 {/* Les Finitions (2026-12-10, user request) — third door
-                    after La Collection, same layout; the Sablé slab is
-                    the panel's full background. Opens the finitions
-                    popup (title + photos only). */}
+                    after La Collection, same layout; the second Sablé
+                    photo (sable-4) is the panel's full background
+                    (user, 2026-12-10). Opens the finitions popup
+                    (title + photos only). */}
                 <button
                   type="button"
                   onClick={() => {
@@ -241,7 +242,7 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
                   className="group relative block overflow-hidden rounded-2xl text-left"
                 >
                   <Image
-                    src="/finitions/sable-1.webp"
+                    src="/finitions/sable-4.webp"
                     alt=""
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -268,17 +269,53 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
                   </div>
                 </button>
 
-                {/* La Boutique — MTC's own kitchen-island photo is the panel's
-                    full background (the same luxury Calacatta-island look as
-                    the option-1 image the user picked, but MTC's own photo —
-                    the option-1 image belongs to another stone company, so it
-                    is not used on the live site). */}
+                {/* Texture murale (2026-12-10, user request) — fourth
+                    door after Les Finitions, same layout; links to the
+                    wall-texture collection page (Fired Earth style).
+                    Online Unsplash placeholder photo until the user
+                    sends the real product photos. */}
+                <Link
+                  href={`/${locale}/textures-murales`}
+                  className="group relative block overflow-hidden rounded-2xl"
+                >
+                  <Image
+                    src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1200&q=80&auto=format&fit=crop"
+                    alt=""
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width: 640px) 100vw, 560px"
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0.05) 100%)",
+                    }}
+                    aria-hidden
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
+                    <h3 className="font-script text-[3.74038236rem] font-bold text-white md:text-[4.67589395rem]">
+                      {tb("chooserWallTextureTitle")}
+                    </h3>
+                    <p className="mt-2 max-w-md text-sm leading-relaxed text-white/90 md:text-base">
+                      {tb("chooserWallTextureText")}
+                    </p>
+                    <span className="mt-5 inline-block bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-stone-900 transition group-hover:bg-brand-orange group-hover:text-white">
+                      {tb("chooserWallTextureButton")}
+                    </span>
+                  </div>
+                </Link>
+
+                {/* Quelques créations — the user's travertine
+                    coffee-table photo (Nicaea on the new background)
+                    is the panel's full background
+                    (user, 2026-12-10). */}
                 <Link
                   href={`/${locale}/boutique`}
                   className="group relative block overflow-hidden rounded-2xl"
                 >
                   <Image
-                    src="/configurateur/photo-kitchen/bl5814/bl5814-original.webp"
+                    src="/boutique/quelques-creations.webp"
                     alt=""
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"

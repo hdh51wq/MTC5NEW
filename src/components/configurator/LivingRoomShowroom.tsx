@@ -21,12 +21,16 @@ import { localized } from "@/types/content";
 import LivingRoomSceneComposer from "@/components/configurator/LivingRoomSceneComposer";
 
 // ---------------------------------------------------------------------------
-// Living-room 2 (2026-11-21) — the top-view living room, one surface.
+// Living-room 2 (2026-11-21) — the top-view living room, two surfaces.
 // The photo (581x499) shows a grey L-shaped sectional sofa on a
-// white marble floor. ONE marble surface from the user's v2 mask:
-//   - Sol (red): marble, the whole floor (190,924 px)
-// The floor takes one marble at a time (the picker). The composer
-// draws the original photo, then the transparent floor layer on
+// white marble floor. TWO surfaces:
+//   - Sol: marble, the whole floor (user's v2 mask)
+//   - Canapé: fabric, the sectional + throw blanket (the user's own
+//     mask, 2026-12-10, from the Sofa Mask Editor; tables holed out)
+// The floor takes one marble at a time (the picker); the sofa takes
+// one fabric at a time (beige, blanc, écru, ivoire) or none, which
+// leaves the original grey sofa. The composer draws the original
+// photo, then the transparent floor layer, then the sofa layer on
 // top (LivingRoomSceneComposer). No wall/floor tint controls —
 // the photo is the floor only.
 // The catalogue starts with the 3 heroes (Calacatta, Gris
@@ -45,7 +49,8 @@ import LivingRoomSceneComposer from "@/components/configurator/LivingRoomSceneCo
 // ---------------------------------------------------------------------------
 
 // Living-room picker, catalogue (browse) order, 2026-12-07 —
-// 89 stones (the 3 with no card home are out).
+// 86 stones: 89 minus Green Guatemala (pool-wide removal ?v=189),
+// Noce and Noir Portoro 2 (salon-only removals, 2026-12-10).
 const LIVINGROOM2_SLUGS = [
   "marbre-calacatta-micheal-angelo",
   "marbre-calacatta",
@@ -75,7 +80,6 @@ const LIVINGROOM2_SLUGS = [
   "marbre-azul-macaubas",
   "marbre-calacatta-caldia",
   "marbre-green-forest",
-  "marbre-green-guatemala",
   "marbre-gris-bardiglio",
   "marbre-grey-foussana",
   "marbre-jaune-de-valence",
@@ -83,11 +87,9 @@ const LIVINGROOM2_SLUGS = [
   "marbre-jaune-sienna",
   "marbre-jurassic",
   "marbre-kyknos",
-  "marbre-noce",
   "marbre-noir-aziza",
   "marbre-black-marquina",
   "marbre-noir-portoro",
-  "marbre-noir-portoro-2",
   "marbre-panda",
   "marbre-rose-portugal",
   "marbre-rosso-levanto",
@@ -155,8 +157,8 @@ const LIVINGROOM2_LAYER_VERSIONS: Record<string, string> = {
   "marbre-calacatta-gold": "-v3",
   "marbre-calacatta-macchia-vecchia": "-v5",
   "marbre-noce": "-v3",
-  "travertin-noce": "-v4",
-  "marbre-tabacco": "-v4",
+  "travertin-noce": "-v5",
+  "marbre-tabacco": "-v5",
   "travertin-classique": "-v3",
   "granit-labrador-bleu": "-v3",
   // Fix batch 2 (2026-11-22): Labrador Noir 2, small grain.
@@ -171,29 +173,29 @@ const LIVINGROOM2_LAYER_VERSIONS: Record<string, string> = {
   "marbre-gioa-blanc": "-v4",
   "marbre-azul-macaubas": "-v4",
   "marbre-green-forest": "-v4",
-  "marbre-jaune-sienna": "-v4",
-  "marbre-jurassic": "-v4",
-  "marbre-noir-portoro": "-v4",
+  "marbre-jaune-sienna": "-v5",
+  "marbre-jurassic": "-v6",
+  "marbre-noir-portoro": "-v7",
   "marbre-noir-portoro-2": "-v4",
   "marbre-panda": "-v4",
   "onyx-orange": "-v4",
   "onyx-orange-rainbow": "-v3",
   "patagonia": "-v3",
-  "granit-black-cosmic": "-v3",
+  "granit-black-cosmic": "-v5",
   "granit-bleu-sodalite": "-v3",
   "marbre-white-beauty": "-v3",
-  "onyx-fantastique": "-v3",
+  "onyx-fantastique": "-v4",
   "onyx-miel": "-v4",
   "granit-labrador-bleu-1": "-v3",
   "granit-orissa-bleu": "-v3",
   // Granit batch (2026-12-01): all 13 Granit reworked one by one with the user's feedback — large-format tiles with blocks the same dimension as Noir Aziza; thin veins, a lot of them, all across the blocks (Black Cosmic, Bleu Sodalite, Labrador Bleu 1, Baltic Brown, Gris Perla, Jaune Topaze, Labrador Bleu, Labrador Noir, Rosa Porrino); Orissa Bleu's blocks matched to Black Cosmic; Labrador Noir 2's veins kept like the normal. The 6 already on -v2 move to -v3 above; the 7 never tiled before move to -v2 below.
-  "granit-baltic-brown": "-v2",
+  "granit-baltic-brown": "-v4",
   "granit-black-galaxy": "-v2",
   "granit-gris-perla": "-v2",
-  "granit-jaune-topaze": "-v2",
+  "granit-jaune-topaze": "-v3",
   "granit-labrador-noir": "-v2",
   "granit-noir-absolu": "-v2",
-  "granit-rosa-porrino": "-v2",
+  "granit-rosa-porrino": "-v3",
   "marbre-bronze-armani": "-v4",
   "marbre-brown-forest": "-v4",
   "marbre-calacatta-vagli": "-v4",
@@ -208,7 +210,7 @@ const LIVINGROOM2_LAYER_VERSIONS: Record<string, string> = {
   "marbre-vert-antigua": "-v4",
   "marbre-zebrino": "-v4",
   "onyx-bleu": "-v3",
-  "onyx-mangue": "-v4",
+  "onyx-mangue": "-v5",
   "onyx-vert": "-v3",
   "onyx-vert-2": "-v3",
   "onyx-vert-pakistan": "-v4",
@@ -216,12 +218,14 @@ const LIVINGROOM2_LAYER_VERSIONS: Record<string, string> = {
   // Other-27 Marbre batch (2026-12-01): the remaining 27 Marbre, never tiled before, re-rendered as large-format 120x120 floor tiles with blocks the same dimension as Noir Aziza (user-approved one by one; Blanc Veiné's blocks fixed to Noir Aziza size; Rouge Alicante + Vert Ming + Vert Guatemala re-done with thin veins, a lot of them, across all blocks). 25 stones move to -v2; calacatta-gold + noce (already -v2) move to -v3 above.
   "marbre-blanc-de-blanc": "-v2",
   "marbre-blanc-veine": "-v2",
-  "marbre-botticino": "-v2",
+  // Salon fix batch (2026-12-10): Botticino small spots, Portoro big
+  // cream-gold patches, Rouge Alicante bold veins, Tabacco one big block,
+  // Black Cosmic bold gold bands, Onyx Fantastique like the texture.
+  "marbre-botticino": "-v3",
   "marbre-calacatta": "-v3",
   "marbre-calacatta-caldia": "-v2",
   "marbre-calacatta-micheal-angelo": "-v2",
   "marbre-crema-marfil": "-v2",
-  "marbre-green-guatemala": "-v2",
   "marbre-grey-foussana": "-v2",
   "marbre-jaune-de-valence": "-v2",
   "marbre-jaune-imperador": "-v2",
@@ -232,7 +236,7 @@ const LIVINGROOM2_LAYER_VERSIONS: Record<string, string> = {
   "marbre-laza": "-v2",
   "marbre-marron-imperador-light": "-v2",
   "marbre-rose-portugal": "-v2",
-  "marbre-rouge-alicante": "-v2",
+  "marbre-rouge-alicante": "-v4",
   "marbre-thasos": "-v2",
   "marbre-thela-beige": "-v2",
   "marbre-thela-gris": "-v2",
@@ -242,7 +246,7 @@ const LIVINGROOM2_LAYER_VERSIONS: Record<string, string> = {
   "onyx-blanc": "-v2",
   "onyx-blanc-cristal": "-v2",
   "onyx-rose": "-v2",
-  "onyx-vert-perse": "-v2",
+  "onyx-vert-perse": "-v3",
   "quartzite-alpinus": "-v2",
   "quartzite-crystalus": "-v2",
   "quartzite-taj-mahal": "-v2",
@@ -256,12 +260,31 @@ const LIVINGROOM2_LAYER_VERSIONS: Record<string, string> = {
 const floorLayerFor = (slug: string) =>
   `${BLOB_LAYERS_BASE}/living-room-2/marble-${slug}${LIVINGROOM2_LAYER_VERSIONS[slug] ?? ""}.webp`;
 
+// Sofa fabrics (2026-12-10, user's own mask): four fabric colours
+// cut from AI renders with the user's mask. The swatch colour is
+// the fabric's approximate colour for the picker dot. `null` is
+// the original grey sofa — no layer.
+type SofaFabricId = "beige" | "blanc" | "ecru" | "ivoire";
+const SOFA_FABRICS: Array<{
+  id: SofaFabricId;
+  fr: string;
+  en: string;
+  swatch: string;
+}> = [
+  { id: "beige", fr: "Beige", en: "Beige", swatch: "#c9b18c" },
+  { id: "blanc", fr: "Blanc", en: "White", swatch: "#ffffff" },
+  { id: "ecru", fr: "Écru", en: "Ecru", swatch: "#d6c9a8" },
+  { id: "ivoire", fr: "Ivoire", en: "Ivory", swatch: "#f5efe0" },
+];
+const sofaLayerFor = (fabric: SofaFabricId) =>
+  `${BLOB_LAYERS_BASE}/living-room-2/sofa-${fabric}.webp`;
+
 const MARBLE_TYPE_ORDER: Array<Product["productType"]> = [
   "marbre",
-  "granit",
+  "travertin",
   "onyx",
   "quartzite",
-  "travertin",
+  "granit",
   "patagonia",
   "autre",
 ];
@@ -476,6 +499,91 @@ function MarbleSurfaceSection({
   );
 }
 
+// ---------------------------------------------------------------------------
+// The sofa section: four fabric swatches + the original grey. Same
+// round-swatch shape as the marble picker, but plain colour dots
+// (fabrics, not stone textures) and no search — four options only.
+// ---------------------------------------------------------------------------
+function SofaSection({
+  title,
+  note,
+  defaultLabel,
+  selected,
+  onSelect,
+  sectionRef,
+  highlighted,
+  displayLocale,
+}: {
+  title: string;
+  note: string;
+  defaultLabel: string;
+  selected: SofaFabricId | null;
+  onSelect: (fabric: SofaFabricId | null) => void;
+  sectionRef: React.RefObject<HTMLDivElement | null>;
+  highlighted: boolean;
+  displayLocale: Locale;
+}) {
+  const options: Array<{
+    id: SofaFabricId | null;
+    label: string;
+    swatch: string;
+  }> = [
+    { id: null, label: defaultLabel, swatch: "#8a8a8a" },
+    ...SOFA_FABRICS.map((fabric) => ({
+      id: fabric.id as SofaFabricId | null,
+      label: displayLocale === "fr" ? fabric.fr : fabric.en,
+      swatch: fabric.swatch,
+    })),
+  ];
+  return (
+    <div
+      ref={sectionRef}
+      className={`rounded-2xl transition-all duration-500 ${
+        highlighted ? "-m-3 bg-brand-orange/5 p-3 ring-2 ring-brand-orange" : ""
+      }`}
+    >
+      <h2 className="font-display text-lg font-bold text-brand-dark">
+        {title}
+      </h2>
+      <div className="mt-4 flex flex-wrap gap-2.5">
+        {options.map((option) => {
+          const active = option.id === selected;
+          return (
+            <span key={option.label} className="group relative">
+              <button
+                type="button"
+                onClick={() => onSelect(option.id)}
+                aria-pressed={active}
+                aria-label={option.label}
+                title={option.label}
+                className={`block h-[45px] w-[45px] rounded-full transition ${
+                  active
+                    ? "ring-[3px] ring-black"
+                    : "ring-1 ring-black/15 hover:ring-2 hover:ring-black/40"
+                }`}
+                style={{ backgroundColor: option.swatch }}
+              />
+              <span className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-xs font-medium text-brand-dark shadow-xl ring-1 ring-black/10 group-hover:block">
+                {option.label}
+              </span>
+            </span>
+          );
+        })}
+      </div>
+      <p className="mt-4 border-t border-black/10 pt-3">
+        <span className="font-display text-lg font-bold text-brand-dark">
+          {selected
+            ? options.find((option) => option.id === selected)?.label
+            : defaultLabel}
+        </span>
+      </p>
+      <p className="mt-3 text-xs leading-relaxed text-brand-dark/65">
+        {note}
+      </p>
+    </div>
+  );
+}
+
 export default function LivingRoomShowroom({ locale }: { locale: Locale }) {
   const t = useTranslations("configuratorLivingRoom");
   const activeLocale = useLocale() as Locale;
@@ -493,6 +601,9 @@ export default function LivingRoomShowroom({ locale }: { locale: Locale }) {
     marbles.find((product) => product.slug === "marbre-calacatta") ??
     marbles[0];
   const [floorMarble, setFloorMarble] = useState<Product>(calacatta);
+  // Sofa fabric (2026-12-10): null = the original grey sofa (no
+  // layer); a fabric id draws that fabric's layer on top.
+  const [sofaFabric, setSofaFabric] = useState<SofaFabricId | null>(null);
   // Download + share (2026-11-23): the scene wrapper holds the
   // composer's canvas (download exports it, watermarked); lecture
   // mode is a shared scene opened read-only (?lecture=1).
@@ -500,31 +611,54 @@ export default function LivingRoomShowroom({ locale }: { locale: Locale }) {
   const [lecture, setLecture] = useState(false);
   const [downloading, setDownloading] = useState(false);
 
-  // Hotspot (2026-11-21, verified against the user's v2 mask):
-  // floor (290,400) = 50%/80.2%. Clicking it scrolls to +
-  // highlights the floor panel section.
-  const [activeSurface, setActiveSurface] = useState<boolean>(false);
-  const [highlighted, setHighlighted] = useState<boolean>(false);
+  // Hotspots (2026-11-21 floor, verified against the user's v2 mask;
+  // 2026-12-10 sofa, verified against the user's sofa mask):
+  // floor (290,400) = 50%/80.2%; sofa seat centre (290,150) =
+  // 50%/30%. Clicking a dot scrolls to + highlights its panel
+  // section. The active/highlighted state names WHICH surface, so
+  // the two dots and sections never light up together.
+  const [activeSurface, setActiveSurface] = useState<
+    "floor" | "sofa" | null
+  >(null);
+  const [highlighted, setHighlighted] = useState<"floor" | "sofa" | null>(
+    null,
+  );
   // Hotspot label (2026-11-23, user request): the name pill above
   // the dot is visible on arrival; clicking the hotspot hides its
   // label (only the dot stays) until the page is refreshed — the
   // hidden flag lives in component state, so a refresh (a fresh
-  // mount) brings the name back.
+  // mount) brings the name back. One flag per dot.
   const [labelHidden, setLabelHidden] = useState<boolean>(false);
+  const [sofaLabelHidden, setSofaLabelHidden] = useState<boolean>(false);
   const floorSectionRef = useRef<HTMLDivElement>(null);
+  const sofaSectionRef = useRef<HTMLDivElement>(null);
   const highlightTimerRef = useRef<number | undefined>(undefined);
 
   const focusFloor = () => {
     setLabelHidden(true);
-    setActiveSurface(true);
+    setActiveSurface("floor");
     floorSectionRef.current?.scrollIntoView({
       behavior: "smooth",
       block: "start",
     });
-    setHighlighted(true);
+    setHighlighted("floor");
     window.clearTimeout(highlightTimerRef.current);
     highlightTimerRef.current = window.setTimeout(() => {
-      setHighlighted(false);
+      setHighlighted(null);
+    }, 2000);
+  };
+
+  const focusSofa = () => {
+    setSofaLabelHidden(true);
+    setActiveSurface("sofa");
+    sofaSectionRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+    setHighlighted("sofa");
+    window.clearTimeout(highlightTimerRef.current);
+    highlightTimerRef.current = window.setTimeout(() => {
+      setHighlighted(null);
     }, 2000);
   };
 
@@ -535,6 +669,8 @@ export default function LivingRoomShowroom({ locale }: { locale: Locale }) {
   // Share link (2026-11-23): restore a shared scene from the URL and
   // switch to lecture (read-only) mode when ?lecture=1 is present.
   // Only a marble that exists in this scene's list is applied.
+  // The sofa fabric restores from ?s= (a fabric id); anything else
+  // leaves the original grey sofa.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     const search = readSceneSearch();
@@ -545,6 +681,15 @@ export default function LivingRoomShowroom({ locale }: { locale: Locale }) {
         (product) => product.slug === marble,
       );
       if (match) setFloorMarble(match);
+    }
+    const sofa = search.get("s");
+    if (
+      sofa === "beige" ||
+      sofa === "blanc" ||
+      sofa === "ecru" ||
+      sofa === "ivoire"
+    ) {
+      setSofaFabric(sofa);
     }
   }, []);
 
@@ -566,9 +711,11 @@ export default function LivingRoomShowroom({ locale }: { locale: Locale }) {
 
   // Share (2026-11-23): the current floor marble as a short query
   // param; buildShareUrl adds lecture=1 so the recipient opens it
-  // read-only.
+  // read-only. The sofa fabric rides along as ?s= (omitted when
+  // the sofa is the original grey).
   const shareParams: Record<string, string | undefined> = {
     m: floorMarble.slug,
+    s: sofaFabric ?? undefined,
   };
 
   return (
@@ -597,14 +744,15 @@ export default function LivingRoomShowroom({ locale }: { locale: Locale }) {
         />
       ) : null}
 
-      {/* Oval-layout port (2026-11-25, user request): narrow 440px
-          scene column + wide panel, 30px gap — like the tables,
-          kitchen, bathroom and edge scenes. */}
+      {/* Oval-layout port (2026-11-25, user request): narrow scene
+          column + wide panel, 30px gap — like the tables,
+          kitchen, bathroom and edge scenes. The scene column is
+          506px (440px + 15%, user 2026-12-10). */}
       <div
         className={
           lecture
             ? "mt-5 grid items-start gap-5"
-            : "mt-5 grid items-start gap-5 gap-x-[30px] lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)]"
+            : "mt-5 grid items-start gap-5 gap-x-[30px] lg:grid-cols-[minmax(0,506px)_minmax(0,1fr)]"
         }
       >
         <div className="lg:sticky lg:top-24">
@@ -628,6 +776,7 @@ export default function LivingRoomShowroom({ locale }: { locale: Locale }) {
               <LivingRoomSceneComposer
                 baseImage={REFERENCE_IMAGE}
                 floorLayer={floorLayerFor(floorMarble.slug)}
+                sofaLayer={sofaFabric ? sofaLayerFor(sofaFabric) : null}
                 alt={t("referenceAlt")}
               />
               {!lecture ? (
@@ -635,7 +784,7 @@ export default function LivingRoomShowroom({ locale }: { locale: Locale }) {
                 <button
                   type="button"
                   onClick={focusFloor}
-                  aria-pressed={activeSurface}
+                  aria-pressed={activeSurface === "floor"}
                   aria-label={
                     displayLocale === "fr"
                       ? `Voir les options : ${t("floorLabel")}`
@@ -648,19 +797,65 @@ export default function LivingRoomShowroom({ locale }: { locale: Locale }) {
                   {!labelHidden ? (
                     <span
                       className={`absolute bottom-full left-1/2 mb-1.5 -translate-x-1/2 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm ${
-                        activeSurface ? "bg-brand-orange" : "bg-black/55"
+                        activeSurface === "floor"
+                          ? "bg-brand-orange"
+                          : "bg-black/55"
                       }`}
                     >
                       {t("floorLabel")}
                     </span>
                   ) : null}
                   <span className="relative flex h-[9px] w-[9px] shrink-0">
-                    {!activeSurface ? (
+                    {activeSurface !== "floor" ? (
                       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
                     ) : null}
                     <span
                       className={`relative inline-flex h-[9px] w-[9px] rounded-full shadow ring-1 ring-black/40 ${
-                        activeSurface ? "bg-brand-orange" : "bg-white"
+                        activeSurface === "floor"
+                          ? "bg-brand-orange"
+                          : "bg-white"
+                      }`}
+                    />
+                  </span>
+                </button>
+                {/* Sofa dot (2026-12-10, user request): same shape as
+                    the floor dot, on the seat centre (290,150) =
+                    50%/30%, verified white in the user's sofa mask.
+                    Clicking it scrolls to + highlights the Canapé
+                    section. */}
+                <button
+                  type="button"
+                  onClick={focusSofa}
+                  aria-pressed={activeSurface === "sofa"}
+                  aria-label={
+                    displayLocale === "fr"
+                      ? `Voir les options : ${t("sofaLabel")}`
+                      : `Show options: ${t("sofaLabel")}`
+                  }
+                  title={t("sofaLabel")}
+                  className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full p-2 transition"
+                  style={{ left: "50%", top: "30%" }}
+                >
+                  {!sofaLabelHidden ? (
+                    <span
+                      className={`absolute bottom-full left-1/2 mb-1.5 -translate-x-1/2 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm ${
+                        activeSurface === "sofa"
+                          ? "bg-brand-orange"
+                          : "bg-black/55"
+                      }`}
+                    >
+                      {t("sofaLabel")}
+                    </span>
+                  ) : null}
+                  <span className="relative flex h-[9px] w-[9px] shrink-0">
+                    {activeSurface !== "sofa" ? (
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
+                    ) : null}
+                    <span
+                      className={`relative inline-flex h-[9px] w-[9px] rounded-full shadow ring-1 ring-black/40 ${
+                        activeSurface === "sofa"
+                          ? "bg-brand-orange"
+                          : "bg-white"
                       }`}
                     />
                   </span>
@@ -686,8 +881,9 @@ export default function LivingRoomShowroom({ locale }: { locale: Locale }) {
 
         {!lecture ? (
         <aside className="flex flex-col gap-5">
-          {/* One surface only (Sol), so no tab bar — the floor list is
-              the panel, like the other scenes' marble sections. */}
+          {/* Sol + Canapé stacked (2026-12-10, user request — the
+              side-by-side layout from ?v=191 was reverted): the
+              Canapé section sits under the Sol picker. */}
           <MarbleSurfaceSection
             title={t("floorLabel")}
             note={t("floorNote")}
@@ -695,7 +891,19 @@ export default function LivingRoomShowroom({ locale }: { locale: Locale }) {
             selected={floorMarble}
             onSelect={setFloorMarble}
             sectionRef={floorSectionRef}
-            highlighted={highlighted}
+            highlighted={highlighted === "floor"}
+            displayLocale={displayLocale}
+          />
+          {/* Canapé (2026-12-10): four fabrics + the original grey,
+              from the user's own mask. */}
+          <SofaSection
+            title={t("sofaLabel")}
+            note={t("sofaNote")}
+            defaultLabel={t("sofaDefault")}
+            selected={sofaFabric}
+            onSelect={setSofaFabric}
+            sectionRef={sofaSectionRef}
+            highlighted={highlighted === "sofa"}
             displayLocale={displayLocale}
           />
           {/* Oval-layout port (2026-11-25): "Votre scène" — the
@@ -712,6 +920,18 @@ export default function LivingRoomShowroom({ locale }: { locale: Locale }) {
                 </dt>
                 <dd className="text-right font-display text-sm font-bold text-brand-dark">
                   {localized(floorMarble.name, displayLocale)}
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-3">
+                <dt className="text-xs uppercase tracking-wide text-brand-dark/60">
+                  {t("sofaLabel")}
+                </dt>
+                <dd className="text-right font-display text-sm font-bold text-brand-dark">
+                  {sofaFabric
+                    ? displayLocale === "fr"
+                      ? SOFA_FABRICS.find((f) => f.id === sofaFabric)?.fr
+                      : SOFA_FABRICS.find((f) => f.id === sofaFabric)?.en
+                    : t("sofaDefault")}
                 </dd>
               </div>
             </dl>

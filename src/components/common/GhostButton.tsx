@@ -9,7 +9,7 @@ const LocalizedLink = Link as unknown as React.ForwardRefExoticComponent<
     React.RefAttributes<HTMLAnchorElement>
 >;
 
-export type GhostButtonVariant = "black" | "orange" | "white";
+export type GhostButtonVariant = "black" | "orange" | "white" | "orangeWhite";
 export type GhostButtonSize = "sm" | "md" | "lg";
 export type GhostButtonRounded = "full" | "xl" | "lg" | "md" | "none";
 
@@ -25,6 +25,11 @@ export interface GhostButtonProps
   isLoading?: boolean;
   fullWidth?: boolean;
   className?: string;
+  // Fill effect (2026-12-10, luxury buttons): "rise" is the default —
+  // the fill rises from the bottom on hover (Rising Stone Fill).
+  // "none" skips the fill entirely, for buttons that carry their own
+  // hover effect (e.g. lux-double-frame on devis/contact buttons).
+  fillEffect?: "rise" | "none";
   children: React.ReactNode;
 }
 
@@ -35,36 +40,62 @@ const variantStyles: Record<
     text: string;
     hoverText: string;
     fill: string;
+    line: string;
     focusRing: string;
   }
 > = {
+  // Test-page look (2026-12-10, luxury buttons): the shared base is
+  // near-black #1c1913 on transparent, ivory #f4f0e6 text on hover.
+  // The test page has no orange button, so the orange variant renders
+  // as the same dark luxury style — the variant prop stays so no
+  // caller changes, but the colour is the test page's, not the
+  // site's orange.
   black: {
-    border: "border-brand-dark",
-    text: "text-brand-dark",
-    hoverText: "group-hover:text-white",
-    fill: "bg-brand-dark",
-    focusRing: "focus-visible:ring-brand-dark/30",
+    border: "border-[#1c1913]",
+    text: "text-[#1c1913]",
+    hoverText: "group-hover:text-[#f4f0e6]",
+    fill: "bg-[#1c1913]",
+    line: "bg-[#b08d4f]",
+    focusRing: "focus-visible:ring-[#1c1913]/30",
   },
   orange: {
-    border: "border-brand-orange",
-    text: "text-brand-orange",
-    hoverText: "group-hover:text-white",
-    fill: "bg-brand-orange",
-    focusRing: "focus-visible:ring-brand-orange/40",
+    border: "border-[#1c1913]",
+    text: "text-[#1c1913]",
+    hoverText: "group-hover:text-[#f4f0e6]",
+    fill: "bg-[#1c1913]",
+    line: "bg-[#b08d4f]",
+    focusRing: "focus-visible:ring-[#1c1913]/30",
   },
   white: {
-    border: "border-white",
-    text: "text-white",
-    hoverText: "group-hover:text-brand-dark",
-    fill: "bg-white",
+    border: "border-[#f4f0e6]",
+    text: "text-[#f4f0e6]",
+    hoverText: "group-hover:text-[#1c1913]",
+    fill: "bg-[#f4f0e6]",
+    line: "bg-[#b08d4f]",
+    focusRing: "focus-visible:ring-white/40",
+  },
+  // Orange fill on a dark background (2026-12-10, user — homepage):
+  // the section CTAs sit on dark photos, so the dark luxury text was
+  // unreadable there. White/ivory text and border at rest, brand
+  // orange #ef5d36 rising fill on hover (the "black animation" turned
+  // orange), text stays white over the orange, ivory line.
+  orangeWhite: {
+    border: "border-[#f4f0e6]",
+    text: "text-[#f4f0e6]",
+    hoverText: "group-hover:text-white",
+    fill: "bg-[#ef5d36]",
+    line: "bg-[#f4f0e6]",
     focusRing: "focus-visible:ring-white/40",
   },
 };
 
 const sizeStyles: Record<GhostButtonSize, string> = {
-  sm: "px-5 py-2 text-xs tracking-wider",
-  md: "px-8 py-3.5 text-xs sm:text-sm tracking-widest",
-  lg: "px-10 py-4 text-sm sm:text-base tracking-widest",
+  // Test-page padding: 19px 36px (md/lg). sm is the same style,
+  // smaller. text-[12px] is literal — Tailwind text-xs on this site
+  // is 14.4px (body +20% rule), not the test page's 12px.
+  sm: "px-6 py-3 text-[12px]",
+  md: "px-9 py-[19px] text-[12px]",
+  lg: "px-9 py-[19px] text-[12px]",
 };
 
 const roundedStyles: Record<GhostButtonRounded, string> = {
@@ -82,7 +113,7 @@ export const GhostButton = forwardRef<
   {
     variant = "black",
     size = "md",
-    rounded = "full",
+    rounded = "none",
     href,
     target,
     rel,
@@ -91,6 +122,7 @@ export const GhostButton = forwardRef<
     fullWidth = false,
     disabled = false,
     className = "",
+    fillEffect = "rise",
     children,
     type = "button",
     ...rest
@@ -102,7 +134,9 @@ export const GhostButton = forwardRef<
   const currentRounded = roundedStyles[rounded] ?? roundedStyles.full;
 
   const containerClasses = [
-    "group relative inline-flex items-center justify-center overflow-hidden border bg-transparent font-bold uppercase select-none transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 isolate",
+    // Test-page base (2026-12-10): Jost (inherited), 12px, weight 400,
+    // tracking .24em widening to .3em on hover, uppercase, square.
+    "group relative inline-flex items-center justify-center overflow-hidden border bg-transparent font-normal uppercase tracking-[0.24em] hover:tracking-[0.3em] select-none transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 isolate",
     currentVariant.border,
     currentVariant.focusRing,
     currentSize,
@@ -116,12 +150,25 @@ export const GhostButton = forwardRef<
     .filter(Boolean)
     .join(" ");
 
+  // Rising Stone Fill (2026-12-10, luxury buttons): the fill rises
+  // from the bottom on hover, instead of sweeping left-right, and a
+  // 1px gold line draws across the bottom (test-page ::after).
+  const fillEnabled = fillEffect !== "none";
+  const fillActive = fillEnabled && !disabled && !isLoading;
   const fillSweepClasses = [
-    "pointer-events-none absolute inset-0 -translate-x-full transition-transform duration-350 ease-[cubic-bezier(0.25,1,0.5,1)]",
+    "pointer-events-none absolute inset-0 translate-y-full transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]",
     currentVariant.fill,
-    disabled || isLoading
-      ? "group-hover:-translate-x-full"
-      : "group-hover:translate-x-0 group-focus-visible:translate-x-0",
+    fillActive
+      ? "group-hover:translate-y-0 group-focus-visible:translate-y-0"
+      : "group-hover:translate-y-full",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const goldLineClasses = [
+    "pointer-events-none absolute inset-x-0 bottom-0 z-10 h-px scale-x-0 transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]",
+    currentVariant.line,
+    fillActive ? "group-hover:scale-x-100 group-focus-visible:scale-x-100" : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -129,9 +176,11 @@ export const GhostButton = forwardRef<
   // A disabled button never gets its fill sweep, so its text must
   // not turn white on hover either — white text on a light page is
   // unreadable. Keep the base colour when disabled or loading.
+  // Same when the fill is off (lux-double-frame buttons): the text
+  // stays its base colour, the frame does the talking.
   const contentClasses = [
-    "relative z-10 inline-flex items-center justify-center gap-2 transition-colors duration-300 font-bold",
-    disabled || isLoading
+    "relative z-10 inline-flex items-center justify-center gap-2 transition-colors duration-300 font-normal",
+    disabled || isLoading || !fillEnabled
       ? currentVariant.text
       : `${currentVariant.text} ${currentVariant.hoverText}`,
   ]
@@ -140,7 +189,12 @@ export const GhostButton = forwardRef<
 
   const innerContent = (
     <>
-      <span aria-hidden="true" className={fillSweepClasses} />
+      {fillEnabled ? (
+        <>
+          <span aria-hidden="true" className={fillSweepClasses} />
+          <span aria-hidden="true" className={goldLineClasses} />
+        </>
+      ) : null}
       <span className={contentClasses}>
         {isLoading && (
           <span

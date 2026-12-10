@@ -3,7 +3,7 @@ import type { Product } from "@/types/content";
 
 // Shared pool for every configurator picker and floor list (floors
 // resolve names/thumbs through configuratorMarbles). Catalogue
-// (browse) order, 2026-12-07 — all 92 stones, including the 3 with
+// (browse) order, 2026-12-07 — all 91 stones, including the 3 with
 // no card home (Dark Emperador, Khadel Gris Clair, Travertin Navona
 // Résine Transparente); the PICKER lists drop those 3, this pool keeps them.
 export const CONFIGURATOR_MARBLE_SLUGS = [
@@ -36,7 +36,6 @@ export const CONFIGURATOR_MARBLE_SLUGS = [
   "marbre-calacatta-caldia",
   "marbre-dark-emperador",
   "marbre-green-forest",
-  "marbre-green-guatemala",
   "marbre-gris-bardiglio",
   "marbre-grey-foussana",
   "marbre-jaune-de-valence",

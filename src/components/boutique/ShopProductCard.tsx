@@ -54,7 +54,7 @@ export default function ShopProductCard({ product }: { product: BoutiqueProduct 
   const [slug, setSlug] = useState(product.defaultSlug);
   const [expanded, setExpanded] = useState(false);
   const SWATCH_STONES = useMemo(() => swatchStonesFor(product), [product]);
-  // Cards show the first 8 swatches; 92-stone cards get a "+84" expander.
+  // Cards show the first 8 swatches; 91-stone cards get a "+84" expander.
   const visibleStones = expanded ? SWATCH_STONES : SWATCH_STONES.slice(0, 8);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);

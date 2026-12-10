@@ -86,3 +86,120 @@ section[id] {
     width: 100%;
   }
 }
+
+/* Luxury buttons (2026-12-10, user request — the FULL look of the
+   luxury-buttons test page, not just the animations; specs read from
+   that page's source, nothing inferred).
+   Shared base: Jost 12px/400, letter-spacing .24em, uppercase,
+   padding 19px 36px, square corners, min-height 2.75rem.
+   Tokens: gold #b08d4f, gold-2 #d6b878, ivory #f4f0e6, dark #1c1913,
+   ease cubic-bezier(.22,1,.36,1).
+   NOTE: Tailwind text-xs on this site is 14.4px (body +20% rule), so
+   the 12px size is written literally here and as text-[12px] in
+   GhostButton.tsx — never text-xs. */
+.lux-btn {
+  font-family: var(--font-jost), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  padding: 19px 36px;
+  border-radius: 0;
+  min-height: 2.75rem;
+}
+
+/* Cursor Bloom (hero button): ivory text on transparent, 1px ivory
+   border at 40%, on the dark hero photo. The bloom is a 24px orange
+   circle at the cursor (--mx/--my, set by JS) that scales to 16x on
+   hover and fills the button with orange (user 2026-12-10: gold to
+   orange); the border turns orange and the label turns white. */
+.lux-cursor-bloom {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: #f4f0e6;
+  background: transparent;
+  border: 1px solid rgba(244, 240, 230, 0.4);
+}
+
+.lux-bloom {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  left: var(--mx, 50%);
+  top: var(--my, 50%);
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle, #ff9a66, #ef5d36 70%);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lux-cursor-bloom:hover .lux-bloom,
+.lux-cursor-bloom:focus-visible .lux-bloom {
+  transform: translate(-50%, -50%) scale(16);
+}
+
+.lux-cursor-bloom:hover,
+.lux-cursor-bloom:focus-visible {
+  border-color: #ef5d36;
+  color: #ffffff;
+}
+
+/* Double Frame (devis + contact buttons): near-black text on
+   transparent, 1px near-black border, on a light page. NO gold
+   frame is visible at rest — both frames are fully transparent
+   until hover. On hover the outer frame (outline) slides from
+   offset 8px to 4px and the inner frame (::after, inset 4px) fades
+   in, both in gold at 85%; the label turns gold-brown #8a6c36 and
+   the tracking widens to .3em. The outer frame is an outline, not
+   a border, so overflow-hidden (GhostButton) never clips it.
+   -keep is the frame only, for buttons that must keep their own
+   colours (the orange add-to-quote pills over stone photos, where
+   a transparent button would be unreadable). */
+.lux-double-frame {
+  position: relative;
+  border-radius: 0;
+  color: #1c1913;
+  background: transparent;
+  border: 1px solid #1c1913;
+}
+
+.lux-double-frame,
+.lux-double-frame-keep {
+  position: relative;
+  outline: 1px solid rgba(176, 141, 79, 0);
+  outline-offset: 8px;
+}
+
+.lux-double-frame::after,
+.lux-double-frame-keep::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(176, 141, 79, 0);
+  pointer-events: none;
+  transition: border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lux-double-frame:hover,
+.lux-double-frame:focus-visible {
+  color: #8a6c36;
+  letter-spacing: 0.3em;
+  outline-color: rgba(176, 141, 79, 0.85);
+  outline-offset: 4px;
+}
+
+.lux-double-frame-keep:hover,
+.lux-double-frame-keep:focus-visible {
+  outline-color: rgba(176, 141, 79, 0.85);
+  outline-offset: 4px;
+}
+
+.lux-double-frame:hover::after,
+.lux-double-frame:focus-visible::after,
+.lux-double-frame-keep:hover::after,
+.lux-double-frame-keep:focus-visible::after {
+  border-color: rgba(176, 141, 79, 0.85);
+}

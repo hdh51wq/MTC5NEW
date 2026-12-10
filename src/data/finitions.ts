@@ -8,20 +8,23 @@ export interface Finition {
   images: string[];
 }
 
-// Stone finishes (2026-12-10, user request): the 7 finishes the client
+// Stone finishes (2026-12-10, user request): the finishes the client
 // offers, with the user's own photos. Each finish groups the photos the
-// user assigned to it — Sablé 4, Rainuré 2, Effet cuir 2, Split 3,
-// Vieilli 2, Poncé (mat) 2, Lustré 2.
+// user assigned to it — Sablé 2, Bouchardé 2, Rainuré 2, Effet cuir 2,
+// Split (Éclaté) 3, Vieilli 2, Poncé (mat) 2, Lustré 2, Antique 2,
+// Acid Wash 2. (2026-12-10 21:43: photos 1 and 2 of Sablé moved to the
+// new Bouchardé card; 2026-12-10 21:57: Antique + Acid Wash added from
+// the user's 4 phototune.ai PNGs, second photo as main on both.)
 export const finitions: Finition[] = [
   {
     id: "sable",
     name: lt("Sablé", "Sandblasted"),
-    images: [
-      "/finitions/sable-1.webp",
-      "/finitions/sable-2.webp",
-      "/finitions/sable-3.webp",
-      "/finitions/sable-4.webp",
-    ],
+    images: ["/finitions/sable-3.webp", "/finitions/sable-4.webp"],
+  },
+  {
+    id: "boucharde",
+    name: lt("Bouchardé", "Bush-hammered"),
+    images: ["/finitions/sable-2.webp", "/finitions/sable-1.webp"],
   },
   {
     id: "rainure",
@@ -35,7 +38,7 @@ export const finitions: Finition[] = [
   },
   {
     id: "split",
-    name: lt("Split", "Split"),
+    name: lt("Éclaté", "Split"),
     images: [
       "/finitions/split-1.webp",
       "/finitions/split-2.webp",
@@ -56,5 +59,17 @@ export const finitions: Finition[] = [
     id: "lustre",
     name: lt("Lustré", "Polished"),
     images: ["/finitions/lustre-1.webp", "/finitions/lustre-2.webp"],
+  },
+  {
+    id: "antique",
+    name: lt("Antique", "Antique"),
+    // Second photo is the card's main photo (user, 2026-12-10).
+    images: ["/finitions/antique-2.webp", "/finitions/antique-1.webp"],
+  },
+  {
+    id: "acid-wash",
+    name: lt("Acid Wash", "Acid Wash"),
+    // Second photo is the card's main photo (user, 2026-12-10).
+    images: ["/finitions/acid-wash-2.webp", "/finitions/acid-wash-1.webp"],
   },
 ];

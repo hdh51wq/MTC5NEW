@@ -148,7 +148,6 @@ function RoomCard({
           <GhostButton
             variant="orange"
             size="md"
-            rounded="xl"
             fullWidth
             onClick={(e) => {
               e.stopPropagation();
@@ -250,7 +249,6 @@ function SceneCard<S extends KitchenScene | TablesScene | BathroomScene>({
           <GhostButton
             variant="orange"
             size="md"
-            rounded="xl"
             fullWidth
             disabled={!available}
             onClick={(e) => {

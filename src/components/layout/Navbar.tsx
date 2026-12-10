@@ -50,6 +50,9 @@ const blackAtTopRoutes = [
   // + the console configurator — white nav text over the light
   // page background until you scroll.
   "/boutique",
+  // 2026-12-10: Texture murale collection + product pages — same
+  // light background.
+  "/textures-murales",
   "/configurateur-photo",
   "/configurateur-vasque-lystra",
   "/configurateur-vasque-kyme",
@@ -114,7 +117,9 @@ export default function Navbar() {
         // 2026-12-09: same omission on the stone pages and the
         // /produits listing — white nav text over the light page
         // background until you scroll.
-        pathname.includes("/produits")),
+        pathname.includes("/produits") ||
+        // 2026-12-10: same on the Texture murale product pages.
+        pathname.includes("/textures-murales")),
   );
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -316,7 +321,7 @@ export default function Navbar() {
             <LanguageSwitcher />
             <GhostButton
               href="/catalogue"
-              variant={isLightMode ? "black" : "orange"}
+              variant={isLightMode ? "black" : "orangeWhite"}
               size="sm"
               className="hidden md:inline-flex px-4! py-1.5! text-[10px]! md:px-5! md:py-2! md:text-[12px]!"
             >
@@ -412,7 +417,7 @@ export default function Navbar() {
                 <GhostButton
                   href="/catalogue"
                   onClick={() => setMobileOpen(false)}
-                  variant="orange"
+                  variant="orangeWhite"
                   size="md"
                   fullWidth
                   className="scale-[1.1]"

@@ -80,7 +80,7 @@ export default function ConfiguratorTeaser({ isActive = true }: ConfiguratorTeas
           <FadeInSection trigger={isActive} delay={0.4}>
             <div className="mt-8 sm:mt-10 inline-block">
               <GhostButton
-                variant="orange"
+                variant="orangeWhite"
                 size="lg"
                 onClick={() => setPopupOpen(true)}
               >

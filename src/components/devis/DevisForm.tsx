@@ -601,7 +601,7 @@ export default function DevisForm({ locale, initialCountry }: DevisFormProps) {
           {selectedFile && <div className="mt-3 flex items-center justify-between gap-3 rounded-lg bg-brand-light px-4 py-2"><span className="truncate text-sm text-brand-dark">{selectedFile.name}</span><button type="button" onClick={clearFile} className="shrink-0 text-sm font-semibold text-brand-orange hover:underline">{t("fileRemove")}</button></div>}
         </Field>
 
-        <GhostButton type="submit" variant="black" size="md" isLoading={isSubmitting} disabled={isSubmitting} className="w-full md:w-auto md:min-w-[200px]">{isSubmitting ? t("submitting") : t("submit")}</GhostButton>
+        <GhostButton type="submit" variant="black" size="md" isLoading={isSubmitting} disabled={isSubmitting} fillEffect="none" className="w-full md:w-auto md:min-w-[200px] lux-double-frame">{isSubmitting ? t("submitting") : t("submit")}</GhostButton>
         </fieldset>
       </form>
     </div>

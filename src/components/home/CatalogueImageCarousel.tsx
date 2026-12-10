@@ -201,6 +201,14 @@ export type CatalogueImageCarouselProps = {
   // public/watermark-black.jpg instead of /watermark.jpg in all
   // three layers (screen, multiply, halo).
   watermarkBlack?: boolean;
+  // Controlled index (2026-12-10, Les Finitions popup): when the
+  // parent passes `index` + `onIndexChange`, the carousel uses them
+  // instead of its own state — so a card can change the photo from
+  // its own arrow button without expanding, and collapsing does NOT
+  // reset the photo. All other callers pass nothing and keep the
+  // internal state + reset-on-collapse.
+  index?: number;
+  onIndexChange?: (nextIndex: number) => void;
 };
 
 
@@ -216,22 +224,44 @@ const CatalogueImageCarousel = memo(function CatalogueImageCarousel({
   watermarkDual,
   watermarkHalo,
   watermarkBlack,
+  index: controlledIndex,
+  onIndexChange,
 }: CatalogueImageCarouselProps) {
-  const [index, setIndex] = useState(0);
+  const [internalIndex, setInternalIndex] = useState(0);
+  // Controlled index (2026-12-10, Les Finitions popup): when the
+  // parent passes `index` + `onIndexChange`, the carousel is
+  // controlled — its own arrows and the card's arrow button both
+  // drive the same index, and collapsing does NOT reset it, so the
+  // card keeps the photo the user picked. Every other caller passes
+  // nothing and keeps the internal state + reset-on-collapse.
+  const controlled = controlledIndex !== undefined;
+  const index = controlled ? controlledIndex : internalIndex;
+  const setIndex = useCallback(
+    (update: number | ((value: number) => number)) => {
+      const resolve = (current: number) =>
+        typeof update === "function" ? update(current) : update;
+      if (controlled) {
+        onIndexChange?.(resolve(controlledIndex));
+      } else {
+        setInternalIndex(resolve);
+      }
+    },
+    [controlled, controlledIndex, onIndexChange],
+  );
   const touchStartX = useRef<number | null>(null);
   const hasMultiple = images.length > 1;
 
   useEffect(() => {
-    if (!expanded) setIndex(0);
-  }, [expanded]);
+    if (!expanded && !controlled) setIndex(0);
+  }, [expanded, controlled, setIndex]);
 
   const prev = useCallback(() => {
     setIndex((value) => (value - 1 + images.length) % images.length);
-  }, [images.length]);
+  }, [images.length, setIndex]);
 
   const next = useCallback(() => {
     setIndex((value) => (value + 1) % images.length);
-  }, [images.length]);
+  }, [images.length, setIndex]);
 
   useEffect(() => {
     if (!hasMultiple || typeof window === "undefined") return;
