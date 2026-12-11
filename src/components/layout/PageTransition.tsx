@@ -28,7 +28,7 @@ const COVER_FAILSAFE_MS = 2500;
 const LABELS: Record<string, { fr: string; en: string }> = {
   "": { fr: "Accueil", en: "Home" },
   produits: { fr: "Produits", en: "Products" },
-  boutique: { fr: "La Boutique", en: "Boutique" },
+  boutique: { fr: "Quelques créations", en: "A Few Creations" },
   projets: { fr: "Projets", en: "Projects" },
   usine: { fr: "Usine", en: "Factory" },
   "a-propos": { fr: "À propos", en: "About" },
@@ -39,6 +39,13 @@ const LABELS: Record<string, { fr: string; en: string }> = {
 
 function stripLocale(path: string): string {
   return path.replace(/^\/(fr|en)(?=\/|$)/, "");
+}
+
+// The boutique page never gets the curtain (user 2026-12-10): entering
+// /fr/boutique or /en/boutique goes straight to the page, no black
+// screen. Every other page change keeps the curtain.
+function isBoutiquePage(path: string): boolean {
+  return stripLocale(path) === "/boutique";
 }
 
 function pageLabel(path: string, locale: string): string {
@@ -174,6 +181,8 @@ export default function PageTransition() {
       // Same pathname = hash-only jump, configurator ?scene= change or
       // same-page link: no curtain.
       if (url.pathname === window.location.pathname) return;
+      // Entering the boutique page: no curtain.
+      if (isBoutiquePage(url.pathname)) return;
       if (prefersReducedMotion()) return;
       beginCover(url.pathname);
     };
@@ -187,6 +196,7 @@ export default function PageTransition() {
   useEffect(() => {
     const onPopState = () => {
       if (prefersReducedMotion()) return;
+      if (isBoutiquePage(window.location.pathname)) return;
       beginCover(window.location.pathname);
     };
     window.addEventListener("popstate", onPopState);
@@ -206,6 +216,12 @@ export default function PageTransition() {
     // but the cover stays down.
     if (skipNextCover) {
       skipNextCover = false;
+      return;
+    }
+    // Entering the boutique page: no curtain (lift one if a cover is
+    // somehow already up, so the page is never left behind black).
+    if (isBoutiquePage(pathname)) {
+      if (phase === "covering" && navigatingRef.current) scheduleLift();
       return;
     }
     if (phase === "covering" && navigatingRef.current) {
@@ -229,6 +245,7 @@ export default function PageTransition() {
       return;
     }
     if (prefersReducedMotion()) return;
+    if (isBoutiquePage(pathname)) return;
     beginCover(pathname);
     scheduleLift();
     // eslint-disable-next-line react-hooks/exhaustive-deps

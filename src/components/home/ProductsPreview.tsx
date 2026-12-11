@@ -210,15 +210,17 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0.05) 100%)",
+                        "linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 40%, rgba(0,0,0,0.08) 62%, rgba(0,0,0,0.38) 100%)",
                     }}
                     aria-hidden
                   />
-                  <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
+                  <div className="absolute inset-x-0 top-0 p-6 md:p-8">
                     <h3 className="font-script text-[3.74038236rem] font-bold text-white md:text-[4.67589395rem]">
                       {tb("chooserCollectionTitle")}
                     </h3>
-                    <p className="mt-2 max-w-md text-sm leading-relaxed text-white/90 md:text-base">
+                  </div>
+                  <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
+                    <p className="max-w-md text-sm leading-relaxed text-white/90 md:text-base">
                       {tb("chooserCollectionText")}
                     </p>
                     <span className="mt-5 inline-block bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-stone-900 transition group-hover:bg-brand-orange group-hover:text-white">
@@ -252,15 +254,17 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0.05) 100%)",
+                        "linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 40%, rgba(0,0,0,0.08) 62%, rgba(0,0,0,0.38) 100%)",
                     }}
                     aria-hidden
                   />
-                  <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
+                  <div className="absolute inset-x-0 top-0 p-6 md:p-8">
                     <h3 className="font-script text-[3.74038236rem] font-bold text-white md:text-[4.67589395rem]">
                       {tb("chooserFinitionsTitle")}
                     </h3>
-                    <p className="mt-2 max-w-md text-sm leading-relaxed text-white/90 md:text-base">
+                  </div>
+                  <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
+                    <p className="max-w-md text-sm leading-relaxed text-white/90 md:text-base">
                       {tb("chooserFinitionsText")}
                     </p>
                     <span className="mt-5 inline-block bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-stone-900 transition group-hover:bg-brand-orange group-hover:text-white">
@@ -289,15 +293,17 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0.05) 100%)",
+                        "linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 40%, rgba(0,0,0,0.08) 62%, rgba(0,0,0,0.38) 100%)",
                     }}
                     aria-hidden
                   />
-                  <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
+                  <div className="absolute inset-x-0 top-0 p-6 md:p-8">
                     <h3 className="font-script text-[3.74038236rem] font-bold text-white md:text-[4.67589395rem]">
                       {tb("chooserWallTextureTitle")}
                     </h3>
-                    <p className="mt-2 max-w-md text-sm leading-relaxed text-white/90 md:text-base">
+                  </div>
+                  <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
+                    <p className="max-w-md text-sm leading-relaxed text-white/90 md:text-base">
                       {tb("chooserWallTextureText")}
                     </p>
                     <span className="mt-5 inline-block bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-stone-900 transition group-hover:bg-brand-orange group-hover:text-white">
@@ -325,15 +331,17 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0.05) 100%)",
+                        "linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 40%, rgba(0,0,0,0.08) 62%, rgba(0,0,0,0.38) 100%)",
                     }}
                     aria-hidden
                   />
-                  <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
+                  <div className="absolute inset-x-0 top-0 p-6 md:p-8">
                     <h3 className="font-script text-[3.74038236rem] font-bold text-white md:text-[4.67589395rem]">
                       {tb("chooserShopTitle")}
                     </h3>
-                    <p className="mt-2 max-w-md text-sm leading-relaxed text-white/90 md:text-base">
+                  </div>
+                  <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
+                    <p className="max-w-md text-sm leading-relaxed text-white/90 md:text-base">
                       {tb("chooserShopText")}
                     </p>
                     <span className="mt-5 inline-block bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-stone-900 transition group-hover:bg-brand-orange group-hover:text-white">

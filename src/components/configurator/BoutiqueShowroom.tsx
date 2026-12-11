@@ -14,7 +14,7 @@ import {
   plainSceneHref,
   readSceneSearch,
 } from "@/lib/configurator/sceneShare";
-import { configuratorMarbles } from "@/data/configuratorMarbles";
+import { configuratorMarbles, isInReducedPool } from "@/data/configuratorMarbles";
 import {
   BOUTIQUE_DIMENSIONS,
   formatDimensionValue,
@@ -272,6 +272,17 @@ const FULL_POOL_PRODUCTS: ReadonlySet<BoutiqueShowroomId> = new Set([
   "xanthos",
 ]);
 
+// Pieces with the reduced stone pool (user 2026-12-10): no Granit /
+// Onyx / Quartzite and none of the eleven excluded Marbre stones —
+// the picker shows Marbre (minus the eleven) + Travertin only.
+const REDUCED_POOL_PRODUCTS: ReadonlySet<BoutiqueShowroomId> = new Set([
+  "gordion",
+  "nicaea",
+  "ephesus",
+  "melitene",
+  "sinope",
+]);
+
 // All 91 catalogue stones — the full configurator pool, in picker
 // order (Marbre → Travertin → Onyx → Quartzite → Granit), including
 // the 3 with no card home (Dark Emperador, Khadel Gris Clair,
@@ -322,9 +333,13 @@ export default function BoutiqueShowroom({
   const config = PRODUCT_CONFIG[product];
 
   // All seventeen pieces offer all 91 stones (Gordion + the 16 AI
-  // re-renders of 2026-12-10).
+  // re-renders of 2026-12-10) — except the five reduced-pool pieces,
+  // which offer Marbre (minus the eleven excluded) + Travertin only.
   const hasFullPool = FULL_POOL_PRODUCTS.has(product);
-  const MARBLES = hasFullPool ? FULL_POOL_MARBLES : BOUTIQUE_MARBLES;
+  const baseMarbles = hasFullPool ? FULL_POOL_MARBLES : BOUTIQUE_MARBLES;
+  const MARBLES = REDUCED_POOL_PRODUCTS.has(product)
+    ? baseMarbles.filter(isInReducedPool)
+    : baseMarbles;
 
   // Search + type filter for the 91-stone pickers; the
   // 8-stone pickers keep their plain swatch flow.
@@ -669,7 +684,9 @@ export default function BoutiqueShowroom({
             </div>
             <p className="text-xs leading-relaxed text-brand-dark/65">
               {hasFullPool
-                ? t("gordionSurfacesNote")
+                ? REDUCED_POOL_PRODUCTS.has(product)
+                  ? t("reducedSurfacesNote")
+                  : t("gordionSurfacesNote")
                 : t("surfacesNote")}
             </p>
           </aside>

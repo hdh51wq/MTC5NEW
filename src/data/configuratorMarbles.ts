@@ -103,3 +103,31 @@ export const CONFIGURATOR_MARBLE_SLUGS = [
 export const configuratorMarbles: Product[] = CONFIGURATOR_MARBLE_SLUGS.map(
   (slug) => products.find((product) => product.slug === slug),
 ).filter((product): product is Product => Boolean(product));
+
+// Stones removed from the Lystra / Kyme / Gordion / Nicaea / Ephesus /
+// Melitene / Sinope configurators (user 2026-12-10): every Granit,
+// Onyx and Quartzite, plus eleven Marbre stones. Every other
+// configurator keeps the full pool.
+export const REDUCED_POOL_EXCLUDED_TYPES: ReadonlySet<Product["productType"]> =
+  new Set(["granit", "onyx", "quartzite"]);
+
+export const REDUCED_POOL_EXCLUDED_SLUGS: ReadonlySet<string> = new Set([
+  "marbre-azul-macaubas",
+  "marbre-jaune-sienna",
+  "marbre-jaune-de-valence",
+  "marbre-jurassic",
+  "marbre-panda",
+  "marbre-noir-portoro",
+  "marbre-noir-portoro-2",
+  "marbre-thasos",
+  "marbre-brown-forest",
+  "marbre-green-forest",
+  "marbre-tabacco",
+]);
+
+export function isInReducedPool(marble: Product): boolean {
+  return (
+    !REDUCED_POOL_EXCLUDED_TYPES.has(marble.productType) &&
+    !REDUCED_POOL_EXCLUDED_SLUGS.has(marble.slug)
+  );
+}

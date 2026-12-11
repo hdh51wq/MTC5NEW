@@ -3,7 +3,11 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ScrollProgress } from "@/components/core/scroll-progress";
 import Navbar from "@/components/layout/Navbar";
-import PageTransition from "@/components/layout/PageTransition";
+// PageTransition ("Rideau noir" black curtain between pages) removed
+// 2026-12-10 at the user's request — restore by re-adding the import
+// below and <PageTransition /> under <Navbar />. The component itself
+// (src/components/layout/PageTransition.tsx) is untouched.
+// import PageTransition from "@/components/layout/PageTransition";
 import FloatingSocialBar from "@/components/layout/FloatingSocialBar";
 import LayoutFooter from "@/components/layout/LayoutFooter";
 import { QuoteBasketFloatingButton, QuoteBasketProvider } from "@/components/devis/QuoteBasketContext";
@@ -36,7 +40,6 @@ export default async function LocaleLayout({ children, params }: Props) {
           springOptions={{ stiffness: 280, damping: 18, mass: 0.3 }}
         />
         <Navbar />
-        <PageTransition />
         <main>{children}</main>
         <FloatingSocialBar />
         <LayoutFooter />

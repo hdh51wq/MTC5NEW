@@ -14,7 +14,7 @@ import {
   plainSceneHref,
   readSceneSearch,
 } from "@/lib/configurator/sceneShare";
-import { configuratorMarbles } from "@/data/configuratorMarbles";
+import { configuratorMarbles, isInReducedPool } from "@/data/configuratorMarbles";
 import {
   BOUTIQUE_DIMENSIONS,
   formatDimensionValue,
@@ -162,8 +162,15 @@ export default function SinkShowroom({
   const config = SINK_CONFIG[sink];
 
   // Simena and Lystra offer all 91 stones; Kyme keeps the 8.
-  const MARBLES =
+  // Lystra and Kyme use the reduced pool (user 2026-12-10): no
+  // Granit / Onyx / Quartzite and none of the eleven excluded Marbre
+  // stones. Simena keeps the full pool.
+  const baseMarbles =
     sink === "simena" || sink === "lystra" ? SIMENA_MARBLES : SINK_MARBLES;
+  const MARBLES =
+    sink === "lystra" || sink === "kyme"
+      ? baseMarbles.filter(isInReducedPool)
+      : baseMarbles;
 
   // Search + type filter for the Simena and Lystra pickers (91 stones);
   // the 8-stone picker keeps its plain swatch flow.
