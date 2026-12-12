@@ -1,22 +1,23 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { siteConfig } from "@/data/siteConfig";
 import type { WallTexture } from "@/data/wallTextures";
 
 // Texture murale product page (user, 2026-12-10) — modelled on Fired
 // Earth's product page. Two columns: left, a big gallery with
 // prev/next arrows, zoom (click to open fullscreen) and 11 thumbnails,
 // then a "Chez nos clients" carousel of 10 photos; right, the title,
-// dimensions, tiles per m², a "1. Choose quantity" tile counter and an
-// Inquiry button that opens a popup with the quantity and an email
-// field — the team calls the customer back. The inquiry is not stored
-// anywhere yet (no Sheet/Resend settings on the site); submitting shows
-// a thank-you message. Accordions: Product Details (open by default),
-// Product Specification, Suitable for, Technical Information.
+// dimensions, tiles per m², variant swatches, the product detail text
+// and a guidance form (name, message, email — user, 2026-12-12,
+// replacing the quantity counter and the "Demander" popup). The form
+// is not stored anywhere yet (no Sheet/Resend settings on the site);
+// submitting shows a thank-you message. Accordions: Product
+// Specification (open by default), Suitable for, Technical
+// Information. The back link is fixed top-left, always visible while
+// scrolling, mobile included (user, 2026-12-12).
 
 export default function WallTextureDetailContent({
   product,
@@ -27,16 +28,16 @@ export default function WallTextureDetailContent({
   const locale = useLocale();
   const [index, setIndex] = useState(0);
   const [zoomOpen, setZoomOpen] = useState(false);
-  const [quantity, setQuantity] = useState(11);
-  const [inquiryOpen, setInquiryOpen] = useState(false);
-  const [inquiryQty, setInquiryQty] = useState(11);
+  // Guidance form (user, 2026-12-12): name + message + email.
+  const [name, setName] = useState("");
+  const [message, setMessage] = useState("");
   const [email, setEmail] = useState("");
-  const [emailError, setEmailError] = useState(false);
-  const [inquirySent, setInquirySent] = useState(false);
+  const [formError, setFormError] = useState(false);
+  const [formSent, setFormSent] = useState(false);
   // Accordions are independent (Fired Earth style): each opens and
-  // closes on its own. Product Details starts open.
+  // closes on its own. Product Specification starts open.
   const [openSections, setOpenSections] = useState<Set<string>>(
-    new Set(["details"]),
+    new Set(["specification"]),
   );
   const toggleSection = (key: string) =>
     setOpenSections((prev) => {
@@ -46,24 +47,28 @@ export default function WallTextureDetailContent({
       return next;
     });
   const socialRef = useRef<HTMLDivElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
+
+  // Keep the active thumbnail visible in the vertical list when the
+  // main photo changes with the arrows.
+  useEffect(() => {
+    railRef.current
+      ?.querySelector<HTMLElement>(`[data-thumb="${index}"]`)
+      ?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [index]);
 
   const prev = () => setIndex((i) => (i - 1 + product.gallery.length) % product.gallery.length);
   const next = () => setIndex((i) => (i + 1) % product.gallery.length);
 
-  const openInquiry = () => {
-    setInquiryQty(quantity);
-    setEmail("");
-    setEmailError(false);
-    setInquirySent(false);
-    setInquiryOpen(true);
-  };
-
-  const submitInquiry = () => {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setEmailError(true);
+  const submitForm = () => {
+    if (
+      !name.trim() ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
+    ) {
+      setFormError(true);
       return;
     }
-    setInquirySent(true);
+    setFormSent(true);
   };
 
   const scrollSocial = (dir: 1 | -1) => {
@@ -75,7 +80,6 @@ export default function WallTextureDetailContent({
     title: string;
     body: React.ReactNode;
   }[] = [
-    { key: "details", title: t("details"), body: <p>{product.details}</p> },
     {
       key: "specification",
       title: t("specification"),
@@ -113,17 +117,64 @@ export default function WallTextureDetailContent({
 
   return (
     <div className="min-h-screen bg-white">
+      {/* Back link — fixed top-left under the navbar, always visible
+          while scrolling, mobile included (user, 2026-12-12). The
+          fixed wrapper takes no space in the flow; the spacer in
+          main keeps the layout exactly as it was. */}
+      <div className="pointer-events-none fixed inset-x-0 top-[4.75rem] z-30 sm:top-24">
+        <div className="mx-auto max-w-7xl px-4">
+          <Link
+            href={`/${locale}/textures-murales`}
+            className="arrow-link pointer-events-auto"
+          >
+            <span>{t("backToCollection")}</span>
+            <span aria-hidden className="arrow-link__arrow">→</span>
+          </Link>
+        </div>
+      </div>
       <main className="mx-auto max-w-7xl px-4 pb-16 pt-16 sm:pt-20">
-        <Link
-          href={`/${locale}/textures-murales`}
-          className="text-sm text-brand-dark/60 underline-offset-4 hover:text-brand-orange hover:underline"
-        >
-          ← {t("backToCollection")}
-        </Link>
+        <div aria-hidden className="h-9" />
 
-        <div className="mt-6 grid gap-10 lg:grid-cols-2">
-          {/* Left — gallery + social carousel. */}
-          <div>
+        <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,55fr)_minmax(0,45fr)]">
+          {/* Left — vertical thumbnail list, gallery, social
+              carousel. The thumbnails run down the left of the main
+              image as a list (user, 2026-12-12): sticky, following
+              the product section while scrolling, then leaving
+              naturally at the section's end; the list is capped in
+              height so it can travel, scrolling internally.
+              Columns 55/45 on desktop (user, 2026-12-12 18:04:
+              left visibly bigger than right, everything else
+              unchanged). Lesson: plain fr tracks (55fr_45fr) size
+              to the gallery image's intrinsic width and push the
+              text column off-screen — the unequal split needs
+              minmax(0,...) tracks. */}
+          <div className="flex gap-3 sm:gap-4">
+            <div
+              ref={railRef}
+              className="sticky top-32 flex max-h-[min(38rem,calc(100vh-9rem))] w-14 shrink-0 flex-col gap-2 self-start overflow-y-auto pb-1 pr-1 sm:top-36 sm:w-20 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {product.gallery.map((src, i) => (
+                <button
+                  key={src}
+                  type="button"
+                  data-thumb={i}
+                  onClick={() => setIndex(i)}
+                  aria-label={`${t("nextPhoto")} ${i + 1}`}
+                  className={`relative aspect-square w-full shrink-0 overflow-hidden rounded-lg ring-2 transition ${
+                    i === index ? "ring-brand-orange" : "ring-transparent hover:ring-black/30"
+                  }`}
+                >
+                  <Image
+                    src={src}
+                    alt=""
+                    fill
+                    className="object-cover"
+                    sizes="80px"
+                  />
+                </button>
+              ))}
+            </div>
+            <div className="min-w-0 flex-1">
             <div className="relative aspect-square overflow-hidden rounded-2xl bg-stone-100">
               <Image
                 src={product.gallery[index]}
@@ -156,28 +207,6 @@ export default function WallTextureDetailContent({
               >
                 {t("zoom")} +
               </button>
-            </div>
-            {/* 11 thumbnails. */}
-            <div className="mt-3 grid grid-cols-6 gap-2">
-              {product.gallery.map((src, i) => (
-                <button
-                  key={src}
-                  type="button"
-                  onClick={() => setIndex(i)}
-                  aria-label={`${t("nextPhoto")} ${i + 1}`}
-                  className={`relative aspect-square overflow-hidden rounded-lg ring-2 transition ${
-                    i === index ? "ring-brand-orange" : "ring-transparent hover:ring-black/30"
-                  }`}
-                >
-                  <Image
-                    src={src}
-                    alt=""
-                    fill
-                    className="object-cover"
-                    sizes="120px"
-                  />
-                </button>
-              ))}
             </div>
 
             {/* "Chez nos clients" — 10 photos, horizontal scroll. */}
@@ -225,9 +254,11 @@ export default function WallTextureDetailContent({
                 ))}
               </div>
             </div>
+            </div>
           </div>
 
-          {/* Right — title, specs, quantity, inquiry, accordions. */}
+          {/* Right — title, specs, detail text, guidance form,
+              accordions. */}
           <div>
             <h1 className="font-display text-4xl font-bold text-brand-dark sm:text-5xl">
               {product.name} {product.size} {product.material}
@@ -252,42 +283,87 @@ export default function WallTextureDetailContent({
               ))}
             </div>
 
-            {/* 1. Choose quantity. */}
-            <div className="mt-8 border-t border-black/10 pt-6">
-              <h2 className="font-display text-sm font-bold uppercase tracking-[0.18em] text-brand-dark">
-                1. {t("chooseQuantity")}
+            {/* Product detail text (moved up from its accordion,
+                user 2026-12-12). */}
+            <p className="mt-6 text-base leading-relaxed text-brand-dark/80">
+              {locale === "en" ? product.detailsEn : product.details}
+            </p>
+
+            {/* Guidance form (user, 2026-12-12) — replaces the
+                quantity counter and the "Demander" popup. Not stored
+                yet (no Sheet/Resend settings); submit shows a
+                thank-you message. */}
+            <div className="mt-10 border-t border-black/10 pt-8">
+              <h2 className="font-display text-2xl font-bold text-brand-dark">
+                {t("formTitle")}
               </h2>
-              <div className="mt-3 flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  aria-label="-"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-black/15 text-xl text-brand-dark hover:border-black/40"
-                >
-                  −
-                </button>
-                <span className="w-20 text-center font-display text-xl font-bold text-brand-dark">
-                  {quantity} {t("tiles")}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setQuantity((q) => q + 1)}
-                  aria-label="+"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-black/15 text-xl text-brand-dark hover:border-black/40"
-                >
-                  +
-                </button>
-              </div>
-              <p className="mt-2 text-sm text-brand-dark/60">
-                ≈ {(quantity / product.tilesPerM2).toFixed(2)} m²
-              </p>
-              <button
-                type="button"
-                onClick={openInquiry}
-                className="mt-5 w-full rounded-full bg-black px-10 py-4 text-sm font-bold uppercase tracking-widest text-white transition hover:bg-black/80 sm:text-base"
-              >
-                {t("inquiry")}
-              </button>
+              {formSent ? (
+                <p className="mt-6 rounded-2xl bg-stone-100 px-5 py-4 text-base text-brand-dark">
+                  {t("formThanks")}
+                </p>
+              ) : (
+                <div className="mt-6 flex flex-col gap-5">
+                  <label className="block">
+                    <span className="block text-sm font-semibold uppercase tracking-[0.14em] text-brand-dark">
+                      {t("formName")}{" "}
+                      <span className="text-red-600">*</span>
+                    </span>
+                    <input
+                      type="text"
+                      value={name}
+                      onChange={(e) => {
+                        setName(e.target.value);
+                        setFormError(false);
+                      }}
+                      placeholder={t("formNamePlaceholder")}
+                      className="mt-2 w-full rounded-2xl border border-black/15 bg-white px-5 py-4 text-base text-brand-dark placeholder:text-brand-dark/40 focus:border-brand-orange focus:outline-none"
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="block text-sm font-semibold uppercase tracking-[0.14em] text-brand-dark">
+                      {t("formMessage")}
+                    </span>
+                    <textarea
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder={t("formMessagePlaceholder")}
+                      rows={5}
+                      className="mt-2 w-full resize-y rounded-2xl border border-black/15 bg-white px-5 py-4 text-base text-brand-dark placeholder:text-brand-dark/40 focus:border-brand-orange focus:outline-none"
+                    />
+                  </label>
+                  <div>
+                    <span className="block text-sm font-semibold uppercase tracking-[0.14em] text-brand-dark">
+                      {t("formEmail")}{" "}
+                      <span className="text-red-600">*</span>
+                    </span>
+                    <div className="mt-2 flex items-stretch gap-3">
+                      <input
+                        type="email"
+                        value={email}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          setFormError(false);
+                        }}
+                        placeholder={t("formEmailPlaceholder")}
+                        aria-label={t("formEmail")}
+                        className="min-w-0 flex-1 rounded-2xl border border-black/15 bg-white px-5 py-4 text-base text-brand-dark placeholder:text-brand-dark/40 focus:border-brand-orange focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={submitForm}
+                        className="shrink-0 rounded-full bg-black px-6 text-base font-medium text-white transition hover:bg-black/80 sm:px-10"
+                      >
+                        {t("formSubmit")}
+                      </button>
+                    </div>
+                  </div>
+                  {formError ? (
+                    <p className="text-sm text-red-600">
+                      {t("formRequired")}
+                    </p>
+                  ) : null}
+                </div>
+              )}
             </div>
 
             {/* Accordions. */}
@@ -344,96 +420,6 @@ export default function WallTextureDetailContent({
               className="object-cover"
               sizes="768px"
             />
-          </div>
-        </div>
-      ) : null}
-
-      {/* Inquiry popup — quantity + email, team calls back. */}
-      {inquiryOpen ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
-            {/* Company logo only (user, 2026-12-10) — the full logo,
-                large, at the top left of the popup; no name. */}
-            <div className="border-b border-black/10 pb-4">
-              <Image
-                src={siteConfig.assets.logo}
-                alt="Marbrerie Tunis Carthage"
-                width={320}
-                height={491}
-                className="h-28 w-auto"
-              />
-            </div>
-            {inquirySent ? (
-              <>
-                <h2 className="mt-5 font-display text-2xl font-bold text-brand-dark">
-                  {t("inquiryThanks")}
-                </h2>
-                <button
-                  type="button"
-                  onClick={() => setInquiryOpen(false)}
-                  className="mt-6 w-full rounded-full bg-black px-6 py-3 text-sm font-bold uppercase tracking-widest text-white"
-                >
-                  {t("close")}
-                </button>
-              </>
-            ) : (
-              <>
-                <h2 className="mt-5 font-display text-2xl font-bold text-brand-dark">
-                  {t("inquiryTitle")}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-brand-dark/70">
-                  {t("inquiryText")}
-                </p>
-                <label className="mt-5 block">
-                  <span className="block text-xs uppercase tracking-wide text-brand-dark/60">
-                    {t("quantityLabel")}
-                  </span>
-                  <input
-                    type="number"
-                    min={1}
-                    value={inquiryQty}
-                    onChange={(e) =>
-                      setInquiryQty(Math.max(1, Number(e.target.value) || 1))
-                    }
-                    className="mt-1 w-full rounded-lg border border-black/15 bg-white px-3 py-2.5 text-sm text-brand-dark focus:border-brand-orange focus:outline-none"
-                  />
-                </label>
-                <label className="mt-4 block">
-                  <span className="block text-xs uppercase tracking-wide text-brand-dark/60">
-                    {t("emailLabel")}
-                  </span>
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      setEmailError(false);
-                    }}
-                    placeholder={t("emailPlaceholder")}
-                    className="mt-1 w-full rounded-lg border border-black/15 bg-white px-3 py-2.5 text-sm text-brand-dark focus:border-brand-orange focus:outline-none"
-                  />
-                </label>
-                {emailError ? (
-                  <p className="mt-2 text-sm text-red-600">
-                    {t("inquiryEmailRequired")}
-                  </p>
-                ) : null}
-                <button
-                  type="button"
-                  onClick={submitInquiry}
-                  className="mt-6 w-full rounded-full bg-black px-6 py-3 text-sm font-bold uppercase tracking-widest text-white transition hover:bg-black/80"
-                >
-                  {t("sendInquiry")}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setInquiryOpen(false)}
-                  className="mt-3 w-full text-center text-sm text-brand-dark/60 underline-offset-4 hover:underline"
-                >
-                  {t("close")}
-                </button>
-              </>
-            )}
           </div>
         </div>
       ) : null}

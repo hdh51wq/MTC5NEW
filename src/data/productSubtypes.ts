@@ -1,4 +1,11 @@
 import type { ProductTypeValue } from "@/data/productTypes";
+import {
+  GRANIT_DISPLAY_ORDER,
+  MARBRE_DISPLAY_ORDER,
+  ONYX_DISPLAY_ORDER,
+  QUARTZITE_DISPLAY_ORDER,
+  TRAVERTIN_DISPLAY_ORDER,
+} from "@/data/products";
 import type { LocalizedText } from "@/types/content";
 
 export type ProductSubtype = {
@@ -104,6 +111,31 @@ export const productSubtypes: ProductSubtype[] = [
   { type: "onyx", id: "onyx-blanc-cristal", name: { fr: "Onyx Blanc Cristal", en: "White Crystal Onyx" }, image: "/materiaux/onyx/onyx-blanc-cristal.webp" },
 ];
 
+// Variety order matches the Notre Collection popup (user request
+// 2026-12-12): the popup's display order per type, then A–Z. Stones
+// that live as the 2nd image inside a "mother" card in the popup
+// (Noir Portoro 2, Calacatta Caldia, Kyknos, Labrador Bleu 1,
+// Labrador Noir 2, Noce, …) keep their OWN separate entry here.
+const DISPLAY_ORDER_BY_TYPE: Partial<Record<ProductTypeValue, readonly string[]>> = {
+  marbre: MARBRE_DISPLAY_ORDER,
+  travertin: TRAVERTIN_DISPLAY_ORDER,
+  onyx: ONYX_DISPLAY_ORDER,
+  quartzite: QUARTZITE_DISPLAY_ORDER,
+  granit: GRANIT_DISPLAY_ORDER,
+};
+
 export function getProductSubtypes(type: ProductTypeValue): ProductSubtype[] {
-  return productSubtypes.filter((subtype) => subtype.type === type);
+  const order = DISPLAY_ORDER_BY_TYPE[type];
+  return productSubtypes
+    .filter((subtype) => subtype.type === type)
+    .sort((a, b) => {
+      if (order) {
+        const orderA = order.indexOf(a.id);
+        const orderB = order.indexOf(b.id);
+        if (orderA !== -1 && orderB !== -1) return orderA - orderB;
+        if (orderA !== -1) return -1;
+        if (orderB !== -1) return 1;
+      }
+      return a.name.fr.localeCompare(b.name.fr, "fr");
+    });
 }

@@ -9,6 +9,7 @@ import Navbar from "@/components/layout/Navbar";
 // (src/components/layout/PageTransition.tsx) is untouched.
 // import PageTransition from "@/components/layout/PageTransition";
 import FloatingSocialBar from "@/components/layout/FloatingSocialBar";
+import TawkChat from "@/components/layout/TawkChat";
 import LayoutFooter from "@/components/layout/LayoutFooter";
 import { QuoteBasketFloatingButton, QuoteBasketProvider } from "@/components/devis/QuoteBasketContext";
 import { routing } from "@/lib/i18n/routing";
@@ -42,6 +43,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <Navbar />
         <main>{children}</main>
         <FloatingSocialBar />
+        <TawkChat />
         <LayoutFooter />
         <QuoteBasketFloatingButton />
       </QuoteBasketProvider>

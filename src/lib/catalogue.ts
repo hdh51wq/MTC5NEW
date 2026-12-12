@@ -76,3 +76,25 @@ export function getSimilarProducts(
     .sort((a, b) => compareCatalogueProducts(a, b, locale))
     .slice(0, limit);
 }
+
+/**
+ * Same-colour stones for the Stone Gallery DISCOVER carousel
+ * (2026-12-12, user): ONLY stones sharing the selected stone's
+ * colour — no fill with other colours, even when the colour has
+ * few stones. Browse-visible only, the stone itself excluded,
+ * catalogue order.
+ */
+export function getSameColorProducts(
+  product: Product,
+  locale: Locale,
+  limit = 12,
+): Product[] {
+  return getVisibleCatalogueProducts()
+    .filter(
+      (candidate) =>
+        candidate.color === product.color &&
+        candidate.slug !== product.slug,
+    )
+    .sort((a, b) => compareCatalogueProducts(a, b, locale))
+    .slice(0, limit);
+}

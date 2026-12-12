@@ -65,7 +65,11 @@
 // ---------------------------------------------------------------------------
 
 import { BLOB_LAYERS_BASE } from "@/lib/admin/marbles";
-import { CONFIGURATOR_MARBLE_SLUGS } from "@/data/configuratorMarbles";
+import {
+  CONFIGURATOR_MARBLE_SLUGS,
+  configuratorMarbles,
+  isInReducedPool,
+} from "@/data/configuratorMarbles";
 import type { Locale } from "@/types/content";
 
 export type BoutiqueCategory =
@@ -108,6 +112,9 @@ export interface BoutiqueProduct {
 // product shows only stones that really exist as an image — adding
 // a slug with no image would fall back to the bare photo, so
 // stoneSlugs must match what is live.
+// 2026-12-12: Lystra, Kyme, Gordion, Nicaea, Ephesus, Melitene and
+// Sinope cards use the reduced 49-stone pool, matching their
+// configurators (BOUTIQUE_REDUCED_SLUGS below).
 export const BOUTIQUE_SWATCH_SLUGS = [
   "marbre-calacatta",
   "marbre-noir-portoro",
@@ -122,6 +129,14 @@ export const BOUTIQUE_SWATCH_SLUGS = [
 /** All 91 catalogue stones, in catalogue order. */
 export const BOUTIQUE_FULL_SLUGS = CONFIGURATOR_MARBLE_SLUGS;
 
+/**
+ * The reduced 49-stone pool (Marbre minus eleven + Travertin) for
+ * Lystra, Kyme, Gordion, Nicaea, Ephesus, Melitene and Sinope — the
+ * cards match their configurators (user 2026-12-10 / 2026-12-12).
+ */
+export const BOUTIQUE_REDUCED_SLUGS: readonly string[] =
+  configuratorMarbles.filter(isInReducedPool).map((marble) => marble.slug);
+
 export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
   {
     id: "vasque-lystra",
@@ -133,7 +148,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BLOB_LAYERS_BASE}/boutique/sinks/lystra/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-vasque-lystra`,
     defaultSlug: "marbre-calacatta",
-    stoneSlugs: BOUTIQUE_FULL_SLUGS,
+    stoneSlugs: BOUTIQUE_REDUCED_SLUGS,
   },
   {
     id: "meuble-vasque-simena",
@@ -160,7 +175,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BLOB_LAYERS_BASE}/boutique/sinks/kyme/v2/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-vasque-kyme`,
     defaultSlug: "marbre-calacatta",
-    stoneSlugs: BOUTIQUE_FULL_SLUGS,
+    stoneSlugs: BOUTIQUE_REDUCED_SLUGS,
   },
   {
     id: "console-lagine",
@@ -220,7 +235,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BLOB_LAYERS_BASE}/boutique/coffee-tables/gordion/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-gordion`,
     defaultSlug: "marbre-calacatta",
-    stoneSlugs: BOUTIQUE_FULL_SLUGS,
+    stoneSlugs: BOUTIQUE_REDUCED_SLUGS,
   },
   {
     id: "table-kibyra",
@@ -244,7 +259,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BLOB_LAYERS_BASE}/boutique/coffee-tables/nicaea/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-nicaea`,
     defaultSlug: "marbre-calacatta",
-    stoneSlugs: BOUTIQUE_FULL_SLUGS,
+    stoneSlugs: BOUTIQUE_REDUCED_SLUGS,
   },
   {
     id: "table-perge",
@@ -388,7 +403,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BLOB_LAYERS_BASE}/boutique/bathtubs/ephesus/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-baignoire-ephesus`,
     defaultSlug: "marbre-calacatta",
-    stoneSlugs: BOUTIQUE_FULL_SLUGS,
+    stoneSlugs: BOUTIQUE_REDUCED_SLUGS,
   },
   {
     id: "bathtub-melitene",
@@ -400,7 +415,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BLOB_LAYERS_BASE}/boutique/bathtubs/melitene/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-baignoire-melitene`,
     defaultSlug: "marbre-calacatta",
-    stoneSlugs: BOUTIQUE_FULL_SLUGS,
+    stoneSlugs: BOUTIQUE_REDUCED_SLUGS,
   },
   {
     id: "bathtub-sinope",
@@ -412,7 +427,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BLOB_LAYERS_BASE}/boutique/bathtubs/sinope/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-baignoire-sinope`,
     defaultSlug: "marbre-calacatta",
-    stoneSlugs: BOUTIQUE_FULL_SLUGS,
+    stoneSlugs: BOUTIQUE_REDUCED_SLUGS,
   },
   {
     id: "table-smyrna",

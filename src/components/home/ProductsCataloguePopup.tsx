@@ -165,7 +165,7 @@ const CatalogueCard = memo(function CatalogueCard({
           </div>
         ) : null}
         {expanded && view === "3d" ? (
-          <div className="relative aspect-[4/3] overflow-hidden bg-[#808080]">
+          <div className="relative aspect-[4/3] overflow-hidden bg-[#eae3d3]">
             <MarbleSlabViewer image={product.image} name={copy.name} />
           </div>
         ) : (
@@ -261,10 +261,10 @@ const CatalogueCard = memo(function CatalogueCard({
             // mounted (see src/lib/scrollLock.ts).
             onNavigate();
           }}
-          className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-dark underline underline-offset-4 transition-colors group-hover:text-brand-orange"
+          className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-dark"
         >
-          {t("couleurs.viewColor")}
-          <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
+          <span className="link-underline-draw">{t("couleurs.viewColor")}</span>
+          <span aria-hidden>
             →
           </span>
         </Link>

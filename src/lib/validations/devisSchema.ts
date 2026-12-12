@@ -27,7 +27,13 @@ export const devisProductSchema = z
   .object({
     type: z.string().optional().pipe(productTypeSchema),
     catalogProductId: z.string().max(120).optional(),
+    // Boutique piece (2026-12-12): the finished piece the visitor added
+    // from a Boutique configurator, with its chosen dimension label.
+    // Quantity then means pieces, not m².
+    boutiqueProductId: z.string().max(80).optional(),
+    boutiqueDimension: z.string().trim().max(80).optional(),
     variete: z.string().trim().max(120).optional(),
+    otherTypeText: z.string().trim().max(160, { message: "typeOtherTooLong" }).optional(),
     finition: z.string().optional().pipe(finishSchema),
     otherFinitionText: z.string().trim().max(160, { message: "finishOtherTooLong" }).optional(),
     longueur: centimeterMeasurement,
@@ -51,6 +57,9 @@ export const devisProductSchema = z
   .transform((product) => ({
     type: product.type,
     variete: product.variete,
+    otherTypeText: product.otherTypeText,
+    boutiqueProductId: product.boutiqueProductId,
+    boutiqueDimension: product.boutiqueDimension,
     finition: product.finition,
     otherFinitionText: product.otherFinitionText,
     longueur: product.longueur,

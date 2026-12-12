@@ -230,7 +230,8 @@ export default function MarbleSlabViewer({
     const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x808080);
+    // Exact beige requested for the 3D section (user 2026-12-12).
+    scene.background = new THREE.Color(0xeae3d3);
 
     const camera = new THREE.PerspectiveCamera(
       38,
@@ -481,7 +482,7 @@ export default function MarbleSlabViewer({
   }
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#808080]">
+    <div className="relative h-full w-full overflow-hidden bg-[#eae3d3]">
       <div ref={mountRef} className="absolute inset-0" />
       {showHint && (
         <div className="pointer-events-none absolute inset-x-0 top-1/2 z-10 -translate-y-1/2 text-center">

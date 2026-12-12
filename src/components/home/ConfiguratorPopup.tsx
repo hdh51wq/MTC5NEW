@@ -110,7 +110,7 @@ function RoomCard({
           : "0 8px 24px rgba(0, 0, 0, 0.25)",
       }}
       transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
-      className="flex cursor-pointer flex-col overflow-hidden rounded-2xl bg-[#262626] text-left"
+      className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl bg-[#262626] text-left"
       onClick={handleSelect}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -145,17 +145,21 @@ function RoomCard({
 
       <div className="flex flex-1 flex-col px-4 pb-4 pt-5 md:px-5 md:pb-5 md:pt-6">
         <div>
-          <GhostButton
-            variant="orange"
-            size="md"
-            fullWidth
+          {/* Card button (2026-12-12, user): same version as the
+              Produit chooser card buttons (Les Finitions door) —
+              white pill, stone-900 text, orange + white on card
+              hover. Was a dark-text GhostButton, unreadable on the
+              dark card. */}
+          <button
+            type="button"
             onClick={(e) => {
               e.stopPropagation();
               handleSelect();
             }}
+            className="flex w-full items-center justify-center bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-stone-900 transition group-hover:bg-brand-orange group-hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
           >
             {visualizeLabel}
-          </GhostButton>
+          </button>
         </div>
       </div>
     </motion.article>
@@ -200,7 +204,7 @@ function SceneCard<S extends KitchenScene | TablesScene | BathroomScene>({
           : "0 8px 24px rgba(0, 0, 0, 0.25)",
       }}
       transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
-      className={`flex flex-col overflow-hidden rounded-2xl bg-[#262626] text-left ${
+      className={`group flex flex-col overflow-hidden rounded-2xl bg-[#262626] text-left ${
         available ? "cursor-pointer" : "cursor-not-allowed opacity-75"
       }`}
       onClick={handleSelect}
@@ -246,18 +250,26 @@ function SceneCard<S extends KitchenScene | TablesScene | BathroomScene>({
           {description}
         </p>
         <div className="mt-6">
-          <GhostButton
-            variant="orange"
-            size="md"
-            fullWidth
+          {/* Card button (2026-12-12, user): same version as the
+              Produit chooser card buttons (Les Finitions door) —
+              white pill, stone-900 text, orange + white on card
+              hover. Unavailable scenes keep the white pill without
+              the hover turn (the card dims to 75%). */}
+          <button
+            type="button"
             disabled={!available}
             onClick={(e) => {
               e.stopPropagation();
               handleSelect();
             }}
+            className={`flex w-full items-center justify-center bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-stone-900 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange ${
+              available
+                ? "group-hover:bg-brand-orange group-hover:text-white"
+                : "cursor-not-allowed"
+            }`}
           >
             {available ? visualizeLabel : soonLabel}
-          </GhostButton>
+          </button>
         </div>
       </div>
     </motion.article>
@@ -672,13 +684,16 @@ export default function ConfiguratorPopup({
                       {t("selectedMessage", { room: selectedRoomLabel })}
                     </p>
                     <div className="mt-10">
-                      <GhostButton
-                        variant="orange"
-                        size="lg"
+                      {/* Back button (2026-12-12): same white-pill
+                          version as the card buttons — was dark text
+                          on the dark popup, unreadable. */}
+                      <button
+                        type="button"
                         onClick={() => setSelectedRoom(null)}
+                        className="inline-block bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-stone-900 transition hover:bg-brand-orange hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
                       >
                         {t("back")}
-                      </GhostButton>
+                      </button>
                     </div>
                   </motion.div>
                 )}

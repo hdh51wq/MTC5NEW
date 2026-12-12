@@ -82,9 +82,9 @@ const SINK_CONFIG: Record<
   },
 };
 
-// The 8 stones each sink was rendered in (same list as the boutique
-// swatches). Resolved through configuratorMarbles, like every other
-// scene's picker — a slug missing from that pool is silently dropped.
+// The 8 stones each sink was first rendered in (same list as the
+// original boutique swatches). Only the Calacatta default is still
+// resolved from this list; the pickers use the full pool below.
 const SINK_SLUGS = [
   "marbre-calacatta",
   "marbre-noir-portoro",
@@ -100,11 +100,13 @@ const SINK_MARBLES: Product[] = SINK_SLUGS.map(
   (slug) => configuratorMarbles.find((product) => product.slug === slug)!,
 ).filter(Boolean);
 
-// Simena and Lystra (2026-12-08): all 91 catalogue stones, rendered
-// on their new backgrounds and layer-cut — the full configurator pool,
-// in picker order (Marbre → Travertin → Onyx → Quartzite → Granit),
-// including the 3 with no card home (Dark Emperador, Khadel Gris
-// Clair, Travertin Navona Résine Transparente). Kyme keeps the 8.
+// All three sinks (Simena and Lystra 2026-12-08, Kyme 2026-12-12):
+// all 91 catalogue stones on the new beige background — the full
+// configurator pool, in picker order (Marbre → Travertin → Onyx →
+// Quartzite → Granit), including the 3 with no card home (Dark
+// Emperador, Khadel Gris Clair, Travertin Navona Résine
+// Transparente). Lystra and Kyme filter it down to the reduced
+// 49-stone pool in the component below.
 const SIMENA_MARBLES: Product[] = configuratorMarbles;
 
 // Type chips for the Simena picker (same pattern as the living-room
@@ -161,19 +163,16 @@ export default function SinkShowroom({
   const displayLocale = useLocale() as Locale;
   const config = SINK_CONFIG[sink];
 
-  // Simena and Lystra offer all 91 stones; Kyme keeps the 8.
-  // Lystra and Kyme use the reduced pool (user 2026-12-10): no
-  // Granit / Onyx / Quartzite and none of the eleven excluded Marbre
-  // stones. Simena keeps the full pool.
-  const baseMarbles =
-    sink === "simena" || sink === "lystra" ? SIMENA_MARBLES : SINK_MARBLES;
+  // All three sinks offer the full 91-stone pool; Lystra and Kyme
+  // use the reduced pool (user 2026-12-10, Kyme fixed 2026-12-12 to
+  // match Lystra): no Granit / Onyx / Quartzite and none of the
+  // eleven excluded Marbre stones — 49 stones. Simena keeps all 91.
   const MARBLES =
     sink === "lystra" || sink === "kyme"
-      ? baseMarbles.filter(isInReducedPool)
-      : baseMarbles;
+      ? SIMENA_MARBLES.filter(isInReducedPool)
+      : SIMENA_MARBLES;
 
-  // Search + type filter for the Simena and Lystra pickers (91 stones);
-  // the 8-stone picker keeps its plain swatch flow.
+  // Search + type filter for all three pickers.
   const [query, setQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState<
     "all" | Product["productType"]
@@ -188,7 +187,6 @@ export default function SinkShowroom({
   }, [MARBLES]);
 
   const pickerMarbles = useMemo(() => {
-    if (sink !== "simena" && sink !== "lystra") return MARBLES;
     const q = query.trim().toLowerCase();
     const filtered = MARBLES.filter((product) => {
       if (typeFilter !== "all" && product.productType !== typeFilter) {
@@ -234,15 +232,15 @@ export default function SinkShowroom({
   });
 
   const {
-    addCatalogueProduct,
-    isCatalogueProductSelected,
-    canAddCatalogueProduct,
+    addBoutiquePiece,
+    isBoutiquePieceInQuote,
+    canAddBoutiquePiece,
   } = useQuoteBasket();
-  const inQuote = isCatalogueProductSelected(selected);
-  const canAdd = canAddCatalogueProduct(selected);
+  const inQuote = isBoutiquePieceInQuote(sink, selected, dimension);
+  const canAdd = canAddBoutiquePiece(sink, selected, dimension);
   const handleAdd = (event: React.MouseEvent<HTMLElement>) => {
     if (inQuote || !canAdd) return;
-    addCatalogueProduct(selected);
+    addBoutiquePiece(sink, selected, dimension);
     flyQuoteArrow(event.currentTarget);
   };
 
@@ -455,11 +453,8 @@ export default function SinkShowroom({
               <h2 className="font-display text-lg font-bold text-brand-dark">
                 {t("marbleLabel")}
               </h2>
-              {/* Simena and Lystra (91 stones): search + type chips,
-                  like the other 91-stone scenes. Kyme (8 stones):
-                  plain swatch flow, as before. */}
-              {sink === "simena" || sink === "lystra" ? (
-                <>
+              {/* Search + type chips, like the other scenes. */}
+              <>
                   <input
                     type="search"
                     value={query}
@@ -492,8 +487,7 @@ export default function SinkShowroom({
                       </button>
                     ))}
                   </div>
-                </>
-              ) : null}
+              </>
               {pickerMarbles.length === 0 ? (
                 <p className="mt-3 text-sm text-brand-dark/65">
                   {toolT("marbleNoResults")}

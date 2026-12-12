@@ -147,15 +147,15 @@ export default function ConsoleShowroom({ locale }: { locale: Locale }) {
   });
 
   const {
-    addCatalogueProduct,
-    isCatalogueProductSelected,
-    canAddCatalogueProduct,
+    addBoutiquePiece,
+    isBoutiquePieceInQuote,
+    canAddBoutiquePiece,
   } = useQuoteBasket();
-  const inQuote = isCatalogueProductSelected(selected);
-  const canAdd = canAddCatalogueProduct(selected);
+  const inQuote = isBoutiquePieceInQuote("lagine", selected, dimension);
+  const canAdd = canAddBoutiquePiece("lagine", selected, dimension);
   const handleAdd = (event: React.MouseEvent<HTMLElement>) => {
     if (inQuote || !canAdd) return;
-    addCatalogueProduct(selected);
+    addBoutiquePiece("lagine", selected, dimension);
     flyQuoteArrow(event.currentTarget);
   };
 

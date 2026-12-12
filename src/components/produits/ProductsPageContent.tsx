@@ -130,7 +130,7 @@ const CatalogueCard = memo(function CatalogueCard({
           </div>
         ) : null}
         {expanded && view === "3d" ? (
-          <div className="relative aspect-[16/9] overflow-hidden bg-[#808080]">
+          <div className="relative aspect-[16/9] overflow-hidden bg-[#eae3d3]">
             <MarbleSlabViewer image={product.image} name={name} />
           </div>
         ) : (

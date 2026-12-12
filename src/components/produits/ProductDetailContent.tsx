@@ -11,6 +11,8 @@ import {
 } from "@/components/devis/QuoteBasketContext";
 import { flyQuoteArrow } from "@/lib/flyQuoteArrow";
 import MarbleSlabViewer from "@/components/produits/MarbleSlabViewer";
+import StoneStories from "@/components/produits/StoneStories";
+import { hasStoneGallery } from "@/data/stoneGallery";
 import {
   shouldUseBakedWatermark,
   shouldUseBlackWatermark,
@@ -166,10 +168,10 @@ export default function ProductDetailContent({
             onClick={() =>
               window.sessionStorage.setItem(OPEN_CATALOGUE_SESSION_KEY, "1")
             }
-            className="pointer-events-auto inline-flex items-center gap-2 text-sm font-semibold text-brand-dark/70 transition-colors hover:text-brand-orange"
+            className="arrow-link pointer-events-auto"
           >
-            <span aria-hidden>←</span>
-            {t("detail.backToCollection")}
+            <span>{t("detail.backToCollection")}</span>
+            <span aria-hidden className="arrow-link__arrow">→</span>
           </Link>
         </div>
       </div>
@@ -177,15 +179,43 @@ export default function ProductDetailContent({
         <div aria-hidden className="h-5" />
 
         {/* Gallery + info */}
-        <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:gap-14">
-          <div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white">
+        <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,55fr)_minmax(0,45fr)] lg:gap-14">
+          {/* Thumbnails in a rail on the LEFT of the main image
+              (user 2026-12-12), not underneath it. */}
+          <div className="flex items-start gap-3">
+            {galleryImages.length > 1 ? (
+              <div className="flex shrink-0 flex-col gap-3">
+                {galleryImages.map((src, index) => (
+                  <button
+                    key={src}
+                    type="button"
+                    onClick={() => setSelectedImage(index)}
+                    aria-pressed={selectedImage === index}
+                    aria-label={`${name} — ${index + 1}`}
+                    className={`relative aspect-[4/3] w-16 overflow-hidden rounded-lg ring-2 transition sm:w-20 lg:w-24 ${
+                      selectedImage === index
+                        ? "ring-brand-orange"
+                        : "opacity-70 ring-transparent hover:opacity-100"
+                    }`}
+                  >
+                    <Image
+                      src={src}
+                      alt=""
+                      fill
+                      className="object-cover"
+                      sizes="96px"
+                    />
+                  </button>
+                ))}
+              </div>
+            ) : null}
+            <div className="relative aspect-[4/3] min-w-0 flex-1 overflow-hidden rounded-2xl bg-white">
               <Image
                 src={mainImage}
                 alt={name}
                 fill
                 className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="(max-width: 1024px) 100vw, 55vw"
                 priority
               />
               {/* Watermark, same layers as the catalogue cards
@@ -223,32 +253,6 @@ export default function ProductDetailContent({
                 </div>
               ) : null}
             </div>
-            {galleryImages.length > 1 ? (
-              <div className="mt-3 flex gap-3">
-                {galleryImages.map((src, index) => (
-                  <button
-                    key={src}
-                    type="button"
-                    onClick={() => setSelectedImage(index)}
-                    aria-pressed={selectedImage === index}
-                    aria-label={`${name} — ${index + 1}`}
-                    className={`relative aspect-[4/3] w-24 overflow-hidden rounded-lg ring-2 transition ${
-                      selectedImage === index
-                        ? "ring-brand-orange"
-                        : "opacity-70 ring-transparent hover:opacity-100"
-                    }`}
-                  >
-                    <Image
-                      src={src}
-                      alt=""
-                      fill
-                      className="object-cover"
-                      sizes="96px"
-                    />
-                  </button>
-                ))}
-              </div>
-            ) : null}
           </div>
 
           <div>
@@ -261,9 +265,30 @@ export default function ProductDetailContent({
             >
               {name}
             </h1>
+            {/* Stories (2026-12-12, user): 4 Instagram-style story
+                circles under the stone name, each opening a video of
+                the piece in this stone. Prototype on Noir Portoro —
+                only stones with a Stone Gallery entry show them. */}
+            {hasStoneGallery(product.slug) ? (
+              <StoneStories stoneSlug={product.slug} locale={locale} />
+            ) : null}
             <p className="mt-4 font-serif text-base leading-relaxed text-text-muted md:text-lg">
               {description}
             </p>
+            {/* Stone Gallery entry (2026-12-12, user): under the
+                description, opens the stone's black gallery page in
+                a new tab, landing straight on the gallery section. */}
+            {hasStoneGallery(product.slug) ? (
+              <a
+                href={`/${locale}/stone-gallery/${product.slug}#stone-gallery`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-5 inline-flex items-center gap-2 whitespace-nowrap text-[15px] font-semibold text-brand-dark"
+              >
+                <span className="link-underline-draw">{t("detail.exploreGallery", { name })}</span>
+                <span aria-hidden>→</span>
+              </a>
+            ) : null}
 
             {/* Specs (2026-12-08 Cosentino style, reworked 2026-12-09,
                 user): Finitions disponibles beside Épaisseurs, Format

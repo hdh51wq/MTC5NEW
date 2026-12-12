@@ -40,6 +40,12 @@ input[autocomplete="tel"] {
   font-family: "Times New Roman", Times, "Liberation Serif", serif;
 }
 
+/* Fixed header height (desktop): FAQ centring and anchor offset
+   share this value so they always match the header. */
+:root {
+  --header-h: 72px;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -54,7 +60,7 @@ body {
 }
 
 section[id] {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: var(--header-h);
 }
 
 @keyframes loading-bar {
@@ -202,4 +208,64 @@ section[id] {
 .lux-double-frame-keep:hover::after,
 .lux-double-frame-keep:focus-visible::after {
   border-color: rgba(176, 141, 79, 0.85);
+}
+
+/* Text-link treatments (2026-12-12, user): return/catalogue links
+   are plain deep-orange uppercase text with a right arrow that
+   glides 5px on hover; navigation/editorial links keep their text
+   colour and draw a 1px orange line left-to-right, then sweep it
+   away to the right when the pointer leaves. */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-jost), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: #c75306;
+  background: transparent;
+  border: 0;
+  text-decoration: none;
+}
+
+.arrow-link__arrow {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arrow-link:hover .arrow-link__arrow,
+.arrow-link:focus-visible .arrow-link__arrow {
+  transform: translateX(5px);
+}
+
+.link-underline-draw {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.link-underline-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: #e8650a;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-underline-draw:hover::after,
+.link-underline-draw:focus-visible::after,
+.group:hover .link-underline-draw::after,
+.group:focus-visible .link-underline-draw::after,
+.link-underline-draw--active::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }

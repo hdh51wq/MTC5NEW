@@ -52,11 +52,16 @@ export default function FloatingSocialBar() {
   const isProductPage = Boolean(
     pathname && /^\/(fr|en)\/produits\/[^/]+\/?$/.test(pathname),
   );
+  // Stone Gallery pages (2026-12-12): continuous black page, no
+  // floating colour bar over it — same treatment as stone pages.
+  const isStoneGalleryPage = Boolean(
+    pathname && pathname.includes("/stone-gallery/"),
+  );
 
   const [visible, setVisible] = useState(!isHomePage);
 
   useEffect(() => {
-    if (isCataloguePage || isProductPage) return;
+    if (isCataloguePage || isProductPage || isStoneGalleryPage) return;
 
     if (isHomePage) {
       const initialPanel = window.location.hash.replace("#", "");
@@ -84,7 +89,7 @@ export default function FloatingSocialBar() {
     );
     observer.observe(footer);
     return () => observer.disconnect();
-  }, [isHomePage, isCataloguePage, isProductPage]);
+  }, [isHomePage, isCataloguePage, isProductPage, isStoneGalleryPage]);
 
   const scrollToTop = () => {
     if (isHomePage) {
@@ -96,7 +101,7 @@ export default function FloatingSocialBar() {
     }
   };
 
-  if (isCataloguePage || isProductPage) return null;
+  if (isCataloguePage || isProductPage || isStoneGalleryPage) return null;
 
   return (
     <motion.aside

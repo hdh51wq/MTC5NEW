@@ -155,11 +155,13 @@ const ZONE_LABELS: { name: string; lngLat: [number, number] }[] = [
 type CompanyMapProps = {
   className?: string;
   directionsLabel: string;
+  underlineDirections?: boolean;
 };
 
 export default function CompanyMap({
   className = "",
   directionsLabel,
+  underlineDirections = false,
 }: CompanyMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
@@ -272,9 +274,11 @@ export default function CompanyMap({
           style: style as unknown as maplibregl.StyleSpecification,
           bounds,
           fitBoundsOptions: {
-            // Wide side padding: the company label sticks ~95 px
-            // left of its pin and the airport's ~75 px right of its
-            // dot — with 36 px both were clipped by the map frame.
+            // Wide side padding, kept from when the company marker
+            // carried a name label sticking ~95 px left of its pin
+            // (label removed 2026-12-12, logo-only marker) — the
+            // airport's label still sticks ~75 px right of its dot,
+            // and keeping the padding leaves the framing unchanged.
             // Extra bottom padding: the attribution strip sits over
             // the map's bottom edge and was cutting the southernmost
             // dot (Tunisair) in half.
@@ -290,34 +294,29 @@ export default function CompanyMap({
           "top-right",
         );
 
+        // Company marker (2026-12-12, user): the company's own logo
+        // with one orange dot under it marking the exact spot — no
+        // orange pin, no name label. The marker anchors by its
+        // bottom edge and the dot is shifted down by half its
+        // height (see company-map.css), so the dot's centre sits on
+        // the coordinate and the logo stands above it. The marker's
+        // z-index (see company-map.css) keeps it over every place
+        // dot and zone label.
         const markerEl = document.createElement("div");
         markerEl.className = "mtc-map-marker";
-        const label = document.createElement("span");
-        label.className = "mtc-map-marker__label";
-        label.textContent = siteConfig.name;
-        const pin = document.createElement("span");
-        pin.className = "mtc-map-marker__pin";
-        pin.setAttribute("aria-hidden", "true");
-        markerEl.append(label, pin);
+        const logo = document.createElement("img");
+        logo.className = "mtc-map-marker__logo";
+        logo.src = "/logo.png";
+        logo.alt = "";
+        logo.setAttribute("aria-hidden", "true");
+        const dot = document.createElement("span");
+        dot.className = "mtc-map-marker__dot";
+        dot.setAttribute("aria-hidden", "true");
+        markerEl.append(logo, dot);
 
         new maplibregl.Marker({ element: markerEl, anchor: "bottom" })
           .setLngLat([longitude, latitude])
           .addTo(map);
-
-        // Company name above all other names (2026-12-09, user): the
-        // marker's z-index (see company-map.css) puts it over every
-        // place dot and zone label. And it grows when zooming out
-        // (same request): the further out the view, the bigger the
-        // company name — 11 px close in, up to 18 px far out — while
-        // every other label keeps its size.
-        const updateCompanyLabelSize = () => {
-          if (!map) return;
-          const zoom = map.getZoom();
-          const t = Math.min(1, Math.max(0, (14 - zoom) / 3));
-          label.style.fontSize = `${11 + 7 * t}px`;
-        };
-        map.on("zoom", updateCompanyLabelSize);
-        updateCompanyLabelSize();
 
         // Nearby places: small dots, one per place, each with its name
         // shown permanently in a label deliberately smaller than the
@@ -437,9 +436,9 @@ export default function CompanyMap({
           href={googleMapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-semibold text-stone-900 underline underline-offset-4"
+          className={underlineDirections ? "group font-semibold text-stone-900" : "font-semibold text-stone-900 underline underline-offset-4"}
         >
-          {directionsLabel} ↗
+          {underlineDirections ? <span className="link-underline-draw">{directionsLabel}</span> : directionsLabel} ↗
         </a>
       </div>
     );
@@ -464,9 +463,9 @@ export default function CompanyMap({
         href={googleMapsUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center justify-end gap-1 border-t border-stone-200 bg-white px-3 py-2 text-sm font-semibold text-stone-800 transition hover:text-black"
+        className={underlineDirections ? "group inline-flex items-center justify-end gap-1 border-t border-stone-200 bg-white px-3 py-2 text-sm font-semibold text-stone-800" : "inline-flex items-center justify-end gap-1 border-t border-stone-200 bg-white px-3 py-2 text-sm font-semibold text-stone-800 transition hover:text-black"}
       >
-        {directionsLabel} ↗
+        {underlineDirections ? <span className="link-underline-draw">{directionsLabel}</span> : directionsLabel} ↗
       </a>
     </div>
   );

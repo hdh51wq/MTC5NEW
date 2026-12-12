@@ -14,6 +14,11 @@ import { Link } from "@/lib/i18n/routing";
 import { products as catalogueProducts } from "@/data/products";
 import { FINISH_VALUES } from "@/data/finishes";
 import { PRODUCT_TYPE_VALUES } from "@/data/productTypes";
+import { BOUTIQUE_PRODUCTS } from "@/data/boutiqueProducts";
+import {
+  dimensionToDevisFields,
+  type BoutiqueDimensionValue,
+} from "@/data/boutiqueDimensions";
 import type { Product } from "@/types/content";
 import type { DevisFormInput } from "@/lib/validations/devisSchema";
 
@@ -33,6 +38,21 @@ type QuoteBasketContextValue = {
   canAddCatalogueProduct: (product: Product) => boolean;
   toggleCatalogueProduct: (product: Product) => void;
   addCatalogueProduct: (product: Product) => void;
+  addBoutiquePiece: (
+    pieceKey: string,
+    stone: Product,
+    dimension: BoutiqueDimensionValue,
+  ) => void;
+  isBoutiquePieceInQuote: (
+    pieceKey: string,
+    stone: Product,
+    dimension: BoutiqueDimensionValue,
+  ) => boolean;
+  canAddBoutiquePiece: (
+    pieceKey: string,
+    stone: Product,
+    dimension: BoutiqueDimensionValue,
+  ) => boolean;
   updateQuoteProducts: (products: QuoteProductDraft[]) => void;
   updateContactDraft: (draft: QuoteContactDraft) => void;
   removeQuoteProduct: (index: number) => void;
@@ -52,6 +72,9 @@ export function createEmptyQuoteProduct(): QuoteProductDraft {
     quantite: "",
     finition: undefined,
     otherFinitionText: "",
+    otherTypeText: "",
+    boutiqueProductId: "",
+    boutiqueDimension: "",
   };
 }
 
@@ -86,6 +109,13 @@ function normalizeProduct(value: unknown): QuoteProductDraft {
       ? (rawFinish as QuoteProductDraft["finition"])
       : undefined,
     otherFinitionText: asText(source.otherFinitionText, 160),
+    otherTypeText: asText(source.otherTypeText, 160),
+    boutiqueProductId: BOUTIQUE_PRODUCTS.some(
+      (product) => product.id === source.boutiqueProductId,
+    )
+      ? (source.boutiqueProductId as string)
+      : "",
+    boutiqueDimension: asText(source.boutiqueDimension, 80),
   };
 }
 
@@ -125,15 +155,41 @@ function isEmptyProduct(product: QuoteProductDraft): boolean {
     product.epaisseur ||
     product.quantite ||
     product.finition ||
-    product.otherFinitionText
+    product.otherFinitionText ||
+    product.otherTypeText ||
+    product.boutiqueProductId
   );
 }
 
 function findMatchingProduct(products: QuoteProductDraft[], product: Product): number {
   return products.findIndex(
     (item) =>
-      item.catalogProductId === product.slug ||
-      (item.type === product.productType && item.variete === product.slug),
+      !item.boutiqueProductId &&
+      (item.catalogProductId === product.slug ||
+        (item.type === product.productType && item.variete === product.slug)),
+  );
+}
+
+export function boutiqueProductForPieceKey(pieceKey: string) {
+  return BOUTIQUE_PRODUCTS.find(
+    (product) => product.id === pieceKey || product.id.endsWith(`-${pieceKey}`),
+  );
+}
+
+function findMatchingBoutiquePiece(
+  products: QuoteProductDraft[],
+  pieceKey: string,
+  stone: Product,
+  dimension: BoutiqueDimensionValue,
+): number {
+  const boutiqueProduct = boutiqueProductForPieceKey(pieceKey);
+  if (!boutiqueProduct) return -1;
+  const { label } = dimensionToDevisFields(dimension);
+  return products.findIndex(
+    (item) =>
+      item.boutiqueProductId === boutiqueProduct.id &&
+      item.variete === stone.slug &&
+      item.boutiqueDimension === label,
   );
 }
 
@@ -226,6 +282,52 @@ export function QuoteBasketProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  const isBoutiquePieceInQuote = useCallback(
+    (pieceKey: string, stone: Product, dimension: BoutiqueDimensionValue) =>
+      findMatchingBoutiquePiece(products, pieceKey, stone, dimension) >= 0,
+    [products],
+  );
+
+  const canAddBoutiquePiece = useCallback(
+    (pieceKey: string, stone: Product, dimension: BoutiqueDimensionValue) =>
+      isBoutiquePieceInQuote(pieceKey, stone, dimension) ||
+      products.length < 3 ||
+      products.some(isEmptyProduct),
+    [isBoutiquePieceInQuote, products],
+  );
+
+  const addBoutiquePiece = useCallback(
+    (pieceKey: string, stone: Product, dimension: BoutiqueDimensionValue) => {
+      const boutiqueProduct = boutiqueProductForPieceKey(pieceKey);
+      if (!boutiqueProduct) return;
+      const fields = dimensionToDevisFields(dimension);
+      setProducts((current) => {
+        if (findMatchingBoutiquePiece(current, pieceKey, stone, dimension) >= 0) {
+          return current;
+        }
+        const item: QuoteProductDraft = {
+          ...createEmptyQuoteProduct(),
+          type: stone.productType,
+          variete: stone.slug,
+          boutiqueProductId: boutiqueProduct.id,
+          boutiqueDimension: fields.label,
+          longueur: fields.longueur,
+          largeur: fields.largeur,
+          epaisseur: fields.epaisseur,
+          quantite: "1",
+        };
+        const emptyIndex = current.findIndex(isEmptyProduct);
+        if (emptyIndex >= 0) {
+          return current.map((existing, index) =>
+            index === emptyIndex ? item : existing,
+          );
+        }
+        return current.length < 3 ? [...current, item] : current;
+      });
+    },
+    [],
+  );
+
   const updateQuoteProducts = useCallback((nextProducts: QuoteProductDraft[]) => {
     setProducts((current) => {
       const normalized = normalizeProducts(nextProducts);
@@ -270,6 +372,9 @@ export function QuoteBasketProvider({ children }: { children: ReactNode }) {
       canAddCatalogueProduct,
       toggleCatalogueProduct,
       addCatalogueProduct,
+      addBoutiquePiece,
+      isBoutiquePieceInQuote,
+      canAddBoutiquePiece,
       updateQuoteProducts,
       updateContactDraft,
       removeQuoteProduct,
@@ -285,6 +390,9 @@ export function QuoteBasketProvider({ children }: { children: ReactNode }) {
       canAddCatalogueProduct,
       toggleCatalogueProduct,
       addCatalogueProduct,
+      addBoutiquePiece,
+      isBoutiquePieceInQuote,
+      canAddBoutiquePiece,
       updateQuoteProducts,
       updateContactDraft,
       removeQuoteProduct,

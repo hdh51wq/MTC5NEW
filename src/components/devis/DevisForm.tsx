@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocale, useTranslations } from "next-intl";
 import { defaultCountries, type CountryIso2 } from "react-international-phone";
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Plus, Trash2 } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "@/lib/i18n/routing";
 import GhostButton from "@/components/common/GhostButton";
 import InternationalPhoneField, { type PhoneCountryValue } from "@/components/devis/InternationalPhoneField";
@@ -18,8 +18,9 @@ import {
   type QuoteProductDraft,
 } from "@/components/devis/QuoteBasketContext";
 import { FINISH_OPTIONS, FINISH_VALUES, type FinishValue } from "@/data/finishes";
-import { PRODUCT_TYPES, type ProductTypeValue } from "@/data/productTypes";
+import { CATALOGUE_TYPE_ORDER, type ProductTypeValue } from "@/data/productTypes";
 import { products as catalogProducts } from "@/data/products";
+import { BOUTIQUE_PRODUCTS } from "@/data/boutiqueProducts";
 import { siteConfig, getWhatsAppUrl } from "@/data/siteConfig";
 import { localized, type Locale } from "@/types/content";
 import {
@@ -316,11 +317,26 @@ export default function DevisForm({ locale, initialCountry }: DevisFormProps) {
     },
   });
   const cataloguePills = products.flatMap((product, index) => {
+    const boutiqueProduct = BOUTIQUE_PRODUCTS.find(
+      (item) => item.id === product.boutiqueProductId,
+    );
+    if (boutiqueProduct) {
+      return [
+        {
+          index,
+          name: currentLocale === "fr" ? boutiqueProduct.nameFr : boutiqueProduct.nameEn,
+        },
+      ];
+    }
     const catalogueProduct = catalogProducts.find((item) => item.slug === product.catalogProductId);
     return catalogueProduct
       ? [{ index, name: localized(catalogueProduct.name, currentLocale) }]
       : [];
   });
+  const activeBoutiqueProduct = BOUTIQUE_PRODUCTS.find(
+    (item) => item.id === activeProduct.boutiqueProductId,
+  );
+  const activeStone = catalogProducts.find((item) => item.slug === activeProduct.variete);
   const setActiveProduct = (index: number) => {
     if (index < 0 || index >= productFields.length) return;
     setActiveIndex(index);
@@ -395,8 +411,9 @@ export default function DevisForm({ locale, initialCountry }: DevisFormProps) {
       <button type="button" onClick={() => setConfirmDelete(false)} className="rounded-full border border-brand-dark/15 px-3 py-2 text-xs font-semibold text-brand-dark">{t("productControls.cancel")}</button>
     </div>
   ) : (
-    <button type="button" onClick={() => setConfirmDelete(true)} className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-xs font-semibold text-red-700 transition hover:bg-red-50">
-      <Trash2 className="h-4 w-4" aria-hidden="true" />{t("productControls.remove")}
+    <button type="button" onClick={() => setConfirmDelete(true)} className="arrow-link min-h-10 whitespace-nowrap px-2 py-2" style={{ color: "#b91c1c", fontSize: "11.4px" }}>
+      <span>{t("productControls.remove")}</span>
+       <span aria-hidden className="arrow-link__arrow">→</span>
     </button>
   );
 
@@ -407,8 +424,9 @@ export default function DevisForm({ locale, initialCountry }: DevisFormProps) {
       <button type="button" onClick={() => setConfirmClearAll(false)} className="rounded-full border border-brand-dark/15 px-3 py-2 text-xs font-semibold text-brand-dark">{t("productControls.cancel")}</button>
     </div>
   ) : (
-    <button type="button" onClick={() => setConfirmClearAll(true)} className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-xs font-semibold text-red-700 transition hover:bg-red-50">
-      <Trash2 className="h-4 w-4" aria-hidden="true" />{t("productControls.removeAll")}
+    <button type="button" onClick={() => setConfirmClearAll(true)} className="arrow-link min-h-10 whitespace-nowrap px-2 py-2" style={{ color: "#b91c1c", fontSize: "11.4px" }}>
+      <span>{t("productControls.removeAll")}</span>
+       <span aria-hidden className="arrow-link__arrow">→</span>
     </button>
   );
 
@@ -470,16 +488,69 @@ export default function DevisForm({ locale, initialCountry }: DevisFormProps) {
             transition={{ duration: 0.18, ease: "easeOut" }}
             className="space-y-6"
           >
+            {activeBoutiqueProduct ? (
+              <>
+                {/* Boutique piece (2026-12-12): the finished piece added
+                    from its configurator — photo, name, chosen stone and
+                    dimension; quantity in pieces, finition below. */}
+                <input type="hidden" {...register(productTypePath)} />
+                <input type="hidden" {...register(productSubtypePath)} />
+                <input type="hidden" {...register(catalogProductIdPath)} />
+                <input type="hidden" {...register(`products.${activeIndex}.boutiqueProductId`)} />
+                <input type="hidden" {...register(`products.${activeIndex}.boutiqueDimension`)} />
+                <input type="hidden" {...register(`products.${activeIndex}.longueur`)} />
+                <input type="hidden" {...register(`products.${activeIndex}.largeur`)} />
+                <input type="hidden" {...register(`products.${activeIndex}.epaisseur`)} />
+                <div className="grid gap-4 sm:grid-cols-[180px_minmax(0,1fr)]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={activeBoutiqueProduct.layerUrl(activeProduct.variete ?? activeBoutiqueProduct.defaultSlug)}
+                    alt={currentLocale === "fr" ? activeBoutiqueProduct.nameFr : activeBoutiqueProduct.nameEn}
+                    className="h-40 w-full rounded-xl border border-brand-orange/20 object-cover"
+                    onError={(event) => {
+                      event.currentTarget.src = activeBoutiqueProduct.baseImage;
+                    }}
+                  />
+                  <div className="space-y-3">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">{t("fields.boutiquePiece")}</p>
+                      <p className="font-display text-2xl text-brand-dark">
+                        {currentLocale === "fr" ? activeBoutiqueProduct.nameFr : activeBoutiqueProduct.nameEn}
+                      </p>
+                      <p className="mt-1 text-sm text-text-muted">
+                        {activeStone ? localized(activeStone.name, currentLocale) : ""}
+                        {activeProduct.boutiqueDimension ? ` — ${activeProduct.boutiqueDimension}` : ""}
+                      </p>
+                    </div>
+                    <div className="max-w-[180px]">
+                      <Field label={t("fields.quantitePieces")} required error={validationMessage(activeProductErrors?.quantite?.message)}>
+                        <input type="number" min="1" step="1" value={String(activeProduct.quantite ?? "")} placeholder="1" className={inputClass(!!activeProductErrors?.quantite)} {...register(`products.${activeIndex}.quantite`)} />
+                      </Field>
+                    </div>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <>
             <Field label={t("fields.productType")} required error={validationMessage(activeProductErrors?.type?.message)}>
               <select value={selectedType ?? ""} aria-invalid={!!activeProductErrors?.type} className={inputClass(!!activeProductErrors?.type)} {...productTypeRegister}>
                 <option value="" disabled hidden>{t("placeholders.productType")}</option>
-                {PRODUCT_TYPES.map(({ value, labelKey }) => <option key={value} value={value}>{t(`productTypes.${labelKey}`)}</option>)}
+                {/* Same types, same order as the Notre Collection popup
+                    (Marbre, Travertin, Onyx, Quartzite, Granit — Patagonia
+                    sits inside Quartzite there), with Autre kept last
+                    (user request 2026-12-12). */}
+                {[...CATALOGUE_TYPE_ORDER, "autre" as const].map((value) => <option key={value} value={value}>{t(`productTypes.${value}`)}</option>)}
               </select>
             </Field>
+            {selectedType === "autre" && (
+              <Field label={t("fields.typeAutre")} hint={t("fields.typeAutreHint")} error={validationMessage(activeProductErrors?.otherTypeText?.message)}>
+                <input type="text" maxLength={160} value={String(activeProduct.otherTypeText ?? "")} placeholder={t("placeholders.typeAutre")} className={inputClass(!!activeProductErrors?.otherTypeText)} {...register(`products.${activeIndex}.otherTypeText`)} />
+              </Field>
+            )}
 
             <input type="hidden" {...register(productSubtypePath)} />
             <input type="hidden" {...register(catalogProductIdPath)} />
-            {selectedType && (
+            {selectedType && selectedType !== "autre" && (
               <ProductSubtypePicker
                 type={selectedType}
                 locale={currentLocale}
@@ -511,6 +582,9 @@ export default function DevisForm({ locale, initialCountry }: DevisFormProps) {
               </div>
             </div>
 
+              </>
+            )}
+
             <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(240px,0.85fr)]">
               <div className="space-y-4">
                 <Field label={t("fields.finition")} required error={validationMessage(activeProductErrors?.finition?.message)}>
@@ -538,20 +612,9 @@ export default function DevisForm({ locale, initialCountry }: DevisFormProps) {
         )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2" aria-label={t("fields.productType")}>
-          {productFields.length === 0 ? (
-              <button type="button" onClick={addProduct} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-brand-orange/40 bg-brand-orange/10 px-4 py-2 text-sm font-semibold text-brand-dark transition hover:bg-brand-orange/20">
-                <Plus className="h-4 w-4" aria-hidden="true" />{t("productControls.add")}
-              </button>
-          ) : productFields.length === 1 ? (
-            <>
-              <button type="button" onClick={addProduct} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-brand-orange/40 bg-brand-orange/10 px-4 py-2 text-sm font-semibold text-brand-dark transition hover:bg-brand-orange/20">
-                <Plus className="h-4 w-4" aria-hidden="true" />{t("productControls.add")}
-              </button>
-              {removeControl}
-            </>
-          ) : (
-            <>
+        <div className="space-y-2" aria-label={t("fields.productType")}>
+          {productFields.length > 1 && (
+            <div className="flex flex-wrap items-center gap-2">
               <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label={t("fields.productType")}>
                 {productFields.map((product, index) => (
                   <button
@@ -570,26 +633,33 @@ export default function DevisForm({ locale, initialCountry }: DevisFormProps) {
                 <button type="button" aria-label={t("productControls.previous")} title={t("productControls.previous")} disabled={activeIndex === 0} onClick={() => setActiveProduct(activeIndex - 1)} className="rounded-full p-2 text-brand-dark transition hover:bg-brand-orange/10 disabled:cursor-not-allowed disabled:opacity-40"><ChevronLeft className="h-5 w-5" aria-hidden="true" /></button>
                 <button type="button" aria-label={t("productControls.next")} title={t("productControls.next")} disabled={activeIndex === productFields.length - 1} onClick={() => setActiveProduct(activeIndex + 1)} className="rounded-full p-2 text-brand-dark transition hover:bg-brand-orange/10 disabled:cursor-not-allowed disabled:opacity-40"><ChevronRight className="h-5 w-5" aria-hidden="true" /></button>
               </div>
-              <span className="w-full text-center text-xs text-text-muted sm:w-auto sm:text-left">{t("productControls.counter", { current: activeIndex + 1, total: productFields.length })}</span>
-              {removeControl}
+              <span className="text-xs text-text-muted">{t("productControls.counter", { current: activeIndex + 1, total: productFields.length })}</span>
               {removeAllControl}
-              {productFields.length < 3 ? (
-                <button type="button" onClick={addProduct} className="inline-flex items-center gap-1 rounded-full border border-brand-orange/40 bg-brand-orange/10 px-3 py-2 text-xs font-semibold text-brand-dark transition hover:bg-brand-orange/20">
-                  <Plus className="h-4 w-4" aria-hidden="true" />{t("productControls.add")}
-                </button>
-              ) : (
-                <span className="rounded-full bg-brand-dark/5 px-3 py-2 text-xs text-text-muted">{t("productControls.max")}</span>
-              )}
-            </>
+            </div>
           )}
-          <Link
-            href="/#produits"
-            onClick={() => window.sessionStorage.setItem(OPEN_CATALOGUE_SESSION_KEY, "1")}
-            className="inline-flex min-h-10 items-center rounded-full px-3 py-2 text-xs font-semibold text-brand-orange underline decoration-brand-orange/40 underline-offset-4 transition hover:text-brand-dark"
-          >
-            {t("productControls.browseCatalogue")}
-          </Link>
-          {!Array.isArray(errors.products) && errors.products?.message && <p className="w-full text-sm text-red-600" role="alert">{validationMessage(errors.products.message)}</p>}
+          {/* Standing rule (user 2026-12-12): Ajouter / Supprimer /
+              Parcourir le catalogue always on the SAME line. */}
+          <div className="flex flex-nowrap items-center gap-1 overflow-x-auto sm:gap-2">
+            {productFields.length < 3 ? (
+              <button type="button" onClick={addProduct} className="arrow-link min-h-10 whitespace-nowrap px-2 py-2" style={{ color: "#1a1a1a", fontSize: "11.4px" }}>
+                <span>{t("productControls.add")}</span>
+                <span aria-hidden className="arrow-link__arrow">→</span>
+              </button>
+            ) : (
+              <span className="whitespace-nowrap rounded-full bg-brand-dark/5 px-3 py-2 text-xs text-text-muted">{t("productControls.max")}</span>
+            )}
+            {productFields.length > 0 && removeControl}
+            <Link
+              href="/#produits"
+              onClick={() => window.sessionStorage.setItem(OPEN_CATALOGUE_SESSION_KEY, "1")}
+              className="arrow-link min-h-10 whitespace-nowrap px-2 py-2"
+              style={{ fontSize: "11.4px" }}
+            >
+              <span>{t("productControls.browseCatalogue")}</span>
+              <span aria-hidden className="arrow-link__arrow">→</span>
+            </Link>
+          </div>
+          {!Array.isArray(errors.products) && errors.products?.message && <p className="text-sm text-red-600" role="alert">{validationMessage(errors.products.message)}</p>}
         </div>
 
         <Field label={t("fields.commentaire")} error={validationMessage(errors.commentaire?.message)} hint={`${comment.length}/1000`}>

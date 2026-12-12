@@ -102,6 +102,12 @@ export default function Navbar() {
         pathname.endsWith("/catalogue") ||
         pathname.endsWith("/catalogue/")),
   );
+  // Stone Gallery pages (2026-12-12, user): the header is black with
+  // white text, blending into the continuous black page; nav links
+  // use the orange underline-draw hover and the footer stays as it is.
+  const isStoneGalleryPage = Boolean(
+    pathname && pathname.includes("/stone-gallery/"),
+  );
   const useBlackAtTop = Boolean(
     pathname &&
       (blackAtTopRoutes.some(
@@ -202,15 +208,21 @@ export default function Navbar() {
     setMobileOpen(false);
   };
 
-  const isLightMode = isHomePage ? isPanelLight : scrolled || useBlackAtTop;
+  const isLightMode = isStoneGalleryPage
+    ? false
+    : isHomePage
+      ? isPanelLight
+      : scrolled || useBlackAtTop;
 
   // On the full-bleed video panel (2026-11-29) the navbar is solid black
   // so it blends with the video instead of floating transparent over it.
   const isVideoPanel = isHomePage && activePanelId === "video";
 
-  const navLinkClass = isLightMode
-    ? "text-brand-dark/80 hover:text-brand-orange"
-    : "text-white/90 hover:text-brand-orange";
+  const navLinkClass = isStoneGalleryPage
+    ? "text-white"
+    : isLightMode
+      ? "text-brand-dark/80"
+      : "text-white/90";
 
   if (isCataloguePage) {
     return (
@@ -249,11 +261,13 @@ export default function Navbar() {
         // scrolled page. Dark panels keep the transparent float-over
         // design.
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-          isVideoPanel
-            ? "bg-black"
-            : scrolled || (isHomePage && isPanelLight)
-              ? "bg-white/95 shadow-md backdrop-blur-md"
-              : "bg-transparent"
+          isStoneGalleryPage
+            ? "border-b border-white/10 bg-black"
+            : isVideoPanel
+              ? "bg-black"
+              : scrolled || (isHomePage && isPanelLight)
+                ? "bg-white/95 shadow-md backdrop-blur-md"
+                : "bg-transparent"
         }`}
       >
         <div className="flex w-full items-center justify-between gap-3 px-4 py-2.5 sm:gap-4 sm:px-8 sm:py-3 lg:px-10">
@@ -282,8 +296,8 @@ export default function Navbar() {
                   (item.href === "/" && activePanelId === "accueil"));
 
               const linkClass = isPanelActive
-                ? "whitespace-nowrap text-brand-orange font-bold text-sm transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:right-0 after:h-[2px] after:bg-brand-orange after:rounded-full"
-                : `whitespace-nowrap text-sm font-semibold transition-colors ${navLinkClass}`;
+                ? "link-underline-draw link-underline-draw--active whitespace-nowrap text-brand-orange font-bold text-sm"
+                : `link-underline-draw whitespace-nowrap text-sm font-semibold ${navLinkClass}`;
 
               return item.href.startsWith("#") ? (
                 isHomePage ? (
@@ -321,7 +335,7 @@ export default function Navbar() {
             <LanguageSwitcher />
             <GhostButton
               href="/catalogue"
-              variant={isLightMode ? "black" : "orangeWhite"}
+              variant={isLightMode ? "orangeOnLight" : "orangeWhite"}
               size="sm"
               className="hidden md:inline-flex px-4! py-1.5! text-[10px]! md:px-5! md:py-2! md:text-[12px]!"
             >
@@ -335,13 +349,13 @@ export default function Navbar() {
               aria-expanded={mobileOpen}
             >
               <span
-                className={`block h-0.5 w-6 transition-all ${isLightMode || mobileOpen ? "bg-brand-dark" : "bg-white"} ${mobileOpen ? "translate-y-2 rotate-45" : ""}`}
+                className={`block h-0.5 w-6 transition-all ${isStoneGalleryPage ? "bg-white" : isLightMode || mobileOpen ? "bg-brand-dark" : "bg-white"} ${mobileOpen ? "translate-y-2 rotate-45" : ""}`}
               />
               <span
-                className={`block h-0.5 w-6 transition-all ${isLightMode || mobileOpen ? "bg-brand-dark" : "bg-white"} ${mobileOpen ? "opacity-0" : ""}`}
+                className={`block h-0.5 w-6 transition-all ${isStoneGalleryPage ? "bg-white" : isLightMode || mobileOpen ? "bg-brand-dark" : "bg-white"} ${mobileOpen ? "opacity-0" : ""}`}
               />
               <span
-                className={`block h-0.5 w-6 transition-all ${isLightMode || mobileOpen ? "bg-brand-dark" : "bg-white"} ${mobileOpen ? "-translate-y-2 -rotate-45" : ""}`}
+                className={`block h-0.5 w-6 transition-all ${isStoneGalleryPage ? "bg-white" : isLightMode || mobileOpen ? "bg-brand-dark" : "bg-white"} ${mobileOpen ? "-translate-y-2 -rotate-45" : ""}`}
               />
             </button>
           </div>
@@ -384,30 +398,30 @@ export default function Navbar() {
                         <a
                           href={item.href}
                           onClick={(e) => handleNavClick(e, item.href)}
-                          className={`block border-b border-white/10 py-4 text-lg hover:text-brand-orange ${
+                          className={`group block border-b border-white/10 py-4 text-lg ${
                             isPanelActive ? "text-brand-orange font-bold" : "text-white"
                           }`}
                         >
-                          {t(item.key)}
+                          <span className={`link-underline-draw ${isPanelActive ? "link-underline-draw--active" : ""}`}>{t(item.key)}</span>
                         </a>
                       ) : (
                         <Link
                           href={`/${item.href}`}
                           onClick={() => setMobileOpen(false)}
-                          className="block border-b border-white/10 py-4 text-lg text-white hover:text-brand-orange"
+                          className="group block border-b border-white/10 py-4 text-lg text-white"
                         >
-                          {t(item.key)}
+                          <span className="link-underline-draw">{t(item.key)}</span>
                         </Link>
                       )
                     ) : (
                       <Link
                         href={item.href}
                         onClick={(e) => handleNavClick(e, item.href)}
-                        className={`block border-b border-white/10 py-4 text-lg hover:text-brand-orange ${
+                        className={`group block border-b border-white/10 py-4 text-lg ${
                           isPanelActive ? "text-brand-orange font-bold" : "text-white"
                         }`}
                       >
-                        {t(item.key)}
+                        <span className={`link-underline-draw ${isPanelActive ? "link-underline-draw--active" : ""}`}>{t(item.key)}</span>
                       </Link>
                     )}
                   </motion.div>

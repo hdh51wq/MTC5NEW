@@ -287,15 +287,15 @@ export default function SideTableShowroom({
   });
 
   const {
-    addCatalogueProduct,
-    isCatalogueProductSelected,
-    canAddCatalogueProduct,
+    addBoutiquePiece,
+    isBoutiquePieceInQuote,
+    canAddBoutiquePiece,
   } = useQuoteBasket();
-  const inQuote = isCatalogueProductSelected(selected);
-  const canAdd = canAddCatalogueProduct(selected);
+  const inQuote = isBoutiquePieceInQuote(table, selected, dimension);
+  const canAdd = canAddBoutiquePiece(table, selected, dimension);
   const handleAdd = (event: React.MouseEvent<HTMLElement>) => {
     if (inQuote || !canAdd) return;
-    addCatalogueProduct(selected);
+    addBoutiquePiece(table, selected, dimension);
     flyQuoteArrow(event.currentTarget);
   };
 

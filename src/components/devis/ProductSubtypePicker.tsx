@@ -28,14 +28,19 @@ export default function ProductSubtypePicker({
   }, [subtypes, value]);
 
   const focusItem = (index: number) => {
-    itemRefs.current[index]?.focus();
+    const item = itemRefs.current[index];
+    item?.focus();
+    item?.scrollIntoView({ block: "nearest" });
   };
 
   return (
     <div className="relative">
       <p className="mb-2 block text-sm font-semibold text-brand-dark">{label}</p>
       <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(240px,0.85fr)]">
-        <div role="listbox" aria-label={label} className="grid gap-2 sm:grid-cols-2">
+        {/* 7 rows x 2 columns window (user request 2026-12-12): the
+            list scrolls inside itself, the page does not move, and the
+            preview photo beside it keeps a normal height. */}
+        <div role="listbox" aria-label={label} className="grid max-h-[314px] grid-cols-2 content-start gap-2 overflow-y-auto overscroll-contain pr-1 [grid-auto-rows:38px]">
           {subtypes.map((subtype, index) => {
             const name = subtype.name[locale];
             const selected = subtype.id === value;
@@ -67,7 +72,8 @@ export default function ProductSubtypePicker({
                     focusItem(subtypes.length - 1);
                   }
                 }}
-                className={`rounded-lg border px-3 py-2 text-left text-sm transition focus:outline-none focus:ring-2 focus:ring-brand-orange/30 ${
+                title={name}
+                className={`h-[38px] overflow-hidden text-ellipsis whitespace-nowrap rounded-lg border px-3 py-2 text-left text-sm transition focus:outline-none focus:ring-2 focus:ring-brand-orange/30 ${
                   selected
                     ? "border-brand-orange bg-brand-orange/10 font-semibold text-brand-dark"
                     : "border-brand-dark/15 bg-white text-text-muted hover:border-brand-orange/60 hover:bg-brand-orange/5"
@@ -79,9 +85,9 @@ export default function ProductSubtypePicker({
           })}
         </div>
         {preview && (
-          <div className="flex min-h-[240px] flex-col self-stretch overflow-hidden rounded-xl border border-brand-orange/20 bg-brand-light shadow-sm">
+          <div className="flex h-[260px] flex-col self-start overflow-hidden rounded-xl border border-brand-orange/20 bg-brand-light shadow-sm md:h-[314px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={preview.image} alt="" className="h-[210px] w-full shrink-0 object-cover md:h-auto md:min-h-[210px] md:flex-1 md:shrink" />
+            <img src={preview.image} alt="" className="min-h-0 w-full flex-1 object-cover" />
             <p className="m-0 shrink-0 px-3 py-1.5 text-xs font-semibold leading-tight text-brand-dark">{preview.name[locale]}</p>
           </div>
         )}

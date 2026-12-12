@@ -12,9 +12,13 @@ type ProductEmailLabels = {
   productSubtypeLabels: string[];
   finition: string;
   finitionAutre: string;
+  typeAutre: string;
   finishOptions: Record<FinishValue, string>;
   dimensions: string;
   quantite: string;
+  quantitePieces: string;
+  boutiquePiece: string;
+  boutiqueLabels: string[];
 };
 
 type UsineEmailLabels = ProductEmailLabels & {
@@ -130,6 +134,9 @@ function renderDevisProducts(
 ): string {
   return products.map((product, index) => {
     const productLabel = labels.productTypes[product.type] ?? product.type;
+    const typeOtherRow = product.type === "autre" && product.otherTypeText
+      ? `<tr><td style="padding:${cellPadding}px 0;font-weight:bold;">${escapeHtml(labels.typeAutre)}</td><td>${escapeHtml(product.otherTypeText)}</td></tr>`
+      : "";
     const finishOtherRow = product.finition === "autre" && product.otherFinitionText
       ? `<tr><td style="padding:${cellPadding}px 0;font-weight:bold;">${escapeHtml(labels.finitionAutre)}</td><td>${escapeHtml(product.otherFinitionText)}</td></tr>`
       : "";
@@ -137,12 +144,14 @@ function renderDevisProducts(
     return `<section style="margin:16px 0 0;padding:16px;border:1px solid #e5e7eb;border-radius:8px;">
       <h2 style="margin:0 0 8px;font-size:16px;color:#1a1a1a;">${escapeHtml(labels.productHeading)} ${index + 1}</h2>
       <table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.6;">
+        ${labels.boutiqueLabels[index] ? `<tr><td style="padding:${cellPadding}px 0;font-weight:bold;">${escapeHtml(labels.boutiquePiece)}</td><td>${escapeHtml(labels.boutiqueLabels[index])}</td></tr>` : ""}
         <tr><td style="padding:${cellPadding}px 0;font-weight:bold;width:140px;">${escapeHtml(labels.productType)}</td><td>${escapeHtml(productLabel)}</td></tr>
         <tr><td style="padding:${cellPadding}px 0;font-weight:bold;">${escapeHtml(labels.productSubtype)}</td><td>${escapeHtml(labels.productSubtypeLabels[index] || "—")}</td></tr>
         <tr><td style="padding:${cellPadding}px 0;font-weight:bold;">${escapeHtml(labels.finition)}</td><td>${escapeHtml(labels.finishOptions[product.finition])}</td></tr>
+        ${typeOtherRow}
         ${finishOtherRow}
         <tr><td style="padding:${cellPadding}px 0;font-weight:bold;">${escapeHtml(labels.dimensions)}</td><td>${escapeHtml(product.dimensions)}</td></tr>
-        <tr><td style="padding:${cellPadding}px 0;font-weight:bold;">${escapeHtml(labels.quantite)}</td><td>${escapeHtml(String(product.quantite))}</td></tr>
+        <tr><td style="padding:${cellPadding}px 0;font-weight:bold;">${escapeHtml(product.boutiqueProductId ? labels.quantitePieces : labels.quantite)}</td><td>${escapeHtml(String(product.quantite))}</td></tr>
       </table>
     </section>`;
   }).join("");

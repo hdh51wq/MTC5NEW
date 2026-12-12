@@ -105,3 +105,28 @@ export function formatDimensionValue(value: BoutiqueDimensionValue): string {
   if (parts.length === 0) return "—";
   return `${parts.join(" × ")} cm`;
 }
+
+// Parse the chosen dimension into the devis form's length/width/height
+// fields (cm) plus its display label. Round pieces: diameter goes in
+// both length and width. Custom sizes with a missing part fall back to
+// the parts that were typed (height defaults to depth/width).
+export function dimensionToDevisFields(value: BoutiqueDimensionValue): {
+  label: string;
+  longueur: string;
+  largeur: string;
+  epaisseur: string;
+} {
+  const label = formatDimensionValue(value);
+  if (value.kind === "standard") {
+    if (value.size.startsWith("Ø")) {
+      const [dia, h] = value.size.slice(1).split(" × ");
+      return { label, longueur: dia, largeur: dia, epaisseur: h };
+    }
+    const [l, d, h] = value.size.split(" × ");
+    return { label, longueur: l, largeur: d, epaisseur: h };
+  }
+  const width = value.width || value.depth || value.height || "1";
+  const depth = value.depth || value.width || value.height || "1";
+  const height = value.height || value.depth || value.width || "1";
+  return { label, longueur: width, largeur: depth, epaisseur: height };
+}

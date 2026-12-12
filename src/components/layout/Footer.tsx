@@ -89,14 +89,14 @@ export default function Footer({
                   <a
                     href={`/${locale}#${link.panelId}`}
                     onClick={(event) => handlePanelLinkClick(event, link.panelId)}
-                    className="text-sm text-stone-600 transition hover:text-black"
+                    className="link-underline-draw text-sm text-stone-600"
                   >
                     {tNav(link.key)}
                   </a>
                 ) : (
                   <Link
                     href={link.href}
-                    className="text-sm text-stone-600 transition hover:text-black"
+                    className="link-underline-draw text-sm text-stone-600"
                   >
                     {tNav(link.key)}
                   </Link>
@@ -124,7 +124,7 @@ export default function Footer({
               <li>
                 <a
                   href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
-                  className="transition hover:text-black"
+                  className="link-underline-draw"
                 >
                   {siteConfig.phone}
                 </a>
@@ -132,7 +132,7 @@ export default function Footer({
               <li>
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="transition hover:text-black"
+                  className="link-underline-draw"
                 >
                   {siteConfig.email}
                 </a>
@@ -187,6 +187,7 @@ export default function Footer({
             <CompanyMap
               className="h-full w-full"
               directionsLabel={tFooter("directions")}
+              underlineDirections
             />
           </div>
         </div>
@@ -204,7 +205,7 @@ export default function Footer({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={tSocial(key)}
-                className="text-sm text-stone-600 transition hover:text-black"
+                className="link-underline-draw text-sm text-stone-600"
               >
                 {tSocial(key)}
               </a>

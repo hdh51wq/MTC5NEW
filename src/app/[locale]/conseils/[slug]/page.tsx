@@ -221,9 +221,10 @@ export default async function ArticlePage({
           </div>
           <Link
             href="/#conseils"
-            className="mt-8 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wide transition-colors hover:text-brand-orange"
+            className="arrow-link mt-8"
           >
-            ← {t("backToTips")}
+            <span>{t("backToTips")}</span>
+            <span aria-hidden className="arrow-link__arrow">→</span>
           </Link>
         </div>
       </article>

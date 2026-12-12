@@ -25,6 +25,7 @@ export type WallTexture = {
   social: string[];
   variants: { name: string; image: string }[];
   details: string;
+  detailsEn: string;
   specification: string[];
   suitableFor: string[];
   technical: string[];
@@ -78,6 +79,8 @@ export const WALL_TEXTURES: WallTexture[] = [
     ],
     details:
       "Calacatta Oro est un marbre blanc aux veines dorées et grises, taillé en carreaux muraux 30 × 30 cm. Sa surface polie reflète la lumière et donne aux murs une profondeur élégante, en salle de bain comme en cuisine.",
+    detailsEn:
+      "Calacatta Oro is a white marble with golden and grey veins, cut into 30 × 30 cm wall tiles. Its polished surface reflects the light and gives walls an elegant depth, in the bathroom as in the kitchen.",
     specification: [
       "Matière : Marbre naturel",
       "Format : 30 × 30 cm",

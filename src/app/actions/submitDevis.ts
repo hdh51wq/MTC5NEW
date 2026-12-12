@@ -5,6 +5,7 @@ import { Resend } from "resend";
 import { getTranslations } from "next-intl/server";
 import { siteConfig } from "@/data/siteConfig";
 import { FINISH_VALUES, type FinishValue } from "@/data/finishes";
+import { BOUTIQUE_PRODUCTS } from "@/data/boutiqueProducts";
 import { PRODUCT_TYPE_VALUES } from "@/data/productTypes";
 import type { ProductTypeValue } from "@/data/productTypes";
 import { productSubtypes } from "@/data/productSubtypes";
@@ -104,6 +105,12 @@ export async function submitDevis(
   const confirmFinishLabels = Object.fromEntries(
     FINISH_VALUES.map((value) => [value, tConfirm(`finishOptions.${value}`)]),
   ) as Record<FinishValue, string>;
+  const boutiqueLabels = data.products.map((product) => {
+    const piece = BOUTIQUE_PRODUCTS.find((item) => item.id === product.boutiqueProductId);
+    if (!piece) return "";
+    const name = locale === "fr" ? piece.nameFr : piece.nameEn;
+    return product.boutiqueDimension ? `${name} — ${product.boutiqueDimension}` : name;
+  });
   const productSubtypeLabels = data.products.map((product) => {
     if (!product.variete) return "";
     const subtype = productSubtypes.find(
@@ -126,9 +133,13 @@ export async function submitDevis(
       productSubtype: tUsine("productSubtype"),
       finition: tUsine("finition"),
       finitionAutre: tUsine("finitionAutre"),
+      typeAutre: tUsine("typeAutre"),
       finishOptions: finishLabels,
       dimensions: tUsine("dimensions"),
       quantite: tUsine("quantite"),
+      quantitePieces: tUsine("quantitePieces"),
+      boutiquePiece: tUsine("boutiquePiece"),
+      boutiqueLabels,
       commentaire: tUsine("commentaire"),
       fileLink: tUsine("fileLink"),
       noFile: tUsine("noFile"),
@@ -152,8 +163,12 @@ export async function submitDevis(
       productSubtype: tConfirm("productSubtype"),
       finition: tConfirm("finition"),
       finitionAutre: tConfirm("finitionAutre"),
+      typeAutre: tConfirm("typeAutre"),
       dimensions: tConfirm("dimensions"),
       quantite: tConfirm("quantite"),
+      quantitePieces: tConfirm("quantitePieces"),
+      boutiquePiece: tConfirm("boutiquePiece"),
+      boutiqueLabels,
       commentaire: tConfirm("commentaire"),
       noComment: tConfirm("noComment"),
       productHeading: tConfirm("productHeading"),
@@ -233,8 +248,17 @@ export async function submitDevis(
     largeur_cm: product.largeur,
     epaisseur_cm: product.epaisseur,
     dimensions: product.dimensions,
-    quantite_m2: product.quantite,
+    ...(product.boutiqueProductId
+      ? {
+          piece_boutique: product.boutiqueProductId,
+          dimension_piece: product.boutiqueDimension ?? "",
+          quantite_pieces: product.quantite,
+        }
+      : { quantite_m2: product.quantite }),
     finition: product.finition,
+    ...(product.otherTypeText
+      ? { type_autre: product.otherTypeText }
+      : {}),
     ...(product.otherFinitionText
       ? { finition_autre: product.otherFinitionText }
       : {}),
