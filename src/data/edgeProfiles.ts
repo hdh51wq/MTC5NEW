@@ -1,38 +1,36 @@
-// ---------------------------------------------------------------------------
-// Countertop Edge Profiles (2026-11-22) — the 5th configurator card.
-// The scene is the user's photo of a marble island corner (1638x2048):
-// one transparent layer per (marble, profile) combo, drawn over the
-// original photo by EdgeSceneComposer. 13 MSI edge profiles x 2
-// marbles (Calacatta, Marron Emperador) = 26 combos; all 26 are
-// verified good and wired. The last 2 Marron profiles (double-bevel
-// and step-half-bullnose) were recovered with the stone-swap method
-// (start from the verified Calacatta render, change only the stone)
-// on 2026-11-22. Layers live in Blob at
-// layers/edge/<marble>-<profile>.webp. Layer work lives in
-// ~/workspace/sam-edge-profiles/.
-// ---------------------------------------------------------------------------
+// Countertop Edge Profiles — new scene + profile list (user
+// 2026-12-13): main image is the user's purple-veined kitchen island
+// photo; profiles are ONLY the green/black-marked ones from his
+// diagram plus his additions (chanfrein lustré, eased, 1/4 round,
+// board ledge, soft rounded top, chanfrein fin, 1/4 bevel,
+// 1/2 bevel) = 17 profiles. Per-profile photos come from the user
+// later — until then the scene shows the main photo as-is and no
+// old-scene layer is drawn over it.
 
 import type { LocalizedText } from "@/types/content";
-import { BLOB_LAYERS_BASE } from "@/lib/admin/marbles";
 
 const lt = (fr: string, en: string): LocalizedText => ({ fr, en });
 
 export type EdgeMarbleId = "calacatta" | "marron";
 
 export type EdgeProfileId =
+  | "chanfrein-lustre"
   | "eased"
-  | "waterfall"
-  | "bevel"
-  | "half-bullnose"
-  | "double-radius"
-  | "bullnose"
-  | "double-bevel"
+  | "quarter-round"
+  | "board-ledge"
+  | "soft-rounded-top"
+  | "chanfrein-fin"
+  | "quarter-bevel"
+  | "half-bevel"
+  | "matched-bevel"
   | "ogee"
-  | "step-half-bullnose"
-  | "bevel-bullnose"
-  | "double-ogee"
-  | "triple-pencil"
-  | "dupont-bullnose";
+  | "cove-ogee"
+  | "cove"
+  | "cove-dupont"
+  | "full-bullnose"
+  | "hollywood-bevel"
+  | "waterfall"
+  | "dupont";
 
 export interface EdgeProfile {
   id: EdgeProfileId;
@@ -40,122 +38,107 @@ export interface EdgeProfile {
   description: LocalizedText;
 }
 
-// The 13 MSI edge profiles, in MSI's order. Names stay close to
-// MSI's English; the French is the workshop term.
 export const EDGE_PROFILES: EdgeProfile[] = [
+  {
+    id: "chanfrein-lustre",
+    name: lt("Chanfrein lustré", "Polished Chamfer"),
+    description: lt("Chanfrein poli, finition brillante", "Polished chamfer, glossy finish"),
+  },
   {
     id: "eased",
     name: lt("Adouci", "Eased"),
-    description: lt(
-      "Bord droit, arête légèrement adoucie",
-      "Straight edge, slightly softened arris",
-    ),
+    description: lt("Bord droit, arête légèrement adoucie", "Straight edge, slightly softened arris"),
+  },
+  {
+    id: "quarter-round",
+    name: lt("1/4 rond", "1/4 Round"),
+    description: lt("Petit arrondi sur l'arête du haut", "Small round on the top arris"),
+  },
+  {
+    id: "board-ledge",
+    name: lt("Board Ledge", "Board Ledge"),
+    description: lt("Rebord plat en saillie, comme une planche", "Flat protruding ledge, like a board"),
+  },
+  {
+    id: "soft-rounded-top",
+    name: lt("Dessus doucement arrondi", "Soft Rounded Top"),
+    description: lt("Dessus en courbe douce", "Gently curved top"),
+  },
+  {
+    id: "chanfrein-fin",
+    name: lt("Chanfrein fin", "Fine Chamfer"),
+    description: lt("Petit chanfrein discret", "Small discreet chamfer"),
+  },
+  {
+    id: "quarter-bevel",
+    name: lt("Biseau 1/4", "1/4 Bevel"),
+    description: lt("Petit biseau à 45°", "Small 45° bevel"),
+  },
+  {
+    id: "half-bevel",
+    name: lt("Biseau 1/2", "1/2 Bevel"),
+    description: lt("Biseau à 45° plus marqué", "Larger 45° bevel"),
+  },
+  {
+    id: "matched-bevel",
+    name: lt("Biseau assorti", "Matched Bevel"),
+    description: lt("Biseau assorti en haut et en bas", "Matching bevel top and bottom"),
+  },
+  {
+    id: "ogee",
+    name: lt("Ogee", "Ogee"),
+    description: lt("Courbe en S élégante", "Elegant S-curve"),
+  },
+  {
+    id: "cove-ogee",
+    name: lt("Cove Ogee", "Cove Ogee"),
+    description: lt("Creux puis courbe en S", "Cove flowing into an S-curve"),
+  },
+  {
+    id: "cove",
+    name: lt("Cove", "Cove"),
+    description: lt("Creux concave sous le dessus", "Concave cove under the top"),
+  },
+  {
+    id: "cove-dupont",
+    name: lt("Cove Dupont", "Cove Dupont"),
+    description: lt("Creux puis arrondi Dupont", "Cove into a Dupont round"),
+  },
+  {
+    id: "full-bullnose",
+    name: lt("Nez de taureau plein", "Full Bullnose"),
+    description: lt("Un seul demi-cercle plein", "One full half-circle"),
+  },
+  {
+    id: "hollywood-bevel",
+    name: lt("Biseau Hollywood", "Hollywood Bevel"),
+    description: lt("Grand biseau incliné", "Large slanted bevel"),
   },
   {
     id: "waterfall",
     name: lt("Cascade", "Waterfall"),
-    description: lt(
-      "Bord en onglet, comme une cascade",
-      "Mitered edge, like a waterfall",
-    ),
+    description: lt("Bord en onglet, comme une cascade", "Mitered edge, like a waterfall"),
   },
   {
-    id: "bevel",
-    name: lt("Biseauté", "Bevel"),
-    description: lt(
-      "Chanfrein à 45° bien visible",
-      "Clearly visible 45° chamfer",
-    ),
-  },
-  {
-    id: "half-bullnose",
-    name: lt("Demi rond", "Half Bullnose"),
-    description: lt(
-      "Dessus plat, dessous arrondi",
-      "Flat top, rounded underside",
-    ),
-  },
-  {
-    id: "double-radius",
-    name: lt("Double rayon", "Double Radius"),
-    description: lt(
-      "Deux courbes douces séparées par un plat",
-      "Two soft curves with a flat band between",
-    ),
-  },
-  {
-    id: "bullnose",
-    name: lt("Nez de taureau", "Bullnose"),
-    description: lt(
-      "Un seul demi-cercle lisse",
-      "One single smooth half-circle",
-    ),
-  },
-  {
-    id: "double-bevel",
-    name: lt("Double biseau", "Double Bevel"),
-    description: lt(
-      "Chanfrein en haut et en bas",
-      "Chamfer on the top and the bottom",
-    ),
-  },
-  {
-    id: "ogee",
-    name: lt("Ogee classique", "Classic Ogee"),
-    description: lt("Courbe en S élégante", "Elegant S-curve"),
-  },
-  {
-    id: "step-half-bullnose",
-    name: lt("Demi rond à gradin", "Step Half Bullnose"),
-    description: lt(
-      "Gradin droit puis demi-rond",
-      "Square step, then a half-round",
-    ),
-  },
-  {
-    id: "bevel-bullnose",
-    name: lt("Biseau nez de taureau", "Bevel Bullnose"),
-    description: lt(
-      "Biseau en haut, rond en bas",
-      "Bevel on top, round below",
-    ),
-  },
-  {
-    id: "double-ogee",
-    name: lt("Double ogee", "Double Ogee"),
-    description: lt("Deux courbes en S", "Two S-curves"),
-  },
-  {
-    id: "triple-pencil",
-    name: lt("Triple crayon", "Triple Pencil"),
-    description: lt(
-      "Trois petits arrondis fins",
-      "Three fine small rounds",
-    ),
-  },
-  {
-    id: "dupont-bullnose",
-    name: lt("Nez de taureau Dupont", "Dupont Bullnose"),
-    description: lt(
-      "Arrondi généreux, profil plein",
-      "Full generous round profile",
-    ),
+    id: "dupont",
+    name: lt("Dupont", "Dupont"),
+    description: lt("Arrondi Dupont, profil plein", "Dupont round, full profile"),
   },
 ];
 
-// Which profiles exist per marble. Both marbles have all 13 now.
-// Keep this list in sync with the layers actually uploaded to Blob.
 export const EDGE_MARBLE_PROFILES: Record<EdgeMarbleId, EdgeProfileId[]> = {
   calacatta: EDGE_PROFILES.map((profile) => profile.id),
   marron: EDGE_PROFILES.map((profile) => profile.id),
 };
 
-// Catalogue slugs for the two marbles (for the picker cards and the
-// add-to-quote button).
 export const EDGE_MARBLE_SLUGS: Record<EdgeMarbleId, string> = {
   calacatta: "marbre-calacatta",
   marron: "marbre-marron-emperador",
 };
 
-export const edgeLayerUrl = (marble: EdgeMarbleId, profile: EdgeProfileId) =>
-  `${BLOB_LAYERS_BASE}/edge/${marble}-${profile}.webp`;
+// Per-profile photos pending (user supplies them later). Empty URL
+// = composer leaves the main photo untouched.
+export const edgeLayerUrl = (
+  _marble: EdgeMarbleId,
+  _profile: EdgeProfileId,
+) => "";

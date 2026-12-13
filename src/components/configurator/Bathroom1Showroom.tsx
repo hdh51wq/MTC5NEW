@@ -88,7 +88,6 @@ const BATHROOM1_SLUGS = [
   "marbre-jaune-sienna",
   "marbre-jurassic",
   "marbre-kyknos",
-  "marbre-noce",
   "marbre-noir-aziza",
   "marbre-black-marquina",
   "marbre-noir-portoro",

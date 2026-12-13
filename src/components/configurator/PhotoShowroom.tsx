@@ -571,7 +571,6 @@ const TABLES_SLUGS = [
   "marbre-jaune-sienna",
   "marbre-jurassic",
   "marbre-kyknos",
-  "marbre-noce",
   "marbre-noir-aziza",
   "marbre-black-marquina",
   "marbre-noir-portoro",
@@ -675,7 +674,6 @@ const OVAL_SLUGS = [
   "marbre-jaune-sienna",
   "marbre-jurassic",
   "marbre-kyknos",
-  "marbre-noce",
   "marbre-noir-aziza",
   "marbre-black-marquina",
   "marbre-noir-portoro",
@@ -872,7 +870,6 @@ const WOOD_SLUGS = [
   "marbre-jaune-sienna",
   "marbre-jurassic",
   "marbre-kyknos",
-  "marbre-noce",
   "marbre-noir-aziza",
   "marbre-black-marquina",
   "marbre-noir-portoro",
@@ -1271,7 +1268,10 @@ export default function PhotoShowroom({
             typeof (entry as { slug?: unknown }).slug === "string" &&
             typeof (entry as { layerUrl?: unknown }).layerUrl === "string" &&
             typeof (entry as { textureUrl?: unknown }).textureUrl ===
-              "string",
+              "string" &&
+            // Marbre Noce removed site-wide (user 2026-12-13); the
+            // dynamic tables JSON still carries it, so drop it here.
+            (entry as { slug: string }).slug !== "marbre-noce",
         );
         if (entries.length === 0 || cancelled) return;
         setTablesDynamic(entries.map(dynamicTablesMarbleToProduct));

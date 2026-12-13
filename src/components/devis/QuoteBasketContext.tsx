@@ -97,10 +97,10 @@ function normalizeProduct(value: unknown): QuoteProductDraft {
       ? (rawType as QuoteProductDraft["type"])
       : undefined,
     catalogProductId:
-      rawCatalogId && catalogueProducts.some((product) => product.slug === rawCatalogId)
+      rawCatalogId && rawCatalogId !== "marbre-noce" && catalogueProducts.some((product) => product.slug === rawCatalogId)
         ? rawCatalogId
         : undefined,
-    variete: asText(source.variete, 120),
+    variete: asText(source.variete, 120) === "marbre-noce" ? "" : asText(source.variete, 120),
     longueur: asText(source.longueur, 40),
     largeur: asText(source.largeur, 40),
     epaisseur: asText(source.epaisseur, 40),

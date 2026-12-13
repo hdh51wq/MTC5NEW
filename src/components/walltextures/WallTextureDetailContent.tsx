@@ -261,14 +261,18 @@ export default function WallTextureDetailContent({
               accordions. */}
           <div>
             <h1 className="font-display text-4xl font-bold text-brand-dark sm:text-5xl">
-              {product.name} {product.size} {product.material}
+              {[product.name, product.size, product.material].filter(Boolean).join(" ")}
             </h1>
-            <p className="mt-3 text-sm text-brand-dark/70">
-              {t("dimensionsLabel")} : {product.dimensions}
-            </p>
-            <p className="mt-1 text-sm text-brand-dark/70">
-              {product.tilesPerM2} {t("tilesPerM2")}
-            </p>
+            {product.dimensions && (
+              <p className="mt-3 text-sm text-brand-dark/70">
+                {t("dimensionsLabel")} : {product.dimensions}
+              </p>
+            )}
+            {product.tilesPerM2 > 0 && (
+              <p className="mt-1 text-sm text-brand-dark/70">
+                {product.tilesPerM2} {t("tilesPerM2")}
+              </p>
+            )}
 
             {/* Variant swatches. */}
             <div className="mt-4 flex items-center gap-2">

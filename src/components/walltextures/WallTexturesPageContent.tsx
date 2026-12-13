@@ -24,10 +24,10 @@ type FilterKey =
   | "finish"
   | "type";
 
+// Size/material filters removed (user 2026-12-13: hide size, remove
+// material for the 74 motifs).
 const FILTERS: { key: FilterKey; get: (p: (typeof WALL_TEXTURES)[number]) => string }[] = [
   { key: "colour", get: (p) => p.colour },
-  { key: "size", get: (p) => p.size },
-  { key: "material", get: (p) => p.material },
   { key: "look", get: (p) => p.look },
   { key: "room", get: (p) => p.room },
   { key: "design", get: (p) => p.design },
@@ -78,7 +78,7 @@ export default function WallTexturesPageContent() {
         <div className="mx-auto flex max-w-[1600px] flex-nowrap items-center gap-x-4 overflow-x-auto px-4 py-3">
           {FILTERS.map(({ key, get }) => {
             const options = Array.from(
-              new Set(WALL_TEXTURES.map((p) => get(p))),
+              new Set(WALL_TEXTURES.map((p) => get(p)).filter(Boolean)),
             );
             return (
               <label key={key} className="flex shrink-0 items-center gap-2 text-sm">
@@ -124,7 +124,7 @@ export default function WallTexturesPageContent() {
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-stone-100">
                   <Image
                     src={p.heroImage}
-                    alt={`${p.name} ${p.size} ${p.material}`}
+                    alt={p.name}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
@@ -149,7 +149,7 @@ export default function WallTexturesPageContent() {
                   ))}
                 </div>
                 <h2 className="mt-2 font-display text-lg font-bold text-brand-dark group-hover:text-brand-orange">
-                  {p.name} {p.size} {p.material}
+                  {[p.name, p.size, p.material].filter(Boolean).join(" ")}
                 </h2>
               </Link>
             ))}

@@ -40,7 +40,6 @@ export const productSubtypes: ProductSubtype[] = [
   { type: "marbre", id: "marbre-kyknos", name: { fr: "Kyknos", en: "Kyknos" }, image: "/materiaux/marbre/marbre-kyknos.webp" },
   { type: "marbre", id: "marbre-marron-emperador", name: { fr: "Marron Emperador Foncé", en: "Dark Emperador Brown" }, image: "/materiaux/marbre/marbre-marron-emperador.webp" },
   { type: "marbre", id: "marbre-marron-imperador-light", name: { fr: "Marron Imperador Clair", en: "Light Imperador Brown" }, image: "/materiaux/marbre/marbre-marron-imperador-light.webp" },
-  { type: "marbre", id: "marbre-noce", name: { fr: "Noce", en: "Noce" }, image: "/materiaux/marbre/marbre-noce.webp" },
   { type: "marbre", id: "marbre-noir-aziza", name: { fr: "Noir Aziza", en: "Aziza Black" }, image: "/materiaux/marbre/marbre-noir-aziza.webp" },
   { type: "marbre", id: "marbre-noir-portoro", name: { fr: "Noir Portoro", en: "Portoro Black" }, image: "/materiaux/marbre/marbre-noir-portoro.webp" },
   { type: "marbre", id: "marbre-noir-portoro-2", name: { fr: "Noir Portoro 2", en: "Portoro Black 2" }, image: "/materiaux/marbre/marbre-noir-portoro-2.webp" },

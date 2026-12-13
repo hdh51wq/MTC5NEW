@@ -49,7 +49,6 @@ export const WHITE_FLOOR_MARBLE_SLUGS: string[] = [
   "marbre-laza",
   "marbre-marron-emperador",
   "marbre-marron-imperador-light",
-  "marbre-noce",
   "marbre-noir-aziza",
   "marbre-noir-portoro",
   "marbre-noir-portoro-2",

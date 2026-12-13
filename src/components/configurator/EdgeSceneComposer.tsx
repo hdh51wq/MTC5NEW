@@ -15,8 +15,8 @@ import { useEffect, useRef } from "react";
 // Mask + layer work lives in ~/workspace/sam-edge-profiles/.
 // ---------------------------------------------------------------------------
 
-export const EDGE_SIZE = 1638;
-export const EDGE_HEIGHT = 2048;
+export const EDGE_SIZE = 1254;
+export const EDGE_HEIGHT = 1254;
 
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -74,6 +74,7 @@ export default function EdgeSceneComposer({
         octx.drawImage(base, 0, 0, EDGE_SIZE, EDGE_HEIGHT);
 
         try {
+          if (!edgeLayer) throw new Error("no layer yet");
           const layer = await getCached(edgeLayer);
           if (seq !== seqRef.current) return;
           octx.drawImage(layer, 0, 0, EDGE_SIZE, EDGE_HEIGHT);

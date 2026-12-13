@@ -122,7 +122,9 @@ export default function ProductDetailContent({
   // shown is a catalogue texture — the kitchen/table scene photos
   // and the baked -wm photos (already marked) stay as they are.
   const showGalleryWatermark =
-    product.images.includes(mainImage) && !mainImage.includes("-wm.webp");
+    product.images.includes(mainImage) &&
+    mainImage.startsWith("/materiaux/") &&
+    !mainImage.includes("-wm.webp");
 
   return (
     <div className="min-h-screen bg-brand-light selection:bg-brand-orange/20 selection:text-brand-dark">
@@ -283,9 +285,12 @@ export default function ProductDetailContent({
                 href={`/${locale}/stone-gallery/${product.slug}#stone-gallery`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group mt-5 inline-flex items-center gap-2 whitespace-nowrap text-[15px] font-semibold text-brand-dark"
+                className="group mt-5 inline-flex items-center gap-3 whitespace-nowrap text-[15px] font-semibold text-brand-dark"
               >
-                <span className="link-underline-draw">{t("detail.exploreGallery", { name })}</span>
+                {/* Company logo left of the link, orange line always
+                    drawn (user 2026-12-13) — no hover needed. */}
+                <img src="/logo.png" alt="" className="h-9 w-auto shrink-0" />
+                <span className="link-underline-draw link-underline-draw--active">{t("detail.exploreGallery", { name })}</span>
                 <span aria-hidden>→</span>
               </a>
             ) : null}
@@ -313,10 +318,18 @@ export default function ProductDetailContent({
                     {t("detail.finishTitle")}
                   </h3>
                   <p className="mt-5 text-[15px] font-bold uppercase tracking-wide text-brand-dark">
-                    {t("detail.finishName")}
+                    {product.slug === "marbre-noir-portoro"
+                      ? locale === "fr"
+                        ? "Lustré"
+                        : "Polished"
+                      : t("detail.finishName")}
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-text-muted">
-                    {t("detail.finishDesc")}
+                    {product.slug === "marbre-noir-portoro"
+                      ? locale === "fr"
+                        ? "Surface polie et brillante qui fait ressortir les veines dorées"
+                        : "Polished, glossy surface that brings out the golden veins"
+                      : t("detail.finishDesc")}
                   </p>
                 </div>
                 <div>
@@ -324,7 +337,7 @@ export default function ProductDetailContent({
                     {t("detail.thicknessTitle")}
                   </h3>
                   <div className="mt-5 space-y-3">
-                    {[1.2, 2.0, 3.0].map((value) => (
+                    {(product.slug === "marbre-noir-portoro" ? [2.0] : [1.2, 2.0, 3.0]).map((value) => (
                       <button
                         key={value}
                         type="button"
@@ -382,7 +395,13 @@ export default function ProductDetailContent({
             </h2>
             <div className="mx-auto mt-4 h-px w-16 bg-[#B08D3C]" aria-hidden />
             <p className="mt-4 font-serif text-base text-text-muted">
-              {t("detail.finishWord")} {t("detail.finishName")} ·{" "}
+              {t("detail.finishWord")}{" "}
+              {product.slug === "marbre-noir-portoro"
+                ? locale === "fr"
+                  ? "Lustré"
+                  : "Polished"
+                : t("detail.finishName")}{" "}
+              ·{" "}
               {thicknessLabel(thickness, locale)}
             </p>
           </div>

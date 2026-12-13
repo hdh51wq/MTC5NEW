@@ -56,6 +56,16 @@ export const TABLES_MARBLES_JSON_URL = `${TABLES_MARBLES_BLOB_BASE}/tables-marbl
 // Pages URL is deterministic).
 export const BLOB_LAYERS_BASE = `${TABLES_MARBLES_BLOB_BASE}/layers`;
 
+// Boutique product images live in their OWN Cloudflare Pages project
+// (2026-12-13 split): configurator layers = mtc-layers, Boutique =
+// mtc-boutique-layers. Every Pages deployment replaces the whole
+// content, so sharing one project let Boutique and configurator
+// deploys wipe each other out. Never deploy Boutique images to
+// mtc-layers, and never deploy configurator layers to
+// mtc-boutique-layers.
+export const BOUTIQUE_LAYERS_BASE =
+  "https://mtc-boutique-layers.pages.dev/layers";
+
 // The 4 built-in tables heroes, as the seed for the dynamic list JSON.
 // Their layers live in Blob (moved 2026-11-18, same as every other
 // scene's layers); their textures stay in public/ (the catalogue

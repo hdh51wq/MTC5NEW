@@ -44,7 +44,6 @@ export const CONFIGURATOR_MARBLE_SLUGS = [
   "marbre-jurassic",
   "marbre-khadel-gris-clair",
   "marbre-kyknos",
-  "marbre-noce",
   "marbre-noir-aziza",
   "marbre-black-marquina",
   "marbre-noir-portoro",
@@ -123,6 +122,8 @@ export const REDUCED_POOL_EXCLUDED_SLUGS: ReadonlySet<string> = new Set([
   "marbre-brown-forest",
   "marbre-green-forest",
   "marbre-tabacco",
+  // Noce removed from Marbre in the reduced pool (user 2026-12-13):
+  // 49 -> 48 stones (Marbre 41 + Travertin 7).
 ]);
 
 export function isInReducedPool(marble: Product): boolean {

@@ -21,7 +21,7 @@ import {
   type BoutiqueDimensionValue,
 } from "@/data/boutiqueDimensions";
 import BoutiqueDimensionsSelector from "@/components/configurator/BoutiqueDimensionsSelector";
-import { BLOB_LAYERS_BASE } from "@/lib/admin/marbles";
+import { BOUTIQUE_LAYERS_BASE } from "@/lib/admin/marbles";
 import type { Locale, Product } from "@/types/content";
 import { localized } from "@/types/content";
 import ConsoleSceneComposer from "@/components/configurator/ConsoleSceneComposer";
@@ -76,7 +76,7 @@ const calacatta =
   CONSOLE_MARBLES[0];
 
 function marbleLayerFor(slug: string): string {
-  return `${BLOB_LAYERS_BASE}/boutique/consoles/lagine/marble-${slug}.webp`;
+  return `${BOUTIQUE_LAYERS_BASE}/boutique/consoles/lagine/marble-${slug}.webp`;
 }
 
 export default function ConsoleShowroom({ locale }: { locale: Locale }) {

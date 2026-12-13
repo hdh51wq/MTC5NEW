@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/lib/i18n/routing";
-import { findVisibleProduct, getSameColorProducts } from "@/lib/catalogue";
-import { STONE_GALLERY } from "@/data/stoneGallery";
+import {
+  findVisibleProduct,
+  getSameColorProducts,
+  getVisibleCatalogueProducts,
+} from "@/lib/catalogue";
 import { localized, type Locale } from "@/types/content";
 import StoneGalleryContent from "@/components/stone-gallery/StoneGalleryContent";
 
@@ -19,7 +22,10 @@ type Props = {
  */
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
-    Object.keys(STONE_GALLERY).map((slug) => ({ locale, slug })),
+    getVisibleCatalogueProducts().map((product) => ({
+      locale,
+      slug: product.slug,
+    })),
   );
 }
 
@@ -40,7 +46,7 @@ export default async function StoneGalleryPage({ params }: Props) {
   setRequestLocale(loc);
 
   const product = findVisibleProduct(slug);
-  if (!product || !(slug in STONE_GALLERY)) notFound();
+  if (!product) notFound();
 
   // DISCOVER shows only stones of the same colour as this one
   // (user 2026-12-12).

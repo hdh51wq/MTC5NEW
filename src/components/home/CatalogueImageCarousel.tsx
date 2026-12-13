@@ -172,6 +172,12 @@ export type CatalogueImageCarouselProps = {
   // instead of cropped to fill the frame. The Usine popup passes
   // USINE_PORTRAIT_IMAGES; other popups pass nothing.
   portraitImages?: ReadonlySet<string>;
+  // Bottom-anchored shots (2026-12-13, Les Finitions popup): square
+  // scene photos cropped by the 4/3 / 16/9 frame lose their bottom
+  // when centred — these render object-bottom so the crop comes off
+  // the top instead. Finitions passes images.slice(1); the first
+  // texture close-up stays centred.
+  bottomImages?: ReadonlySet<string>;
   // Watermark (2026-12-07, user request): the MTC watermark image the
   // user sent (public/watermark.jpg — column logo + "MARBRERIE TUNIS
   // CARTHAGE" + Arabic line, 6 marks across the field). Its marks
@@ -220,6 +226,7 @@ const CatalogueImageCarousel = memo(function CatalogueImageCarousel({
   collapsedAspect = "aspect-[4/3]",
   expandedAspect = "aspect-[16/9]",
   portraitImages,
+  bottomImages,
   watermark,
   watermarkDual,
   watermarkHalo,
@@ -326,7 +333,7 @@ const CatalogueImageCarousel = memo(function CatalogueImageCarousel({
           aria-hidden={imageIndex === index ? undefined : true}
           decoding="async"
           className={`pointer-events-none absolute inset-0 h-full w-full ${
-            portraitImages?.has(images[imageIndex]) ? "object-contain" : "object-cover"
+            portraitImages?.has(images[imageIndex]) ? "object-contain" : bottomImages?.has(images[imageIndex]) ? "object-cover object-bottom" : "object-cover"
           }`}
           initial={{ opacity: imageIndex === index ? 1 : 0 }}
           animate={{ opacity: imageIndex === index ? 1 : 0 }}

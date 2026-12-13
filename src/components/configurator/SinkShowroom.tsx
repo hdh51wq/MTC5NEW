@@ -21,7 +21,7 @@ import {
   type BoutiqueDimensionValue,
 } from "@/data/boutiqueDimensions";
 import BoutiqueDimensionsSelector from "@/components/configurator/BoutiqueDimensionsSelector";
-import { BLOB_LAYERS_BASE } from "@/lib/admin/marbles";
+import { BOUTIQUE_LAYERS_BASE } from "@/lib/admin/marbles";
 import type { Locale, Product } from "@/types/content";
 import { localized } from "@/types/content";
 import SinkSceneComposer from "@/components/configurator/SinkSceneComposer";
@@ -148,7 +148,7 @@ const SINK_LAYER_VERSION: Record<SinkId, string> = {
 };
 
 function marbleLayerFor(sink: SinkId, slug: string): string {
-  return `${BLOB_LAYERS_BASE}/boutique/sinks/${sink}/${SINK_LAYER_VERSION[sink]}marble-${slug}.webp`;
+  return `${BOUTIQUE_LAYERS_BASE}/boutique/sinks/${sink}/${SINK_LAYER_VERSION[sink]}marble-${slug}.webp`;
 }
 
 export default function SinkShowroom({

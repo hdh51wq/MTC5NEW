@@ -115,7 +115,7 @@ const FinitionsCard = memo(function FinitionsCard({
       onClick={() => { if (!expanded) handleToggle(); }}
     >
       <div className="relative">
-        <CatalogueImageCarousel images={finition.images} alt={title} expanded={expanded} onToggle={handleToggle} index={photoIndex} onIndexChange={setPhotoIndex} />
+        <CatalogueImageCarousel images={finition.images} alt={title} expanded={expanded} onToggle={handleToggle} index={photoIndex} onIndexChange={setPhotoIndex} bottomImages={new Set(finition.images.slice(1))} />
         {!expanded && hasMultiple ? (
           <>
             <button

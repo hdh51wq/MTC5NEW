@@ -58,7 +58,7 @@ const variantStyles: Record<
   black: {
     border: "border-[#1c1913]",
     text: "text-[#1c1913]",
-    hoverText: "group-hover:text-[#f4f0e6]",
+    hoverText: "group-hover:text-[#f4f0e6] group-active:text-[#f4f0e6]",
     fill: "bg-[#1c1913]",
     line: "bg-[#b08d4f]",
     focusRing: "focus-visible:ring-[#1c1913]/30",
@@ -66,7 +66,7 @@ const variantStyles: Record<
   orange: {
     border: "border-[#1c1913]",
     text: "text-[#1c1913]",
-    hoverText: "group-hover:text-[#f4f0e6]",
+    hoverText: "group-hover:text-[#f4f0e6] group-active:text-[#f4f0e6]",
     fill: "bg-[#1c1913]",
     line: "bg-[#b08d4f]",
     focusRing: "focus-visible:ring-[#1c1913]/30",
@@ -74,7 +74,7 @@ const variantStyles: Record<
   white: {
     border: "border-[#f4f0e6]",
     text: "text-[#f4f0e6]",
-    hoverText: "group-hover:text-[#1c1913]",
+    hoverText: "group-hover:text-[#1c1913] group-active:text-[#1c1913]",
     fill: "bg-[#f4f0e6]",
     line: "bg-[#b08d4f]",
     focusRing: "focus-visible:ring-white/40",
@@ -87,7 +87,7 @@ const variantStyles: Record<
   orangeWhite: {
     border: "border-[#f4f0e6]",
     text: "text-[#f4f0e6]",
-    hoverText: "group-hover:text-white",
+    hoverText: "group-hover:text-white group-active:text-white",
     fill: "bg-[#ef5d36]",
     line: "bg-[#f4f0e6]",
     focusRing: "focus-visible:ring-white/40",
@@ -100,7 +100,7 @@ const variantStyles: Record<
   orangeOnLight: {
     border: "border-[#ef5d36]",
     text: "text-[#ef5d36]",
-    hoverText: "group-hover:text-white",
+    hoverText: "group-hover:text-white group-active:text-white",
     fill: "bg-[#ef5d36]",
     line: "bg-[#f4f0e6]",
     focusRing: "focus-visible:ring-[#ef5d36]/40",
@@ -154,7 +154,7 @@ export const GhostButton = forwardRef<
   const containerClasses = [
     // Test-page base (2026-12-10): Jost (inherited), 12px, weight 400,
     // tracking .24em widening to .3em on hover, uppercase, square.
-    "group relative inline-flex items-center justify-center overflow-hidden border bg-transparent font-normal uppercase tracking-[0.24em] hover:tracking-[0.3em] select-none transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 isolate",
+    "group relative inline-flex items-center justify-center overflow-hidden border bg-transparent font-normal uppercase tracking-[0.24em] hover:tracking-[0.3em] active:tracking-[0.3em] select-none transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 isolate",
     currentVariant.border,
     currentVariant.focusRing,
     currentSize,
@@ -177,7 +177,7 @@ export const GhostButton = forwardRef<
     "pointer-events-none absolute inset-0 translate-y-full transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]",
     currentVariant.fill,
     fillActive
-      ? "group-hover:translate-y-0 group-focus-visible:translate-y-0"
+      ? "group-hover:translate-y-0 group-focus-visible:translate-y-0 group-active:translate-y-0"
       : "group-hover:translate-y-full",
   ]
     .filter(Boolean)
@@ -186,7 +186,7 @@ export const GhostButton = forwardRef<
   const goldLineClasses = [
     "pointer-events-none absolute inset-x-0 bottom-0 z-10 h-px scale-x-0 transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]",
     currentVariant.line,
-    fillActive ? "group-hover:scale-x-100 group-focus-visible:scale-x-100" : "",
+    fillActive ? "group-hover:scale-x-100 group-focus-visible:scale-x-100 group-active:scale-x-100" : "",
   ]
     .filter(Boolean)
     .join(" ");

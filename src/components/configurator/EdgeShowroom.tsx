@@ -48,10 +48,10 @@ import EdgeProfileDiagram from "@/components/configurator/EdgeProfileDiagram";
 // ---------------------------------------------------------------------------
 
 const REFERENCE_IMAGE =
-  "/configurateur/photo-edge/edge-original.webp";
+  "/configurateur/photo-edge/edge-kitchen-2026.webp";
 
-const MARBLE_DOT = { left: "54.9%", top: "51.3%" };
-const PROFILE_DOT = { left: "61%", top: "73.2%" };
+const MARBLE_DOT = { left: "50%", top: "38%" };
+const PROFILE_DOT = { left: "65%", top: "49%" };
 
 function HotspotDot({
   left,
@@ -309,13 +309,13 @@ export default function EdgeShowroom({ locale }: { locale: Locale }) {
           <div
             className={`relative mx-auto w-full overflow-hidden rounded-3xl bg-[#1c1a18] shadow-xl${
               lecture
-                ? " max-w-[calc((100dvh_-_18rem)_*_0.7998)] max-md:max-w-[calc((100dvh_-_26rem)_*_0.7998)]"
+                ? " max-w-[calc(100dvh_-_18rem)] max-md:max-w-[calc(100dvh_-_26rem)]"
                 : ""
             }`}
           >
             <div
               ref={sceneWrapRef}
-              className="relative mx-auto aspect-[1638/2048] w-full transition-opacity duration-500"
+              className="relative mx-auto aspect-square w-full transition-opacity duration-500"
             >
               <EdgeSceneComposer
                 baseImage={REFERENCE_IMAGE}

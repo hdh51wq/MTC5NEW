@@ -502,15 +502,29 @@ export default function DevisForm({ locale, initialCountry }: DevisFormProps) {
                 <input type="hidden" {...register(`products.${activeIndex}.largeur`)} />
                 <input type="hidden" {...register(`products.${activeIndex}.epaisseur`)} />
                 <div className="grid gap-4 sm:grid-cols-[180px_minmax(0,1fr)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={activeBoutiqueProduct.layerUrl(activeProduct.variete ?? activeBoutiqueProduct.defaultSlug)}
-                    alt={currentLocale === "fr" ? activeBoutiqueProduct.nameFr : activeBoutiqueProduct.nameEn}
-                    className="h-40 w-full rounded-xl border border-brand-orange/20 object-cover"
-                    onError={(event) => {
-                      event.currentTarget.src = activeBoutiqueProduct.baseImage;
-                    }}
-                  />
+                  {/* Photo exactly as on the product page (user
+                      2026-12-13): base photo WITH its background,
+                      chosen-stone layer composited on top — some
+                      layers (Lystra) are transparent cutouts and
+                      must never show without the background. */}
+                  <div className="relative h-40 w-full overflow-hidden rounded-xl border border-brand-orange/20">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={activeBoutiqueProduct.baseImage}
+                      alt=""
+                      aria-hidden
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={activeBoutiqueProduct.layerUrl(activeProduct.variete ?? activeBoutiqueProduct.defaultSlug)}
+                      alt={currentLocale === "fr" ? activeBoutiqueProduct.nameFr : activeBoutiqueProduct.nameEn}
+                      className="absolute inset-0 h-full w-full object-cover"
+                      onError={(event) => {
+                        event.currentTarget.style.display = "none";
+                      }}
+                    />
+                  </div>
                   <div className="space-y-3">
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">{t("fields.boutiquePiece")}</p>

@@ -8,8 +8,9 @@ import {
   BOUTIQUE_PRODUCTS,
   type BoutiqueCategory,
 } from "@/data/boutiqueProducts";
-import { STONE_GALLERY } from "@/data/stoneGallery";
+import { GALLERY_PIECE_IDS, STONE_GALLERY } from "@/data/stoneGallery";
 import { lockBodyScroll } from "@/lib/scrollLock";
+import { OPEN_CATALOGUE_SESSION_KEY } from "@/components/devis/QuoteBasketContext";
 import { localized, type Locale, type Product } from "@/types/content";
 
 // Stone Gallery page (2026-12-12, user): one black editorial page per
@@ -63,18 +64,32 @@ export default function StoneGalleryContent({
   const category = localized(product.category, locale);
   const description = localized(product.description, locale);
   const entry = STONE_GALLERY[product.slug];
-  const photos = entry?.photos ?? [];
+  // Default gallery (rollout 2026-12-13): the 3 pieces photographed
+  // in this exact stone — Boutique base photo + stone layer on top.
+  const photos =
+    entry?.photos ??
+    GALLERY_PIECE_IDS.map((pieceId) => {
+      const piece = BOUTIQUE_PRODUCTS.find((item) => item.id === pieceId);
+      return piece
+        ? {
+            src: piece.layerUrl(product.slug),
+            baseSrc: piece.baseImage,
+            pieceId,
+          }
+        : null;
+    }).filter((photo): photo is NonNullable<typeof photo> => Boolean(photo));
   const heroDark = LIGHT_STONE_COLORS.has(product.color);
 
   const pieceById = (id: string) =>
     BOUTIQUE_PRODUCTS.find((piece) => piece.id === id);
-  const pieceName = (id: string) => {
+  const pieceName = (id?: string) => {
+    if (!id) return name;
     const piece = pieceById(id);
     if (!piece) return id;
     return locale === "fr" ? piece.nameFr : piece.nameEn;
   };
-  const pieceHref = (id: string) =>
-    pieceById(id)?.configuratorHref?.(locale) ?? `/${locale}/boutique`;
+  const pieceHref = (id?: string) =>
+    (id ? pieceById(id) : undefined)?.configuratorHref?.(locale) ?? `/${locale}/boutique`;
 
   // Pieces really available in this stone (their stone pool includes
   // it) — the 7 reduced-pool pieces drop out for stones outside
@@ -121,10 +136,26 @@ export default function StoneGalleryContent({
 
   const specRows: { label: string; value: string }[] = [
     { label: tDetail("materialLabel"), value: category },
-    { label: tDetail("finishTitle"), value: tDetail("finishName") },
+    {
+      label: tDetail("finishTitle"),
+      // Noir Portoro: Lustré, 2,0 cm only (user 2026-12-13).
+      value:
+        product.slug === "marbre-noir-portoro"
+          ? locale === "fr"
+            ? "Lustré"
+            : "Polished"
+          : tDetail("finishName"),
+    },
     {
       label: tDetail("thicknessTitle"),
-      value: locale === "fr" ? "1,2 · 2,0 · 3,0 cm" : "1.2 · 2.0 · 3.0 cm",
+      value:
+        product.slug === "marbre-noir-portoro"
+          ? locale === "fr"
+            ? "2,0 cm"
+            : "2.0 cm"
+          : locale === "fr"
+            ? "1,2 · 2,0 · 3,0 cm"
+            : "1.2 · 2.0 · 3.0 cm",
     },
     { label: tDetail("formatTitle"), value: tDetail("formatValue") },
   ];
@@ -162,8 +193,18 @@ export default function StoneGalleryContent({
                 {t("home")}
               </Link>
               <span aria-hidden>/</span>
+              {/* La Collection opens the Notre Collection popup on
+                  the homepage (user 2026-12-13), not the full
+                  /produits page — same session-key trick as
+                  "Retour à la collection" on the stone page. */}
               <Link
-                href={`/${locale}/produits`}
+                href={`/${locale}/#produits`}
+                onClick={() =>
+                  window.sessionStorage.setItem(
+                    OPEN_CATALOGUE_SESSION_KEY,
+                    "1",
+                  )
+                }
                 className="transition hover:opacity-60"
               >
                 {t("collection")}
@@ -223,7 +264,7 @@ export default function StoneGalleryContent({
           Hover reveals the piece name; click opens the lightbox.
           The Explore button on the product page lands here. */}
       <section id="stone-gallery" className="scroll-mt-28 px-4 md:px-10">
-        <div className="grid gap-4 sm:grid-cols-3 md:gap-6">
+        <div className={`grid gap-4 md:gap-6 ${photos.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
           {photos.map((photo, index) => (
             <button
               key={photo.src}
@@ -232,13 +273,31 @@ export default function StoneGalleryContent({
               aria-label={pieceName(photo.pieceId)}
               className="group relative aspect-[3/4] overflow-hidden text-left focus:outline-none"
             >
-              <Image
-                src={photo.src}
-                alt={pieceName(photo.pieceId)}
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                sizes="(max-width: 640px) 100vw, 33vw"
-              />
+              {photo.baseSrc ? (
+                <>
+                  {/* Plain <img>: Boutique layers host is not in
+                      next/image remotePatterns. */}
+                  <img
+                    src={photo.baseSrc}
+                    alt=""
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                  <img
+                    src={photo.src}
+                    alt={pieceName(photo.pieceId)}
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </>
+              ) : (
+                <Image
+                  src={photo.src}
+                  alt={pieceName(photo.pieceId)}
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  sizes="(max-width: 640px) 100vw, 33vw"
+                />
+              )}
+              {photo.pieceId ? (
               <span className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/70 to-transparent px-5 pb-5 pt-16 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                 <span className="font-display text-xl text-white">
                   {pieceName(photo.pieceId)}
@@ -247,6 +306,7 @@ export default function StoneGalleryContent({
                   ↗
                 </span>
               </span>
+              ) : null}
             </button>
           ))}
         </div>
@@ -402,13 +462,28 @@ export default function StoneGalleryContent({
             </button>
           </div>
           <div className="relative flex-1 px-5 md:px-24">
-            <Image
-              src={photos[lightboxIndex].src}
-              alt={pieceName(photos[lightboxIndex].pieceId)}
-              fill
-              className="object-contain"
-              sizes="100vw"
-            />
+            {photos[lightboxIndex].baseSrc ? (
+              <>
+                <img
+                  src={photos[lightboxIndex].baseSrc}
+                  alt=""
+                  className="absolute inset-0 h-full w-full object-contain"
+                />
+                <img
+                  src={photos[lightboxIndex].src}
+                  alt={pieceName(photos[lightboxIndex].pieceId)}
+                  className="absolute inset-0 h-full w-full object-contain"
+                />
+              </>
+            ) : (
+              <Image
+                src={photos[lightboxIndex].src}
+                alt={pieceName(photos[lightboxIndex].pieceId)}
+                fill
+                className="object-contain"
+                sizes="100vw"
+              />
+            )}
             <button
               type="button"
               onClick={() => stepLightbox(-1)}
@@ -427,6 +502,8 @@ export default function StoneGalleryContent({
             </button>
           </div>
           <div className="flex items-center justify-center gap-6 px-5 py-6">
+            {photos[lightboxIndex].pieceId ? (
+              <>
             <span className="font-display text-xl text-white">
               {pieceName(photos[lightboxIndex].pieceId)}
             </span>
@@ -436,6 +513,8 @@ export default function StoneGalleryContent({
             >
               <span className="link-underline-draw">{t("viewPiece")}</span> ↗
             </Link>
+              </>
+            ) : null}
           </div>
         </div>
       ) : null}

@@ -58,23 +58,30 @@ export function findVisibleProduct(slug: string): Product | undefined {
 }
 
 /**
- * Similar colours for a stone's product page: same material group,
- * browse-visible only (hidden slugs never leak in), the stone itself
- * excluded, in catalogue display order.
+ * Similar colours for a stone's product page (fixed 2026-12-13,
+ * user): stones of the SAME COLOUR as this stone — Botticino (beige)
+ * shows beige stones, Noir Portoro shows black ones. Before, it
+ * filtered by material only, so every Marbre page showed the same
+ * first 4 cards. Browse-visible only, the stone itself excluded;
+ * the list starts after this stone in catalogue order (wrapping),
+ * so two stones of the same colour don't show identical cards.
  */
 export function getSimilarProducts(
   product: Product,
   locale: Locale,
   limit = 4,
 ): Product[] {
-  return getVisibleCatalogueProducts()
-    .filter(
-      (candidate) =>
-        candidate.productType === product.productType &&
-        candidate.slug !== product.slug,
-    )
-    .sort((a, b) => compareCatalogueProducts(a, b, locale))
-    .slice(0, limit);
+  const sameColour = getVisibleCatalogueProducts()
+    .filter((candidate) => candidate.color === product.color)
+    .sort((a, b) => compareCatalogueProducts(a, b, locale));
+  const index = sameColour.findIndex(
+    (candidate) => candidate.slug === product.slug,
+  );
+  const rotated =
+    index >= 0
+      ? [...sameColour.slice(index + 1), ...sameColour.slice(0, index)]
+      : sameColour.filter((candidate) => candidate.slug !== product.slug);
+  return rotated.slice(0, limit);
 }
 
 /**

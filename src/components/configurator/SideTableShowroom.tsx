@@ -21,7 +21,7 @@ import {
   type BoutiqueDimensionValue,
 } from "@/data/boutiqueDimensions";
 import BoutiqueDimensionsSelector from "@/components/configurator/BoutiqueDimensionsSelector";
-import { BLOB_LAYERS_BASE } from "@/lib/admin/marbles";
+import { BOUTIQUE_LAYERS_BASE } from "@/lib/admin/marbles";
 import type { Locale, Product } from "@/types/content";
 import { localized } from "@/types/content";
 import SideTableSceneComposer from "@/components/configurator/SideTableSceneComposer";
@@ -95,7 +95,7 @@ const TABLE_CONFIG: Record<
     // New product (2026-12-10): no local original photo — the base
     // is the AI version in Light Travertine, served from the layers
     // host, same URL as the Boutique card's base image. 1600px.
-    baseImage: `${BLOB_LAYERS_BASE}/boutique/tables/smyrna/marble-travertin-classique.webp`,
+    baseImage: `${BOUTIQUE_LAYERS_BASE}/boutique/tables/smyrna/marble-travertin-classique.webp`,
     size: 1600,
     titleKey: "smyrnaTitle",
     descriptionKey: "smyrnaDescription",
@@ -106,7 +106,7 @@ const TABLE_CONFIG: Record<
     // New product (2026-12-10): no local original photo — the base
     // is the AI version in Rosso Levanto, served from the layers
     // host (prefixed file name — the unprefixed one 404s). 1600px.
-    baseImage: `${BLOB_LAYERS_BASE}/boutique/tables/claros/marble-marbre-rosso-levanto.webp`,
+    baseImage: `${BOUTIQUE_LAYERS_BASE}/boutique/tables/claros/marble-marbre-rosso-levanto.webp`,
     size: 1600,
     titleKey: "clarosTitle",
     descriptionKey: "clarosDescription",
@@ -202,7 +202,7 @@ const calacatta =
   TABLE_MARBLES[0];
 
 function marbleLayerFor(table: SideTableId, slug: string): string {
-  return `${BLOB_LAYERS_BASE}/boutique/tables/${table}/marble-${slug}.webp`;
+  return `${BOUTIQUE_LAYERS_BASE}/boutique/tables/${table}/marble-${slug}.webp`;
 }
 
 export default function SideTableShowroom({

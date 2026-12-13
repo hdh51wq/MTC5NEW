@@ -88,14 +88,14 @@ export const configuratorRooms: ConfiguratorRoom[] = [
     // 2026-11-22: the 5th card — countertop edge profiles. The image
     // is the scene photo itself (the island corner).
     id: "edgeProfiles",
-    image: "/configurateur/photo-edge/edge-original.webp",
+    image: "/configurateur/photo-edge/edge-kitchen-2026.webp",
     name: lt("Bords de Plan de Travail", "Countertop Edge Profiles"),
     description: lt(
       "Choisissez la finition du bord de votre plan de travail",
       "Choose the edge finish for your countertop",
     ),
     bullets: [
-      lt("13 profils de bords", "13 edge profiles"),
+      lt("17 profils de bords", "17 edge profiles"),
       lt("2 marbres : Calacatta et Marron Emperador", "2 marbles: Calacatta and Marron Emperador"),
       lt("Aperçu photo réaliste", "Realistic photo preview"),
     ],

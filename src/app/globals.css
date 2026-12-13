@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&display=swap");
 @import "tailwindcss";
 @import "react-international-phone/style.css";
 
@@ -44,6 +45,7 @@ input[autocomplete="tel"] {
    share this value so they always match the header. */
 :root {
   --header-h: 72px;
+  --font-cormorant: "Cormorant Garamond", Georgia, serif;
 }
 
 html {
@@ -143,12 +145,14 @@ section[id] {
 }
 
 .lux-cursor-bloom:hover .lux-bloom,
-.lux-cursor-bloom:focus-visible .lux-bloom {
+.lux-cursor-bloom:focus-visible .lux-bloom,
+.lux-cursor-bloom:active .lux-bloom {
   transform: translate(-50%, -50%) scale(16);
 }
 
 .lux-cursor-bloom:hover,
-.lux-cursor-bloom:focus-visible {
+.lux-cursor-bloom:focus-visible,
+.lux-cursor-bloom:active {
   border-color: #ef5d36;
   color: #ffffff;
 }
@@ -190,7 +194,8 @@ section[id] {
 }
 
 .lux-double-frame:hover,
-.lux-double-frame:focus-visible {
+.lux-double-frame:focus-visible,
+.lux-double-frame:active {
   color: #8a6c36;
   letter-spacing: 0.3em;
   outline-color: rgba(176, 141, 79, 0.85);
@@ -198,15 +203,18 @@ section[id] {
 }
 
 .lux-double-frame-keep:hover,
-.lux-double-frame-keep:focus-visible {
+.lux-double-frame-keep:focus-visible,
+.lux-double-frame-keep:active {
   outline-color: rgba(176, 141, 79, 0.85);
   outline-offset: 4px;
 }
 
 .lux-double-frame:hover::after,
 .lux-double-frame:focus-visible::after,
+.lux-double-frame:active::after,
 .lux-double-frame-keep:hover::after,
-.lux-double-frame-keep:focus-visible::after {
+.lux-double-frame-keep:focus-visible::after,
+.lux-double-frame-keep:active::after {
   border-color: rgba(176, 141, 79, 0.85);
 }
 

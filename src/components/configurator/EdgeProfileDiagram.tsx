@@ -16,21 +16,23 @@ import type { EdgeProfileId } from "@/data/edgeProfiles";
 // ---------------------------------------------------------------------------
 
 const PROFILE_PATHS: Record<EdgeProfileId, string> = {
+  "chanfrein-lustre": "M8,24 H70 L78,32 V40 H8 Z",
   eased: "M8,24 H75 Q78,24 78,27 V37 Q78,40 75,40 H8 Z",
-  waterfall: "M8,24 H78 V60 H68 V40 H8 Z",
-  bevel: "M8,24 H68 L78,34 V40 H8 Z",
-  "half-bullnose": "M8,24 H78 V32 A4,4 0 0 1 78,40 H8 Z",
-  "double-radius": "M8,24 H70 A8,3 0 0 1 78,27 V37 A8,3 0 0 1 70,40 H8 Z",
-  bullnose: "M8,24 H78 A8,8 0 0 1 78,40 H8 Z",
-  "double-bevel": "M8,24 H70 L78,32 L70,40 H8 Z",
+  "quarter-round": "M8,24 H74 A4,4 0 0 1 78,28 V40 H8 Z",
+  "board-ledge": "M8,24 H82 V30 H78 V40 H8 Z",
+  "soft-rounded-top": "M8,24 H66 Q78,24 78,34 V40 H8 Z",
+  "chanfrein-fin": "M8,24 H74 L78,28 V40 H8 Z",
+  "quarter-bevel": "M8,24 H72 L78,30 V40 H8 Z",
+  "half-bevel": "M8,24 H68 L78,34 V40 H8 Z",
+  "matched-bevel": "M8,24 H70 L78,30 V34 L70,40 H8 Z",
   ogee: "M8,24 H70 A8,6 0 0 1 78,30 A8,6 0 0 0 70,40 H8 Z",
-  "step-half-bullnose": "M8,24 H78 V30 H72 V32 A4,4 0 0 1 72,40 H8 Z",
-  "bevel-bullnose": "M8,24 H68 L78,32 A4,4 0 0 1 78,40 H8 Z",
-  "double-ogee":
-    "M8,24 H70 A4,4 0 0 1 74,28 A4,4 0 0 0 70,32 A4,4 0 0 1 74,36 A4,4 0 0 0 70,40 H8 Z",
-  "triple-pencil":
-    "M8,24 H78 A2.67,2.67 0 0 1 78,29.33 A2.67,2.67 0 0 1 78,34.67 A2.67,2.67 0 0 1 78,40 H8 Z",
-  "dupont-bullnose": "M8,24 H74 V28 H78 A6,6 0 0 1 78,40 H8 Z",
+  "cove-ogee": "M8,24 H78 V28 A6,5 0 0 1 72,33 A6,5 0 0 0 78,38 V40 H8 Z",
+  cove: "M8,24 H78 V26 A8,7 0 0 1 70,33 V40 H8 Z",
+  "cove-dupont": "M8,24 H78 V27 A7,6 0 0 1 71,33 H74 A5,5 0 0 1 74,40 H8 Z",
+  "full-bullnose": "M8,24 H78 A8,8 0 0 1 78,40 H8 Z",
+  "hollywood-bevel": "M8,24 H62 L78,38 V40 H8 Z",
+  waterfall: "M8,24 H78 V60 H68 V40 H8 Z",
+  dupont: "M8,24 H74 V28 H78 A6,6 0 0 1 78,40 H8 Z",
 };
 
 export default function EdgeProfileDiagram({

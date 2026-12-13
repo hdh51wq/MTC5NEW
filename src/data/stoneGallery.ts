@@ -18,8 +18,10 @@
 
 export interface StoneGalleryPhoto {
   src: string;
+  /** Base photo under a transparent Boutique layer (rollout photos). */
+  baseSrc?: string;
   /** Boutique piece the photo shows (hover name + lightbox link). */
-  pieceId: string;
+  pieceId?: string;
 }
 
 export interface StoneGalleryEntry {
@@ -53,8 +55,81 @@ export const STONE_GALLERY: Record<string, StoneGalleryEntry> = {
       { src: "/stone-gallery/noir-portoro-lagine.webp", pieceId: "console-lagine" },
     ],
   },
+  "marbre-marron-emperador": {
+    // User lifestyle photos (2026-12-13), also on the product page.
+    photos: [
+      { src: "/stone-gallery/product/marbre-marron-emperador-1.webp" },
+      { src: "/stone-gallery/product/marbre-marron-emperador-2.webp" },
+      { src: "/stone-gallery/product/marbre-marron-emperador-3.webp" },
+    ],
+  },
+  "onyx-vert-2": {
+    // User lifestyle photos (2026-12-13), also on the product page.
+    photos: [
+      { src: "/stone-gallery/product/onyx-vert-2-1.webp" },
+      { src: "/stone-gallery/product/onyx-vert-2-2.webp" },
+    ],
+  },
+  "travertin-navona": {
+    // User lifestyle photos (2026-12-13), also on the product page.
+    photos: [
+      { src: "/stone-gallery/product/travertin-navona-1.webp" },
+      { src: "/stone-gallery/product/travertin-navona-2.webp" },
+      { src: "/stone-gallery/product/travertin-navona-3.webp" },
+      { src: "/stone-gallery/product/travertin-navona-4.webp" },
+      { src: "/stone-gallery/product/travertin-navona-5.webp" },
+      { src: "/stone-gallery/product/travertin-navona-6.webp" },
+    ],
+  },
+  "marbre-rosso-levanto": {
+    // User lifestyle photos (2026-12-13), also on the product page.
+    photos: [
+      { src: "/stone-gallery/product/marbre-rosso-levanto-1.webp" },
+      { src: "/stone-gallery/product/marbre-rosso-levanto-2.webp" },
+      { src: "/stone-gallery/product/marbre-rosso-levanto-3.webp" },
+      { src: "/stone-gallery/product/marbre-rosso-levanto-4.webp" },
+      { src: "/stone-gallery/product/marbre-rosso-levanto-5.webp" },
+      { src: "/stone-gallery/product/marbre-rosso-levanto-6.webp" },
+    ],
+  },
+  "marbre-vert-guatemala": {
+    // User lifestyle photos (2026-12-13), also on the product page.
+    photos: [
+      { src: "/stone-gallery/product/marbre-vert-guatemala-1.webp" },
+      { src: "/stone-gallery/product/marbre-vert-guatemala-2.webp" },
+      { src: "/stone-gallery/product/marbre-vert-guatemala-3.webp" },
+      { src: "/stone-gallery/product/marbre-vert-guatemala-4.webp" },
+      { src: "/stone-gallery/product/marbre-vert-guatemala-5.webp" },
+      { src: "/stone-gallery/product/marbre-vert-guatemala-6.webp" },
+    ],
+  },
+  "onyx-blanc": {
+    // User lifestyle photos (2026-12-13), also on the product page.
+    photos: [
+      { src: "/stone-gallery/product/onyx-blanc-1.webp" },
+      { src: "/stone-gallery/product/onyx-blanc-2.webp" },
+      { src: "/stone-gallery/product/onyx-blanc-3.webp" },
+      { src: "/stone-gallery/product/onyx-blanc-4.webp" },
+    ],
+  },
 };
 
+/** The 3 gallery pieces shown for every stone without custom photos. */
+export const GALLERY_PIECE_IDS = [
+  "table-kibyra",
+  "meuble-vasque-simena",
+  "console-lagine",
+] as const;
+
+// Rollout (user 2026-12-13): every browse-visible stone gets the
+// Stone Gallery — stories + Explore link on its product page and its
+// own gallery page. Hidden catalogue stones stay out. Custom photos
+// above override the default piece photos in this exact stone.
+import { HIDDEN_CATALOGUE_SLUGS, products } from "@/data/products";
+
 export function hasStoneGallery(slug: string): boolean {
-  return slug in STONE_GALLERY;
+  return (
+    !HIDDEN_CATALOGUE_SLUGS.includes(slug) &&
+    products.some((product) => product.slug === slug)
+  );
 }

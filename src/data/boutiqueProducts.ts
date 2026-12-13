@@ -57,14 +57,14 @@
 // served from the layers host, since no local original photo
 // exists in the repo for them.
 //
-// Layer URL pattern (deterministic, Blob): BLOB_LAYERS_BASE/
+// Layer URL pattern (deterministic): BOUTIQUE_LAYERS_BASE/
 // boutique/sinks/<sink>/marble-<slug>.webp for sinks,
 // boutique/consoles/lagine/marble-<slug>.webp for the console,
 // boutique/tables/<table>/marble-<slug>.webp for the side tables,
 // boutique/coffee-tables/gordion/marble-<slug>.webp for Gordion.
 // ---------------------------------------------------------------------------
 
-import { BLOB_LAYERS_BASE } from "@/lib/admin/marbles";
+import { BOUTIQUE_LAYERS_BASE } from "@/lib/admin/marbles";
 import {
   CONFIGURATOR_MARBLE_SLUGS,
   configuratorMarbles,
@@ -108,7 +108,7 @@ export interface BoutiqueProduct {
 // Gordion) plus the 19 AI re-renders (Aigai, Assos, Claros, Ephesus,
 // Kibyra, Laodicea, Limyra, Melitene, Miletus, Smyrna, Nicaea,
 // Parion, Patara, Perge, Priene, Selge, Sinope, Xanthos, Kyme), all live on
-// mtc-layers.pages.dev. A
+// mtc-boutique-layers.pages.dev (own storage since 2026-12-13). A
 // product shows only stones that really exist as an image — adding
 // a slug with no image would fall back to the bare photo, so
 // stoneSlugs must match what is live.
@@ -145,7 +145,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameEn: "Lystra vessel sink",
     baseImage: "/boutique/sinks/lystra-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/sinks/lystra/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/sinks/lystra/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-vasque-lystra`,
     defaultSlug: "marbre-calacatta",
     stoneSlugs: BOUTIQUE_REDUCED_SLUGS,
@@ -157,7 +157,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameEn: "Simena vanity unit",
     baseImage: "/boutique/sinks/simena-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/sinks/simena/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/sinks/simena/marble-${slug}.webp`,
     configuratorHref: (locale) =>
       `/${locale}/configurateur-meuble-vasque-simena`,
     defaultSlug: "marbre-calacatta",
@@ -172,7 +172,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     // v2 layers (2026-11-30): re-extracted with the user's corrected
     // mask v2 — the old mask missed the rim's top face.
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/sinks/kyme/v2/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/sinks/kyme/v2/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-vasque-kyme`,
     defaultSlug: "marbre-calacatta",
     stoneSlugs: BOUTIQUE_REDUCED_SLUGS,
@@ -184,7 +184,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameEn: "Lagine media console",
     baseImage: "/boutique/consoles/lagine-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/consoles/lagine/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/consoles/lagine/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-console-lagine`,
     defaultSlug: "marbre-calacatta",
     stoneSlugs: BOUTIQUE_FULL_SLUGS,
@@ -196,7 +196,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameEn: "Herakleia side table",
     baseImage: "/boutique/tables/herakleia-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/tables/herakleia/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/tables/herakleia/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-herakleia`,
     defaultSlug: "marbre-calacatta",
     stoneSlugs: BOUTIQUE_FULL_SLUGS,
@@ -208,7 +208,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameEn: "Knidos side table",
     baseImage: "/boutique/tables/knidos-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/tables/knidos/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/tables/knidos/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-knidos`,
     defaultSlug: "marbre-calacatta",
     stoneSlugs: BOUTIQUE_FULL_SLUGS,
@@ -220,7 +220,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameEn: "Nysa side table",
     baseImage: "/boutique/tables/nysa-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/tables/nysa/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/tables/nysa/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-nysa`,
     defaultSlug: "marbre-calacatta",
     stoneSlugs: BOUTIQUE_FULL_SLUGS,
@@ -232,7 +232,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameEn: "Gordion Coffee Table",
     baseImage: "/boutique/coffee-tables/gordion-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/coffee-tables/gordion/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/coffee-tables/gordion/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-gordion`,
     defaultSlug: "marbre-calacatta",
     stoneSlugs: BOUTIQUE_REDUCED_SLUGS,
@@ -244,7 +244,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameEn: "Kibyra Coffee Table",
     baseImage: "/boutique/coffee-tables/kibyra-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/coffee-tables/kibyra/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/coffee-tables/kibyra/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-kibyra`,
     defaultSlug: "marbre-rosso-levanto",
     stoneSlugs: BOUTIQUE_FULL_SLUGS,
@@ -256,7 +256,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameEn: "Nicaea Coffee Table",
     baseImage: "/boutique/coffee-tables/nicaea-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/coffee-tables/nicaea/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/coffee-tables/nicaea/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-nicaea`,
     defaultSlug: "marbre-calacatta",
     stoneSlugs: BOUTIQUE_REDUCED_SLUGS,
@@ -268,7 +268,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameEn: "Perge Dining Table",
     baseImage: "/boutique/dining-tables/perge-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/dining-tables/perge/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/dining-tables/perge/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-perge`,
     defaultSlug: "marbre-calacatta",
     stoneSlugs: BOUTIQUE_FULL_SLUGS,
@@ -280,7 +280,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameEn: "Assos Coffee Table",
     baseImage: "/boutique/coffee-tables/assos-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/coffee-tables/assos/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/coffee-tables/assos/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-assos`,
     defaultSlug: "marbre-calacatta",
     stoneSlugs: BOUTIQUE_FULL_SLUGS,
@@ -292,7 +292,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameEn: "Parion Coffee Table",
     baseImage: "/boutique/coffee-tables/parion-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/coffee-tables/parion/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/coffee-tables/parion/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-parion`,
     defaultSlug: "marbre-calacatta",
     stoneSlugs: BOUTIQUE_FULL_SLUGS,
@@ -304,7 +304,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameEn: "Limyra Dining Table",
     baseImage: "/boutique/dining-tables/limyra-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/dining-tables/limyra/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/dining-tables/limyra/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-limyra`,
     defaultSlug: "marbre-calacatta",
     stoneSlugs: BOUTIQUE_FULL_SLUGS,
@@ -316,7 +316,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameEn: "Priene Dining Table",
     baseImage: "/boutique/dining-tables/priene-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/dining-tables/priene/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/dining-tables/priene/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-priene`,
     defaultSlug: "marbre-calacatta",
     stoneSlugs: BOUTIQUE_FULL_SLUGS,
@@ -328,7 +328,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameEn: "Laodicea Dining Table",
     baseImage: "/boutique/dining-tables/laodicea-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/dining-tables/laodicea/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/dining-tables/laodicea/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-laodicea`,
     defaultSlug: "marbre-rosso-levanto",
     stoneSlugs: BOUTIQUE_FULL_SLUGS,
@@ -340,7 +340,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameEn: "Xanthos Console",
     baseImage: "/boutique/consoles/xanthos-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/consoles/xanthos/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/consoles/xanthos/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-console-xanthos`,
     defaultSlug: "marbre-rosso-levanto",
     stoneSlugs: BOUTIQUE_FULL_SLUGS,
@@ -352,7 +352,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameEn: "Miletus Console",
     baseImage: "/boutique/consoles/miletus-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/consoles/miletus/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/consoles/miletus/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-console-miletus`,
     defaultSlug: "marbre-calacatta",
     stoneSlugs: BOUTIQUE_FULL_SLUGS,
@@ -364,7 +364,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameEn: "Patara Console",
     baseImage: "/boutique/consoles/patara-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/consoles/patara/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/consoles/patara/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-console-patara`,
     defaultSlug: "marbre-calacatta",
     stoneSlugs: BOUTIQUE_FULL_SLUGS,
@@ -376,7 +376,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameEn: "Aigai Console",
     baseImage: "/boutique/consoles/aigai-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/consoles/aigai/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/consoles/aigai/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-console-aigai`,
     defaultSlug: "marbre-rosso-levanto",
     stoneSlugs: BOUTIQUE_FULL_SLUGS,
@@ -388,7 +388,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameEn: "Selge Desk",
     baseImage: "/boutique/desks/selge-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/desks/selge/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/desks/selge/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-bureau-selge`,
     defaultSlug: "marbre-calacatta",
     stoneSlugs: BOUTIQUE_FULL_SLUGS,
@@ -400,7 +400,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameEn: "Ephesus Bathtub",
     baseImage: "/boutique/bathtubs/ephesus-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/bathtubs/ephesus/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/bathtubs/ephesus/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-baignoire-ephesus`,
     defaultSlug: "marbre-calacatta",
     stoneSlugs: BOUTIQUE_REDUCED_SLUGS,
@@ -412,7 +412,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameEn: "Melitene Bathtub",
     baseImage: "/boutique/bathtubs/melitene-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/bathtubs/melitene/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/bathtubs/melitene/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-baignoire-melitene`,
     defaultSlug: "marbre-calacatta",
     stoneSlugs: BOUTIQUE_REDUCED_SLUGS,
@@ -424,7 +424,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     nameEn: "Sinope Bathtub",
     baseImage: "/boutique/bathtubs/sinope-original.webp",
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/bathtubs/sinope/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/bathtubs/sinope/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-baignoire-sinope`,
     defaultSlug: "marbre-calacatta",
     stoneSlugs: BOUTIQUE_REDUCED_SLUGS,
@@ -438,9 +438,9 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     // day (photo-only, 91 stones). No local original photo in the
     // repo: the base is the AI version in its original stone
     // (Light Travertine).
-    baseImage: `${BLOB_LAYERS_BASE}/boutique/tables/smyrna/marble-travertin-classique.webp`,
+    baseImage: `${BOUTIQUE_LAYERS_BASE}/boutique/tables/smyrna/marble-travertin-classique.webp`,
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/tables/smyrna/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/tables/smyrna/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-smyrna`,
     defaultSlug: "marbre-calacatta",
     stoneSlugs: BOUTIQUE_FULL_SLUGS,
@@ -456,9 +456,9 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     // (Rosso Levanto).
     // 2026-12-10: base path fixed — the file is
     // marble-marbre-rosso-levanto.webp (the unprefixed name 404s).
-    baseImage: `${BLOB_LAYERS_BASE}/boutique/tables/claros/marble-marbre-rosso-levanto.webp`,
+    baseImage: `${BOUTIQUE_LAYERS_BASE}/boutique/tables/claros/marble-marbre-rosso-levanto.webp`,
     layerUrl: (slug) =>
-      `${BLOB_LAYERS_BASE}/boutique/tables/claros/marble-${slug}.webp`,
+      `${BOUTIQUE_LAYERS_BASE}/boutique/tables/claros/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-claros`,
     defaultSlug: "marbre-rosso-levanto",
     stoneSlugs: BOUTIQUE_FULL_SLUGS,

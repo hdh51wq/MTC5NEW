@@ -6,6 +6,8 @@ import { useTranslations } from "next-intl";
 
 // Slide order (2026-11-29): image 4 moved to position 2, image 2 to position 4.
 const HERO_SLIDES = ["/4.jpg", "/3.jpg", "/2.jpg"] as const;
+// Mobile focal points (user 2026-12-13): carved rose / gantry / helmet.
+const HERO_FOCAL = ["35% 50%", "55% 45%", "62% 55%"] as const;
 const SLIDE_INTERVAL = 5000;
 
 interface HeroProps {
@@ -56,9 +58,18 @@ export default function Hero({ isActive = true }: HeroProps) {
 
   return (
     <div
-      className="relative flex h-full min-h-[100dvh] w-full items-center justify-center overflow-hidden"
+      className="relative flex h-full min-h-[100dvh] w-full items-center justify-center overflow-hidden max-md:bg-[#141210]"
     >
-      <div className="absolute inset-0">
+      {/* Mobile blurred fill (user 2026-12-13): same slide, full
+          panel, blurred + darkened behind the sharp 4:5 image. */}
+      <div className="absolute inset-0 hidden max-md:block" aria-hidden>
+        {HERO_SLIDES.map((src, index) => (
+          <div key={src} className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${index === currentSlide ? "opacity-100" : "opacity-0"}`}>
+            <Image src={src} alt="" fill className="scale-110 object-cover blur-2xl brightness-[0.55]" sizes="100vw" quality={40} />
+          </div>
+        ))}
+      </div>
+      <div className="absolute inset-0 max-md:inset-x-0 max-md:top-1/2 max-md:bottom-auto max-md:aspect-[4/5] max-md:-translate-y-1/2">
         {HERO_SLIDES.map((src, index) => (
           <div
             key={src}
@@ -71,8 +82,10 @@ export default function Hero({ isActive = true }: HeroProps) {
               alt=""
               fill
               priority={index === 0}
-              className="object-cover"
-              sizes="100vw"
+              className="object-cover max-md:object-[var(--focal)]"
+              style={{ "--focal": HERO_FOCAL[index] } as React.CSSProperties}
+              sizes="(max-width: 767px) 100vw, 100vw"
+              quality={75}
             />
           </div>
         ))}

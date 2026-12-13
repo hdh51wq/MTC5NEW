@@ -57,20 +57,24 @@ export default function FloatingSocialBar() {
   const isStoneGalleryPage = Boolean(
     pathname && pathname.includes("/stone-gallery/"),
   );
+  // Contact page (2026-12-13, user): no social bar there.
+  const isContactPage = Boolean(
+    pathname && /^\/(fr|en)\/contact\/?$/.test(pathname),
+  );
 
   const [visible, setVisible] = useState(!isHomePage);
 
   useEffect(() => {
-    if (isCataloguePage || isProductPage || isStoneGalleryPage) return;
+    if (isCataloguePage || isProductPage || isStoneGalleryPage || isContactPage) return;
 
     if (isHomePage) {
       const initialPanel = window.location.hash.replace("#", "");
-      setVisible(initialPanel !== "footer");
+      setVisible(!["", "accueil", "video", "footer"].includes(initialPanel));
 
       const onPanelChange = (e: Event) => {
         const customEvent = e as CustomEvent<{ id?: string; index?: number }>;
         if (customEvent.detail) {
-          setVisible(customEvent.detail.id !== "footer");
+          setVisible(!["accueil", "video", "footer"].includes(customEvent.detail.id ?? ""));
         }
       };
       window.addEventListener("mtc-panel-change", onPanelChange);
@@ -89,7 +93,7 @@ export default function FloatingSocialBar() {
     );
     observer.observe(footer);
     return () => observer.disconnect();
-  }, [isHomePage, isCataloguePage, isProductPage, isStoneGalleryPage]);
+  }, [isHomePage, isCataloguePage, isProductPage, isStoneGalleryPage, isContactPage]);
 
   const scrollToTop = () => {
     if (isHomePage) {
@@ -101,7 +105,7 @@ export default function FloatingSocialBar() {
     }
   };
 
-  if (isCataloguePage || isProductPage || isStoneGalleryPage) return null;
+  if (isCataloguePage || isProductPage || isStoneGalleryPage || isContactPage) return null;
 
   return (
     <motion.aside
