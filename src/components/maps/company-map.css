@@ -15,8 +15,8 @@
 }
 
 .mtc-map-marker__logo {
-  /* 33.12px = 36px reduced by 8% (user 2026-12-13). */
-  width: 33.12px;
+  /* 29.81px = 33.12px reduced by another 10% (user 2026-12-14). */
+  width: 29.81px;
   height: auto;
   /* Soft shadow so the orange line art reads as a marker on the
      pale base map. */

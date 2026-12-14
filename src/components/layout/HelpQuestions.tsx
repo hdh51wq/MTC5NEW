@@ -36,6 +36,7 @@ export default function HelpQuestions() {
   const conseils = useTranslations("conseils");
   const locale = useLocale();
   const [open, setOpen] = useState(false);
+  const [popupOpen, setPopupOpen] = useState(false);
   const [dark, setDark] = useState(false);
   const [basketPresent, setBasketPresent] = useState(false);
   const [stack, setStack] = useState<Screen[]>([{ kind: "home" }]);
@@ -68,7 +69,9 @@ export default function HelpQuestions() {
 
   const close = useCallback(() => {
     setOpen(false);
-    setStack([{ kind: "home" }]);
+    setStack((prev) =>
+      prev.length === 1 && prev[0].kind === "home" ? prev : [{ kind: "home" }],
+    );
     setFormError(false);
   }, []);
 
@@ -101,6 +104,40 @@ export default function HelpQuestions() {
     observer.observe(document.body, { childList: true, subtree: true });
     return () => observer.disconnect();
   }, []);
+
+  // Hide the QUESTIONS ? button while any other popup is open (chooser,
+  // catalogue, Finitions, configurator, newsletter, lightboxes, mobile
+  // menu…), on desktop and mobile alike; it comes back when the popup
+  // closes. Every popup on the site is a dialog / aria-modal / data-modal
+  // element, so watch the DOM for one outside this component.
+  useEffect(() => {
+    let frame = 0;
+    const check = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const dialogs = document.querySelectorAll(
+          '[role="dialog"], [aria-modal="true"], [data-modal="true"]',
+        );
+        const external = Array.from(dialogs).some(
+          (element) => !rootRef.current?.contains(element),
+        );
+        setPopupOpen(external);
+        if (external) close();
+      });
+    };
+    check();
+    const observer = new MutationObserver(check);
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["role", "aria-modal", "data-modal"],
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, [close]);
 
   useEffect(() => {
     let frame = 0;
@@ -453,6 +490,7 @@ export default function HelpQuestions() {
         </section>
       )}
 
+      {!popupOpen && (
       <button
         type="button"
         onClick={toggle}
@@ -470,6 +508,7 @@ export default function HelpQuestions() {
       >
         {open ? <span className="text-[24px] font-light leading-none">×</span> : t("button")}
       </button>
+      )}
     </div>
   );
 }

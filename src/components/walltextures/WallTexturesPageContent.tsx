@@ -131,7 +131,7 @@ export default function WallTexturesPageContent() {
                 href={`/${locale}/textures-murales/${p.slug}`}
                 className="group block"
               >
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-stone-100">
+                <div className="relative aspect-square overflow-hidden rounded-2xl bg-stone-100">
                   <Image
                     src={p.heroImage}
                     alt={p.name}
@@ -140,25 +140,7 @@ export default function WallTexturesPageContent() {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   />
                 </div>
-                {/* Variant swatches underneath the photo. */}
-                <div className="mt-3 flex items-center gap-1.5">
-                  {p.variants.map((v) => (
-                    <span
-                      key={v.name}
-                      title={v.name}
-                      className="relative h-6 w-6 overflow-hidden rounded-full ring-1 ring-black/15"
-                    >
-                      <Image
-                        src={v.image}
-                        alt={v.name}
-                        fill
-                        className="object-cover"
-                        sizes="24px"
-                      />
-                    </span>
-                  ))}
-                </div>
-                <h2 className="mt-2 font-display text-lg font-bold text-brand-dark group-hover:text-brand-orange">
+                <h2 className="mt-3 font-display text-lg font-bold text-brand-dark group-hover:text-brand-orange">
                   {[p.name, p.size, p.material].filter(Boolean).join(" ")}
                 </h2>
               </Link>

@@ -127,8 +127,8 @@ export default function WallTextureDetailContent({
             href={`/${locale}/textures-murales`}
             className="arrow-link pointer-events-auto"
           >
+            <span aria-hidden className="arrow-link__arrow">←</span>
             <span>{t("backToCollection")}</span>
-            <span aria-hidden className="arrow-link__arrow">→</span>
           </Link>
         </div>
       </div>
@@ -161,6 +161,8 @@ export default function WallTextureDetailContent({
                   onClick={() => setIndex(i)}
                   aria-label={`${t("nextPhoto")} ${i + 1}`}
                   className={`relative aspect-square w-full shrink-0 overflow-hidden rounded-lg ring-2 transition ${
+                    src.endsWith(".jpg") ? "bg-white" : ""
+                  } ${
                     i === index ? "ring-brand-orange" : "ring-transparent hover:ring-black/30"
                   }`}
                 >
@@ -168,19 +170,27 @@ export default function WallTextureDetailContent({
                     src={src}
                     alt=""
                     fill
-                    className="object-cover"
+                    className={src.endsWith(".jpg") ? "object-contain" : "object-cover"}
                     sizes="80px"
                   />
                 </button>
               ))}
             </div>
             <div className="min-w-0 flex-1">
-            <div className="relative aspect-square overflow-hidden rounded-2xl bg-stone-100">
+            <div
+              className={`relative aspect-square overflow-hidden rounded-2xl ${
+                product.gallery[index].endsWith(".jpg") ? "bg-white" : "bg-stone-100"
+              }`}
+            >
               <Image
                 src={product.gallery[index]}
                 alt={`${product.name} — photo ${index + 1}`}
                 fill
-                className="object-cover"
+                className={
+                  product.gallery[index].endsWith(".jpg")
+                    ? "object-contain"
+                    : "object-cover"
+                }
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 priority
               />
@@ -188,7 +198,7 @@ export default function WallTextureDetailContent({
                 type="button"
                 onClick={prev}
                 aria-label={t("previousPhoto")}
-                className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-xl text-brand-dark shadow hover:bg-white"
+                className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-xl font-bold text-brand-orange shadow hover:bg-brand-orange hover:text-white"
               >
                 ‹
               </button>
@@ -196,7 +206,7 @@ export default function WallTextureDetailContent({
                 type="button"
                 onClick={next}
                 aria-label={t("nextPhoto")}
-                className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-xl text-brand-dark shadow hover:bg-white"
+                className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-xl font-bold text-brand-orange shadow hover:bg-brand-orange hover:text-white"
               >
                 ›
               </button>
@@ -220,7 +230,7 @@ export default function WallTextureDetailContent({
                     type="button"
                     onClick={() => scrollSocial(-1)}
                     aria-label={t("previousPhoto")}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-black/15 text-lg text-brand-dark hover:border-black/40"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-brand-orange/40 text-lg font-bold text-brand-orange hover:bg-brand-orange hover:text-white"
                   >
                     ‹
                   </button>
@@ -228,7 +238,7 @@ export default function WallTextureDetailContent({
                     type="button"
                     onClick={() => scrollSocial(1)}
                     aria-label={t("nextPhoto")}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-black/15 text-lg text-brand-dark hover:border-black/40"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-brand-orange/40 text-lg font-bold text-brand-orange hover:bg-brand-orange hover:text-white"
                   >
                     ›
                   </button>
@@ -405,6 +415,8 @@ export default function WallTextureDetailContent({
       {/* Zoom lightbox. */}
       {zoomOpen ? (
         <div
+          role="dialog"
+          aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
           onClick={() => setZoomOpen(false)}
         >
@@ -416,12 +428,20 @@ export default function WallTextureDetailContent({
           >
             ×
           </button>
-          <div className="relative aspect-square w-full max-w-3xl overflow-hidden rounded-2xl">
+          <div
+            className={`relative aspect-square w-full max-w-3xl overflow-hidden rounded-2xl ${
+              product.gallery[index].endsWith(".jpg") ? "bg-white" : ""
+            }`}
+          >
             <Image
               src={product.gallery[index]}
               alt={`${product.name} — photo ${index + 1}`}
               fill
-              className="object-cover"
+              className={
+                product.gallery[index].endsWith(".jpg")
+                  ? "object-contain"
+                  : "object-cover"
+              }
               sizes="768px"
             />
           </div>

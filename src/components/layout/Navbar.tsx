@@ -383,6 +383,7 @@ export default function Navbar() {
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 28, stiffness: 280 }}
               className="fixed inset-y-0 right-0 z-40 flex w-[min(100%,20rem)] flex-col bg-brand-dark p-6 pt-20 xl:hidden"
+              data-modal="true"
               aria-label="Mobile"
             >
               {navItems.map((item, i) => {

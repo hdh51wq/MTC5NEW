@@ -331,6 +331,7 @@ const CatalogueImageCarousel = memo(function CatalogueImageCarousel({
           src={images[imageIndex]}
           alt={imageIndex === index ? alt : ""}
           aria-hidden={imageIndex === index ? undefined : true}
+          loading="lazy"
           decoding="async"
           className={`pointer-events-none absolute inset-0 h-full w-full ${
             portraitImages?.has(images[imageIndex]) ? "object-contain" : bottomImages?.has(images[imageIndex]) ? "object-cover object-bottom" : "object-cover"

@@ -243,6 +243,24 @@ const WHITE_LAYER_VERSIONS: Record<string, string> = {
 const WOOD_LAYER_VERSIONS: Record<string, string> = {
   "granit-labrador-bleu": "-v2",
   "granit-labrador-noir-2": "-v2",
+  // Wood kitchen 12-stone redo (2026-12-14, user-approved renders):
+  // Zebrino / Serpagenti / Travertin Noce veins run down the waterfall
+  // side; Botticino + Labrador Bleu 1 / Rosa Porrino / Baltic Brown /
+  // Jaune Topaze / Gris Perla / Bleu Sodalite zoomed out (finer grain);
+  // Romain Classique RT / Navona RT / Travertin Noce black points much
+  // smaller. All published as -v2 layers.
+  "marbre-zebrino": "-v2",
+  "marbre-serpagenti": "-v2",
+  "travertin-noce": "-v2",
+  "marbre-botticino": "-v2",
+  "travertin-romain-classique-resine-transparente": "-v2",
+  "travertin-navona-resine-transparente": "-v2",
+  "granit-labrador-bleu-1": "-v2",
+  "granit-rosa-porrino": "-v2",
+  "granit-baltic-brown": "-v2",
+  "granit-jaune-topaze": "-v2",
+  "granit-gris-perla": "-v2",
+  "granit-bleu-sodalite": "-v2",
 };
 
 // Oval table versioned layers: Galaxy's batch-2 fix (2026-11-18, light,
