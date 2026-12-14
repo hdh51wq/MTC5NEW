@@ -28,10 +28,10 @@ export default function PanelIndicator({
   return (
     <aside
       aria-label="Navigation des sections"
-      className="fixed right-3 md:right-6 top-1/2 z-40 -translate-y-1/2 flex flex-col items-center gap-3 select-none pointer-events-auto"
+      className="fixed right-1.5 md:right-6 top-1/2 z-40 -translate-y-1/2 flex flex-col items-center gap-3 select-none pointer-events-auto"
     >
       <div
-        className={`flex flex-col items-center gap-3 rounded-full px-2 py-3.5 backdrop-blur-md transition-colors duration-500 shadow-xl border ${
+        className={`flex flex-col items-center gap-1.5 rounded-full px-1 py-2.5 md:gap-3 md:px-2 md:py-3.5 backdrop-blur-md transition-colors duration-500 shadow-xl border ${
           isLightActive
             ? "bg-brand-dark/10 border-brand-dark/20 text-brand-dark"
             : "bg-black/30 border-white/15 text-white"
@@ -48,7 +48,7 @@ export default function PanelIndicator({
               onClick={() => onSelect(index)}
               aria-label={`Aller à la section ${label}`}
               aria-current={isActive ? "true" : undefined}
-              className="group relative flex items-center justify-center p-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-full cursor-pointer"
+              className="group relative flex items-center justify-center p-2.5 md:p-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-full cursor-pointer"
             >
               {/* Tooltip on hover (desktop) */}
               <div

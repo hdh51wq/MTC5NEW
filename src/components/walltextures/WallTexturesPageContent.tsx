@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { WALL_TEXTURES } from "@/data/wallTextures";
+import { useScrollHint } from "@/hooks/useScrollHint";
 
 // Texture murale collection page (user, 2026-12-10) — modelled on
 // Fired Earth's floor-tiles collection: a horizontal filter bar across
@@ -49,6 +50,8 @@ export default function WallTexturesPageContent() {
     type: "all",
   });
 
+  const [filterRowRef, showFilterHint] = useScrollHint<HTMLDivElement>();
+
   const visible = useMemo(
     () =>
       WALL_TEXTURES.filter((p) =>
@@ -74,8 +77,8 @@ export default function WallTexturesPageContent() {
       {/* Filter bar — one horizontal line across the top (Fired Earth).
           Single row, scrolls horizontally on narrow screens instead of
           wrapping. */}
-      <div className="sticky top-0 z-20 border-y border-black/10 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-[1600px] flex-nowrap items-center gap-x-4 overflow-x-auto px-4 py-3">
+      <div className="sticky top-0 z-20 border-y border-black/10 bg-white/95 backdrop-blur max-md:top-[calc(var(--header-h)+env(safe-area-inset-top))]">
+        <div ref={filterRowRef} className="mx-auto flex max-w-[1600px] flex-nowrap items-center gap-x-4 overflow-x-auto px-4 py-3 max-md:pr-12">
           {FILTERS.map(({ key, get }) => {
             const options = Array.from(
               new Set(WALL_TEXTURES.map((p) => get(p)).filter(Boolean)),
@@ -107,6 +110,13 @@ export default function WallTexturesPageContent() {
             {visible.length === 1 ? t("results") : t("resultsPlural")}
           </span>
         </div>
+        {/* Scroll hint (mobile): the filter row scrolls sideways in
+            one line, so fade its right edge with a chevron instead
+            of looking cut off. Wrapping made the sticky bar five
+            rows tall. */}
+        {showFilterHint && (
+          <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 hidden w-12 items-center justify-end bg-gradient-to-l from-white via-white/85 to-transparent pr-1 text-lg font-bold text-brand-orange max-md:flex">›</span>
+        )}
       </div>
 
       {/* 4-column grid of big cards. */}

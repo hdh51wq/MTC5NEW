@@ -33,7 +33,7 @@ export default function ConseilsSection({ isActive }: { isActive: boolean }) {
         isActive ? "opacity-100" : "opacity-0"
       }`}
     >
-      <div className="mx-auto w-full max-w-6xl px-4 pb-20 pt-24 sm:px-8 md:pt-28">
+      <div className="mx-auto w-full max-w-6xl px-4 pb-20 pt-24 max-md:pr-12 sm:px-8 md:pt-28">
         {/* ---------- Conseils et astuces ---------- */}
         <div className="text-center">
           <h2 className="font-display text-4xl uppercase leading-tight tracking-wide md:text-5xl">
@@ -99,7 +99,7 @@ export function FaqSection({ isActive }: { isActive: boolean }) {
 
   return (
     <div
-      className={`relative flex min-h-full w-full flex-1 items-center bg-white text-brand-dark lg:pt-[var(--header-h)] transition-opacity duration-500 ${
+      className={`relative flex min-h-full w-full flex-1 items-center bg-white text-brand-dark max-md:items-start lg:pt-[var(--header-h)] transition-opacity duration-500 ${
         isActive ? "opacity-100" : "opacity-0"
       }`}
     >
@@ -123,7 +123,7 @@ export function FaqSection({ isActive }: { isActive: boolean }) {
 
       {/* FAQ layout (user 2026-12-12): text and tabs on the left,
           questions on the right; stacked on small screens. */}
-      <div className="relative mx-auto grid w-full max-w-6xl gap-10 px-4 pb-6 pt-20 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 lg:py-6">
+      <div className="relative mx-auto grid w-full max-w-6xl gap-10 px-4 pb-6 pt-20 max-md:pb-[calc(6rem+env(safe-area-inset-bottom))] max-md:pr-12 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 lg:py-6">
         <div className="text-left">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ca5b31]">
             {t("faqTitle")}

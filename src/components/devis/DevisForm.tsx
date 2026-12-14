@@ -8,6 +8,7 @@ import { defaultCountries, type CountryIso2 } from "react-international-phone";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "@/lib/i18n/routing";
+import { useScrollHint } from "@/hooks/useScrollHint";
 import GhostButton from "@/components/common/GhostButton";
 import InternationalPhoneField, { type PhoneCountryValue } from "@/components/devis/InternationalPhoneField";
 import ProductSubtypePicker from "@/components/devis/ProductSubtypePicker";
@@ -55,6 +56,7 @@ export default function DevisForm({ locale, initialCountry }: DevisFormProps) {
     clearQuote,
   } = useQuoteBasket();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [productRowRef, showProductRowHint] = useScrollHint<HTMLDivElement>();
   const productSectionRef = useRef<HTMLDivElement>(null);
   const phoneInteractionRef = useRef(false);
   const didHydrateDraftRef = useRef(false);
@@ -653,7 +655,8 @@ export default function DevisForm({ locale, initialCountry }: DevisFormProps) {
           )}
           {/* Standing rule (user 2026-12-12): Ajouter / Supprimer /
               Parcourir le catalogue always on the SAME line. */}
-          <div className="flex flex-nowrap items-center gap-1 overflow-x-auto sm:gap-2">
+          <div className="relative">
+          <div ref={productRowRef} className="flex flex-nowrap items-center gap-1 overflow-x-auto max-md:pr-10 sm:gap-2">
             {productFields.length < 3 ? (
               <button type="button" onClick={addProduct} className="arrow-link min-h-10 whitespace-nowrap px-2 py-2" style={{ color: "#1a1a1a", fontSize: "11.4px" }}>
                 <span>{t("productControls.add")}</span>
@@ -672,6 +675,13 @@ export default function DevisForm({ locale, initialCountry }: DevisFormProps) {
               <span>{t("productControls.browseCatalogue")}</span>
               <span aria-hidden className="arrow-link__arrow">→</span>
             </Link>
+          </div>
+          {/* Scroll hint (mobile): the row stays on one line and
+              scrolls sideways, so fade its right edge with a
+              chevron instead of looking cut off. */}
+          {showProductRowHint && (
+            <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 flex w-12 items-center justify-end bg-gradient-to-l from-white via-white/85 to-transparent pr-1 text-lg font-bold text-brand-orange md:hidden">›</span>
+          )}
           </div>
           {!Array.isArray(errors.products) && errors.products?.message && <p className="text-sm text-red-600" role="alert">{validationMessage(errors.products.message)}</p>}
         </div>

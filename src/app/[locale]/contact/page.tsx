@@ -23,7 +23,7 @@ export default async function ContactPage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: "contact" });
 
   return (
-    <section className="min-h-screen bg-brand-light px-4 pt-28 pb-16 md:pt-36 md:pb-24">
+    <section className="min-h-screen bg-brand-light px-4 pt-28 pb-16 max-md:pb-[calc(6rem+env(safe-area-inset-bottom))] md:pt-36 md:pb-24">
       <div className="mx-auto max-w-7xl">
         <FadeInSection>
           <header className="mb-12 text-center md:mb-16">

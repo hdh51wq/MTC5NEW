@@ -31,7 +31,7 @@ export default async function DevisPage({ params }: Props) {
     : undefined;
 
   return (
-    <section className="bg-brand-light px-4 py-16 md:py-24">
+    <section className="bg-brand-light px-4 py-16 max-md:pb-[calc(6rem+env(safe-area-inset-bottom))] md:py-24">
       <div className="mx-auto max-w-3xl">
         <FadeInSection>
           <header className="mb-10 text-center md:mb-12">

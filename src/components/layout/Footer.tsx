@@ -76,7 +76,7 @@ export default function Footer({
       </div>
 
       <div
-        className={`relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-x-12 gap-y-12 px-4 py-16 md:grid-cols-2 lg:grid-cols-[0.85fr_1fr_1.65fr] lg:gap-x-16 lg:px-8 ${fillHeight ? "lg:min-h-0 lg:flex-1 lg:py-8" : ""}`}
+        className={`relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-x-12 gap-y-12 px-4 py-16 md:grid-cols-2 lg:grid-cols-[0.85fr_1fr_1.65fr] lg:gap-x-16 lg:px-8 ${fillHeight ? "max-md:gap-y-6 max-md:py-6 max-md:pr-12 lg:min-h-0 lg:flex-1 lg:py-8" : ""}`}
       >
         <div>
           <h3 className="mb-4 font-display text-lg font-bold text-black">
@@ -160,7 +160,7 @@ export default function Footer({
               height={439}
               className={
                 fillHeight
-                  ? "w-[200px] object-contain opacity-[0.215] mix-blend-multiply lg:h-full lg:w-auto lg:max-w-full lg:object-left-bottom"
+                  ? "w-[120px] object-contain opacity-[0.215] mix-blend-multiply md:w-[200px] lg:h-full lg:w-auto lg:max-w-full lg:object-left-bottom"
                   : "w-[200px] object-contain opacity-[0.215] mix-blend-multiply"
               }
             />
@@ -170,7 +170,7 @@ export default function Footer({
         <div
           className={
             fillHeight
-              ? "flex min-h-[24rem] flex-col md:col-span-2 lg:col-span-1 lg:min-h-0"
+              ? "flex min-h-[24rem] flex-col max-md:min-h-0 md:col-span-2 lg:col-span-1 lg:min-h-0"
               : "flex min-h-[24rem] flex-col md:col-span-2 lg:col-span-1 lg:min-h-[30rem]"
           }
         >
@@ -180,7 +180,7 @@ export default function Footer({
           <div
             className={
               fillHeight
-                ? "min-h-[22rem] flex-1 overflow-hidden rounded-xl border border-stone-200 bg-white/70 shadow-sm md:min-h-[26rem] lg:min-h-[10rem]"
+                ? "min-h-[14rem] flex-1 overflow-hidden rounded-xl border border-stone-200 bg-white/70 shadow-sm md:min-h-[26rem] lg:min-h-[10rem]"
                 : "min-h-[22rem] flex-1 overflow-hidden rounded-xl border border-stone-200 bg-white/70 shadow-sm md:min-h-[26rem] lg:min-h-0"
             }
           >
@@ -195,7 +195,7 @@ export default function Footer({
 
       <div className={`border-t border-stone-200 ${fillHeight ? "shrink-0" : ""}`}>
         <div
-          className={`mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 md:flex-row lg:px-8 ${fillHeight ? "lg:py-4" : ""}`}
+          className={`mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 md:flex-row lg:px-8 ${fillHeight ? "max-md:pr-12 lg:py-4" : ""}`}
         >
           <div className="flex gap-4">
             {socialItems.map(({ key, href }) => (

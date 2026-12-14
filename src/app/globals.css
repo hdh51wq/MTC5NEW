@@ -16,8 +16,18 @@
      Produit chooser doors — `font-script` utility. */
   --font-script: var(--font-palace);
 
-  /* Body text +20% site-wide (titles use text-2xl and up, left unchanged).
-     xs 12→14.4px, sm 14→16.8px, base 16→19.2px, lg 18→21.6px. */
+}
+
+/* Body text +20% site-wide (titles use text-2xl and up, left unchanged).
+   xs 12→14.4px, sm 14→16.8px, base 16→19.2px, lg 18→21.6px.
+   Deliberately NOT in the @theme inline block above: inline embeds the
+   literal value into each utility (.text-base { font-size: 1.2rem }),
+   so a media-query :root override could never reach it. In a plain
+   @theme the utilities read var(--text-*), and the mobile override
+   below (max-width: 767px) restores the Tailwind defaults on phones.
+   The font vars above must stay inline: they reference next/font
+   variables that live on <body>, not :root. */
+@theme {
   --text-xs: 0.9rem;
   --text-xs--line-height: 1.2rem;
   --text-sm: 1.05rem;
@@ -63,6 +73,27 @@ body {
 
 section[id] {
   scroll-margin-top: var(--header-h);
+}
+
+/* Mobile only (<768px): undo the +20% text scale above, back to the
+   Tailwind defaults, so body text fits phone widths without clipping.
+   Desktop values are untouched. text-2xl and up (titles) unchanged
+   at every width. */
+@media (max-width: 767px) {
+  :root {
+    --text-xs: 0.75rem;
+    --text-xs--line-height: 1rem;
+    --text-sm: 0.875rem;
+    --text-sm--line-height: 1.25rem;
+    --text-base: 1rem;
+    --text-base--line-height: 1.5rem;
+    --text-lg: 1.125rem;
+    --text-lg--line-height: 1.75rem;
+  }
+
+  body {
+    font-size: 1rem;
+  }
 }
 
 @keyframes loading-bar {
@@ -144,17 +175,32 @@ section[id] {
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.lux-cursor-bloom:hover .lux-bloom,
 .lux-cursor-bloom:focus-visible .lux-bloom,
 .lux-cursor-bloom:active .lux-bloom {
   transform: translate(-50%, -50%) scale(16);
 }
 
-.lux-cursor-bloom:hover,
 .lux-cursor-bloom:focus-visible,
 .lux-cursor-bloom:active {
   border-color: #ef5d36;
   color: #ffffff;
+}
+
+/* Pure-hover effects only where hover exists (touch taps otherwise
+   leave stuck hover states). :active / :focus-visible feedback above
+   and below stays available on every device. Tailwind's own hover:
+   and group-hover: utilities (GhostButton) already compile inside
+   @media (hover: hover) in v4 — only these hand-written rules needed
+   wrapping. */
+@media (hover: hover) {
+  .lux-cursor-bloom:hover .lux-bloom {
+    transform: translate(-50%, -50%) scale(16);
+  }
+
+  .lux-cursor-bloom:hover {
+    border-color: #ef5d36;
+    color: #ffffff;
+  }
 }
 
 /* Double Frame (devis + contact buttons): near-black text on
@@ -193,7 +239,6 @@ section[id] {
   transition: border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.lux-double-frame:hover,
 .lux-double-frame:focus-visible,
 .lux-double-frame:active {
   color: #8a6c36;
@@ -202,20 +247,36 @@ section[id] {
   outline-offset: 4px;
 }
 
-.lux-double-frame-keep:hover,
 .lux-double-frame-keep:focus-visible,
 .lux-double-frame-keep:active {
   outline-color: rgba(176, 141, 79, 0.85);
   outline-offset: 4px;
 }
 
-.lux-double-frame:hover::after,
 .lux-double-frame:focus-visible::after,
 .lux-double-frame:active::after,
-.lux-double-frame-keep:hover::after,
 .lux-double-frame-keep:focus-visible::after,
 .lux-double-frame-keep:active::after {
   border-color: rgba(176, 141, 79, 0.85);
+}
+
+@media (hover: hover) {
+  .lux-double-frame:hover {
+    color: #8a6c36;
+    letter-spacing: 0.3em;
+    outline-color: rgba(176, 141, 79, 0.85);
+    outline-offset: 4px;
+  }
+
+  .lux-double-frame-keep:hover {
+    outline-color: rgba(176, 141, 79, 0.85);
+    outline-offset: 4px;
+  }
+
+  .lux-double-frame:hover::after,
+  .lux-double-frame-keep:hover::after {
+    border-color: rgba(176, 141, 79, 0.85);
+  }
 }
 
 /* Text-link treatments (2026-12-12, user): return/catalogue links
@@ -244,9 +305,15 @@ section[id] {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.arrow-link:hover .arrow-link__arrow,
-.arrow-link:focus-visible .arrow-link__arrow {
+.arrow-link:focus-visible .arrow-link__arrow,
+.arrow-link:active .arrow-link__arrow {
   transform: translateX(5px);
+}
+
+@media (hover: hover) {
+  .arrow-link:hover .arrow-link__arrow {
+    transform: translateX(5px);
+  }
 }
 
 .link-underline-draw {
@@ -269,11 +336,18 @@ section[id] {
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.link-underline-draw:hover::after,
 .link-underline-draw:focus-visible::after,
-.group:hover .link-underline-draw::after,
+.link-underline-draw:active::after,
 .group:focus-visible .link-underline-draw::after,
 .link-underline-draw--active::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+
+@media (hover: hover) {
+  .link-underline-draw:hover::after,
+  .group:hover .link-underline-draw::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
 }

@@ -458,7 +458,7 @@ export default function HelpQuestions() {
         onClick={toggle}
         aria-expanded={open}
         aria-label={open ? t("close") : t("button")}
-        className="fixed right-[25px] z-[121] flex h-[46px] items-center justify-center text-[11px] font-semibold uppercase tracking-[0.24em] transition-[width,background-color,color,bottom] duration-300"
+        className={`fixed right-[25px] z-[121] flex h-[46px] items-center justify-center text-[11px] font-semibold uppercase tracking-[0.24em] transition-[width,background-color,color,bottom] duration-300 max-md:right-4 max-md:h-11 ${open ? "max-md:w-11!" : "max-md:w-[132px]!"} ${basketPresent ? "" : "max-md:bottom-[calc(1rem+env(safe-area-inset-bottom))]!"}`}
         style={{
           bottom,
           width: open ? 46 : 150,

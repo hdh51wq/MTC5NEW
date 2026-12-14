@@ -102,7 +102,7 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
           aria-hidden
         />
 
-        <div className="relative z-10 mx-auto max-w-5xl px-4 lg:px-8">
+        <div className="relative z-10 mx-auto max-w-5xl px-4 max-md:pr-12 lg:px-8">
           <FadeInSection trigger={isActive} delay={0.1}>
             <TextEffect
               per="word"

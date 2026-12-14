@@ -615,7 +615,7 @@ export default function HomePanelManager() {
         <section
           id="conseils"
           ref={conseilsPanelRef}
-          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-y-auto overflow-x-hidden bg-white flex flex-col select-text overscroll-contain"
+          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-y-auto overflow-x-hidden bg-white flex flex-col select-text overscroll-contain max-md:pb-[calc(6rem+env(safe-area-inset-bottom))]"
           aria-hidden={activePanelIndex !== CONSEILS_INDEX}
         >
           <ConseilsSection isActive={activePanelIndex === CONSEILS_INDEX} />
@@ -646,7 +646,7 @@ export default function HomePanelManager() {
           // the footer fills the whole panel (fillHeight: map and logo
           // stretch/shrink with the viewport, one fixed section, no
           // internal scroll); on mobile it keeps scrolling as before.
-          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-y-auto overflow-x-hidden bg-white flex flex-col select-text overscroll-contain pt-20 lg:overflow-y-hidden"
+          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-y-auto overflow-x-hidden bg-white flex flex-col select-text overscroll-contain pt-20 max-md:pt-[calc(5rem+env(safe-area-inset-top))] max-md:pb-[calc(6rem+env(safe-area-inset-bottom))] lg:overflow-y-hidden"
           aria-hidden={activePanelIndex !== FOOTER_INDEX}
         >
           <div className="w-full mt-auto lg:mt-0 lg:flex-1 lg:min-h-0">

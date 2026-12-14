@@ -63,7 +63,7 @@ export default function ConfiguratorTeaser({ isActive = true }: ConfiguratorTeas
         </motion.div>
         <div className="absolute inset-0 bg-black/65 pointer-events-none" aria-hidden />
 
-        <div className="relative z-10 mx-auto max-w-4xl px-4 text-center text-white lg:px-8">
+        <div className="relative z-10 mx-auto max-w-4xl px-4 text-center text-white max-md:pr-12 lg:px-8">
           <FadeInSection trigger={isActive} delay={0.1}>
             <TextEffect
               per="word"

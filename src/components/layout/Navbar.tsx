@@ -227,14 +227,14 @@ export default function Navbar() {
   if (isCataloguePage) {
     return (
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 max-md:pt-[env(safe-area-inset-top)] ${
           scrolled
             ? "bg-white/95 shadow-md backdrop-blur-md"
             : "bg-transparent"
         }`}
       >
         <div className="flex w-full items-center justify-between gap-3 px-4 py-2.5 sm:gap-4 sm:px-8 sm:py-3 lg:px-10">
-          <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
+          <Link href="/" className="flex min-w-0 items-center gap-2 max-md:overflow-hidden sm:gap-3">
             <Image
               src={siteConfig.assets.logo}
               alt=""
@@ -260,7 +260,7 @@ export default function Navbar() {
         // "cut" behind it. Light panels now get the same solid bar as a
         // scrolled page. Dark panels keep the transparent float-over
         // design.
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 max-md:pt-[env(safe-area-inset-top)] ${
           isStoneGalleryPage
             ? "border-b border-white/10 bg-black"
             : isVideoPanel
@@ -274,7 +274,7 @@ export default function Navbar() {
           <Link
             href="/"
             onClick={(e) => handleNavClick(e, "/")}
-            className="flex min-w-0 items-center gap-2 sm:gap-3"
+            className="flex min-w-0 items-center gap-2 max-md:overflow-hidden sm:gap-3"
           >
             <Image
               id="mtc-navbar-logo-img"
@@ -333,17 +333,22 @@ export default function Navbar() {
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <LanguageSwitcher />
+            {/* max-md:hidden! needs the ! : GhostButton's own base
+                class is inline-flex, which beats a plain `hidden`
+                in stylesheet order, so the button showed at 390px
+                despite hidden md:inline-flex. Catalogue stays
+                reachable below md via the mobile menu drawer. */}
             <GhostButton
               href="/catalogue"
               variant={isLightMode ? "orangeOnLight" : "orangeWhite"}
               size="sm"
-              className="hidden md:inline-flex px-4! py-1.5! text-[10px]! md:px-5! md:py-2! md:text-[12px]!"
+              className="max-md:hidden! md:inline-flex px-4! py-1.5! text-[10px]! md:px-5! md:py-2! md:text-[12px]!"
             >
               {t("catalogue")}
             </GhostButton>
             <button
               type="button"
-              className="relative z-50 flex h-9 w-9 sm:h-10 sm:w-10 flex-col items-center justify-center gap-1.5 xl:hidden cursor-pointer"
+              className="relative z-50 flex h-11 w-11 md:h-10 md:w-10 flex-col items-center justify-center gap-1.5 xl:hidden cursor-pointer"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label={mobileOpen ? t("menuClose") : t("menuOpen")}
               aria-expanded={mobileOpen}

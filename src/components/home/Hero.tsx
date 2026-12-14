@@ -124,7 +124,7 @@ export default function Hero({ isActive = true }: HeroProps) {
           border at 40%, square, 19px 36px; Cursor Bloom orange circle
           on hover (border turns orange, label turns white) — the gold
           bloom became orange 2026-12-10, user request. */}
-      <div className="absolute bottom-20 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-[1cm]">
+      <div className="absolute bottom-20 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-[1cm] max-md:pr-12">
         <button
           type="button"
           onClick={handleBrowseCollection}
