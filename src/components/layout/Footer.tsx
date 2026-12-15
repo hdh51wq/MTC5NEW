@@ -31,9 +31,11 @@ export default function Footer({
 }: {
   className?: string;
   // fullScreenDesktop (2026-12-15, user — replaces the Task 7 compact
-  // footer): on inner pages at lg+ the regular footer fills exactly
-  // one full screen like the homepage footer panel, headings clear of
-  // the fixed navbar. Desktop-only; mobile/tablet unchanged, and the
+  // footer): on inner pages at lg+ the regular footer height is
+  // exactly viewport minus navbar (100dvh - --header-h), so scrolled
+  // to the bottom its top edge sits at the navbar's bottom edge and
+  // everything is visible at once. Desktop-only; mobile/tablet
+  // unchanged, and the
   // homepage panel (fillHeight) is untouched. fillHeight is NOT reused
   // because it carries max-md tweaks for the homepage dot rail.
   fullScreenDesktop?: boolean;
@@ -77,7 +79,7 @@ export default function Footer({
   return (
     <footer
       id="site-footer"
-      className={`relative isolate overflow-hidden border-t border-stone-200 bg-white text-black ${fillHeight ? "lg:flex lg:h-full lg:flex-col" : fullScreen ? "lg:flex lg:min-h-[100dvh] lg:flex-col lg:pt-[calc(var(--header-h)+1rem)]" : ""} ${className}`}
+      className={`relative isolate overflow-hidden border-t border-stone-200 bg-white text-black ${fillHeight ? "lg:flex lg:h-full lg:flex-col" : fullScreen ? "lg:flex lg:min-h-[calc(100dvh-var(--header-h))] lg:flex-col" : ""} ${className}`}
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-brand-orange/10 blur-3xl" />
