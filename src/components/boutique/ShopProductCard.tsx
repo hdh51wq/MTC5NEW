@@ -58,10 +58,31 @@ export default function ShopProductCard({ product }: { product: BoutiqueProduct 
   const visibleStones = expanded ? SWATCH_STONES : SWATCH_STONES.slice(0, 8);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  // Lazy composite (2026-12-15): all 26 cards used to download their
+  // full-size base + layer photos on page load (~7.7 MB of images).
+  // Now a card only fetches/draws when it nears the viewport.
+  const [nearViewport, setNearViewport] = useState(false);
+  const articleRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = articleRef.current;
+    if (!el || nearViewport) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNearViewport(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [nearViewport]);
 
   const name = locale === "fr" ? product.nameFr : product.nameEn;
 
   useEffect(() => {
+    if (!nearViewport) return;
     let cancelled = false;
     setReady(false);
     setFailed(false);
@@ -102,7 +123,7 @@ export default function ShopProductCard({ product }: { product: BoutiqueProduct 
     return () => {
       cancelled = true;
     };
-  }, [product, slug]);
+  }, [product, slug, nearViewport]);
 
   const selectedStone = SWATCH_STONES.find((s) => s.slug === slug);
   // The configurator link — absent for products that have none yet
@@ -142,7 +163,7 @@ export default function ShopProductCard({ product }: { product: BoutiqueProduct 
   );
 
   return (
-    <article className="group">
+    <article className="group" ref={articleRef}>
       {/* Square photo — the composited canvas, linking to the configurator
           when the product has one. */}
       {configuratorHref ? (
@@ -190,7 +211,7 @@ export default function ShopProductCard({ product }: { product: BoutiqueProduct 
             }`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={s.thumb} alt="" className="h-full w-full object-cover" />
+            <img src={`/_next/image?url=${encodeURIComponent(s.thumb)}&w=64&q=70`} alt="" loading="lazy" className="h-full w-full object-cover" />
           </button>
         ))}
         {SWATCH_STONES.length > 8 ? (
