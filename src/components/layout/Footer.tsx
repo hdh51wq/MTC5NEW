@@ -79,7 +79,7 @@ export default function Footer({
   return (
     <footer
       id="site-footer"
-      className={`relative isolate overflow-hidden border-t border-stone-200 bg-white text-black ${fillHeight ? "lg:flex lg:h-full lg:flex-col" : fullScreen ? "lg:flex lg:min-h-[calc(100dvh-var(--header-h))] lg:flex-col" : ""} ${className}`}
+      className={`relative isolate overflow-hidden border-t border-stone-200 bg-white text-black ${fillHeight ? "lg:flex lg:h-full lg:flex-col" : fullScreen ? "footer-fullscreen-desktop lg:flex lg:flex-col" : ""} ${className}`}
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-brand-orange/10 blur-3xl" />
@@ -87,13 +87,13 @@ export default function Footer({
       </div>
 
       <div
-        className={`relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-x-12 gap-y-12 px-4 py-16 md:grid-cols-2 lg:grid-cols-[0.85fr_1fr_1.65fr] lg:gap-x-16 lg:px-8 ${fillHeight ? "max-md:gap-y-6 max-md:py-6 max-md:pr-12 lg:min-h-0 lg:flex-1 lg:py-8" : fullScreen ? "lg:w-full lg:min-h-0 lg:flex-1 lg:py-8" : "lg:py-10"}`}
+        className={`relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-x-12 gap-y-12 px-4 py-16 md:grid-cols-2 lg:grid-cols-[0.85fr_1fr_1.65fr] lg:gap-x-16 lg:px-8 ${fillHeight ? "max-md:gap-y-6 max-md:py-6 max-md:pr-12 lg:min-h-0 lg:flex-1 lg:py-8" : fullScreen ? "lg:w-full lg:min-h-0 lg:flex-1 lg:grid-rows-[minmax(0,1fr)] lg:py-6" : "lg:py-10"}`}
       >
-        <div>
+        <div className={fullScreen ? "lg:min-h-0 lg:overflow-hidden" : undefined}>
           <h3 className="mb-4 font-display text-lg font-bold text-black">
             {tFooter("usefulLinks")}
           </h3>
-          <ul className="space-y-2">
+          <ul className={fullScreen ? "space-y-2 lg:space-y-1.5" : "space-y-2"}>
             {footerLinks.map((link) => (
               <li key={link.key}>
                 {link.panelId ? (
@@ -126,8 +126,8 @@ export default function Footer({
             without overpowering the column. (The 300px left-aligned
             version from 2026-12-09 was reverted at the user's word
             the same evening — "get it back like it was first".) */}
-        <div className={`flex flex-col ${fillHeight || fullScreen ? "lg:min-h-0" : ""}`}>
-          <div>
+        <div className={`flex flex-col ${fillHeight ? "lg:min-h-0" : fullScreen ? "lg:min-h-0 lg:overflow-hidden" : ""}`}>
+          <div className={fullScreen ? "lg:shrink-0" : undefined}>
             <h3 className="mb-4 font-display text-lg font-bold text-black">
               {tFooter("contactUs")}
             </h3>
@@ -161,7 +161,7 @@ export default function Footer({
             className={
               fillHeight
                 ? "mt-6 flex justify-start lg:min-h-0 lg:flex-1 lg:items-end"
-                : fullScreen ? "mt-6 flex justify-start lg:min-h-0 lg:flex-1 lg:items-end lg:overflow-hidden" : "mt-6 flex justify-start lg:mt-4"
+                : fullScreen ? "mt-6 flex justify-start lg:relative lg:mt-4 lg:min-h-0 lg:flex-1" : "mt-6 flex justify-start lg:mt-4"
             }
           >
             <Image
@@ -172,7 +172,7 @@ export default function Footer({
               className={
                 fillHeight
                   ? "w-[120px] object-contain opacity-[0.215] mix-blend-multiply md:w-[200px] lg:h-full lg:w-auto lg:max-w-full lg:object-left-bottom"
-                  : fullScreen ? "w-[200px] object-contain opacity-[0.215] mix-blend-multiply lg:h-full lg:min-h-0 lg:w-auto lg:max-w-full lg:object-left-bottom" : "w-[200px] object-contain opacity-[0.215] mix-blend-multiply lg:w-[110px]"
+                  : fullScreen ? "w-[200px] object-contain opacity-[0.215] mix-blend-multiply lg:absolute lg:inset-0 lg:h-full lg:w-full lg:object-left-bottom" : "w-[200px] object-contain opacity-[0.215] mix-blend-multiply lg:w-[110px]"
               }
             />
           </div>
@@ -182,17 +182,18 @@ export default function Footer({
           className={
             fillHeight
               ? "flex min-h-[24rem] flex-col max-md:min-h-0 md:col-span-2 lg:col-span-1 lg:min-h-0"
-              : fullScreen ? "flex min-h-[24rem] flex-col md:col-span-2 lg:col-span-1 lg:min-h-0" : "flex min-h-[24rem] flex-col md:col-span-2 lg:col-span-1 lg:min-h-[18rem]"
+              : fullScreen ? "flex min-h-[24rem] flex-col md:col-span-2 lg:col-span-1 lg:min-h-0 lg:overflow-hidden" : "flex min-h-[24rem] flex-col md:col-span-2 lg:col-span-1 lg:min-h-[18rem]"
           }
         >
-          <h3 className="mb-4 font-display text-lg font-bold text-black">
+          <h3 className={`mb-4 font-display text-lg font-bold text-black ${fullScreen ? "lg:shrink-0" : ""}`}>
             {tFooter("mapTitle")}
           </h3>
+          <div className={fullScreen ? "contents lg:relative lg:min-h-0 lg:flex-1" : "contents"}>
           <div
             className={
               fillHeight
                 ? "min-h-[14rem] flex-1 overflow-hidden rounded-xl border border-stone-200 bg-white/70 shadow-sm md:min-h-[26rem] lg:min-h-[10rem]"
-                : fullScreen ? "min-h-[22rem] flex-1 overflow-hidden rounded-xl border border-stone-200 bg-white/70 shadow-sm md:min-h-[26rem] lg:min-h-[10rem]" : "min-h-[22rem] flex-1 overflow-hidden rounded-xl border border-stone-200 bg-white/70 shadow-sm md:min-h-[26rem] lg:min-h-0"
+                : fullScreen ? "min-h-[22rem] flex-1 overflow-hidden rounded-xl border border-stone-200 bg-white/70 shadow-sm md:min-h-[26rem] lg:absolute lg:inset-0 lg:min-h-0" : "min-h-[22rem] flex-1 overflow-hidden rounded-xl border border-stone-200 bg-white/70 shadow-sm md:min-h-[26rem] lg:min-h-0"
             }
           >
             <CompanyMap
@@ -200,6 +201,7 @@ export default function Footer({
               directionsLabel={tFooter("directions")}
               underlineDirections
             />
+          </div>
           </div>
         </div>
       </div>

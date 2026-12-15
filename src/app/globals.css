@@ -279,6 +279,19 @@ section[id] {
   }
 }
 
+/* Full-screen desktop footer (Task 7d, 2026-12-15): exact height
+   viewport minus navbar, vh fallback declared before dvh so browsers
+   without dvh still get the height. min-height floor so very short
+   screens never clip content (footer then scrolls a little). */
+@media (min-width: 1024px) {
+  .footer-fullscreen-desktop {
+    height: calc(100vh - var(--header-h));
+    height: calc(100dvh - var(--header-h));
+    min-height: 28rem;
+    overflow: hidden;
+  }
+}
+
 /* Orange Double Frame (2026-12-15, user): the stone-page "Demander un
    devis" pill keeps the Double Frame motion but the gold hover becomes
    brand orange. Scoped to this variant only — devis/contact buttons

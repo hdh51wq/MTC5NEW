@@ -42,7 +42,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           springOptions={{ stiffness: 280, damping: 18, mass: 0.3 }}
         />
         <Navbar />
-        <main>{children}</main>
+        <main className="lg:min-h-[100dvh]">{children}</main>
         <FloatingSocialBar />
         <HelpQuestions />
         <NewsletterPopup />
