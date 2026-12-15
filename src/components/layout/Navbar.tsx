@@ -348,19 +348,56 @@ export default function Navbar() {
             </GhostButton>
             <button
               type="button"
-              className="relative z-50 flex h-11 w-11 md:h-10 md:w-10 flex-col items-center justify-center gap-1.5 xl:hidden cursor-pointer"
+              className="relative z-50 flex h-11 w-11 max-md:w-[76px] md:h-10 md:w-10 flex-col items-center justify-center gap-1.5 xl:hidden cursor-pointer"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label={mobileOpen ? t("menuClose") : t("menuOpen")}
               aria-expanded={mobileOpen}
             >
+              {/* MENU word button (mobile only, user 2026-12-15,
+                  style 2 from the navbar luxury test page, gold
+                  changed to brand orange): the word rolls up to
+                  FERMER/CLOSE and an orange vein line draws under
+                  it while the menu is open. Burger lines stay for
+                  md-xl (tablet), desktop nav untouched. */}
+              <span className="relative hidden max-md:block" aria-hidden="true">
+                <span className="block h-4 overflow-hidden">
+                  <span
+                    className={`flex flex-col items-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${mobileOpen ? "-translate-y-4" : "translate-y-0"}`}
+                  >
+                    <span className={`h-4 whitespace-nowrap text-[11px] font-semibold uppercase leading-4 tracking-[0.24em] ${isStoneGalleryPage ? "text-white" : isLightMode ? "text-brand-dark" : "text-white"}`}>
+                      {t("menuWord")}
+                    </span>
+                    <span className="h-4 whitespace-nowrap text-[11px] font-semibold uppercase leading-4 tracking-[0.24em] text-brand-orange">
+                      {t("menuCloseWord")}
+                    </span>
+                  </span>
+                </span>
+                <svg
+                  className="absolute -bottom-1.5 left-0 h-[6px] w-full"
+                  viewBox="0 0 76 6"
+                  preserveAspectRatio="none"
+                  fill="none"
+                >
+                  <path
+                    d="M1 4 C 20 1, 38 6, 75 2"
+                    stroke="#ef5d36"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                    pathLength={1}
+                    strokeDasharray={1}
+                    strokeDashoffset={mobileOpen ? 0 : 1}
+                    style={{ opacity: mobileOpen ? 1 : 0, transition: "stroke-dashoffset 700ms cubic-bezier(0.22,1,0.36,1), opacity 200ms" }}
+                  />
+                </svg>
+              </span>
               <span
-                className={`block h-0.5 w-6 transition-all ${isStoneGalleryPage ? "bg-white" : isLightMode || mobileOpen ? "bg-brand-dark" : "bg-white"} ${mobileOpen ? "translate-y-2 rotate-45" : ""}`}
+                className={`block h-0.5 w-6 max-md:hidden transition-all ${isStoneGalleryPage ? "bg-white" : isLightMode || mobileOpen ? "bg-brand-dark" : "bg-white"} ${mobileOpen ? "translate-y-2 rotate-45" : ""}`}
               />
               <span
-                className={`block h-0.5 w-6 transition-all ${isStoneGalleryPage ? "bg-white" : isLightMode || mobileOpen ? "bg-brand-dark" : "bg-white"} ${mobileOpen ? "opacity-0" : ""}`}
+                className={`block h-0.5 w-6 max-md:hidden transition-all ${isStoneGalleryPage ? "bg-white" : isLightMode || mobileOpen ? "bg-brand-dark" : "bg-white"} ${mobileOpen ? "opacity-0" : ""}`}
               />
               <span
-                className={`block h-0.5 w-6 transition-all ${isStoneGalleryPage ? "bg-white" : isLightMode || mobileOpen ? "bg-brand-dark" : "bg-white"} ${mobileOpen ? "-translate-y-2 -rotate-45" : ""}`}
+                className={`block h-0.5 w-6 max-md:hidden transition-all ${isStoneGalleryPage ? "bg-white" : isLightMode || mobileOpen ? "bg-brand-dark" : "bg-white"} ${mobileOpen ? "-translate-y-2 -rotate-45" : ""}`}
               />
             </button>
           </div>

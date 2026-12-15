@@ -21,7 +21,9 @@
     "footer": "Contact & Liens",
     "since": "Since {year}",
     "menuOpen": "Ouvrir le menu",
-    "menuClose": "Fermer le menu"
+    "menuClose": "Fermer le menu",
+    "menuWord": "Menu",
+    "menuCloseWord": "Fermer"
   },
   "conseils": {
     "title": "Nos conseils et astuces",
