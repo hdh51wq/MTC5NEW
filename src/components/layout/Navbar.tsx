@@ -224,8 +224,156 @@ export default function Navbar() {
       ? "text-brand-dark/80"
       : "text-white/90";
 
+
+  // MENU word button + mobile drawer, shared by the main header and
+  // the catalogue-page header (catalogue got the MENU button on
+  // mobile 2026-12-15, user request; its desktop header stays
+  // logo-only, so the button is hidden at md+ there via the wrapper).
+  const renderMenuButton = (forceDark: boolean) => (
+      <button
+        type="button"
+        className="relative z-50 flex h-11 w-11 max-md:w-[76px] md:h-10 md:w-10 flex-col items-center justify-center gap-1.5 xl:hidden cursor-pointer"
+        onClick={() => setMobileOpen((v) => !v)}
+        aria-label={mobileOpen ? t("menuClose") : t("menuOpen")}
+        aria-expanded={mobileOpen}
+      >
+        {/* MENU word button (mobile only, user 2026-12-15,
+            style 2 from the navbar luxury test page, gold
+            changed to brand orange): the word rolls up to
+            FERMER/CLOSE and an orange vein line draws under
+            it while the menu is open. Burger lines stay for
+            md-xl (tablet), desktop nav untouched. */}
+        <span className="relative hidden max-md:block" aria-hidden="true">
+          <span className="block h-4 overflow-hidden">
+            <span
+              className={`flex flex-col items-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${mobileOpen ? "-translate-y-4" : "translate-y-0"}`}
+            >
+              <span className={`h-4 whitespace-nowrap text-[11px] font-semibold uppercase leading-4 tracking-[0.24em] ${forceDark ? "text-brand-dark" : isStoneGalleryPage ? "text-white" : isLightMode ? "text-brand-dark" : "text-white"}`}>
+                {t("menuWord")}
+              </span>
+              <span className="h-4 whitespace-nowrap text-[11px] font-semibold uppercase leading-4 tracking-[0.24em] text-brand-orange">
+                {t("menuCloseWord")}
+              </span>
+            </span>
+          </span>
+          <svg
+            className="absolute -bottom-1.5 left-0 h-[6px] w-full"
+            viewBox="0 0 76 6"
+            preserveAspectRatio="none"
+            fill="none"
+          >
+            <path
+              d="M1 4 C 20 1, 38 6, 75 2"
+              stroke="#ef5d36"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              pathLength={1}
+              strokeDasharray={1}
+              strokeDashoffset={mobileOpen ? 0 : 1}
+              style={{ opacity: mobileOpen ? 1 : 0, transition: "stroke-dashoffset 700ms cubic-bezier(0.22,1,0.36,1), opacity 200ms" }}
+            />
+          </svg>
+        </span>
+        <span
+          className={`block h-0.5 w-6 max-md:hidden transition-all ${forceDark || isLightMode || mobileOpen ? "bg-brand-dark" : "bg-white"} ${mobileOpen ? "translate-y-2 rotate-45" : ""}`}
+        />
+        <span
+          className={`block h-0.5 w-6 max-md:hidden transition-all ${forceDark || isLightMode || mobileOpen ? "bg-brand-dark" : "bg-white"} ${mobileOpen ? "opacity-0" : ""}`}
+        />
+        <span
+          className={`block h-0.5 w-6 max-md:hidden transition-all ${forceDark || isLightMode || mobileOpen ? "bg-brand-dark" : "bg-white"} ${mobileOpen ? "-translate-y-2 -rotate-45" : ""}`}
+        />
+      </button>
+  );
+
+  const mobileDrawer = (
+<AnimatePresence>
+  {mobileOpen && (
+    <>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="fixed inset-0 z-40 bg-black/50 xl:hidden"
+        onClick={() => setMobileOpen(false)}
+      />
+      <motion.nav
+        initial={{ x: "100%" }}
+        animate={{ x: 0 }}
+        exit={{ x: "100%" }}
+        transition={{ type: "spring", damping: 28, stiffness: 280 }}
+        className="fixed inset-y-0 right-0 z-40 flex w-[min(100%,20rem)] flex-col bg-brand-dark p-6 pt-20 xl:hidden"
+        data-modal="true"
+        aria-label="Mobile"
+      >
+        {navItems.map((item, i) => {
+          const isPanelActive =
+            isHomePage &&
+            ((item.href === "#" + activePanelId) ||
+              (item.href === "/" && activePanelId === "accueil"));
+
+          return (
+            <motion.div
+              key={item.key}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: i * 0.05 }}
+            >
+              {item.href.startsWith("#") ? (
+                isHomePage ? (
+                  <a
+                    href={item.href}
+                    onClick={(e) => handleNavClick(e, item.href)}
+                    className={`group block border-b border-white/10 py-4 text-lg ${
+                      isPanelActive ? "text-brand-orange font-bold" : "text-white"
+                    }`}
+                  >
+                    <span className={`link-underline-draw ${isPanelActive ? "link-underline-draw--active" : ""}`}>{t(item.key)}</span>
+                  </a>
+                ) : (
+                  <Link
+                    href={`/${item.href}`}
+                    onClick={() => setMobileOpen(false)}
+                    className="group block border-b border-white/10 py-4 text-lg text-white"
+                  >
+                    <span className="link-underline-draw">{t(item.key)}</span>
+                  </Link>
+                )
+              ) : (
+                <Link
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  className={`group block border-b border-white/10 py-4 text-lg ${
+                    isPanelActive ? "text-brand-orange font-bold" : "text-white"
+                  }`}
+                >
+                  <span className={`link-underline-draw ${isPanelActive ? "link-underline-draw--active" : ""}`}>{t(item.key)}</span>
+                </Link>
+              )}
+            </motion.div>
+          );
+        })}
+        <div className="mt-6">
+          <GhostButton
+            href="/catalogue"
+            onClick={() => setMobileOpen(false)}
+            variant="orangeWhite"
+            size="md"
+            fullWidth
+            className="scale-[1.1]"
+          >
+            {t("catalogue")}
+          </GhostButton>
+        </div>
+      </motion.nav>
+    </>
+  )}
+</AnimatePresence>
+  );
+
   if (isCataloguePage) {
     return (
+      <>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 max-md:pt-[env(safe-area-inset-top)] ${
           scrolled
@@ -245,8 +393,14 @@ export default function Navbar() {
             />
             <BrandLogo size="sm" />
           </Link>
+          <div className="flex shrink-0 items-center gap-2 md:hidden">
+            <LanguageSwitcher />
+            {renderMenuButton(true)}
+          </div>
         </div>
       </header>
+      {mobileDrawer}
+    </>
     );
   }
 
@@ -346,146 +500,12 @@ export default function Navbar() {
             >
               {t("catalogue")}
             </GhostButton>
-            <button
-              type="button"
-              className="relative z-50 flex h-11 w-11 max-md:w-[76px] md:h-10 md:w-10 flex-col items-center justify-center gap-1.5 xl:hidden cursor-pointer"
-              onClick={() => setMobileOpen((v) => !v)}
-              aria-label={mobileOpen ? t("menuClose") : t("menuOpen")}
-              aria-expanded={mobileOpen}
-            >
-              {/* MENU word button (mobile only, user 2026-12-15,
-                  style 2 from the navbar luxury test page, gold
-                  changed to brand orange): the word rolls up to
-                  FERMER/CLOSE and an orange vein line draws under
-                  it while the menu is open. Burger lines stay for
-                  md-xl (tablet), desktop nav untouched. */}
-              <span className="relative hidden max-md:block" aria-hidden="true">
-                <span className="block h-4 overflow-hidden">
-                  <span
-                    className={`flex flex-col items-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${mobileOpen ? "-translate-y-4" : "translate-y-0"}`}
-                  >
-                    <span className={`h-4 whitespace-nowrap text-[11px] font-semibold uppercase leading-4 tracking-[0.24em] ${isStoneGalleryPage ? "text-white" : isLightMode ? "text-brand-dark" : "text-white"}`}>
-                      {t("menuWord")}
-                    </span>
-                    <span className="h-4 whitespace-nowrap text-[11px] font-semibold uppercase leading-4 tracking-[0.24em] text-brand-orange">
-                      {t("menuCloseWord")}
-                    </span>
-                  </span>
-                </span>
-                <svg
-                  className="absolute -bottom-1.5 left-0 h-[6px] w-full"
-                  viewBox="0 0 76 6"
-                  preserveAspectRatio="none"
-                  fill="none"
-                >
-                  <path
-                    d="M1 4 C 20 1, 38 6, 75 2"
-                    stroke="#ef5d36"
-                    strokeWidth="1.4"
-                    strokeLinecap="round"
-                    pathLength={1}
-                    strokeDasharray={1}
-                    strokeDashoffset={mobileOpen ? 0 : 1}
-                    style={{ opacity: mobileOpen ? 1 : 0, transition: "stroke-dashoffset 700ms cubic-bezier(0.22,1,0.36,1), opacity 200ms" }}
-                  />
-                </svg>
-              </span>
-              <span
-                className={`block h-0.5 w-6 max-md:hidden transition-all ${isStoneGalleryPage ? "bg-white" : isLightMode || mobileOpen ? "bg-brand-dark" : "bg-white"} ${mobileOpen ? "translate-y-2 rotate-45" : ""}`}
-              />
-              <span
-                className={`block h-0.5 w-6 max-md:hidden transition-all ${isStoneGalleryPage ? "bg-white" : isLightMode || mobileOpen ? "bg-brand-dark" : "bg-white"} ${mobileOpen ? "opacity-0" : ""}`}
-              />
-              <span
-                className={`block h-0.5 w-6 max-md:hidden transition-all ${isStoneGalleryPage ? "bg-white" : isLightMode || mobileOpen ? "bg-brand-dark" : "bg-white"} ${mobileOpen ? "-translate-y-2 -rotate-45" : ""}`}
-              />
-            </button>
+            {renderMenuButton(false)}
           </div>
         </div>
       </header>
 
-      <AnimatePresence>
-        {mobileOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 z-40 bg-black/50 xl:hidden"
-              onClick={() => setMobileOpen(false)}
-            />
-            <motion.nav
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 28, stiffness: 280 }}
-              className="fixed inset-y-0 right-0 z-40 flex w-[min(100%,20rem)] flex-col bg-brand-dark p-6 pt-20 xl:hidden"
-              data-modal="true"
-              aria-label="Mobile"
-            >
-              {navItems.map((item, i) => {
-                const isPanelActive =
-                  isHomePage &&
-                  ((item.href === "#" + activePanelId) ||
-                    (item.href === "/" && activePanelId === "accueil"));
-
-                return (
-                  <motion.div
-                    key={item.key}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.05 }}
-                  >
-                    {item.href.startsWith("#") ? (
-                      isHomePage ? (
-                        <a
-                          href={item.href}
-                          onClick={(e) => handleNavClick(e, item.href)}
-                          className={`group block border-b border-white/10 py-4 text-lg ${
-                            isPanelActive ? "text-brand-orange font-bold" : "text-white"
-                          }`}
-                        >
-                          <span className={`link-underline-draw ${isPanelActive ? "link-underline-draw--active" : ""}`}>{t(item.key)}</span>
-                        </a>
-                      ) : (
-                        <Link
-                          href={`/${item.href}`}
-                          onClick={() => setMobileOpen(false)}
-                          className="group block border-b border-white/10 py-4 text-lg text-white"
-                        >
-                          <span className="link-underline-draw">{t(item.key)}</span>
-                        </Link>
-                      )
-                    ) : (
-                      <Link
-                        href={item.href}
-                        onClick={(e) => handleNavClick(e, item.href)}
-                        className={`group block border-b border-white/10 py-4 text-lg ${
-                          isPanelActive ? "text-brand-orange font-bold" : "text-white"
-                        }`}
-                      >
-                        <span className={`link-underline-draw ${isPanelActive ? "link-underline-draw--active" : ""}`}>{t(item.key)}</span>
-                      </Link>
-                    )}
-                  </motion.div>
-                );
-              })}
-              <div className="mt-6">
-                <GhostButton
-                  href="/catalogue"
-                  onClick={() => setMobileOpen(false)}
-                  variant="orangeWhite"
-                  size="md"
-                  fullWidth
-                  className="scale-[1.1]"
-                >
-                  {t("catalogue")}
-                </GhostButton>
-              </div>
-            </motion.nav>
-          </>
-        )}
-      </AnimatePresence>
+      {mobileDrawer}
     </>
   );
 }
