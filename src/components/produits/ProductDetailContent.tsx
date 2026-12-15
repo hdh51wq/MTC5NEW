@@ -20,6 +20,7 @@ import {
   shouldUseWatermarkHalo,
 } from "@/components/home/CatalogueImageCarousel";
 import { PRODUCT_SCENES } from "@/data/productScenes";
+import { stoneLifestylePhotos } from "@/data/stoneLifestyle";
 import { localized, type Locale, type Product } from "@/types/content";
 
 /**
@@ -126,11 +127,19 @@ export default function ProductDetailContent({
   // on the main image for the other stones (see showGalleryWatermark
   // below), plus on every Couleurs similaires card.
   const scene = PRODUCT_SCENES[product.slug];
-  const galleryImages = [
-    scene?.kitchen,
-    scene?.table,
-    ...product.images,
-  ].filter((src): src is string => Boolean(src));
+  // Lifestyle photos (user 2026-12-15): the 6 new photos come first
+  // (01 hero first), the existing slab photo(s) stay after them; the
+  // old kitchen/table scene photos are replaced. Stones without
+  // lifestyle photos keep the previous gallery unchanged.
+  const lifestylePhotos = stoneLifestylePhotos(product.slug);
+  const galleryImages = (
+    lifestylePhotos.length > 0
+      ? [...lifestylePhotos, ...product.images]
+      : [scene?.kitchen, scene?.table, ...product.images]
+  ).filter((src): src is string => Boolean(src));
+  const mainIsLifestyle = lifestylePhotos.includes(
+    galleryImages[selectedImage] ?? "",
+  );
   const mainImage = galleryImages[selectedImage] ?? product.image;
   // Live watermark on the main gallery image: only when the photo
   // shown is a catalogue texture — the kitchen/table scene photos
@@ -210,7 +219,7 @@ export default function ProductDetailContent({
                     onClick={() => setSelectedImage(index)}
                     aria-pressed={selectedImage === index}
                     aria-label={`${name} — ${index + 1}`}
-                    className={`relative aspect-[4/3] w-16 overflow-hidden rounded-lg ring-2 transition sm:w-20 lg:w-24 ${
+                    className={`relative ${lifestylePhotos.length > 0 ? "aspect-[3/4] bg-stone-100" : "aspect-[4/3]"} w-16 overflow-hidden rounded-lg ring-2 transition sm:w-20 lg:w-24 ${
                       selectedImage === index
                         ? "ring-brand-orange"
                         : "opacity-70 ring-transparent hover:opacity-100"
@@ -220,19 +229,25 @@ export default function ProductDetailContent({
                       src={src}
                       alt=""
                       fill
-                      className="object-cover"
+                      className={lifestylePhotos.length > 0 ? "object-contain" : "object-cover"}
                       sizes="96px"
                     />
                   </button>
                 ))}
               </div>
             ) : null}
-            <div className="relative aspect-[4/3] min-w-0 flex-1 overflow-hidden rounded-2xl bg-white">
+            <div
+              className={`relative min-w-0 flex-1 overflow-hidden rounded-2xl bg-white ${
+                mainIsLifestyle
+                  ? "mx-auto aspect-[3/4] w-full max-w-[540px]"
+                  : "aspect-[4/3]"
+              }`}
+            >
               <Image
                 src={mainImage}
                 alt={name}
                 fill
-                className="object-cover"
+                className={mainIsLifestyle ? "object-contain" : "object-cover"}
                 sizes="(max-width: 1024px) 100vw, 55vw"
                 quality={90}
                 priority

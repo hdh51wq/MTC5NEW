@@ -8,7 +8,12 @@ import {
   BOUTIQUE_PRODUCTS,
   type BoutiqueCategory,
 } from "@/data/boutiqueProducts";
-import { GALLERY_PIECE_IDS, STONE_GALLERY } from "@/data/stoneGallery";
+import {
+  GALLERY_PIECE_IDS,
+  STONE_GALLERY,
+  type StoneGalleryPhoto,
+} from "@/data/stoneGallery";
+import { stoneLifestylePhotos } from "@/data/stoneLifestyle";
 import { lockBodyScroll } from "@/lib/scrollLock";
 import { OPEN_CATALOGUE_SESSION_KEY } from "@/components/devis/QuoteBasketContext";
 import { localized, type Locale, type Product } from "@/types/content";
@@ -66,8 +71,14 @@ export default function StoneGalleryContent({
   const entry = STONE_GALLERY[product.slug];
   // Default gallery (rollout 2026-12-13): the 3 pieces photographed
   // in this exact stone — Boutique base photo + stone layer on top.
-  const photos =
-    entry?.photos ??
+  // Lifestyle photos (user 2026-12-15): the 6 new photos replace the
+  // gallery photos, 01 first and biggest, shown whole (portrait,
+  // never cropped). Stones without them keep the previous gallery.
+  const lifestylePhotos = stoneLifestylePhotos(product.slug);
+  const photos: StoneGalleryPhoto[] =
+    lifestylePhotos.length > 0
+      ? lifestylePhotos.map((src) => ({ src }))
+      : (entry?.photos ??
     GALLERY_PIECE_IDS.map((pieceId) => {
       const piece = BOUTIQUE_PRODUCTS.find((item) => item.id === pieceId);
       return piece
@@ -77,7 +88,7 @@ export default function StoneGalleryContent({
             pieceId,
           }
         : null;
-    }).filter((photo): photo is NonNullable<typeof photo> => Boolean(photo));
+    }).filter((photo): photo is NonNullable<typeof photo> => Boolean(photo)));
   const heroDark = LIGHT_STONE_COLORS.has(product.color);
 
   const pieceById = (id: string) =>
@@ -271,7 +282,13 @@ export default function StoneGalleryContent({
               type="button"
               onClick={() => setLightboxIndex(index)}
               aria-label={pieceName(photo.pieceId)}
-              className="group relative aspect-[3/4] overflow-hidden text-left focus:outline-none"
+              className={`group relative aspect-[3/4] overflow-hidden text-left focus:outline-none ${
+                lifestylePhotos.length > 0
+                  ? index === 0
+                    ? "bg-neutral-900 sm:col-span-2 sm:aspect-[3/2]"
+                    : "bg-neutral-900"
+                  : ""
+              }`}
             >
               {photo.baseSrc ? (
                 <>
@@ -293,8 +310,8 @@ export default function StoneGalleryContent({
                   src={photo.src}
                   alt={pieceName(photo.pieceId)}
                   fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  sizes="(max-width: 640px) 100vw, 33vw"
+                  className={`${lifestylePhotos.length > 0 ? "object-contain" : "object-cover"} transition-transform duration-700 group-hover:scale-[1.03]`}
+                  sizes="(max-width: 640px) 100vw, 66vw"
                 />
               )}
               {photo.pieceId ? (
