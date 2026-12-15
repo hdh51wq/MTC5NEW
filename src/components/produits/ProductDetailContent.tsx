@@ -81,6 +81,20 @@ export default function ProductDetailContent({
       window.removeEventListener("resize", measure);
     };
   }, []);
+  // Footer hide (2026-12-15, user): the floating "Demander un devis"
+  // pill and "← Retour à la collection" disappear while the footer
+  // section is on screen, and come back when scrolling up.
+  const [footerVisible, setFooterVisible] = useState(false);
+  useEffect(() => {
+    const footer = document.getElementById("site-footer");
+    if (!footer) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setFooterVisible(entry.isIntersecting),
+      { threshold: 0.05 },
+    );
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
   const {
     ready: basketReady,
     isCatalogueProductSelected,
@@ -145,7 +159,7 @@ export default function ProductDetailContent({
         type="button"
         onClick={requestQuote}
         style={{ top: quoteTop, position: "fixed" }}
-        className="lux-btn lux-double-frame absolute right-2 z-40 flex -translate-y-1/2 cursor-pointer items-center justify-center gap-2 shadow-xl transition-all focus:outline-none focus:ring-2 focus:ring-brand-orange/50 sm:right-4 sm:gap-3"
+        className={`lux-btn lux-double-frame lux-double-frame-orange absolute right-2 z-40 flex -translate-y-1/2 cursor-pointer items-center justify-center gap-2 shadow-xl transition-all focus:outline-none focus:ring-2 focus:ring-brand-orange/50 sm:right-4 sm:gap-3 ${footerVisible ? "pointer-events-none opacity-0" : "opacity-100"}`}
       >
         {t("detail.requestQuote")}
         <span
@@ -163,17 +177,19 @@ export default function ProductDetailContent({
           layout exactly as it was. Same click as before: the
           homepage with the Collection popup open (session key +
           #produits, see 2026-12-08). */}
-      <div className="pointer-events-none fixed inset-x-0 top-24 z-30 md:top-32">
+      <div
+        className={`pointer-events-none fixed inset-x-0 top-24 z-30 transition-opacity duration-300 md:top-32 ${footerVisible ? "opacity-0" : "opacity-100"}`}
+      >
         <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
           <Link
             href={`/${locale}/#produits`}
             onClick={() =>
               window.sessionStorage.setItem(OPEN_CATALOGUE_SESSION_KEY, "1")
             }
-            className="arrow-link pointer-events-auto"
+            className={`arrow-link arrow-link--back ${footerVisible ? "pointer-events-none" : "pointer-events-auto"}`}
           >
+            <span aria-hidden className="arrow-link__arrow">←</span>
             <span>{t("detail.backToCollection")}</span>
-            <span aria-hidden className="arrow-link__arrow">→</span>
           </Link>
         </div>
       </div>

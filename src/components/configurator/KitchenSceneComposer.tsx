@@ -310,23 +310,21 @@ export const WHITE_KITCHEN_WALL_OPTIONS: SurfaceOption[] = [
 // each list is the identity (the measured ref), so the first paint is
 // the photo itself. NO wall options — the user left no walls mask, so
 // the wood scene has no wall control.
+// Wood kitchen Meubles / Sol trimmed (2026-12-14, user request):
+// Meubles loses Black, Sauge and Blanc; Sol loses Blanc, Beige chaud
+// and Marbre (Parquet + Anthracite remain). Old share links naming a
+// removed id fall back to the default (restore guards with if (opt)).
 export const WOOD_CABINETRY_OPTIONS: SurfaceOption[] = [
   { id: "bois", kind: "color", hex: "#765F46", name: { fr: "Bois", en: "Wood" } },
   { id: "cheneclair", kind: "color", hex: "#A7846E", name: { fr: "Chêne clair", en: "Light oak" } },
   ...cabWoodOptions("wood", ["piemont", "perigord", "limousin"]),
-  { id: "black", kind: "color", hex: "#000000", name: { fr: "Black", en: "Black" } },
   ...cabWoodOptions("wood", ["salers", "mokka"]),
   { id: "anthracite", kind: "color", hex: "#3A3A3C", name: { fr: "Anthracite", en: "Anthracite" } },
-  { id: "sauge", kind: "color", hex: "#A8B5A0", name: { fr: "Sauge", en: "Sage" } },
-  { id: "blanc", kind: "color", hex: "#C7C7C2", name: { fr: "Blanc", en: "White" } },
 ];
 
 export const WOOD_KITCHEN_FLOOR_OPTIONS: SurfaceOption[] = [
   { id: "parquet", kind: "color", hex: "#8D7459", name: { fr: "Parquet", en: "Parquet" } },
-  { id: "blanc", kind: "color", hex: "#EDEAE5", name: { fr: "Blanc", en: "White" } },
-  { id: "beige", kind: "color", hex: "#D9C7A7", name: { fr: "Beige chaud", en: "Warm beige" } },
   { id: "anthracite", kind: "color", hex: "#3A3A3C", name: { fr: "Anthracite", en: "Anthracite" } },
-  { id: "marbre", kind: "color", hex: "#B7B6B1", name: { fr: "Marbre", en: "Marble" } },
 ];
 
 function hexToRgb(hex: string): [number, number, number] {

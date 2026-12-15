@@ -76,7 +76,7 @@ export default function Footer({
       </div>
 
       <div
-        className={`relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-x-12 gap-y-12 px-4 py-16 md:grid-cols-2 lg:grid-cols-[0.85fr_1fr_1.65fr] lg:gap-x-16 lg:px-8 ${fillHeight ? "max-md:gap-y-6 max-md:py-6 max-md:pr-12 lg:min-h-0 lg:flex-1 lg:py-8" : ""}`}
+        className={`relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-x-12 gap-y-12 px-4 py-16 md:grid-cols-2 lg:grid-cols-[0.85fr_1fr_1.65fr] lg:gap-x-16 lg:px-8 ${fillHeight ? "max-md:gap-y-6 max-md:py-6 max-md:pr-12 lg:min-h-0 lg:flex-1 lg:py-8" : "lg:py-10"}`}
       >
         <div>
           <h3 className="mb-4 font-display text-lg font-bold text-black">
@@ -150,7 +150,7 @@ export default function Footer({
             className={
               fillHeight
                 ? "mt-6 flex justify-start lg:min-h-0 lg:flex-1 lg:items-end"
-                : "mt-6 flex justify-start"
+                : "mt-6 flex justify-start lg:mt-4"
             }
           >
             <Image
@@ -161,7 +161,7 @@ export default function Footer({
               className={
                 fillHeight
                   ? "w-[120px] object-contain opacity-[0.215] mix-blend-multiply md:w-[200px] lg:h-full lg:w-auto lg:max-w-full lg:object-left-bottom"
-                  : "w-[200px] object-contain opacity-[0.215] mix-blend-multiply"
+                  : "w-[200px] object-contain opacity-[0.215] mix-blend-multiply lg:w-[110px]"
               }
             />
           </div>
@@ -171,7 +171,7 @@ export default function Footer({
           className={
             fillHeight
               ? "flex min-h-[24rem] flex-col max-md:min-h-0 md:col-span-2 lg:col-span-1 lg:min-h-0"
-              : "flex min-h-[24rem] flex-col md:col-span-2 lg:col-span-1 lg:min-h-[30rem]"
+              : "flex min-h-[24rem] flex-col md:col-span-2 lg:col-span-1 lg:min-h-[18rem]"
           }
         >
           <h3 className="mb-4 font-display text-lg font-bold text-black">
@@ -195,7 +195,7 @@ export default function Footer({
 
       <div className={`border-t border-stone-200 ${fillHeight ? "shrink-0" : ""}`}>
         <div
-          className={`mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 md:flex-row lg:px-8 ${fillHeight ? "max-md:pr-12 lg:py-4" : ""}`}
+          className={`mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 md:flex-row lg:px-8 ${fillHeight ? "max-md:pr-12 lg:py-4" : "lg:pr-44"}`}
         >
           <div className="flex gap-4">
             {socialItems.map(({ key, href }) => (

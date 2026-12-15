@@ -279,6 +279,41 @@ section[id] {
   }
 }
 
+/* Orange Double Frame (2026-12-15, user): the stone-page "Demander un
+   devis" pill keeps the Double Frame motion but the gold hover becomes
+   brand orange. Scoped to this variant only — devis/contact buttons
+   keep gold. */
+.lux-double-frame-orange:focus-visible,
+.lux-double-frame-orange:active {
+  color: #c75306;
+  outline-color: rgba(239, 93, 54, 0.85);
+}
+.lux-double-frame-orange:focus-visible::after,
+.lux-double-frame-orange:active::after {
+  border-color: rgba(239, 93, 54, 0.85);
+}
+@media (hover: hover) {
+  .lux-double-frame-orange:hover {
+    color: #c75306;
+    outline-color: rgba(239, 93, 54, 0.85);
+  }
+  .lux-double-frame-orange:hover::after {
+    border-color: rgba(239, 93, 54, 0.85);
+  }
+}
+
+/* Back arrow-link (2026-12-15, user): "← Retour à la collection" — the
+   arrow sits before the label and glides LEFT on hover. */
+.arrow-link--back:focus-visible .arrow-link__arrow,
+.arrow-link--back:active .arrow-link__arrow {
+  transform: translateX(-5px);
+}
+@media (hover: hover) {
+  .arrow-link--back:hover .arrow-link__arrow {
+    transform: translateX(-5px);
+  }
+}
+
 /* Text-link treatments (2026-12-12, user): return/catalogue links
    are plain deep-orange uppercase text with a right arrow that
    glides 5px on hover; navigation/editorial links keep their text

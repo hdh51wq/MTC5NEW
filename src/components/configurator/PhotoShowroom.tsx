@@ -37,6 +37,14 @@ import {
 } from "@/lib/admin/marbles";
 import type { Locale, Product } from "@/types/content";
 import { localized } from "@/types/content";
+// Entry-lag fix (2026-12-14): picker circles/cards must not download the
+// full upscaled stone textures (avg ~445 KB each for a 45 px circle).
+// Route local textures through the Next image optimizer at thumb size.
+function pickerThumb(src: string, width: number): string {
+  if (!src.startsWith("/")) return src;
+  return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=75`;
+}
+
 import KitchenSceneComposer, {
   BL5814_KITCHEN_CONFIG,
   CABINETRY_OPTIONS,
@@ -191,8 +199,8 @@ const WHITE_LAYER_VERSIONS: Record<string, string> = {
   // (pinpricks), Jaune Topaze v2 (fine golden speckle), Rosa Porrino
   // v2 (fine pink-beige speckle), Bleu Sodalite v2 (thin white veins).
   "granit-baltic-brown": "-v3",
-  "granit-gris-perla": "-v2",
-  "granit-jaune-topaze": "-v2",
+  "granit-gris-perla": "-v3",
+  "granit-jaune-topaze": "-v3",
   "granit-rosa-porrino": "-v3",
   "granit-bleu-sodalite": "-v2",
   // White kitchen plan de travail fix (2026-12-06, user-approved renders):
@@ -226,13 +234,28 @@ const WHITE_LAYER_VERSIONS: Record<string, string> = {
   "granit-labrador-noir": "-v2",
   "granit-noir-absolu": "-v2",
   "granit-orissa-bleu": "-v2",
-  "travertin-noce": "-v2",
-  "travertin-romain-classique-resine-transparente": "-v2",
+  "travertin-noce": "-v3",
+  "travertin-romain-classique-resine-transparente": "-v3",
   "onyx-bleu": "-v2",
   "onyx-fantastique": "-v2",
   "onyx-vert": "-v2",
   "onyx-vert-perse": "-v2",
   "patagonia": "-v2",
+  // White kitchen 12-stone fix (2026-12-14, user-approved renders):
+  // Botticino zoomed out; Romain Classique RT / Romain Navona RT /
+  // Travertin Noce smaller black points; veins up-to-down on the island
+  // side faces for those four; back plan de travail strip-swaps (island
+  // kept) for Romain Classique mastiqué, Jaune Topaze, Gris Perla,
+  // Onyx Rose, Onyx Vert du Pakistan crosscut, Thela Beige, Zebrino,
+  // Galaxy. Stones already on -v2 move to -v3 above.
+  "marbre-botticino": "-v2",
+  "travertin-navona-2": "-v2",
+  "travertin-romain-classique-ciment": "-v2",
+  "onyx-rose": "-v2",
+  "onyx-vert-pakistan": "-v2",
+  "marbre-thela-beige": "-v2",
+  "marbre-zebrino": "-v2",
+  "marbre-galaxy": "-v2",
 };
 
 // Wood kitchen Labrador fix (2026-11-22): Labrador Bleu +
@@ -253,14 +276,22 @@ const WOOD_LAYER_VERSIONS: Record<string, string> = {
   "marbre-serpagenti": "-v2",
   "travertin-noce": "-v2",
   "marbre-botticino": "-v2",
-  "travertin-romain-classique-resine-transparente": "-v2",
-  "travertin-navona-resine-transparente": "-v2",
   "granit-labrador-bleu-1": "-v2",
   "granit-rosa-porrino": "-v2",
   "granit-baltic-brown": "-v2",
   "granit-jaune-topaze": "-v2",
   "granit-gris-perla": "-v2",
   "granit-bleu-sodalite": "-v2",
+  // Wood kitchen travertin redo (2026-12-14, user-approved renders):
+  // every travertin except Travertin Noce (already -v2 above) with the
+  // veins/bands running down the waterfall side and much smaller black
+  // points. The two Résine Transparente stones move from -v2 to -v3.
+  "travertin-romain-classique-ciment": "-v2",
+  "travertin-romain-classique-resine-transparente": "-v3",
+  "travertin-classique": "-v2",
+  "travertin-navona-2": "-v2",
+  "travertin-navona": "-v2",
+  "travertin-navona-resine-transparente": "-v3",
 };
 
 // Oval table versioned layers: Galaxy's batch-2 fix (2026-11-18, light,
@@ -1642,26 +1673,26 @@ export default function PhotoShowroom({
   // layers — when the dynamic list loads, the client-added layers get
   // preloaded too.
   useEffect(() => {
+    // Entry-lag fix (2026-12-14): do NOT preload every layer on mount —
+    // 87 marble layers (~5-6.5 MB) + 48 backsplash layers competed with
+    // the scene itself and the page sat black/grey for seconds on entry.
+    // Collect the URLs, then load them quietly once the browser is idle,
+    // a few at a time at low priority. The visible scene + selected stone
+    // load first at full priority; switching stays instant once the
+    // background preload has run (a few seconds in).
+    const urls: string[] = [];
     if (scene === "kitchen") {
       for (const slug of PROTOTYPE_SLUGS) {
-        const img = new Image();
-        img.src = SCENES.kitchen.swapImageFor(slug);
+        urls.push(SCENES.kitchen.swapImageFor(slug));
       }
     } else {
       for (const product of marbles) {
-        const img = new Image();
-        img.src = resolveLayerUrl(product.slug);
-        // Dining pedestal (2026-11-23): preload the pedestal layer
-        // too, so switching the pedestal marble is instant as well.
+        urls.push(resolveLayerUrl(product.slug));
         if (scene === "tables") {
-          const pedestalImg = new Image();
-          pedestalImg.src = pedestalLayerUrl(product.slug);
+          urls.push(pedestalLayerUrl(product.slug));
         }
       }
     }
-    // Backsplash layers (2026-11-21): the 46 options for the current
-    // kitchen scene, preloaded like the marble layers so switching
-    // backsplash is instant. ~21 KB each (~1 MB per scene).
     if (backsplashScene) {
       const preloadOptions =
         backsplashScene === "bl5814"
@@ -1670,16 +1701,40 @@ export default function PhotoShowroom({
             )
           : BACKSPLASH_OPTIONS;
       for (const option of preloadOptions) {
-        const img = new Image();
-        img.src = backsplashLayerUrl(backsplashScene, option.id);
+        urls.push(backsplashLayerUrl(backsplashScene, option.id));
       }
-      // Cabinetry woods (2026-11-21): the 6 bathroom woods for the
-      // current kitchen scene, preloaded the same way.
       for (const wood of KITCHEN_CABINETRY_WOODS) {
-        const img = new Image();
-        img.src = cabinetryWoodLayerUrl(backsplashScene, wood.id);
+        urls.push(cabinetryWoodLayerUrl(backsplashScene, wood.id));
       }
     }
+    let cancelled = false;
+    let timer: number | undefined;
+    let index = 0;
+    const loadBatch = () => {
+      if (cancelled) return;
+      for (let n = 0; n < 6 && index < urls.length; n += 1, index += 1) {
+        const img = new Image();
+        img.fetchPriority = "low";
+        img.src = urls[index];
+      }
+      if (index < urls.length) {
+        timer = window.setTimeout(loadBatch, 150);
+      }
+    };
+    const idleId =
+      typeof window.requestIdleCallback === "function"
+        ? window.requestIdleCallback(loadBatch, { timeout: 2500 })
+        : undefined;
+    if (idleId === undefined) {
+      timer = window.setTimeout(loadBatch, 1200);
+    }
+    return () => {
+      cancelled = true;
+      if (timer !== undefined) window.clearTimeout(timer);
+      if (idleId !== undefined && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+    };
   }, [scene, marbles, resolveLayerUrl, backsplashScene]);
 
   // Both scenes are now layer-based (2026-11-14) and the layers are
@@ -2772,7 +2827,7 @@ export default function PhotoShowroom({
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src={product.image}
+                          src={pickerThumb(product.image, 96)}
                           alt=""
                           loading="lazy"
                           className="h-full w-full object-cover"
@@ -2820,8 +2875,9 @@ export default function PhotoShowroom({
                         >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
-                            src={product.image}
+                            src={pickerThumb(product.image, 384)}
                             alt={localized(product.name, displayLocale)}
+                            loading="lazy"
                             className="aspect-[16/10] w-full object-cover"
                           />
                           <span className="block px-3 py-2">
@@ -2912,7 +2968,7 @@ export default function PhotoShowroom({
                         >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
-                            src={product.image}
+                            src={pickerThumb(product.image, 96)}
                             alt=""
                             loading="lazy"
                             className="h-full w-full object-cover"
