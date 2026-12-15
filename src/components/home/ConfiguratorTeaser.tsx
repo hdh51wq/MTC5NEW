@@ -32,14 +32,10 @@ export default function ConfiguratorTeaser({ isActive = true }: ConfiguratorTeas
     <>
       <div
         onMouseMove={handleMouseMove}
-        className="relative flex h-full min-h-[100dvh] w-full items-center justify-center overflow-hidden px-4 py-8 text-center max-md:bg-[#141210]"
+        className="relative flex h-full min-h-[100dvh] w-full items-center justify-center overflow-hidden px-4 py-8 text-center"
       >
-        {/* Mobile blurred fill (user 2026-12-13) */}
-        <div className="absolute inset-0 hidden overflow-hidden max-md:block" aria-hidden>
-          <Image src={siteConfig.assets.configuratorBackground} alt="" fill className="scale-110 object-cover blur-2xl brightness-[0.55]" sizes="100vw" quality={40} />
-        </div>
         <motion.div
-          className="absolute inset-0 max-md:inset-x-0 max-md:top-[calc(50%-62.5vw)] max-md:bottom-auto max-md:aspect-[4/5] max-md:h-auto"
+          className="absolute inset-0"
           animate={{
             x: mousePos.x * -20,
             y: mousePos.y * -20,
@@ -56,8 +52,17 @@ export default function ConfiguratorTeaser({ isActive = true }: ConfiguratorTeas
             src={siteConfig.assets.configuratorBackground}
             alt=""
             fill
-            className="object-cover max-md:object-[50%_55%]"
-            sizes="(max-width: 767px) 100vw, 100vw"
+            className="object-cover max-md:hidden"
+            sizes="(max-width: 767px) 1px, 100vw"
+            quality={75}
+          />
+          {/* Mobile AI portrait version (user 2026-12-15) */}
+          <Image
+            src="/mobile-home/configurateur.webp"
+            alt=""
+            fill
+            className="hidden object-cover max-md:block"
+            sizes="(max-width: 767px) 100vw, 1px"
             quality={75}
           />
         </motion.div>
