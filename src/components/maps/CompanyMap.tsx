@@ -18,7 +18,11 @@ import "./company-map.css";
 // Attribution stays on: MapLibre shows the style's attribution control
 // and the OpenStreetMap ODbL licence requires it.
 const STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
-const LOAD_TIMEOUT_MS = 12000;
+// 25s (2026-12-15, user: boutique footer map showed only the company
+// name = the failure fallback): on a slow connection the style +
+// tiles can take longer than the old 12s, and a single tile/glyph
+// error before first load used to kill the whole map instantly.
+const LOAD_TIMEOUT_MS = 25000;
 
 // Road-name layers of the Positron style (verified 2026-12-09 against
 // the live style JSON), plus the road-number shield layer so numbered
@@ -197,6 +201,7 @@ export default function CompanyMap({
 
     let cancelled = false;
     let timedOut = false;
+    let retried = false;
     let map: import("maplibre-gl").Map | null = null;
     const timeout = window.setTimeout(() => {
       timedOut = true;
@@ -398,20 +403,26 @@ export default function CompanyMap({
             .addTo(map);
         }
 
-        let hasLoaded = false;
         map.on("load", () => {
           if (cancelled || timedOut) return;
-          hasLoaded = true;
           window.clearTimeout(timeout);
           setLoaded(true);
         });
-        // Only a failure before the first load replaces the map: a
-        // single bad tile after load must not hide a working map.
-        map.on("error", () => {
-          if (!cancelled && !timedOut && !hasLoaded) setFailed(true);
-        });
+        // A single bad tile/glyph must never hide the map (2026-12-15):
+        // errors are ignored — only the load timeout above or a failed
+        // init (after one retry) shows the fallback card.
+        map.on("error", () => {});
       } catch {
-        if (!cancelled && !timedOut) setFailed(true);
+        // One retry after a short pause (slow/blocked first fetch),
+        // then the fallback card.
+        if (!cancelled && !timedOut && !retried) {
+          retried = true;
+          window.setTimeout(() => {
+            if (!cancelled && !timedOut) void init();
+          }, 2000);
+        } else if (!cancelled && !timedOut) {
+          setFailed(true);
+        }
       }
     };
 
