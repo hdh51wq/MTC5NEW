@@ -87,7 +87,7 @@ export default function Footer({
       </div>
 
       <div
-        className={`relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-x-12 gap-y-12 px-4 py-16 md:grid-cols-2 lg:grid-cols-[0.85fr_1fr_1.65fr] lg:gap-x-16 lg:px-8 ${fillHeight ? "max-md:grid-cols-2 max-md:gap-x-6 max-md:gap-y-6 max-md:py-6 max-md:pr-12 lg:min-h-0 lg:flex-1 lg:py-8" : fullScreen ? "lg:w-full lg:min-h-0 lg:flex-1 lg:grid-rows-[minmax(0,1fr)] lg:py-6" : "lg:py-10"}`}
+        className={`relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-x-12 gap-y-12 px-4 py-16 max-md:grid-cols-2 max-md:gap-x-6 max-md:gap-y-6 md:grid-cols-2 lg:grid-cols-[0.85fr_1fr_1.65fr] lg:gap-x-16 lg:px-8 ${fillHeight ? "max-md:grid-cols-2 max-md:gap-x-6 max-md:gap-y-6 max-md:py-6 max-md:pr-12 lg:min-h-0 lg:flex-1 lg:py-8" : fullScreen ? "max-md:py-10 lg:w-full lg:min-h-0 lg:flex-1 lg:grid-rows-[minmax(0,1fr)] lg:py-6" : "max-md:py-10 lg:py-10"}`}
       >
         <div className={fullScreen ? "lg:min-h-0 lg:overflow-hidden" : undefined}>
           <h3 className="mb-4 font-display text-lg font-bold text-black">
@@ -143,7 +143,7 @@ export default function Footer({
               <li>
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className={`link-underline-draw ${fillHeight ? "max-md:break-all" : ""}`}
+                  className="link-underline-draw max-md:break-all"
                 >
                   {siteConfig.email}
                 </a>
@@ -172,7 +172,7 @@ export default function Footer({
               className={
                 fillHeight
                   ? "w-[120px] object-contain opacity-[0.215] mix-blend-multiply md:w-[200px] lg:h-full lg:w-auto lg:max-w-full lg:object-left-bottom"
-                  : fullScreen ? "w-[200px] object-contain opacity-[0.215] mix-blend-multiply lg:absolute lg:inset-0 lg:h-full lg:w-full lg:object-left-bottom" : "w-[200px] object-contain opacity-[0.215] mix-blend-multiply lg:w-[110px]"
+                  : fullScreen ? "w-[120px] object-contain opacity-[0.215] mix-blend-multiply md:w-[200px] lg:absolute lg:inset-0 lg:h-full lg:w-full lg:object-left-bottom" : "w-[120px] object-contain opacity-[0.215] mix-blend-multiply md:w-[200px] lg:w-[110px]"
               }
             />
           </div>
@@ -182,7 +182,7 @@ export default function Footer({
           className={
             fillHeight
               ? "flex min-h-[24rem] flex-col max-md:col-span-2 max-md:min-h-0 md:col-span-2 lg:col-span-1 lg:min-h-0"
-              : fullScreen ? "flex min-h-[24rem] flex-col md:col-span-2 lg:col-span-1 lg:min-h-0 lg:overflow-hidden" : "flex min-h-[24rem] flex-col md:col-span-2 lg:col-span-1 lg:min-h-[18rem]"
+              : fullScreen ? "flex min-h-[24rem] flex-col max-md:col-span-2 max-md:min-h-0 md:col-span-2 lg:col-span-1 lg:min-h-0 lg:overflow-hidden" : "flex min-h-[24rem] flex-col max-md:col-span-2 max-md:min-h-0 md:col-span-2 lg:col-span-1 lg:min-h-[18rem]"
           }
         >
           <h3 className={`mb-4 font-display text-lg font-bold text-black ${fullScreen ? "lg:shrink-0" : ""}`}>
@@ -193,7 +193,7 @@ export default function Footer({
             className={
               fillHeight
                 ? "min-h-[14rem] flex-1 overflow-hidden rounded-xl border border-stone-200 bg-white/70 shadow-sm md:min-h-[26rem] lg:min-h-[10rem]"
-                : fullScreen ? "min-h-[22rem] flex-1 overflow-hidden rounded-xl border border-stone-200 bg-white/70 shadow-sm md:min-h-[26rem] lg:absolute lg:inset-0 lg:min-h-0" : "min-h-[22rem] flex-1 overflow-hidden rounded-xl border border-stone-200 bg-white/70 shadow-sm md:min-h-[26rem] lg:min-h-0"
+                : fullScreen ? "min-h-[22rem] flex-1 overflow-hidden rounded-xl border border-stone-200 bg-white/70 shadow-sm max-md:min-h-[14rem] md:min-h-[26rem] lg:absolute lg:inset-0 lg:min-h-0" : "min-h-[22rem] flex-1 overflow-hidden rounded-xl border border-stone-200 bg-white/70 shadow-sm max-md:min-h-[14rem] md:min-h-[26rem] lg:min-h-0"
             }
           >
             <CompanyMap
@@ -208,7 +208,7 @@ export default function Footer({
 
       <div className={`border-t border-stone-200 ${fillHeight ? "shrink-0" : fullScreen ? "lg:shrink-0" : ""}`}>
         <div
-          className={`mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 md:flex-row lg:px-8 ${fillHeight ? "max-md:pr-12 lg:py-4" : "lg:pr-48"}`}
+          className={`mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 md:flex-row lg:px-8 ${fillHeight ? "max-md:pr-12 lg:py-4" : "max-md:pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pr-48"}`}
         >
           <div className="flex gap-4">
             {socialItems.map(({ key, href }) => (
