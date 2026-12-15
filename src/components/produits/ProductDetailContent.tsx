@@ -134,7 +134,7 @@ export default function ProductDetailContent({
   const lifestylePhotos = stoneLifestylePhotos(product.slug);
   const galleryImages = (
     lifestylePhotos.length > 0
-      ? [...lifestylePhotos, ...product.images]
+      ? [...lifestylePhotos, product.images[0]]
       : [scene?.kitchen, scene?.table, ...product.images]
   ).filter((src): src is string => Boolean(src));
   const mainIsLifestyle = lifestylePhotos.includes(
