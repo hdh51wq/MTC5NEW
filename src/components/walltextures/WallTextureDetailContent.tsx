@@ -116,7 +116,7 @@ export default function WallTextureDetailContent({
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white max-md:overflow-x-clip">
       {/* Back link — fixed top-left under the navbar, always visible
           while scrolling, mobile included (user, 2026-12-12). The
           fixed wrapper takes no space in the flow; the spacer in
@@ -125,7 +125,7 @@ export default function WallTextureDetailContent({
         <div className="mx-auto max-w-7xl px-4">
           <Link
             href={`/${locale}/textures-murales`}
-            className="arrow-link pointer-events-auto"
+            className="arrow-link pointer-events-auto max-md:rounded-full max-md:bg-white/90 max-md:px-3 max-md:py-2 max-md:shadow-md max-md:backdrop-blur"
           >
             <span aria-hidden className="arrow-link__arrow">←</span>
             <span>{t("backToCollection")}</span>
@@ -148,7 +148,7 @@ export default function WallTextureDetailContent({
               to the gallery image's intrinsic width and push the
               text column off-screen — the unequal split needs
               minmax(0,...) tracks. */}
-          <div className="flex gap-3 sm:gap-4">
+          <div className="flex min-w-0 gap-3 sm:gap-4">
             <div
               ref={railRef}
               className="sticky top-32 flex max-h-[min(38rem,calc(100vh-9rem))] w-14 shrink-0 flex-col gap-2 self-start overflow-y-auto pb-1 pr-1 sm:top-36 sm:w-20 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -220,7 +220,7 @@ export default function WallTextureDetailContent({
             </div>
 
             {/* "Chez nos clients" — 10 photos, horizontal scroll. */}
-            <div className="mt-10">
+            <div className="mt-10 min-w-0">
               <div className="flex items-center justify-between">
                 <h2 className="font-display text-xl font-bold text-brand-dark">
                   {t("inYourHome")}
@@ -246,7 +246,7 @@ export default function WallTextureDetailContent({
               </div>
               <div
                 ref={socialRef}
-                className="mt-4 flex gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                className="mt-4 flex max-w-full gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               >
                 {product.social.map((src, i) => (
                   <div
@@ -269,7 +269,7 @@ export default function WallTextureDetailContent({
 
           {/* Right — title, specs, detail text, guidance form,
               accordions. */}
-          <div>
+          <div className="min-w-0">
             <h1 className="font-display text-4xl font-bold text-brand-dark sm:text-5xl">
               {[product.name, product.size, product.material].filter(Boolean).join(" ")}
             </h1>
