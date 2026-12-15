@@ -285,7 +285,7 @@ export default function StoneGalleryContent({
               className={`group relative aspect-[3/4] overflow-hidden text-left focus:outline-none ${
                 lifestylePhotos.length > 0
                   ? index === 0
-                    ? "bg-neutral-900 sm:col-span-2 sm:aspect-[3/2]"
+                    ? "bg-neutral-900 sm:col-span-2 sm:row-span-2 sm:aspect-auto sm:h-full"
                     : "bg-neutral-900"
                   : ""
               }`}
