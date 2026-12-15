@@ -161,7 +161,7 @@ export default function Footer({
             className={
               fillHeight
                 ? "mt-6 flex justify-start lg:min-h-0 lg:flex-1 lg:items-end"
-                : fullScreen ? "mt-6 flex justify-start lg:min-h-0 lg:flex-1 lg:items-end" : "mt-6 flex justify-start lg:mt-4"
+                : fullScreen ? "mt-6 flex justify-start lg:min-h-0 lg:flex-1 lg:items-end lg:overflow-hidden" : "mt-6 flex justify-start lg:mt-4"
             }
           >
             <Image
@@ -172,7 +172,7 @@ export default function Footer({
               className={
                 fillHeight
                   ? "w-[120px] object-contain opacity-[0.215] mix-blend-multiply md:w-[200px] lg:h-full lg:w-auto lg:max-w-full lg:object-left-bottom"
-                  : fullScreen ? "w-[200px] object-contain opacity-[0.215] mix-blend-multiply lg:h-full lg:w-auto lg:max-w-full lg:object-left-bottom" : "w-[200px] object-contain opacity-[0.215] mix-blend-multiply lg:w-[110px]"
+                  : fullScreen ? "w-[200px] object-contain opacity-[0.215] mix-blend-multiply lg:h-full lg:min-h-0 lg:w-auto lg:max-w-full lg:object-left-bottom" : "w-[200px] object-contain opacity-[0.215] mix-blend-multiply lg:w-[110px]"
               }
             />
           </div>
