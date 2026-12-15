@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { BookOpen, Sparkles } from "lucide-react";
 import CatalogueErrorBoundary from "./CatalogueErrorBoundary";
@@ -32,11 +33,28 @@ type CatalogueViewerProps = {
   pdfUrl?: string;
 };
 
+const MobileCatalogue = dynamic(() => import("./MobileCatalogue"), { ssr: false });
+
 export default function CatalogueViewer({ pdfUrl = "/catalogue.pdf" }: CatalogueViewerProps) {
+  // Phones get the lightweight image reader (the PDF flipbook stalls
+  // on mobile Safari); md+ keeps the FlipBook exactly as before.
+  const [isMobile, setIsMobile] = useState<boolean | null>(null);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
   return (
     <div className="w-full">
       <CatalogueErrorBoundary pdfUrl={pdfUrl}>
-        <FlipBook pdfUrl={pdfUrl} />
+        {isMobile === null ? null : isMobile ? (
+          <MobileCatalogue pdfUrl={pdfUrl} />
+        ) : (
+          <FlipBook pdfUrl={pdfUrl} />
+        )}
       </CatalogueErrorBoundary>
     </div>
   );
