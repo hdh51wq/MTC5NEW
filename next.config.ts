@@ -48,6 +48,11 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "images.pexels.com",
       },
+      {
+        // Stone lifestyle photos (own storage, 2026-12-15).
+        protocol: "https",
+        hostname: "mtc-stone-gallery.pages.dev",
+      },
     ],
   },
 };
