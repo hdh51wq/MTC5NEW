@@ -87,7 +87,7 @@ export default function Footer({
       </div>
 
       <div
-        className={`relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-x-12 gap-y-12 px-4 py-16 md:grid-cols-2 lg:grid-cols-[0.85fr_1fr_1.65fr] lg:gap-x-16 lg:px-8 ${fillHeight ? "max-md:gap-y-6 max-md:py-6 max-md:pr-12 lg:min-h-0 lg:flex-1 lg:py-8" : fullScreen ? "lg:w-full lg:min-h-0 lg:flex-1 lg:grid-rows-[minmax(0,1fr)] lg:py-6" : "lg:py-10"}`}
+        className={`relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-x-12 gap-y-12 px-4 py-16 md:grid-cols-2 lg:grid-cols-[0.85fr_1fr_1.65fr] lg:gap-x-16 lg:px-8 ${fillHeight ? "max-md:grid-cols-2 max-md:gap-x-6 max-md:gap-y-6 max-md:py-6 max-md:pr-12 lg:min-h-0 lg:flex-1 lg:py-8" : fullScreen ? "lg:w-full lg:min-h-0 lg:flex-1 lg:grid-rows-[minmax(0,1fr)] lg:py-6" : "lg:py-10"}`}
       >
         <div className={fullScreen ? "lg:min-h-0 lg:overflow-hidden" : undefined}>
           <h3 className="mb-4 font-display text-lg font-bold text-black">
@@ -143,7 +143,7 @@ export default function Footer({
               <li>
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="link-underline-draw"
+                  className={`link-underline-draw ${fillHeight ? "max-md:break-all" : ""}`}
                 >
                   {siteConfig.email}
                 </a>
@@ -181,7 +181,7 @@ export default function Footer({
         <div
           className={
             fillHeight
-              ? "flex min-h-[24rem] flex-col max-md:min-h-0 md:col-span-2 lg:col-span-1 lg:min-h-0"
+              ? "flex min-h-[24rem] flex-col max-md:col-span-2 max-md:min-h-0 md:col-span-2 lg:col-span-1 lg:min-h-0"
               : fullScreen ? "flex min-h-[24rem] flex-col md:col-span-2 lg:col-span-1 lg:min-h-0 lg:overflow-hidden" : "flex min-h-[24rem] flex-col md:col-span-2 lg:col-span-1 lg:min-h-[18rem]"
           }
         >
