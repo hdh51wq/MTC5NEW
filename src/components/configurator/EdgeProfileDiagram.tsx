@@ -23,13 +23,13 @@ const PROFILE_PATHS: Record<EdgeProfileId, string> = {
   "quarter-bevel": "M6,18 H70 L80,28 V46 H6",
   "half-bevel": "M6,18 H62 L80,36 V46 H6",
   ogee: "M6,18 H64 C64,27 70,30 76,33 C80,35 80,40 80,46 H6",
-  "cove-ogee": "M6,18 H58 V23 C58,29 64,30 66,34 C68,39 74,42 82,46 H6",
-  cove: "M6,18 H80 V22 C80,32 72,36 64,36 V46 H6",
+  "cove-ogee": "M6,18 H54 V24 C54,30 60,31 62,35 C64,40 72,44 84,46 H6",
+  cove: "M6,18 H80 C80,28 74,34 64,34 V46 H6",
   "cove-dupont": "M6,18 H62 C62,27 68,30 74,30 V35 C78,37 80,40 80,46 H6",
   "full-bullnose": "M6,18 H66 A14,14 0 0 1 66,46 H6",
   "hollywood-bevel": "M6,18 H40 L76,38 V46 H6",
   waterfall: "M6,18 H52 C62,18 66,23 66,29 C74,29 78,34 78,39 C83,40 86,43 86,46 H6",
-  dupont: "M6,18 H62 V26 C74,26 82,34 82,46 H6",
+  dupont: "M6,18 H58 V27 C72,27 82,35 82,46 H6",
 };
 
 export default function EdgeProfileDiagram({
