@@ -39,6 +39,20 @@ export default function EdgeProfileDiagram({
   profileId: EdgeProfileId;
   className?: string;
 }) {
+  // Cove Ogee + Cove: cropped straight from the user's chart
+  // (2026-12-16, his request — hand-drawn versions kept missing).
+  if (profileId === "cove-ogee" || profileId === "cove") {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={`/configurateur/photo-edge/diagrams/${profileId}.webp`}
+        alt=""
+        aria-hidden="true"
+        className={className}
+        style={{ objectFit: "contain" }}
+      />
+    );
+  }
   return (
     <svg
       viewBox="0 0 100 64"
