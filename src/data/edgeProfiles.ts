@@ -123,6 +123,9 @@ export const EDGE_MARBLE_SLUGS: Record<EdgeMarbleId, string> = {
 // Dessus et dessous arrondis, Biseau 1/4, Cascade) keep the main
 // photo.
 export const EDGE_PROFILE_PHOTOS: Partial<Record<EdgeProfileId, string>> = {
+  "quarter-bevel": "/configurateur/photo-edge/profiles/quarter-bevel.webp",
+  "rounded-top-bottom": "/configurateur/photo-edge/profiles/rounded-top-bottom.webp",
+  "eased": "/configurateur/photo-edge/profiles/eased.webp",
   "quarter-round": "/configurateur/photo-edge/profiles/quarter-round.webp",
   "half-bevel": "/configurateur/photo-edge/profiles/half-bevel.webp",
   "matched-bevel": "/configurateur/photo-edge/profiles/matched-bevel.webp",
