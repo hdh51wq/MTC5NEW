@@ -3,6 +3,7 @@
 import { put } from "@vercel/blob";
 import { Resend } from "resend";
 import { getTranslations } from "next-intl/server";
+import { headers } from "next/headers";
 import { siteConfig } from "@/data/siteConfig";
 import { FINISH_VALUES, type FinishValue } from "@/data/finishes";
 import { BOUTIQUE_PRODUCTS } from "@/data/boutiqueProducts";
@@ -123,6 +124,37 @@ export async function submitDevis(
     const name = locale === "fr" ? piece.nameFr : piece.nameEn;
     return product.boutiqueDimension ? `${name} — ${product.boutiqueDimension}` : name;
   });
+  // Absolute origin for email images: the host the form was submitted
+  // to (Vercel preview now, OVHcloud domain later), so relative photo
+  // paths load in the inbox.
+  const requestHeaders = await headers();
+  const host = requestHeaders.get("host") ?? "";
+  const siteOrigin = /^[a-zA-Z0-9.-]+(?::\d+)?$/.test(host)
+    ? `https://${host}`
+    : "https://mtc5d.vercel.app";
+  const absolute = (path: string) =>
+    path.startsWith("http") ? path : `${siteOrigin}${path}`;
+
+  const productImages = data.products.map((product, index) => {
+    if (product.boutiqueProductId) {
+      const piece = BOUTIQUE_PRODUCTS.find(
+        (item) => item.id === product.boutiqueProductId,
+      );
+      if (!piece) return null;
+      return {
+        base: absolute(piece.baseImage),
+        layer: piece.layerUrl(product.variete ?? piece.defaultSlug),
+        alt: boutiqueLabels[index] || piece.nameFr,
+      };
+    }
+    const subtype = productSubtypes.find(
+      (item) => item.type === product.type && item.id === product.variete,
+    );
+    return subtype
+      ? { layer: absolute(subtype.image), alt: subtype.name[locale] }
+      : null;
+  });
+
   const productSubtypeLabels = data.products.map((product) => {
     if (!product.variete) return "";
     const subtype = productSubtypes.find(
@@ -152,6 +184,7 @@ export async function submitDevis(
       quantitePieces: tUsine("quantitePieces"),
       boutiquePiece: tUsine("boutiquePiece"),
       boutiqueLabels,
+      productImages,
       commentaire: tUsine("commentaire"),
       fileLink: tUsine("fileLink"),
       noFile: tUsine("noFile"),
@@ -181,6 +214,7 @@ export async function submitDevis(
       quantitePieces: tConfirm("quantitePieces"),
       boutiquePiece: tConfirm("boutiquePiece"),
       boutiqueLabels,
+      productImages,
       commentaire: tConfirm("commentaire"),
       noComment: tConfirm("noComment"),
       productHeading: tConfirm("productHeading"),

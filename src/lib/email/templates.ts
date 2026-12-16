@@ -19,6 +19,14 @@ type ProductEmailLabels = {
   quantitePieces: string;
   boutiquePiece: string;
   boutiqueLabels: string[];
+  /**
+   * Photo per product (2026-12-16): Boutique piece = base photo as
+   * background with the chosen-stone layer on top (same composite as
+   * the devis form; some layers are transparent cutouts and must
+   * never show without their background). Manual product = the
+   * chosen stone's texture photo. Absolute URLs only.
+   */
+  productImages: ({ base?: string; layer: string; alt: string } | null)[];
 };
 
 type UsineEmailLabels = ProductEmailLabels & {
@@ -141,8 +149,14 @@ function renderDevisProducts(
       ? `<tr><td style="padding:${cellPadding}px 0;font-weight:bold;">${escapeHtml(labels.finitionAutre)}</td><td>${escapeHtml(product.otherFinitionText)}</td></tr>`
       : "";
 
+    const image = labels.productImages[index];
+    const imageSection = image
+      ? `<div style="margin:0 0 12px;border-radius:8px;overflow:hidden;${image.base ? `background-image:url('${escapeHtml(image.base)}');background-size:cover;background-position:center;` : ""}"><img src="${escapeHtml(image.layer)}" alt="${escapeHtml(image.alt)}" width="496" style="display:block;width:100%;max-width:496px;height:auto;border:0;"></div>`
+      : "";
+
     return `<section style="margin:16px 0 0;padding:16px;border:1px solid #e5e7eb;border-radius:8px;">
       <h2 style="margin:0 0 8px;font-size:16px;color:#1a1a1a;">${escapeHtml(labels.productHeading)} ${index + 1}</h2>
+      ${imageSection}
       <table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.6;">
         ${labels.boutiqueLabels[index] ? `<tr><td style="padding:${cellPadding}px 0;font-weight:bold;">${escapeHtml(labels.boutiquePiece)}</td><td>${escapeHtml(labels.boutiqueLabels[index])}</td></tr>` : ""}
         <tr><td style="padding:${cellPadding}px 0;font-weight:bold;width:140px;">${escapeHtml(labels.productType)}</td><td>${escapeHtml(productLabel)}</td></tr>
