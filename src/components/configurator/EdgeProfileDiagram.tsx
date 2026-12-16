@@ -22,14 +22,14 @@ const PROFILE_PATHS: Record<EdgeProfileId, string> = {
   "matched-bevel": "M6,18 H64 L80,27 V37 L64,46 H6",
   "quarter-bevel": "M6,18 H70 L80,28 V46 H6",
   "half-bevel": "M6,18 H62 L80,36 V46 H6",
-  ogee: "M6,18 H72 C72,26 66,28 66,33 C66,39 74,40 80,42 V46 H6",
-  "cove-ogee": "M6,18 H80 V24 H68 C68,32 74,36 80,40 V46 H6",
+  ogee: "M6,18 H64 C64,27 70,30 76,33 C80,35 80,40 80,46 H6",
+  "cove-ogee": "M6,18 H58 V23 C58,29 64,30 66,34 C68,39 74,42 82,46 H6",
   cove: "M6,18 H80 V22 C80,32 72,36 64,36 V46 H6",
-  "cove-dupont": "M6,18 H80 V23 H70 C70,30 76,32 80,34 V46 H6",
+  "cove-dupont": "M6,18 H62 C62,27 68,30 74,30 V35 C78,37 80,40 80,46 H6",
   "full-bullnose": "M6,18 H66 A14,14 0 0 1 66,46 H6",
-  "hollywood-bevel": "M6,18 H52 L80,42 V46 H6",
-  waterfall: "M6,18 H66 Q80,18 80,32 V58 H64 V46 H6",
-  dupont: "M6,18 H68 V26 H74 A10,10 0 0 1 68,46 H6",
+  "hollywood-bevel": "M6,18 H40 L76,38 V46 H6",
+  waterfall: "M6,18 H52 C62,18 66,23 66,29 C74,29 78,34 78,39 C83,40 86,43 86,46 H6",
+  dupont: "M6,18 H62 V26 C74,26 82,34 82,46 H6",
 };
 
 export default function EdgeProfileDiagram({

@@ -1,6 +1,5 @@
 "use server";
 
-import { put } from "@vercel/blob";
 import { Resend } from "resend";
 import { getTranslations } from "next-intl/server";
 import { headers } from "next/headers";
@@ -88,20 +87,19 @@ export async function submitDevis(
     return { status: "error", code: "config" };
   }
 
+  // The visitor file travels as an email attachment to the company
+  // mailbox (no file storage needed, works on any host). fileUrl
+  // carries the filename for the email body and the Sheet row.
   let fileUrl: string | null = null;
+  let fileAttachment: { filename: string; content: Buffer } | null = null;
 
   if (file) {
-    if (!process.env.BLOB_READ_WRITE_TOKEN) {
-      return { status: "error", code: "config" };
-    }
-
     try {
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-      const blob = await put(`devis/${Date.now()}-${safeName}`, file, {
-        access: "public",
-        token: process.env.BLOB_READ_WRITE_TOKEN,
-      });
-      fileUrl = blob.url;
+      fileAttachment = {
+        filename: file.name.replace(/[^a-zA-Z0-9._-]/g, "_"),
+        content: Buffer.from(await file.arrayBuffer()),
+      };
+      fileUrl = fileAttachment.filename;
     } catch {
       return { status: "error", code: "upload" };
     }
@@ -284,7 +282,9 @@ export async function submitDevis(
           }),
           headers: formHeaders("devis", reference),
           html: usineHtml,
-          attachments: inlineAttachments,
+          attachments: fileAttachment
+            ? [...inlineAttachments, fileAttachment]
+            : inlineAttachments,
         }),
       ];
       if (!isTestSender()) {

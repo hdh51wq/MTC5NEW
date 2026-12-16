@@ -632,7 +632,7 @@
       "largeur": "Largeur (cm)",
       "epaisseur": "Épaisseur (cm)",
       "file": "Joindre un fichier (optionnel)",
-      "fileHint": "PDF, JPG, PNG ou DXF — 30 Mo maximum",
+      "fileHint": "PDF, JPG, PNG ou DXF — 15 Mo maximum",
       "telephoneCountry": "Pays",
       "quantite": "Quantité (m²)",
       "quantitePieces": "Quantité",
@@ -710,7 +710,7 @@
       "productsLimit": "Vous pouvez ajouter jusqu'à 3 produits.",
       "dimensionsRequired": "Les dimensions sont obligatoires.",
       "dimensionInvalid": "Saisissez une mesure positive en centimètres.",
-      "fileTooLarge": "Le fichier ne doit pas dépasser 30 Mo.",
+      "fileTooLarge": "Le fichier ne doit pas dépasser 15 Mo.",
       "fileTypeInvalid": "Formats acceptés : PDF, JPG, JPEG, PNG ou DXF.",
       "telephoneCountryRequired": "Veuillez choisir un pays.",
       "quantityInvalid": "La quantité doit être un nombre positif.",
@@ -858,7 +858,7 @@
       "email": "Adresse e-mail",
       "message": "Votre message",
       "file": "Joindre un fichier (optionnel)",
-      "fileHint": "PDF, JPG, PNG ou DXF — 30 Mo maximum"
+      "fileHint": "PDF, JPG, PNG ou DXF — 15 Mo maximum"
     },
     "placeholders": {
       "name": "Ex. Mohamed Ben Salem",
@@ -869,7 +869,7 @@
       "nameRequired": "Le nom est obligatoire.",
       "emailInvalid": "Veuillez saisir une adresse e-mail valide.",
       "messageRequired": "Le message est obligatoire.",
-      "fileTooLarge": "Le fichier ne doit pas dépasser 30 Mo.",
+      "fileTooLarge": "Le fichier ne doit pas dépasser 15 Mo.",
       "fileTypeInvalid": "Formats acceptés : PDF, JPG, JPEG ou PNG."
     },
     "submit": "Envoyer votre message",

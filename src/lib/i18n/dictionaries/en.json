@@ -664,7 +664,7 @@
       "largeur": "Width (cm)",
       "epaisseur": "Thickness (cm)",
       "file": "Attach a file (optional)",
-      "fileHint": "PDF, JPG, PNG, or DXF — 30 MB max",
+      "fileHint": "PDF, JPG, PNG, or DXF — 15 MB max",
       "telephoneCountry": "Country",
       "quantite": "Quantity (m²)",
       "quantitePieces": "Quantity",
@@ -742,7 +742,7 @@
       "productsLimit": "You can add up to 3 products.",
       "dimensionsRequired": "Dimensions are required.",
       "dimensionInvalid": "Enter a positive measurement in centimeters.",
-      "fileTooLarge": "File must not exceed 30 MB.",
+      "fileTooLarge": "File must not exceed 15 MB.",
       "fileTypeInvalid": "Accepted formats: PDF, JPG, JPEG, PNG, or DXF.",
       "telephoneCountryRequired": "Please choose a country.",
       "quantityInvalid": "Quantity must be a positive number.",
@@ -890,7 +890,7 @@
       "email": "Email address",
       "message": "Your message",
       "file": "Attach a file (optional)",
-      "fileHint": "PDF, JPG, PNG, or DXF — 30 MB max"
+      "fileHint": "PDF, JPG, PNG, or DXF — 15 MB max"
     },
     "placeholders": {
       "name": "e.g. Mohamed Ben Salem",
@@ -901,7 +901,7 @@
       "nameRequired": "Full name is required.",
       "emailInvalid": "Please enter a valid email address.",
       "messageRequired": "Message is required.",
-      "fileTooLarge": "File must not exceed 30 MB.",
+      "fileTooLarge": "File must not exceed 15 MB.",
       "fileTypeInvalid": "Accepted formats: PDF, JPG, JPEG, or PNG."
     },
     "submit": "Send message",

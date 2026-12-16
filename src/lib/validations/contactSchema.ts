@@ -11,7 +11,8 @@ export type ContactFormValues = z.infer<typeof contactFormSchema>;
 
 export type ContactFormInput = z.input<typeof contactFormSchema>;
 
-export const MAX_FILE_SIZE_BYTES = 30 * 1024 * 1024;
+// Files travel as email attachments, so stay under mailbox limits.
+export const MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024;
 
 export const ACCEPTED_FILE_MIME_TYPES = [
   "application/pdf",

@@ -81,7 +81,9 @@ export function buildUsineDevisEmailHtml(
   const productSections = renderDevisProducts(data.products, labels, 8);
 
   const fileSection = fileUrl
-    ? `<p style="margin:8px 0 0;"><strong>${labels.fileLink}</strong> <a href="${fileUrl}" style="color:#ef5d36;">${fileUrl}</a></p>`
+    ? fileUrl.startsWith("http")
+      ? `<p style="margin:8px 0 0;"><strong>${labels.fileLink}</strong> <a href="${fileUrl}" style="color:#ef5d36;">${fileUrl}</a></p>`
+      : `<p style="margin:8px 0 0;"><strong>${labels.fileLink}</strong> ${fileUrl}</p>`
     : `<p style="margin:8px 0 0;color:#6b7280;">${labels.noFile}</p>`;
 
   return `<!DOCTYPE html>
@@ -177,7 +179,9 @@ export function buildUsineContactMessageEmailHtml(
   fileUrl: string | null,
 ): string {
   const fileSection = fileUrl
-    ? `<p style="margin:8px 0 0;"><strong>${labels.fileLink}</strong> <a href="${fileUrl}" style="color:#ef5d36;">${fileUrl}</a></p>`
+    ? fileUrl.startsWith("http")
+      ? `<p style="margin:8px 0 0;"><strong>${labels.fileLink}</strong> <a href="${fileUrl}" style="color:#ef5d36;">${fileUrl}</a></p>`
+      : `<p style="margin:8px 0 0;"><strong>${labels.fileLink}</strong> ${fileUrl}</p>`
     : `<p style="margin:8px 0 0;color:#6b7280;">${labels.noFile}</p>`;
 
   const formattedMessage = escapeHtml(data.message).replace(/\n/g, "<br>");
