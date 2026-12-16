@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   submitNewsletterFromClient,
   type SubmitNewsletterState,
@@ -9,6 +9,7 @@ import {
 
 export default function NewsletterForm() {
   const t = useTranslations("conseils");
+  const locale = useLocale();
   const [email, setEmail] = useState("");
   const [state, setState] = useState<SubmitNewsletterState>({
     status: "idle",
@@ -19,6 +20,7 @@ export default function NewsletterForm() {
     e.preventDefault();
     if (isSubmitting) return;
     const formData = new FormData(e.currentTarget);
+    formData.set("locale", locale);
     setIsSubmitting(true);
     const result = await submitNewsletterFromClient(formData);
     setIsSubmitting(false);

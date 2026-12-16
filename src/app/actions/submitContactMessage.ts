@@ -22,13 +22,20 @@ import {
   getOwnerEmail,
   isTestSender,
 } from "@/lib/email/config";
+import {
+  buildOwnerSubject,
+  formHeaders,
+  isRateLimited,
+  makeReference,
+  withReference,
+} from "@/lib/email/filtering";
 
 export type SubmitContactState =
   | { status: "idle" }
   | { status: "success" }
   | {
       status: "error";
-      code: "validation" | "file" | "upload" | "email" | "config";
+      code: "validation" | "file" | "upload" | "email" | "config" | "rateLimit";
       fileError?: "fileTooLarge" | "fileTypeInvalid";
     };
 
@@ -49,6 +56,14 @@ export async function submitContactMessage(
   if (!parsed.success) {
     return { status: "error", code: "validation" };
   }
+
+  // The QUESTIONS ? help panel reuses this action with source=questions
+  // so its mail is tagged [QUESTIONS] instead of [CONTACT].
+  const kind = formData.get("source") === "questions" ? "questions" : "contact";
+  if (await isRateLimited(kind)) {
+    return { status: "error", code: "rateLimit" };
+  }
+  const reference = makeReference();
 
   const data = parsed.data;
 
@@ -131,9 +146,14 @@ export async function submitContactMessage(
           from: fromAddress,
           to: ownerEmail,
           replyTo: data.email,
-          subject: tUsine("subject", {
+          subject: buildOwnerSubject({
+            kind,
+            locale,
+            detail: data.message,
             name: data.name,
+            reference,
           }),
+          headers: formHeaders(kind, reference),
           html: usineHtml,
         }),
       ];
@@ -142,7 +162,9 @@ export async function submitContactMessage(
           resend.emails.send({
             from: fromAddress,
             to: data.email,
-            subject: tConfirm("subject"),
+            replyTo: ownerEmail,
+            subject: withReference(tConfirm("subject"), reference),
+            headers: formHeaders(kind, reference),
             html: confirmHtml,
           }),
         );
@@ -174,7 +196,7 @@ export async function submitContactMessage(
 
   const sheetSaved = await appendSheetRow("contact", [
     new Date().toISOString(),
-    "contact",
+    kind,
     data.name,
     data.email,
     "",
@@ -182,6 +204,9 @@ export async function submitContactMessage(
     data.message,
     fileUrl ?? "",
     emailStatus,
+    reference,
+    "Nouveau",
+    locale.toUpperCase(),
   ]);
 
   if (!sheetSaved && !ownerEmailOk) {

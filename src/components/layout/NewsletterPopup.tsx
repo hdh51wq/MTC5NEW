@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   submitNewsletterFromClient,
   type SubmitNewsletterState,
@@ -20,6 +20,7 @@ const DELAY_MS = 120_000;
 
 export default function NewsletterPopup() {
   const t = useTranslations("conseils");
+  const locale = useLocale();
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [state, setState] = useState<SubmitNewsletterState>({
@@ -67,6 +68,7 @@ export default function NewsletterPopup() {
     e.preventDefault();
     if (isSubmitting) return;
     const formData = new FormData(e.currentTarget);
+    formData.set("locale", locale);
     setIsSubmitting(true);
     const result = await submitNewsletterFromClient(formData);
     setIsSubmitting(false);

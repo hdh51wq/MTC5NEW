@@ -8,12 +8,15 @@ no key ever reaches the browser.
 ## 1. Create the spreadsheet (5 minutes, free)
 
 1. In Google Drive, create a new spreadsheet, e.g. `MTC — Demandes`.
-2. Rename the first tab to `Devis` and add this header row in A1:K1:
-   `Timestamp | Type | Prénom | Nom | Email | Téléphone | Pays téléphone | Produits (JSON) | Commentaire | Fichier URL | Statut email`
+2. Rename the first tab to `Devis` and add this header row in A1:N1:
+   `Timestamp | Type | Prénom | Nom | Email | Téléphone | Pays téléphone | Produits (JSON) | Commentaire | Fichier URL | Statut email | Référence | Statut suivi | Langue`
    The `Produits (JSON)` cell holds one JSON object per product (up to 3), each with all its fields together, without duplicated label fields: `type`, `variete`, `longueur_cm`, `largeur_cm`, `epaisseur_cm`, `dimensions`, `quantite_m2`, `finition`, and `finition_autre` only when the visitor typed one.
-3. Create a second tab named `Contact` with this header row in A1:I1:
-   `Timestamp | Type | Nom | Email | Téléphone | Pays téléphone | Message | Fichier URL | Statut email`
-   (Contact rows leave the phone columns empty; the form has no phone field.)
+3. Create a second tab named `Contact` with this header row in A1:L1:
+   `Timestamp | Type | Nom | Email | Téléphone | Pays téléphone | Message | Fichier URL | Statut email | Référence | Statut suivi | Langue`
+   (Contact rows leave the phone columns empty; the form has no phone field. `Type` is `contact` or `questions` for the QUESTIONS ? help panel.)
+   Create a third tab named `Newsletter` with this header row in A1:F1:
+   `Timestamp | Type | Email | Statut email | Référence | Langue`
+   `Référence` (e.g. `MTC-261216-A3F9`) is the same code as in the email subjects; `Statut suivi` starts at `Nouveau` and is edited by hand (Nouveau / En cours / Devis envoyé / Terminé).
 4. Copy the spreadsheet ID from the URL:
    `https://docs.google.com/spreadsheets/d/<SPREADSHEET_ID>/edit`
 

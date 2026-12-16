@@ -27,13 +27,20 @@ import {
   getOwnerEmail,
   isTestSender,
 } from "@/lib/email/config";
+import {
+  buildOwnerSubject,
+  formHeaders,
+  isRateLimited,
+  makeReference,
+  withReference,
+} from "@/lib/email/filtering";
 
 export type SubmitDevisState =
   | { status: "idle" }
   | { status: "success" }
   | {
       status: "error";
-      code: "validation" | "file" | "upload" | "email" | "config";
+      code: "validation" | "file" | "upload" | "email" | "config" | "rateLimit";
       fileError?: "fileTooLarge" | "fileTypeInvalid";
     };
 
@@ -54,6 +61,11 @@ export async function submitDevis(
   if (!parsed.success) {
     return { status: "error", code: "validation" };
   }
+
+  if (await isRateLimited("devis")) {
+    return { status: "error", code: "rateLimit" };
+  }
+  const reference = makeReference();
 
   const data = parsed.data;
 
@@ -196,9 +208,20 @@ export async function submitDevis(
           from: fromAddress,
           to: ownerEmail,
           replyTo: data.email,
-          subject: tUsine("subject", {
+          subject: buildOwnerSubject({
+            kind: "devis",
+            locale,
+            detail:
+              (boutiqueLabels[0] ||
+                productSubtypeLabels[0] ||
+                productTypes[data.products[0].type]) +
+              (data.products.length > 1
+                ? ` (+${data.products.length - 1})`
+                : ""),
             name: `${data.prenom} ${data.nom}`,
+            reference,
           }),
+          headers: formHeaders("devis", reference),
           html: usineHtml,
         }),
       ];
@@ -207,7 +230,9 @@ export async function submitDevis(
           resend.emails.send({
             from: fromAddress,
             to: data.email,
-            subject: tConfirm("subject"),
+            replyTo: ownerEmail,
+            subject: withReference(tConfirm("subject"), reference),
+            headers: formHeaders("devis", reference),
             html: confirmHtml,
           }),
         );
@@ -279,6 +304,9 @@ export async function submitDevis(
     data.commentaire ?? "",
     fileUrl ?? "",
     emailStatus,
+    reference,
+    "Nouveau",
+    locale.toUpperCase(),
   ]);
 
   if (!sheetSaved && !ownerEmailOk) {

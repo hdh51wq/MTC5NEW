@@ -738,7 +738,8 @@
         "file": "Le fichier joint n'est pas valide.",
         "upload": "Le téléversement du fichier a échoué. Réessayez ou envoyez sans pièce jointe.",
         "email": "L'envoi des e-mails a échoué. Veuillez réessayer dans quelques instants.",
-        "config": "Le service est temporairement indisponible. Contactez-nous par téléphone ou WhatsApp."
+        "config": "Le service est temporairement indisponible. Contactez-nous par téléphone ou WhatsApp.",
+        "rateLimit": "Trop d'envois en peu de temps. Patientez quelques minutes puis réessayez, ou joignez-nous par téléphone ou WhatsApp."
       }
     },
     "emailUsine": {
@@ -889,7 +890,8 @@
         "file": "Le fichier joint n'est pas valide.",
         "upload": "Le téléversement du fichier a échoué. Réessayez ou envoyez sans pièce jointe.",
         "email": "L'envoi des e-mails a échoué. Veuillez réessayer dans quelques instants.",
-        "config": "Le service est temporairement indisponible. Contactez-nous par téléphone ou WhatsApp."
+        "config": "Le service est temporairement indisponible. Contactez-nous par téléphone ou WhatsApp.",
+        "rateLimit": "Trop d'envois en peu de temps. Patientez quelques minutes puis réessayez, ou joignez-nous par téléphone ou WhatsApp."
       }
     },
     "emailUsine": {

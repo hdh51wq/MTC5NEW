@@ -770,7 +770,8 @@
         "file": "The attachment is not valid.",
         "upload": "File upload failed. Try again or submit without an attachment.",
         "email": "We could not send the emails. Please try again in a few moments.",
-        "config": "The service is temporarily unavailable. Please call or message us on WhatsApp."
+        "config": "The service is temporarily unavailable. Please call or message us on WhatsApp.",
+        "rateLimit": "Too many submissions in a short time. Please wait a few minutes and try again, or reach us by phone or WhatsApp."
       }
     },
     "emailUsine": {
@@ -921,7 +922,8 @@
         "file": "The attachment is not valid.",
         "upload": "File upload failed. Try again or submit without an attachment.",
         "email": "We could not send the emails. Please try again in a few moments.",
-        "config": "The service is temporarily unavailable. Please call or message us on WhatsApp."
+        "config": "The service is temporarily unavailable. Please call or message us on WhatsApp.",
+        "rateLimit": "Too many submissions in a short time. Please wait a few minutes and try again, or reach us by phone or WhatsApp."
       }
     },
     "emailUsine": {

@@ -209,6 +209,7 @@ export default function HelpQuestions() {
     try {
       const formData = new FormData(event.currentTarget);
       formData.set("locale", locale);
+      formData.set("source", "questions");
       const result = await submitContactMessageFromClient(formData);
       if (result.status === "success") go({ kind: "sent" });
       else setFormError(true);
