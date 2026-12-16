@@ -28,6 +28,7 @@ import {
   getOwnerEmail,
   isTestSender,
 } from "@/lib/email/config";
+import { buildBoutiqueCompositeJpeg } from "@/lib/email/productImage";
 import {
   buildOwnerSubject,
   formHeaders,
@@ -135,25 +136,51 @@ export async function submitDevis(
   const absolute = (path: string) =>
     path.startsWith("http") ? path : `${siteOrigin}${path}`;
 
-  const productImages = data.products.map((product, index) => {
-    if (product.boutiqueProductId) {
-      const piece = BOUTIQUE_PRODUCTS.find(
-        (item) => item.id === product.boutiqueProductId,
+  // Boutique piece: flattened composite (background + chosen stone,
+  // exactly as in La Boutique) sent as an inline cid: attachment —
+  // a CSS background stack renders stretched in Gmail. Manual
+  // product: the stone texture photo by URL.
+  const inlineAttachments: {
+    filename: string;
+    content: Buffer;
+    contentType: string;
+    contentId: string;
+  }[] = [];
+  const productImages = await Promise.all(
+    data.products.map(async (product, index) => {
+      if (product.boutiqueProductId) {
+        const piece = BOUTIQUE_PRODUCTS.find(
+          (item) => item.id === product.boutiqueProductId,
+        );
+        if (!piece) return null;
+        const layerUrl = piece.layerUrl(product.variete ?? piece.defaultSlug);
+        const composite = await buildBoutiqueCompositeJpeg(
+          absolute(piece.baseImage),
+          layerUrl,
+        );
+        if (!composite) {
+          return { layer: layerUrl, alt: boutiqueLabels[index] || piece.nameFr };
+        }
+        const contentId = `mtc-product-${index + 1}`;
+        inlineAttachments.push({
+          filename: `${piece.id}.jpg`,
+          content: composite,
+          contentType: "image/jpeg",
+          contentId,
+        });
+        return {
+          layer: `cid:${contentId}`,
+          alt: boutiqueLabels[index] || piece.nameFr,
+        };
+      }
+      const subtype = productSubtypes.find(
+        (item) => item.type === product.type && item.id === product.variete,
       );
-      if (!piece) return null;
-      return {
-        base: absolute(piece.baseImage),
-        layer: piece.layerUrl(product.variete ?? piece.defaultSlug),
-        alt: boutiqueLabels[index] || piece.nameFr,
-      };
-    }
-    const subtype = productSubtypes.find(
-      (item) => item.type === product.type && item.id === product.variete,
-    );
-    return subtype
-      ? { layer: absolute(subtype.image), alt: subtype.name[locale] }
-      : null;
-  });
+      return subtype
+        ? { layer: absolute(subtype.image), alt: subtype.name[locale] }
+        : null;
+    }),
+  );
 
   const productSubtypeLabels = data.products.map((product) => {
     if (!product.variete) return "";
@@ -257,6 +284,7 @@ export async function submitDevis(
           }),
           headers: formHeaders("devis", reference),
           html: usineHtml,
+          attachments: inlineAttachments,
         }),
       ];
       if (!isTestSender()) {
@@ -268,6 +296,7 @@ export async function submitDevis(
             subject: withReference(tConfirm("subject"), reference),
             headers: formHeaders("devis", reference),
             html: confirmHtml,
+            attachments: inlineAttachments,
           }),
         );
       }
