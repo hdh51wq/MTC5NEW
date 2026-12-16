@@ -16,23 +16,20 @@ import type { EdgeProfileId } from "@/data/edgeProfiles";
 // ---------------------------------------------------------------------------
 
 const PROFILE_PATHS: Record<EdgeProfileId, string> = {
-  "chanfrein-lustre": "M8,24 H70 L78,32 V40 H8 Z",
-  eased: "M8,24 H75 Q78,24 78,27 V37 Q78,40 75,40 H8 Z",
-  "quarter-round": "M8,24 H74 A4,4 0 0 1 78,28 V40 H8 Z",
-  "board-ledge": "M8,24 H82 V30 H78 V40 H8 Z",
-  "soft-rounded-top": "M8,24 H66 Q78,24 78,34 V40 H8 Z",
-  "chanfrein-fin": "M8,24 H74 L78,28 V40 H8 Z",
-  "quarter-bevel": "M8,24 H72 L78,30 V40 H8 Z",
-  "half-bevel": "M8,24 H68 L78,34 V40 H8 Z",
-  "matched-bevel": "M8,24 H70 L78,30 V34 L70,40 H8 Z",
-  ogee: "M8,24 H70 A8,6 0 0 1 78,30 A8,6 0 0 0 70,40 H8 Z",
-  "cove-ogee": "M8,24 H78 V28 A6,5 0 0 1 72,33 A6,5 0 0 0 78,38 V40 H8 Z",
-  cove: "M8,24 H78 V26 A8,7 0 0 1 70,33 V40 H8 Z",
-  "cove-dupont": "M8,24 H78 V27 A7,6 0 0 1 71,33 H74 A5,5 0 0 1 74,40 H8 Z",
-  "full-bullnose": "M8,24 H78 A8,8 0 0 1 78,40 H8 Z",
-  "hollywood-bevel": "M8,24 H62 L78,38 V40 H8 Z",
-  waterfall: "M8,24 H78 V60 H68 V40 H8 Z",
-  dupont: "M8,24 H74 V28 H78 A6,6 0 0 1 78,40 H8 Z",
+  eased: "M8,20 H76 Q80,20 80,24 V40 Q80,44 76,44 H8 Z",
+  "rounded-top-bottom": "M8,20 H72 A8,8 0 0 1 80,28 V36 A8,8 0 0 1 72,44 H8 Z",
+  "quarter-round": "M8,20 H70 A10,10 0 0 1 80,30 V44 H8 Z",
+  "matched-bevel": "M8,20 H68 L80,28 V36 L68,44 H8 Z",
+  "quarter-bevel": "M8,20 H72 L80,28 V44 H8 Z",
+  "half-bevel": "M8,20 H66 L80,34 V44 H8 Z",
+  ogee: "M8,20 H68 C76,20 80,24 80,29 C80,35 74,36 72,39 C70,42 72,44 76,44 H8 Z",
+  "cove-ogee": "M8,20 H80 V24 C80,29 74,30 73,34 C72,38 76,39 80,40 V44 H8 Z",
+  cove: "M8,20 H80 V22 C80,31 74,34 68,34 V44 H8 Z",
+  "cove-dupont": "M8,20 H80 V23 H74 C74,29 78,31 80,33 V44 H8 Z",
+  "full-bullnose": "M8,20 H68 A12,12 0 0 1 68,44 H8 Z",
+  "hollywood-bevel": "M8,20 H58 L80,40 V44 H8 Z",
+  waterfall: "M8,20 H80 V60 H68 V44 H8 Z",
+  dupont: "M8,20 H72 V26 H80 A9,9 0 0 1 71,44 H8 Z",
 };
 
 export default function EdgeProfileDiagram({

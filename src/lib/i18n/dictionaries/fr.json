@@ -564,7 +564,7 @@
   "configuratorEdge": {
     "title": "Bords de Plan de Travail",
     "description": "Choisissez un marbre et un profil de bord, et voyez le plan de travail en photo : le marbre change, les meubles et la lumière restent tels quels.",
-    "intro": "Une seule surface : le plan de travail. Deux choix — le marbre (Calacatta ou Marron Emperador) et le profil du bord (17 profils). La photo montre le rendu avec votre choix.",
+    "intro": "Une seule surface : le plan de travail. Deux choix — le marbre (Calacatta ou Marron Emperador) et le profil du bord (14 profils). La photo montre le rendu avec votre choix.",
     "referenceAlt": "Coin d'îlot en marbre, plan de travail vu de près",
     "loading": "Chargement des profils de bords…",
     "surfacesNote": "Le plan de travail prend un marbre et un profil à la fois.",

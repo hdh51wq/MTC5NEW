@@ -95,7 +95,7 @@ export const configuratorRooms: ConfiguratorRoom[] = [
       "Choose the edge finish for your countertop",
     ),
     bullets: [
-      lt("17 profils de bords", "17 edge profiles"),
+      lt("14 profils de bords", "14 edge profiles"),
       lt("2 marbres : Calacatta et Marron Emperador", "2 marbles: Calacatta and Marron Emperador"),
       lt("Aperçu photo réaliste", "Realistic photo preview"),
     ],

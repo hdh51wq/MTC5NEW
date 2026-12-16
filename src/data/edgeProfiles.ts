@@ -1,11 +1,9 @@
-// Countertop Edge Profiles — new scene + profile list (user
-// 2026-12-13): main image is the user's purple-veined kitchen island
-// photo; profiles are ONLY the green/black-marked ones from his
-// diagram plus his additions (chanfrein lustré, eased, 1/4 round,
-// board ledge, soft rounded top, chanfrein fin, 1/4 bevel,
-// 1/2 bevel) = 17 profiles. Per-profile photos come from the user
-// later — until then the scene shows the main photo as-is and no
-// old-scene layer is drawn over it.
+// Countertop Edge Profiles — ONLY the 14 marked (green + black) on
+// the user's chart (2026-12-16): Eased, Rounded Top & Bottom,
+// 1/4 Round, Matched Bevel, 1/4 Bevel, 1/2 Bevel, Ogee, Cove Ogee,
+// Cove, Cove Dupont, Full Bullnose, Hollywood Bevel, Waterfall,
+// Dupont. Chanfrein lustré/fin, Board Ledge and Soft Rounded Top
+// were removed at his word the same day.
 
 import type { LocalizedText } from "@/types/content";
 
@@ -14,15 +12,12 @@ const lt = (fr: string, en: string): LocalizedText => ({ fr, en });
 export type EdgeMarbleId = "calacatta" | "marron";
 
 export type EdgeProfileId =
-  | "chanfrein-lustre"
   | "eased"
+  | "rounded-top-bottom"
   | "quarter-round"
-  | "board-ledge"
-  | "soft-rounded-top"
-  | "chanfrein-fin"
+  | "matched-bevel"
   | "quarter-bevel"
   | "half-bevel"
-  | "matched-bevel"
   | "ogee"
   | "cove-ogee"
   | "cove"
@@ -40,14 +35,14 @@ export interface EdgeProfile {
 
 export const EDGE_PROFILES: EdgeProfile[] = [
   {
-    id: "chanfrein-lustre",
-    name: lt("Chanfrein lustré", "Polished Chamfer"),
-    description: lt("Chanfrein poli, finition brillante", "Polished chamfer, glossy finish"),
-  },
-  {
     id: "eased",
     name: lt("Adouci", "Eased"),
     description: lt("Bord droit, arête légèrement adoucie", "Straight edge, slightly softened arris"),
+  },
+  {
+    id: "rounded-top-bottom",
+    name: lt("Dessus et dessous arrondis", "Rounded Top & Bottom"),
+    description: lt("Arrondi en haut et en bas", "Rounded at the top and bottom"),
   },
   {
     id: "quarter-round",
@@ -55,19 +50,9 @@ export const EDGE_PROFILES: EdgeProfile[] = [
     description: lt("Petit arrondi sur l'arête du haut", "Small round on the top arris"),
   },
   {
-    id: "board-ledge",
-    name: lt("Board Ledge", "Board Ledge"),
-    description: lt("Rebord plat en saillie, comme une planche", "Flat protruding ledge, like a board"),
-  },
-  {
-    id: "soft-rounded-top",
-    name: lt("Dessus doucement arrondi", "Soft Rounded Top"),
-    description: lt("Dessus en courbe douce", "Gently curved top"),
-  },
-  {
-    id: "chanfrein-fin",
-    name: lt("Chanfrein fin", "Fine Chamfer"),
-    description: lt("Petit chanfrein discret", "Small discreet chamfer"),
+    id: "matched-bevel",
+    name: lt("Biseau assorti", "Matched Bevel"),
+    description: lt("Biseau assorti en haut et en bas", "Matching bevel top and bottom"),
   },
   {
     id: "quarter-bevel",
@@ -78,11 +63,6 @@ export const EDGE_PROFILES: EdgeProfile[] = [
     id: "half-bevel",
     name: lt("Biseau 1/2", "1/2 Bevel"),
     description: lt("Biseau à 45° plus marqué", "Larger 45° bevel"),
-  },
-  {
-    id: "matched-bevel",
-    name: lt("Biseau assorti", "Matched Bevel"),
-    description: lt("Biseau assorti en haut et en bas", "Matching bevel top and bottom"),
   },
   {
     id: "ogee",
@@ -136,17 +116,14 @@ export const EDGE_MARBLE_SLUGS: Record<EdgeMarbleId, string> = {
   marron: "marbre-marron-emperador",
 };
 
-// Per-profile scene photos supplied by the user (2026-12-16, 13 of
-// 17; named files matched by name, the 3 WhatsApp-named ones matched
-// by profile shape: stepped S = Cove Ogee, flat top over rounded
-// ledge = Dupont, S-curve = Ogee). Profiles without a photo yet
-// (Adouci, Dessus doucement arrondi, Biseau 1/4, Cascade) keep the
-// main photo.
+// Per-profile scene photos supplied by the user (2026-12-16; named
+// files matched by name, the 3 WhatsApp-named ones matched by
+// profile shape: stepped S = Cove Ogee, flat top over rounded ledge
+// = Dupont, S-curve = Ogee). Profiles without a photo yet (Adouci,
+// Dessus et dessous arrondis, Biseau 1/4, Cascade) keep the main
+// photo.
 export const EDGE_PROFILE_PHOTOS: Partial<Record<EdgeProfileId, string>> = {
-  "chanfrein-lustre": "/configurateur/photo-edge/profiles/chanfrein-lustre.webp",
   "quarter-round": "/configurateur/photo-edge/profiles/quarter-round.webp",
-  "board-ledge": "/configurateur/photo-edge/profiles/board-ledge.webp",
-  "chanfrein-fin": "/configurateur/photo-edge/profiles/chanfrein-fin.webp",
   "half-bevel": "/configurateur/photo-edge/profiles/half-bevel.webp",
   "matched-bevel": "/configurateur/photo-edge/profiles/matched-bevel.webp",
   ogee: "/configurateur/photo-edge/profiles/ogee.webp",
