@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
   OPEN_CATALOGUE_SESSION_KEY,
   useQuoteBasket,
@@ -285,6 +286,38 @@ export default function ProductDetailContent({
                     className="h-full w-full object-cover"
                   />
                 </div>
+              ) : null}
+              {/* Gallery arrows (2026-12-16, user): orange round
+                  buttons on the main photo, desktop + mobile, to
+                  switch between the gallery images. Wraps around. */}
+              {galleryImages.length > 1 ? (
+                <>
+                  <button
+                    type="button"
+                    aria-label={t("detail.previousPhoto")}
+                    onClick={() =>
+                      setSelectedImage(
+                        (i) => (i - 1 + galleryImages.length) % galleryImages.length,
+                      )
+                    }
+                    className="absolute left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-brand-orange text-white shadow-md transition hover:bg-brand-orange/85 active:scale-95"
+                  >
+                    <ChevronLeft className="h-6 w-6" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={t("detail.nextPhoto")}
+                    onClick={() =>
+                      setSelectedImage((i) => (i + 1) % galleryImages.length)
+                    }
+                    className="absolute right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-brand-orange text-white shadow-md transition hover:bg-brand-orange/85 active:scale-95"
+                  >
+                    <ChevronRight className="h-6 w-6" aria-hidden="true" />
+                  </button>
+                  <span className="absolute bottom-3 right-3 z-20 rounded-full bg-black/55 px-2.5 py-0.5 text-xs font-semibold text-white">
+                    {selectedImage + 1} / {galleryImages.length}
+                  </span>
+                </>
               ) : null}
             </div>
           </div>

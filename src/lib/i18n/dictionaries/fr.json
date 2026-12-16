@@ -257,6 +257,8 @@
     },
     "detail": {
       "backToCollection": "Retour à la collection",
+      "previousPhoto": "Photo précédente",
+      "nextPhoto": "Photo suivante",
       "specsTitle": "Caractéristiques",
       "materialLabel": "Matière",
       "colorLabel": "Couleur",
