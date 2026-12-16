@@ -19,6 +19,7 @@ import {
   EDGE_MARBLE_PROFILES,
   EDGE_MARBLE_SLUGS,
   EDGE_PROFILES,
+  EDGE_PROFILE_PHOTOS,
   edgeLayerUrl,
   type EdgeMarbleId,
   type EdgeProfileId,
@@ -318,7 +319,7 @@ export default function EdgeShowroom({ locale }: { locale: Locale }) {
               className="relative mx-auto aspect-square w-full transition-opacity duration-500"
             >
               <EdgeSceneComposer
-                baseImage={REFERENCE_IMAGE}
+                baseImage={EDGE_PROFILE_PHOTOS[selectedProfile] ?? REFERENCE_IMAGE}
                 edgeLayer={edgeLayerUrl(selectedMarbleId, selectedProfile)}
                 alt={t("referenceAlt")}
               />

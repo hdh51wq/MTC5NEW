@@ -136,8 +136,28 @@ export const EDGE_MARBLE_SLUGS: Record<EdgeMarbleId, string> = {
   marron: "marbre-marron-emperador",
 };
 
-// Per-profile photos pending (user supplies them later). Empty URL
-// = composer leaves the main photo untouched.
+// Per-profile scene photos supplied by the user (2026-12-16, 13 of
+// 17; named files matched by name, the 3 WhatsApp-named ones matched
+// by profile shape: stepped S = Cove Ogee, flat top over rounded
+// ledge = Dupont, S-curve = Ogee). Profiles without a photo yet
+// (Adouci, Dessus doucement arrondi, Biseau 1/4, Cascade) keep the
+// main photo.
+export const EDGE_PROFILE_PHOTOS: Partial<Record<EdgeProfileId, string>> = {
+  "chanfrein-lustre": "/configurateur/photo-edge/profiles/chanfrein-lustre.webp",
+  "quarter-round": "/configurateur/photo-edge/profiles/quarter-round.webp",
+  "board-ledge": "/configurateur/photo-edge/profiles/board-ledge.webp",
+  "chanfrein-fin": "/configurateur/photo-edge/profiles/chanfrein-fin.webp",
+  "half-bevel": "/configurateur/photo-edge/profiles/half-bevel.webp",
+  "matched-bevel": "/configurateur/photo-edge/profiles/matched-bevel.webp",
+  ogee: "/configurateur/photo-edge/profiles/ogee.webp",
+  "cove-ogee": "/configurateur/photo-edge/profiles/cove-ogee.webp",
+  cove: "/configurateur/photo-edge/profiles/cove.webp",
+  "cove-dupont": "/configurateur/photo-edge/profiles/cove-dupont.webp",
+  "full-bullnose": "/configurateur/photo-edge/profiles/full-bullnose.webp",
+  "hollywood-bevel": "/configurateur/photo-edge/profiles/hollywood-bevel.webp",
+  dupont: "/configurateur/photo-edge/profiles/dupont.webp",
+};
+
 export const edgeLayerUrl = (
   _marble: EdgeMarbleId,
   _profile: EdgeProfileId,
