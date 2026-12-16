@@ -48,9 +48,9 @@ export default function EdgeProfileDiagram({
     >
       <path
         d={PROFILE_PATHS[profileId]}
-        fill="#e9e4db"
+        fill="none"
         stroke="#1c1a18"
-        strokeWidth="1.5"
+        strokeWidth="1.4"
         strokeLinejoin="round"
       />
     </svg>

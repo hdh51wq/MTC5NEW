@@ -486,7 +486,7 @@ export default function EdgeShowroom({ locale }: { locale: Locale }) {
                     type="button"
                     onClick={() => setSelectedProfile(profile.id)}
                     aria-pressed={active}
-                    className={`group overflow-hidden rounded-2xl border-2 bg-white text-left shadow-sm transition hover:shadow-md ${
+                    className={`group overflow-hidden rounded-2xl border-2 bg-[#f4f1ea] text-center shadow-sm transition hover:shadow-md ${
                       active
                         ? "border-brand-orange"
                         : "border-black/[0.06] hover:border-brand-orange/50"
@@ -499,14 +499,14 @@ export default function EdgeShowroom({ locale }: { locale: Locale }) {
                         the same, because the profile is only a thin
                         strip on the edge. The drawing makes the shape
                         unmistakable. */}
-                    <span className="flex aspect-[16/10] w-full items-center justify-center bg-white px-5 py-2">
+                    <span className="flex aspect-[16/10] w-full items-center justify-center bg-[#f4f1ea] px-5 py-2">
                       <EdgeProfileDiagram
                         profileId={profile.id}
                         className="h-full w-full"
                       />
                     </span>
                     <span className="block px-3 py-2">
-                      <span className="block truncate text-sm font-semibold text-brand-dark">
+                      <span className="block truncate text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-dark">
                         {localized(profile.name, displayLocale)}
                       </span>
                       <span className="block text-xs leading-snug text-brand-dark/60">
