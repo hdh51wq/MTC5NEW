@@ -16,20 +16,20 @@ import type { EdgeProfileId } from "@/data/edgeProfiles";
 // ---------------------------------------------------------------------------
 
 const PROFILE_PATHS: Record<EdgeProfileId, string> = {
-  eased: "M8,20 H76 Q80,20 80,24 V40 Q80,44 76,44 H8 Z",
-  "rounded-top-bottom": "M8,20 H72 A8,8 0 0 1 80,28 V36 A8,8 0 0 1 72,44 H8 Z",
-  "quarter-round": "M8,20 H70 A10,10 0 0 1 80,30 V44 H8 Z",
-  "matched-bevel": "M8,20 H68 L80,28 V36 L68,44 H8 Z",
-  "quarter-bevel": "M8,20 H72 L80,28 V44 H8 Z",
-  "half-bevel": "M8,20 H66 L80,34 V44 H8 Z",
-  ogee: "M8,20 H68 C76,20 80,24 80,29 C80,35 74,36 72,39 C70,42 72,44 76,44 H8 Z",
-  "cove-ogee": "M8,20 H80 V24 C80,29 74,30 73,34 C72,38 76,39 80,40 V44 H8 Z",
-  cove: "M8,20 H80 V22 C80,31 74,34 68,34 V44 H8 Z",
-  "cove-dupont": "M8,20 H80 V23 H74 C74,29 78,31 80,33 V44 H8 Z",
-  "full-bullnose": "M8,20 H68 A12,12 0 0 1 68,44 H8 Z",
-  "hollywood-bevel": "M8,20 H58 L80,40 V44 H8 Z",
-  waterfall: "M8,20 H80 V60 H68 V44 H8 Z",
-  dupont: "M8,20 H72 V26 H80 A9,9 0 0 1 71,44 H8 Z",
+  eased: "M6,18 H74 Q80,18 80,24 V40 Q80,46 74,46 H6",
+  "rounded-top-bottom": "M6,18 H68 A12,9 0 0 1 80,27 V37 A12,9 0 0 1 68,46 H6",
+  "quarter-round": "M6,18 H64 A16,14 0 0 1 80,32 V46 H6",
+  "matched-bevel": "M6,18 H64 L80,27 V37 L64,46 H6",
+  "quarter-bevel": "M6,18 H70 L80,28 V46 H6",
+  "half-bevel": "M6,18 H62 L80,36 V46 H6",
+  ogee: "M6,18 H72 C72,26 66,28 66,33 C66,39 74,40 80,42 V46 H6",
+  "cove-ogee": "M6,18 H80 V24 H68 C68,32 74,36 80,40 V46 H6",
+  cove: "M6,18 H80 V22 C80,32 72,36 64,36 V46 H6",
+  "cove-dupont": "M6,18 H80 V23 H70 C70,30 76,32 80,34 V46 H6",
+  "full-bullnose": "M6,18 H66 A14,14 0 0 1 66,46 H6",
+  "hollywood-bevel": "M6,18 H52 L80,42 V46 H6",
+  waterfall: "M6,18 H66 Q80,18 80,32 V58 H64 V46 H6",
+  dupont: "M6,18 H68 V26 H74 A10,10 0 0 1 68,46 H6",
 };
 
 export default function EdgeProfileDiagram({
@@ -52,6 +52,7 @@ export default function EdgeProfileDiagram({
         stroke="#1c1a18"
         strokeWidth="1.4"
         strokeLinejoin="round"
+        strokeLinecap="square"
       />
     </svg>
   );
