@@ -294,7 +294,10 @@ export default function Navbar() {
       <nav className="flex items-center gap-7 whitespace-nowrap" aria-label="Top">
         {topNavItems.map((item) => renderDesktopLink(item, "top"))}
       </nav>
-      <LanguageSwitcher />
+      <LanguageSwitcher
+        variant="plain"
+        light={isLightMode && !isStoneGalleryPage}
+      />
     </div>
   );
 
