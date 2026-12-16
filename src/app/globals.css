@@ -58,6 +58,15 @@ input[autocomplete="tel"] {
   --font-cormorant: "Cormorant Garamond", Georgia, serif;
 }
 
+/* Two-row desktop navbar (2026-12-16): 32px top strip + 64px main
+   row at xl+. Footer height (viewport - header) and anchor offset
+   follow this value. */
+@media (min-width: 1280px) {
+  :root {
+    --header-h: 96px;
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }

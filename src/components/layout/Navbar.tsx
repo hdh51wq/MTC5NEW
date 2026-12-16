@@ -24,6 +24,20 @@ const navItems = [
   { key: "contact", href: "/contact" },
 ] as const;
 
+// Two-row desktop navbar (2026-12-16, user, preview approved):
+// thin top strip with Devis / Contact / Blog & Conseil + FR/EN,
+// main row centre links below, big solid orange Catalogue button
+// on the right. Below xl the single-row bar is unchanged; the
+// mobile drawer keeps all nine links.
+const mainNavItems = navItems.filter((item) =>
+  ["accueil", "apropos", "usine", "produits", "configurateur", "projets"].includes(item.key),
+);
+const topNavItems = [
+  navItems.find((item) => item.key === "devis")!,
+  navItems.find((item) => item.key === "contact")!,
+  navItems.find((item) => item.key === "blog")!,
+];
+
 // Homepage panels with a light (white) background — keep in sync with
 // HOME_PANELS in HomePanelManager.tsx (isLight: true). Used to colour
 // the navbar correctly on a refresh landing directly on one of them
@@ -224,6 +238,66 @@ export default function Navbar() {
       ? "text-brand-dark/80"
       : "text-white/90";
 
+  const renderDesktopLink = (
+    item: (typeof navItems)[number],
+    variant: "main" | "top",
+  ) => {
+    const isPanelActive =
+      isHomePage &&
+      ((item.href === "#" + activePanelId) ||
+        (item.href === "/" && activePanelId === "accueil"));
+    const sizeClass =
+      variant === "top"
+        ? "text-[11px] font-semibold uppercase tracking-[0.18em]"
+        : "text-sm font-semibold";
+    const linkClass = isPanelActive
+      ? `link-underline-draw link-underline-draw--active whitespace-nowrap text-brand-orange font-bold ${sizeClass}`
+      : `link-underline-draw whitespace-nowrap ${sizeClass} ${navLinkClass}`;
+
+    return item.href.startsWith("#") ? (
+      isHomePage ? (
+        <a
+          key={item.key}
+          href={item.href}
+          onClick={(e) => handleNavClick(e, item.href)}
+          className={linkClass}
+        >
+          {t(item.key)}
+        </a>
+      ) : (
+        <Link key={item.key} href={`/${item.href}`} className={linkClass}>
+          {t(item.key)}
+        </Link>
+      )
+    ) : (
+      <Link
+        key={item.key}
+        href={item.href}
+        onClick={(e) => handleNavClick(e, item.href)}
+        className={linkClass}
+      >
+        {t(item.key)}
+      </Link>
+    );
+  };
+
+  // Thin top strip (xl+ only): Devis · Contact · Blog & Conseil ·
+  // FR/EN, right-aligned, divider line under it.
+  const topStrip = (
+    <div
+      className={`hidden h-8 w-full items-center justify-end gap-7 px-10 xl:flex ${
+        isLightMode && !isStoneGalleryPage
+          ? "border-b border-black/10"
+          : "border-b border-white/15"
+      }`}
+    >
+      <nav className="flex items-center gap-7 whitespace-nowrap" aria-label="Top">
+        {topNavItems.map((item) => renderDesktopLink(item, "top"))}
+      </nav>
+      <LanguageSwitcher />
+    </div>
+  );
+
 
   // MENU word button + mobile drawer, shared by the main header and
   // the catalogue-page header (catalogue got the MENU button on
@@ -381,7 +455,8 @@ export default function Navbar() {
             : "bg-transparent"
         }`}
       >
-        <div className="flex w-full items-center justify-between gap-3 px-4 py-2.5 sm:gap-4 sm:px-8 sm:py-3 lg:px-10">
+        {topStrip}
+        <div className="flex w-full items-center justify-between gap-3 px-4 py-2.5 sm:gap-4 sm:px-8 sm:py-3 lg:px-10 xl:py-2">
           <Link href="/" className="flex min-w-0 items-center gap-2 max-md:overflow-hidden sm:gap-3">
             <Image
               src={siteConfig.assets.logo}
@@ -424,7 +499,8 @@ export default function Navbar() {
                 : "bg-transparent"
         }`}
       >
-        <div className="flex w-full items-center justify-between gap-3 px-4 py-2.5 sm:gap-4 sm:px-8 sm:py-3 lg:px-10">
+        {topStrip}
+        <div className="flex w-full items-center justify-between gap-3 px-4 py-2.5 sm:gap-4 sm:px-8 sm:py-3 lg:px-10 xl:py-2">
           <Link
             href="/"
             onClick={(e) => handleNavClick(e, "/")}
@@ -442,64 +518,36 @@ export default function Navbar() {
             <BrandLogo size="sm" />
           </Link>
 
-          <nav className="hidden shrink-0 items-center gap-4 whitespace-nowrap 2xl:gap-5 xl:flex" aria-label="Main">
-            {navItems.map((item) => {
-              const isPanelActive =
-                isHomePage &&
-                ((item.href === "#" + activePanelId) ||
-                  (item.href === "/" && activePanelId === "accueil"));
-
-              const linkClass = isPanelActive
-                ? "link-underline-draw link-underline-draw--active whitespace-nowrap text-brand-orange font-bold text-sm"
-                : `link-underline-draw whitespace-nowrap text-sm font-semibold ${navLinkClass}`;
-
-              return item.href.startsWith("#") ? (
-                isHomePage ? (
-                  <a
-                    key={item.key}
-                    href={item.href}
-                    onClick={(e) => handleNavClick(e, item.href)}
-                    className={linkClass}
-                  >
-                    {t(item.key)}
-                  </a>
-                ) : (
-                  <Link
-                    key={item.key}
-                    href={`/${item.href}`}
-                    className={linkClass}
-                  >
-                    {t(item.key)}
-                  </Link>
-                )
-              ) : (
-                <Link
-                  key={item.key}
-                  href={item.href}
-                  onClick={(e) => handleNavClick(e, item.href)}
-                  className={linkClass}
-                >
-                  {t(item.key)}
-                </Link>
-              );
-            })}
+          <nav className="hidden shrink-0 items-center gap-6 whitespace-nowrap 2xl:gap-8 xl:flex" aria-label="Main">
+            {mainNavItems.map((item) => renderDesktopLink(item, "main"))}
           </nav>
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-            <LanguageSwitcher />
+            {/* FR/EN lives in the top strip at xl+; below xl it
+                stays here in the single row. */}
+            <div className="xl:hidden">
+              <LanguageSwitcher />
+            </div>
             {/* max-md:hidden! needs the ! : GhostButton's own base
                 class is inline-flex, which beats a plain `hidden`
                 in stylesheet order, so the button showed at 390px
                 despite hidden md:inline-flex. Catalogue stays
-                reachable below md via the mobile menu drawer. */}
+                reachable below md via the mobile menu drawer.
+                At xl+ the big solid button below replaces it. */}
             <GhostButton
               href="/catalogue"
               variant={isLightMode ? "orangeOnLight" : "orangeWhite"}
               size="sm"
-              className="max-md:hidden! md:inline-flex px-4! py-1.5! text-[10px]! md:px-5! md:py-2! md:text-[12px]!"
+              className="max-md:hidden! md:inline-flex xl:hidden! px-4! py-1.5! text-[10px]! md:px-5! md:py-2! md:text-[12px]!"
             >
               {t("catalogue")}
             </GhostButton>
+            <Link
+              href="/catalogue"
+              className="hidden items-center bg-brand-orange px-9 py-3 text-[13px] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-brand-orange/85 xl:inline-flex"
+            >
+              {t("catalogue")}
+            </Link>
             {renderMenuButton(false)}
           </div>
         </div>
