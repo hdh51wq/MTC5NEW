@@ -287,9 +287,10 @@ export default function ProductDetailContent({
                   />
                 </div>
               ) : null}
-              {/* Gallery arrows (2026-12-16, user): orange round
-                  buttons on the main photo, desktop + mobile, to
-                  switch between the gallery images. Wraps around. */}
+              {/* Gallery arrows (2026-12-16, user): same button as
+                  the Finitions cards — white at rest, turns orange
+                  on hover/click with the colour transition.
+                  Desktop + mobile, wraps around. */}
               {galleryImages.length > 1 ? (
                 <>
                   <button
@@ -300,9 +301,9 @@ export default function ProductDetailContent({
                         (i) => (i - 1 + galleryImages.length) % galleryImages.length,
                       )
                     }
-                    className="absolute left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-brand-orange text-white shadow-md transition hover:bg-brand-orange/85 active:scale-95"
+                    className="absolute left-3 top-1/2 z-20 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-white/90 text-brand-dark shadow-sm transition-colors hover:bg-brand-orange hover:text-white active:bg-brand-orange active:text-white focus:outline-none focus:ring-2 focus:ring-brand-orange/60"
                   >
-                    <ChevronLeft className="h-6 w-6" aria-hidden="true" />
+                    <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
@@ -310,9 +311,9 @@ export default function ProductDetailContent({
                     onClick={() =>
                       setSelectedImage((i) => (i + 1) % galleryImages.length)
                     }
-                    className="absolute right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-brand-orange text-white shadow-md transition hover:bg-brand-orange/85 active:scale-95"
+                    className="absolute right-3 top-1/2 z-20 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-white/90 text-brand-dark shadow-sm transition-colors hover:bg-brand-orange hover:text-white active:bg-brand-orange active:text-white focus:outline-none focus:ring-2 focus:ring-brand-orange/60"
                   >
-                    <ChevronRight className="h-6 w-6" aria-hidden="true" />
+                    <ChevronRight className="h-5 w-5" aria-hidden="true" />
                   </button>
                   <span className="absolute bottom-3 right-3 z-20 rounded-full bg-black/55 px-2.5 py-0.5 text-xs font-semibold text-white">
                     {selectedImage + 1} / {galleryImages.length}
