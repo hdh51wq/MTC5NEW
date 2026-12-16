@@ -136,6 +136,7 @@ export const EDGE_PROFILE_PHOTOS: Partial<Record<EdgeProfileId, string>> = {
   "full-bullnose": "/configurateur/photo-edge/profiles/full-bullnose.webp",
   "hollywood-bevel": "/configurateur/photo-edge/profiles/hollywood-bevel.webp",
   dupont: "/configurateur/photo-edge/profiles/dupont.webp",
+  waterfall: "/configurateur/photo-edge/profiles/waterfall.webp",
 };
 
 export const edgeLayerUrl = (
