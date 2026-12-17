@@ -408,3 +408,23 @@ section[id] {
     transform-origin: left;
   }
 }
+
+/* Video double-tap seek feedback, YouTube-style (2026-12-17, user):
+   a soft half-screen ripple with chevrons and "-10 secondes" /
+   "+10 secondes" that fades out. */
+@keyframes seek-feedback {
+  0% { opacity: 0; transform: scale(0.92); }
+  15% { opacity: 1; transform: scale(1); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.04); }
+}
+.seek-feedback {
+  animation: seek-feedback 0.65s ease-out forwards;
+}
+@keyframes seek-chevron {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+.seek-chevron {
+  animation: seek-chevron 0.65s ease-in-out infinite;
+}

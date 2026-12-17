@@ -65,6 +65,17 @@ export default function VideoShowcase({ isActive }: VideoShowcaseProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  // Double-tap seek feedback (2026-12-17, user, YouTube-style):
+  // double-tap the left half = -10s, right half = +10s, with the
+  // ripple + chevrons + "10 secondes" animation on that side.
+  const [seekFeedback, setSeekFeedback] = useState<{
+    side: "left" | "right";
+    total: number;
+    key: number;
+  } | null>(null);
+  const lastTapRef = useRef<{ time: number; side: "left" | "right" } | null>(null);
+  const pendingToggleRef = useRef<number | null>(null);
+  const seekFeedbackTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     isMutedRef.current = isMuted;
@@ -235,6 +246,56 @@ export default function VideoShowcase({ isActive }: VideoShowcaseProps) {
     setCurrentTime(target);
   };
 
+  const showSeekFeedback = (side: "left" | "right") => {
+    setSeekFeedback((prev) => ({
+      side,
+      total:
+        prev && prev.side === side ? prev.total + SEEK_STEP : SEEK_STEP,
+      key: Date.now(),
+    }));
+    if (seekFeedbackTimerRef.current) {
+      window.clearTimeout(seekFeedbackTimerRef.current);
+    }
+    seekFeedbackTimerRef.current = window.setTimeout(
+      () => setSeekFeedback(null),
+      680,
+    );
+  };
+
+  // Tap handling on the video frame: a single tap toggles play/pause
+  // (delayed briefly so a double tap can win), a double tap on the
+  // left/right half seeks -10s / +10s with the YouTube-style
+  // animation. Repeated double taps keep adding 10s.
+  const handleFrameTap = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = videoContainerRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const side = e.clientX - rect.left < rect.width / 2 ? "left" : "right";
+    const now = Date.now();
+    const last = lastTapRef.current;
+    if (last && last.side === side && now - last.time < 320) {
+      lastTapRef.current = null;
+      if (pendingToggleRef.current) {
+        window.clearTimeout(pendingToggleRef.current);
+        pendingToggleRef.current = null;
+      }
+      seekBy(side === "left" ? -SEEK_STEP : SEEK_STEP);
+      showSeekFeedback(side);
+      // A third tap right after counts as the start of another
+      // double tap on the same side.
+      lastTapRef.current = { time: now, side };
+      return;
+    }
+    lastTapRef.current = { time: now, side };
+    if (pendingToggleRef.current) {
+      window.clearTimeout(pendingToggleRef.current);
+    }
+    pendingToggleRef.current = window.setTimeout(() => {
+      pendingToggleRef.current = null;
+      lastTapRef.current = null;
+      togglePlay();
+    }, 320);
+  };
+
   const seekToFraction = (fraction: number) => {
     const player = playerRef.current;
     if (!player || !playerReadyRef.current || !duration) return;
@@ -277,11 +338,51 @@ export default function VideoShowcase({ isActive }: VideoShowcaseProps) {
           on this div. The control bar below is a sibling, so its
           buttons and progress bar are not affected. */}
       <div
-        onClick={togglePlay}
+        onClick={handleFrameTap}
         className="absolute left-1/2 top-1/2 h-[56.25vw] w-[100vw] min-h-[100dvh] min-w-[177.78dvh] -translate-x-1/2 -translate-y-1/2 cursor-pointer"
       >
         <div ref={playerContainerRef} className="pointer-events-none absolute inset-0 h-full w-full" />
       </div>
+
+      {/* Double-tap seek animation (2026-12-17): half-screen ripple
+          on the tapped side, chevrons pointing the seek direction,
+          and the accumulated seconds, like YouTube. */}
+      {seekFeedback && (
+        <div
+          key={seekFeedback.key}
+          aria-hidden
+          className={`seek-feedback pointer-events-none absolute inset-y-0 z-[5] flex w-1/2 flex-col items-center justify-center gap-2 text-white ${
+            seekFeedback.side === "left"
+              ? "left-0 rounded-r-[50%] bg-white/15"
+              : "right-0 rounded-l-[50%] bg-white/15"
+          }`}
+        >
+          <span className="flex items-center">
+            {[0, 1, 2].map((i) => (
+              <svg
+                key={i}
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className={`seek-chevron -mx-1.5 h-9 w-9 ${
+                  seekFeedback.side === "left" ? "rotate-180" : ""
+                }`}
+                style={{
+                  animationDelay: `${
+                    (seekFeedback.side === "left" ? 2 - i : i) * 0.12
+                  }s`,
+                }}
+              >
+                <path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" />
+              </svg>
+            ))}
+          </span>
+          <span className="font-sans text-sm font-semibold drop-shadow">
+            {seekFeedback.side === "left" ? "-" : "+"}
+            {seekFeedback.total} secondes
+          </span>
+        </div>
+      )}
 
       {/* Player controls (2026-11-29): play/pause, -10s / +10s, a
           clickable progress bar with the time, and mute — in a slim
