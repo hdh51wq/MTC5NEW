@@ -1191,7 +1191,9 @@
       "room": "Room",
       "design": "Tile Design",
       "finish": "Finish",
-      "type": "Product Type"
+      "type": "Product Type",
+      "usage": "Use",
+      "usageOptions": { "sol": "Floor", "mural": "Wall", "sol-mural": "Floor + Wall" }
     },
     "results": "product",
     "resultsPlural": "products",

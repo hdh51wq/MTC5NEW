@@ -15,39 +15,37 @@ import { useScrollHint } from "@/hooks/useScrollHint";
 // swatches underneath, and the product name including size and
 // material. One product to start; the user will say how many more.
 
-type FilterKey =
-  | "colour"
-  | "size"
-  | "material"
-  | "look"
-  | "room"
-  | "design"
-  | "finish"
-  | "type";
+type FilterKey = "colour" | "design" | "usage";
 
-// Size/material filters removed (user 2026-12-13: hide size, remove
-// material for the 74 motifs).
+// Filters (2026-12-17, user): Pièce / Aspect / Finition / Type de
+// produit removed; Usage added (Sol / Mural / Sol + Mural). A
+// "sol-mural" product matches the Sol filter, the Mural filter and
+// the Sol + Mural filter.
 const FILTERS: { key: FilterKey; get: (p: (typeof WALL_TEXTURES)[number]) => string }[] = [
   { key: "colour", get: (p) => p.colour },
-  { key: "look", get: (p) => p.look },
-  { key: "room", get: (p) => p.room },
   { key: "design", get: (p) => p.design },
-  { key: "finish", get: (p) => p.finish },
-  { key: "type", get: (p) => p.type },
+  { key: "usage", get: (p) => p.usage },
 ];
+
+const USAGE_OPTIONS = ["sol", "mural", "sol-mural"] as const;
+
+function matchesFilter(key: FilterKey, value: string, selected: string) {
+  if (selected === "all") return true;
+  if (key === "usage") {
+    return selected === "sol-mural"
+      ? value === "sol-mural"
+      : value === selected || value === "sol-mural";
+  }
+  return value === selected;
+}
 
 export default function WallTexturesPageContent() {
   const t = useTranslations("wallTextures");
   const locale = useLocale();
   const [filters, setFilters] = useState<Record<FilterKey, string>>({
     colour: "all",
-    size: "all",
-    material: "all",
-    look: "all",
-    room: "all",
     design: "all",
-    finish: "all",
-    type: "all",
+    usage: "all",
   });
 
   const [filterRowRef, showFilterHint] = useScrollHint<HTMLDivElement>();
@@ -56,7 +54,7 @@ export default function WallTexturesPageContent() {
     () =>
       WALL_TEXTURES.filter((p) =>
         FILTERS.every(
-          ({ key, get }) => filters[key] === "all" || get(p) === filters[key],
+          ({ key, get }) => matchesFilter(key, get(p), filters[key]),
         ),
       ),
     [filters],
@@ -80,9 +78,12 @@ export default function WallTexturesPageContent() {
       <div className="sticky top-0 z-20 border-y border-black/10 bg-white/95 backdrop-blur max-md:top-[calc(var(--header-h)+env(safe-area-inset-top))]">
         <div ref={filterRowRef} className="mx-auto flex max-w-[1600px] flex-nowrap items-center gap-x-4 overflow-x-auto px-4 py-3 max-md:pr-12">
           {FILTERS.map(({ key, get }) => {
-            const options = Array.from(
-              new Set(WALL_TEXTURES.map((p) => get(p)).filter(Boolean)),
-            );
+            const options =
+              key === "usage"
+                ? [...USAGE_OPTIONS]
+                : Array.from(
+                    new Set(WALL_TEXTURES.map((p) => get(p)).filter(Boolean)),
+                  );
             return (
               <label key={key} className="flex shrink-0 items-center gap-2 text-sm">
                 <span className="font-display text-xs font-bold uppercase tracking-wide text-brand-dark">
@@ -98,7 +99,7 @@ export default function WallTexturesPageContent() {
                   <option value="all">{t("all")}</option>
                   {options.map((opt) => (
                     <option key={opt} value={opt}>
-                      {opt}
+                      {key === "usage" ? t(`filters.usageOptions.${opt}`) : opt}
                     </option>
                   ))}
                 </select>

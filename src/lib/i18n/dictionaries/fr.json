@@ -1159,7 +1159,9 @@
       "room": "Pièce",
       "design": "Motif",
       "finish": "Finition",
-      "type": "Type de produit"
+      "type": "Type de produit",
+      "usage": "Usage",
+      "usageOptions": { "sol": "Sol", "mural": "Mural", "sol-mural": "Sol + Mural" }
     },
     "results": "produit",
     "resultsPlural": "produits",
