@@ -25,15 +25,15 @@ const navItems = [
 ] as const;
 
 // Two-row desktop navbar (2026-12-16, user, preview approved):
-// thin top strip with Devis / Contact / Blog & Conseil + FR/EN,
+// thin top strip with Contact / Blog & Conseil + FR/EN,
 // main row centre links below, big solid orange Catalogue button
 // on the right. Below xl the single-row bar is unchanged; the
 // mobile drawer keeps all nine links.
+// Devis moved down beside Projets in the main row (2026-12-17, user).
 const mainNavItems = navItems.filter((item) =>
-  ["accueil", "apropos", "usine", "produits", "configurateur", "projets"].includes(item.key),
+  ["accueil", "apropos", "usine", "produits", "configurateur", "projets", "devis"].includes(item.key),
 );
 const topNavItems = [
-  navItems.find((item) => item.key === "devis")!,
   navItems.find((item) => item.key === "contact")!,
   navItems.find((item) => item.key === "blog")!,
 ];
