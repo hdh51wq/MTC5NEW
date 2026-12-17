@@ -178,7 +178,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     layerUrl: (slug) =>
       `${BOUTIQUE_LAYERS_BASE}/boutique/sinks/kyme/v2/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-vasque-kyme`,
-    defaultSlug: "marbre-calacatta",
+    defaultSlug: "marbre-calacatta-caldia",
     stoneSlugs: boutiqueStoneSlugs("vasque-kyme", BOUTIQUE_REDUCED_SLUGS),
   },
   {

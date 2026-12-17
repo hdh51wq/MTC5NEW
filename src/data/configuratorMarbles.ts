@@ -176,7 +176,7 @@ export const BOUTIQUE_PRODUCT_EXCLUDED_SLUGS: Record<
   simena: ["marbre-galaxy", "marbre-noir-portoro-2"],
   "vasque-kyme": [
     "marbre-calacatta-micheal-angelo",
-    "marbre-calacatta-caldia",
+    "marbre-calacatta", // Calacatta Caldia 2
     "marbre-calacatta-vagli",
     "marbre-galaxy",
     "marbre-blanc-veine",
@@ -187,7 +187,7 @@ export const BOUTIQUE_PRODUCT_EXCLUDED_SLUGS: Record<
   ],
   kyme: [
     "marbre-calacatta-micheal-angelo",
-    "marbre-calacatta-caldia",
+    "marbre-calacatta", // Calacatta Caldia 2
     "marbre-calacatta-vagli",
     "marbre-galaxy",
     "marbre-blanc-veine",

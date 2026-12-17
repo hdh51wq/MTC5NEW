@@ -691,11 +691,13 @@ export default function BoutiqueShowroom({
               </dl>
             </div>
             <p className="text-xs leading-relaxed text-brand-dark/65">
-              {hasFullPool
-                ? REDUCED_POOL_PRODUCTS.has(product)
-                  ? t("reducedSurfacesNote")
-                  : t("gordionSurfacesNote")
-                : t("surfacesNote")}
+              {product === "kibyra"
+                ? t("kibyraSurfacesNote")
+                : hasFullPool
+                  ? REDUCED_POOL_PRODUCTS.has(product)
+                    ? t("reducedSurfacesNote")
+                    : t("gordionSurfacesNote")
+                  : t("surfacesNote")}
             </p>
           </aside>
         ) : null}

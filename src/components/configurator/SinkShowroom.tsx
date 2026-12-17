@@ -212,7 +212,15 @@ export default function SinkShowroom({
     ).flat();
   }, [MARBLES, query, sink, typeFilter]);
 
-  const [selected, setSelected] = useState<Product>(calacatta);
+  // Kyme default (2026-12-17): Calacatta Caldia 2 (marbre-calacatta)
+  // was removed from Kyme, so it opens on plain Calacatta Caldia.
+  const [selected, setSelected] = useState<Product>(
+    sink === "kyme"
+      ? (configuratorMarbles.find(
+          (product) => product.slug === "marbre-calacatta-caldia",
+        ) ?? calacatta)
+      : calacatta,
+  );
   // Photo / 3D view (2026-11-29, user request — same as the dining
   // table): the scene box switches between the composited photo and
   // the 360° model. The 3D viewer mounts on first activation and
