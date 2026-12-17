@@ -139,7 +139,10 @@ export default function Navbar() {
         // background until you scroll.
         pathname.includes("/produits") ||
         // 2026-12-10: same on the Texture murale product pages.
-        pathname.includes("/textures-murales")),
+        pathname.includes("/textures-murales") ||
+        // 2026-12-17: catalogue page — navbar text was white on the
+        // light page, invisible; dark text at the top (user).
+        isCataloguePage),
   );
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -447,40 +450,6 @@ export default function Navbar() {
   )}
 </AnimatePresence>
   );
-
-  if (isCataloguePage) {
-    return (
-      <>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 max-md:pt-[env(safe-area-inset-top)] ${
-          scrolled
-            ? "bg-white/95 shadow-md backdrop-blur-md"
-            : "bg-transparent"
-        }`}
-      >
-        {topStrip}
-        <div className="flex w-full items-center justify-between gap-3 px-4 py-2.5 sm:gap-4 sm:px-8 sm:py-3 lg:px-10 xl:py-2">
-          <Link href="/" className="flex min-w-0 items-center gap-2 max-md:overflow-hidden sm:gap-3">
-            <Image
-              src={siteConfig.assets.logo}
-              alt=""
-              width={48}
-              height={48}
-              className="h-[26px] w-auto shrink-0 sm:h-10 md:h-12"
-              priority
-            />
-            <BrandLogo size="sm" />
-          </Link>
-          <div className="flex shrink-0 items-center gap-2 md:hidden">
-            <LanguageSwitcher />
-            {renderMenuButton(true)}
-          </div>
-        </div>
-      </header>
-      {mobileDrawer}
-    </>
-    );
-  }
 
   return (
     <>
