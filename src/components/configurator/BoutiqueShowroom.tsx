@@ -14,7 +14,7 @@ import {
   plainSceneHref,
   readSceneSearch,
 } from "@/lib/configurator/sceneShare";
-import { configuratorMarbles, isInReducedPool } from "@/data/configuratorMarbles";
+import { boutiqueMarbles, configuratorMarbles, isInReducedPool } from "@/data/configuratorMarbles";
 import {
   BOUTIQUE_DIMENSIONS,
   formatDimensionValue,
@@ -287,7 +287,7 @@ const REDUCED_POOL_PRODUCTS: ReadonlySet<BoutiqueShowroomId> = new Set([
 // order (Marbre → Travertin → Onyx → Quartzite → Granit), including
 // the 3 with no card home (Dark Emperador, Khadel Gris Clair,
 // Travertin Navona Résine Transparente).
-const FULL_POOL_MARBLES: Product[] = configuratorMarbles;
+const FULL_POOL_MARBLES: Product[] = boutiqueMarbles;
 
 // Type chips for the 91-stone pickers (same pattern as the living-room
 // and bathroom scenes): no "Tous" chip, defaults to Marbre.

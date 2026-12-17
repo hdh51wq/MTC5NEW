@@ -14,7 +14,7 @@ import {
   plainSceneHref,
   readSceneSearch,
 } from "@/lib/configurator/sceneShare";
-import { configuratorMarbles } from "@/data/configuratorMarbles";
+import { boutiqueMarbles, configuratorMarbles } from "@/data/configuratorMarbles";
 import {
   BOUTIQUE_DIMENSIONS,
   formatDimensionValue,
@@ -46,7 +46,7 @@ const SIZE = 1254;
 // with no card home (Dark Emperador, Khadel Gris Clair, Travertin
 // Navona Résine Transparente). The new background (2026-12-08) was
 // rendered in all 92, like Simena, Gordion and Lystra.
-const CONSOLE_MARBLES: Product[] = configuratorMarbles;
+const CONSOLE_MARBLES: Product[] = boutiqueMarbles;
 
 // Type chips for the console picker (same pattern as the living-room
 // and bathroom scenes): no "Tous" chip, defaults to Marbre.

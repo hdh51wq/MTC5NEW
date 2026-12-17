@@ -129,6 +129,22 @@ export const REDUCED_POOL_EXCLUDED_SLUGS: ReadonlySet<string> = new Set([
 export function isInReducedPool(marble: Product): boolean {
   return (
     !REDUCED_POOL_EXCLUDED_TYPES.has(marble.productType) &&
-    !REDUCED_POOL_EXCLUDED_SLUGS.has(marble.slug)
+    !REDUCED_POOL_EXCLUDED_SLUGS.has(marble.slug) &&
+    !BOUTIQUE_EXCLUDED_SLUGS.has(marble.slug)
   );
 }
+
+// Removed from every La Boutique product configurator (user
+// 2026-12-17): Dark Emperador, Calacatta Gold, Khadel Gris Clair.
+// They stay in the shared pool for the other configurators (salon,
+// kitchens, bathrooms, tables, edges) and the catalogue.
+export const BOUTIQUE_EXCLUDED_SLUGS: ReadonlySet<string> = new Set([
+  "marbre-dark-emperador",
+  "marbre-calacatta-gold",
+  "marbre-khadel-gris-clair",
+]);
+
+/** Full pool minus the Boutique exclusions — La Boutique pieces. */
+export const boutiqueMarbles: Product[] = configuratorMarbles.filter(
+  (marble) => !BOUTIQUE_EXCLUDED_SLUGS.has(marble.slug),
+);

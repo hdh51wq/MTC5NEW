@@ -66,6 +66,7 @@
 
 import { BOUTIQUE_LAYERS_BASE } from "@/lib/admin/marbles";
 import {
+  BOUTIQUE_EXCLUDED_SLUGS,
   CONFIGURATOR_MARBLE_SLUGS,
   configuratorMarbles,
   isInReducedPool,
@@ -127,7 +128,9 @@ export const BOUTIQUE_SWATCH_SLUGS = [
 ] as const;
 
 /** All 91 catalogue stones, in catalogue order. */
-export const BOUTIQUE_FULL_SLUGS = CONFIGURATOR_MARBLE_SLUGS;
+export const BOUTIQUE_FULL_SLUGS = CONFIGURATOR_MARBLE_SLUGS.filter(
+  (slug) => !BOUTIQUE_EXCLUDED_SLUGS.has(slug),
+);
 
 /**
  * The reduced 49-stone pool (Marbre minus eleven + Travertin) for

@@ -14,7 +14,7 @@ import {
   plainSceneHref,
   readSceneSearch,
 } from "@/lib/configurator/sceneShare";
-import { configuratorMarbles } from "@/data/configuratorMarbles";
+import { boutiqueMarbles, configuratorMarbles } from "@/data/configuratorMarbles";
 import {
   BOUTIQUE_DIMENSIONS,
   formatDimensionValue,
@@ -163,7 +163,7 @@ const TABLE_MARBLES: Product[] = TABLE_SLUGS.map(
 // pool is in picker order (Marbre → Travertin → Onyx → Quartzite →
 // Granit), including the 3 with no card home (Dark Emperador,
 // Khadel Gris Clair, Travertin Navona Résine Transparente).
-const FULL_POOL_MARBLES: Product[] = configuratorMarbles;
+const FULL_POOL_MARBLES: Product[] = boutiqueMarbles;
 
 // The tables with all 91 stones — all of them, since 2026-12-10.
 const FULL_POOL_TABLES: ReadonlySet<SideTableId> = new Set([

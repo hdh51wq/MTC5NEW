@@ -14,7 +14,7 @@ import {
   plainSceneHref,
   readSceneSearch,
 } from "@/lib/configurator/sceneShare";
-import { configuratorMarbles, isInReducedPool } from "@/data/configuratorMarbles";
+import { boutiqueMarbles, configuratorMarbles, isInReducedPool } from "@/data/configuratorMarbles";
 import {
   BOUTIQUE_DIMENSIONS,
   formatDimensionValue,
@@ -107,7 +107,7 @@ const SINK_MARBLES: Product[] = SINK_SLUGS.map(
 // Emperador, Khadel Gris Clair, Travertin Navona Résine
 // Transparente). Lystra and Kyme filter it down to the reduced
 // 49-stone pool in the component below.
-const SIMENA_MARBLES: Product[] = configuratorMarbles;
+const SIMENA_MARBLES: Product[] = boutiqueMarbles;
 
 // Type chips for the Simena picker (same pattern as the living-room
 // and bathroom scenes): no "Tous" chip, defaults to Marbre.
