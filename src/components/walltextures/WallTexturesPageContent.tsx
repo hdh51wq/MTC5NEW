@@ -21,13 +21,16 @@ type FilterKey = "colour" | "design" | "usage";
 // produit removed; Usage added (Sol / Mural / Sol + Mural). A
 // "sol-mural" product matches the Sol filter, the Mural filter and
 // the Sol + Mural filter.
+// Order (2026-12-17, user): Usage first, then Motif, then Couleur.
 const FILTERS: { key: FilterKey; get: (p: (typeof WALL_TEXTURES)[number]) => string }[] = [
-  { key: "colour", get: (p) => p.colour },
-  { key: "design", get: (p) => p.design },
   { key: "usage", get: (p) => p.usage },
+  { key: "design", get: (p) => p.design },
+  { key: "colour", get: (p) => p.colour },
 ];
 
-const USAGE_OPTIONS = ["sol", "mural", "sol-mural"] as const;
+// No "Sol + Mural" option in the dropdown (2026-12-17, user);
+// sol-mural products still match both Sol and Mural.
+const USAGE_OPTIONS = ["sol", "mural"] as const;
 
 function matchesFilter(key: FilterKey, value: string, selected: string) {
   if (selected === "all") return true;
