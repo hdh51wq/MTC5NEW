@@ -96,12 +96,10 @@ const CatalogueCard = memo(function CatalogueCard({
   product,
   expanded,
   onToggle,
-  onNavigate,
 }: {
   product: Product;
   expanded: boolean;
   onToggle: (id: string) => void;
-  onNavigate: () => void;
 }) {
   const t = useTranslations("products");
   const locale = useLocale() as Locale;
@@ -256,10 +254,12 @@ const CatalogueCard = memo(function CatalogueCard({
           data-no-transition
           onClick={(event) => {
             event.stopPropagation();
-            // Leaving the popup for the stone page: close it first, so
-            // its scroll lock is released while the homepage is still
-            // mounted (see src/lib/scrollLock.ts).
-            onNavigate();
+            // Do NOT close the popup first (2026-12-17, user): closing
+            // it showed the homepage for ~1s while the stone page
+            // loaded. The popup stays covering the screen until the
+            // product page replaces the homepage; the ref-counted
+            // scroll lock (src/lib/scrollLock.ts) releases cleanly on
+            // unmount, which is exactly the case it was built for.
           }}
           className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-dark"
         >
@@ -704,7 +704,6 @@ export default function ProductsCataloguePopup({
                                     product={product}
                                     expanded={expandedId === product.id}
                                     onToggle={toggleExpanded}
-                                    onNavigate={handleClose}
                                   />
                                 ))}
                               </div>
