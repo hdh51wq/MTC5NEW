@@ -334,20 +334,18 @@ export default function ConfiguratorPopup({
       // view) is built, so the room links straight to the
       // living-room configurator (one scene only, no scene picker).
       if (id === "livingRoom") {
-        handleClose();
         router.push("/configurateur-salon");
         return;
       }
       // Edge profiles (2026-11-22): one scene only, so the card
       // links straight to the edge profiles page (no scene picker).
       if (id === "edgeProfiles") {
-        handleClose();
         router.push("/configurateur-bords");
         return;
       }
       setSelectedRoom(id);
     },
-    [router, handleClose],
+    [router],
   );
 
   // A kitchen scene is picked from the scene step. The white and
@@ -359,10 +357,11 @@ export default function ConfiguratorPopup({
     (id: KitchenSceneId) => {
       const scene = kitchenScenes.find((s) => s.id === id);
       if (!scene || !scene.available) return;
-      // Close the popup before navigating (2026-11-22): the popup
-      // must be gone before the page changes, so no popup state
-      // or listener survives onto the configurator page.
-      handleClose();
+      // Do NOT close the popup before navigating (2026-12-17,
+      // user): closing first flashed the homepage while the
+      // configurator page loaded. The popup stays covering the
+      // screen until the new page replaces the homepage; its
+      // state/listeners die with the unmount.
       router.push(
         id === "white"
           ? "/configurateur-cuisine?scene=white"
@@ -371,7 +370,7 @@ export default function ConfiguratorPopup({
             : "/configurateur-cuisine",
       );
     },
-    [router, handleClose],
+    [router],
   );
 
   // A tables scene is picked from the scene step. The dining scene
@@ -384,12 +383,11 @@ export default function ConfiguratorPopup({
     (id: TablesSceneId) => {
       const scene = tablesScenes.find((s) => s.id === id);
       if (!scene || !scene.available) return;
-      handleClose();
       router.push(
         id === "oval" ? "/configurateur-tables?scene=oval" : "/configurateur-tables",
       );
     },
-    [router, handleClose],
+    [router],
   );
 
   // A bathroom scene is picked from the scene step. The vanity
@@ -399,14 +397,13 @@ export default function ConfiguratorPopup({
     (id: BathroomSceneId) => {
       const scene = bathroomScenes.find((s) => s.id === id);
       if (!scene || !scene.available) return;
-      handleClose();
       router.push(
         id === "shower"
           ? "/configurateur-salle-de-bain?scene=1"
           : "/configurateur-salle-de-bain",
       );
     },
-    [router, handleClose],
+    [router],
   );
 
   // Scroll lock (2026-11-22): the popup does NOT lock body scroll
