@@ -179,7 +179,7 @@ const LIVINGROOM2_LAYER_VERSIONS: Record<string, string> = {
   "marbre-panda": "-v6",
   "onyx-orange": "-v4",
   "onyx-orange-rainbow": "-v3",
-  "patagonia": "-v3",
+  "patagonia": "-v4",
   "granit-black-cosmic": "-v5",
   "granit-bleu-sodalite": "-v3",
   "marbre-white-beauty": "-v4",
@@ -213,7 +213,7 @@ const LIVINGROOM2_LAYER_VERSIONS: Record<string, string> = {
   "onyx-vert": "-v3",
   "onyx-vert-2": "-v3",
   "onyx-vert-pakistan": "-v4",
-  "quartzite-alpinus-2": "-v3",
+  "quartzite-alpinus-2": "-v4",
   // Other-27 Marbre batch (2026-12-01): the remaining 27 Marbre, never tiled before, re-rendered as large-format 120x120 floor tiles with blocks the same dimension as Noir Aziza (user-approved one by one; Blanc Veiné's blocks fixed to Noir Aziza size; Rouge Alicante + Vert Ming + Vert Guatemala re-done with thin veins, a lot of them, across all blocks). 25 stones move to -v2; calacatta-gold + noce (already -v2) move to -v3 above.
   "marbre-blanc-de-blanc": "-v3",
   "marbre-blanc-veine": "-v3",
@@ -247,13 +247,13 @@ const LIVINGROOM2_LAYER_VERSIONS: Record<string, string> = {
   "onyx-rose": "-v2",
   "onyx-vert-perse": "-v3",
   "quartzite-alpinus": "-v2",
-  "quartzite-crystalus": "-v2",
+  "quartzite-crystalus": "-v3",
   "quartzite-taj-mahal": "-v2",
   "travertin-navona": "-v2",
   "travertin-navona-2": "-v2",
   "travertin-navona-resine-transparente": "-v2",
   "travertin-romain-classique-ciment": "-v2",
-  "travertin-romain-classique-resine-transparente": "-v2",
+  "travertin-romain-classique-resine-transparente": "-v3",
 };
 
 const floorLayerFor = (slug: string) =>
