@@ -148,3 +148,92 @@ export const BOUTIQUE_EXCLUDED_SLUGS: ReadonlySet<string> = new Set([
 export const boutiqueMarbles: Product[] = configuratorMarbles.filter(
   (marble) => !BOUTIQUE_EXCLUDED_SLUGS.has(marble.slug),
 );
+
+// Per-product stone removals in La Boutique (user 2026-12-17): these
+// stones are removed from BOTH the Boutique card picker and the
+// configurator page of the named product only (their layer images
+// were deleted from the Boutique storage). Keyed by Boutique product
+// id and by showroom id. Stones already absent from a pool (e.g.
+// Calacatta Gold after the 2026-12-17 Boutique-wide removal) are
+// simply skipped by the filters below.
+export const BOUTIQUE_PRODUCT_EXCLUDED_SLUGS: Record<
+  string,
+  readonly string[]
+> = {
+  "vasque-lystra": [
+    "marbre-galaxy",
+    "marbre-blanc-veine",
+    "marbre-volakas",
+    "marbre-jaune-imperador",
+  ],
+  lystra: [
+    "marbre-galaxy",
+    "marbre-blanc-veine",
+    "marbre-volakas",
+    "marbre-jaune-imperador",
+  ],
+  "meuble-vasque-simena": ["marbre-galaxy", "marbre-noir-portoro-2"],
+  simena: ["marbre-galaxy", "marbre-noir-portoro-2"],
+  "vasque-kyme": [
+    "marbre-calacatta-micheal-angelo",
+    "marbre-calacatta-caldia",
+    "marbre-calacatta-vagli",
+    "marbre-galaxy",
+    "marbre-blanc-veine",
+    "marbre-blanc-de-blanc",
+    "marbre-botticino",
+    "marbre-thela-beige",
+    "marbre-bronze-armani",
+  ],
+  kyme: [
+    "marbre-calacatta-micheal-angelo",
+    "marbre-calacatta-caldia",
+    "marbre-calacatta-vagli",
+    "marbre-galaxy",
+    "marbre-blanc-veine",
+    "marbre-blanc-de-blanc",
+    "marbre-botticino",
+    "marbre-thela-beige",
+    "marbre-bronze-armani",
+  ],
+  "console-lagine": ["marbre-calacatta-gold", "marbre-khadel-clair"],
+  lagine: ["marbre-calacatta-gold", "marbre-khadel-clair"],
+  "table-herakleia": ["marbre-calacatta-gold", "marbre-khadel-gris-clair"],
+  herakleia: ["marbre-calacatta-gold", "marbre-khadel-gris-clair"],
+  "table-knidos": [
+    "marbre-calacatta-gold",
+    "marbre-calacatta-caldia",
+    "marbre-khadel-gris-clair",
+  ],
+  knidos: [
+    "marbre-calacatta-gold",
+    "marbre-calacatta-caldia",
+    "marbre-khadel-gris-clair",
+  ],
+  "table-nysa": ["marbre-calacatta-gold", "marbre-calacatta-caldia"],
+  nysa: ["marbre-calacatta-gold", "marbre-calacatta-caldia"],
+  "table-kibyra": ["marbre-calacatta-gold", "marbre-noir-portoro"],
+  kibyra: ["marbre-calacatta-gold", "marbre-noir-portoro"],
+};
+
+/** Drop a Boutique product's excluded stones from a marble list. */
+export function withoutBoutiqueProductExclusions(
+  productId: string,
+  marbles: Product[],
+): Product[] {
+  const excluded = BOUTIQUE_PRODUCT_EXCLUDED_SLUGS[productId];
+  if (!excluded) return marbles;
+  const set = new Set(excluded);
+  return marbles.filter((marble) => !set.has(marble.slug));
+}
+
+/** Drop a Boutique product's excluded stones from a slug list. */
+export function boutiqueStoneSlugs(
+  productId: string,
+  slugs: readonly string[],
+): readonly string[] {
+  const excluded = BOUTIQUE_PRODUCT_EXCLUDED_SLUGS[productId];
+  if (!excluded) return slugs;
+  const set = new Set(excluded);
+  return slugs.filter((slug) => !set.has(slug));
+}

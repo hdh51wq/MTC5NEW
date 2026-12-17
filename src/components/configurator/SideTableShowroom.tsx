@@ -14,7 +14,11 @@ import {
   plainSceneHref,
   readSceneSearch,
 } from "@/lib/configurator/sceneShare";
-import { boutiqueMarbles, configuratorMarbles } from "@/data/configuratorMarbles";
+import {
+  boutiqueMarbles,
+  configuratorMarbles,
+  withoutBoutiqueProductExclusions,
+} from "@/data/configuratorMarbles";
 import {
   BOUTIQUE_DIMENSIONS,
   formatDimensionValue,
@@ -218,9 +222,10 @@ export default function SideTableShowroom({
   const config = TABLE_CONFIG[table];
 
   // All 5 tables offer all 91 stones.
-  const MARBLES = FULL_POOL_TABLES.has(table)
-    ? FULL_POOL_MARBLES
-    : TABLE_MARBLES;
+  const MARBLES = withoutBoutiqueProductExclusions(
+    table,
+    FULL_POOL_TABLES.has(table) ? FULL_POOL_MARBLES : TABLE_MARBLES,
+  );
 
   // Search + type filter for the 91-stone pickers; the
   // 8-stone picker keeps its plain swatch flow.

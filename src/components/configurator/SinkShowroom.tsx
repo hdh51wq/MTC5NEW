@@ -14,7 +14,12 @@ import {
   plainSceneHref,
   readSceneSearch,
 } from "@/lib/configurator/sceneShare";
-import { boutiqueMarbles, configuratorMarbles, isInReducedPool } from "@/data/configuratorMarbles";
+import {
+  boutiqueMarbles,
+  configuratorMarbles,
+  isInReducedPool,
+  withoutBoutiqueProductExclusions,
+} from "@/data/configuratorMarbles";
 import {
   BOUTIQUE_DIMENSIONS,
   formatDimensionValue,
@@ -167,10 +172,12 @@ export default function SinkShowroom({
   // use the reduced pool (user 2026-12-10, Kyme fixed 2026-12-12 to
   // match Lystra): no Granit / Onyx / Quartzite and none of the
   // eleven excluded Marbre stones — 49 stones. Simena keeps all 91.
-  const MARBLES =
+  const MARBLES = withoutBoutiqueProductExclusions(
+    sink,
     sink === "lystra" || sink === "kyme"
       ? SIMENA_MARBLES.filter(isInReducedPool)
-      : SIMENA_MARBLES;
+      : SIMENA_MARBLES,
+  );
 
   // Search + type filter for all three pickers.
   const [query, setQuery] = useState("");

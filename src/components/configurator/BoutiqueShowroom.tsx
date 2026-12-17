@@ -14,7 +14,12 @@ import {
   plainSceneHref,
   readSceneSearch,
 } from "@/lib/configurator/sceneShare";
-import { boutiqueMarbles, configuratorMarbles, isInReducedPool } from "@/data/configuratorMarbles";
+import {
+  boutiqueMarbles,
+  configuratorMarbles,
+  isInReducedPool,
+  withoutBoutiqueProductExclusions,
+} from "@/data/configuratorMarbles";
 import {
   BOUTIQUE_DIMENSIONS,
   formatDimensionValue,
@@ -337,9 +342,12 @@ export default function BoutiqueShowroom({
   // which offer Marbre (minus the eleven excluded) + Travertin only.
   const hasFullPool = FULL_POOL_PRODUCTS.has(product);
   const baseMarbles = hasFullPool ? FULL_POOL_MARBLES : BOUTIQUE_MARBLES;
-  const MARBLES = REDUCED_POOL_PRODUCTS.has(product)
-    ? baseMarbles.filter(isInReducedPool)
-    : baseMarbles;
+  const MARBLES = withoutBoutiqueProductExclusions(
+    product,
+    REDUCED_POOL_PRODUCTS.has(product)
+      ? baseMarbles.filter(isInReducedPool)
+      : baseMarbles,
+  );
 
   // Search + type filter for the 91-stone pickers; the
   // 8-stone pickers keep their plain swatch flow.

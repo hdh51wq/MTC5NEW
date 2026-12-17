@@ -67,6 +67,7 @@
 import { BOUTIQUE_LAYERS_BASE } from "@/lib/admin/marbles";
 import {
   BOUTIQUE_EXCLUDED_SLUGS,
+  boutiqueStoneSlugs,
   CONFIGURATOR_MARBLE_SLUGS,
   configuratorMarbles,
   isInReducedPool,
@@ -151,7 +152,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BOUTIQUE_LAYERS_BASE}/boutique/sinks/lystra/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-vasque-lystra`,
     defaultSlug: "marbre-calacatta",
-    stoneSlugs: BOUTIQUE_REDUCED_SLUGS,
+    stoneSlugs: boutiqueStoneSlugs("vasque-lystra", BOUTIQUE_REDUCED_SLUGS),
   },
   {
     id: "meuble-vasque-simena",
@@ -164,7 +165,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
     configuratorHref: (locale) =>
       `/${locale}/configurateur-meuble-vasque-simena`,
     defaultSlug: "marbre-calacatta",
-    stoneSlugs: BOUTIQUE_FULL_SLUGS,
+    stoneSlugs: boutiqueStoneSlugs("meuble-vasque-simena", BOUTIQUE_FULL_SLUGS),
   },
   {
     id: "vasque-kyme",
@@ -178,7 +179,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BOUTIQUE_LAYERS_BASE}/boutique/sinks/kyme/v2/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-vasque-kyme`,
     defaultSlug: "marbre-calacatta",
-    stoneSlugs: BOUTIQUE_REDUCED_SLUGS,
+    stoneSlugs: boutiqueStoneSlugs("vasque-kyme", BOUTIQUE_REDUCED_SLUGS),
   },
   {
     id: "console-lagine",
@@ -190,7 +191,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BOUTIQUE_LAYERS_BASE}/boutique/consoles/lagine/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-console-lagine`,
     defaultSlug: "marbre-calacatta",
-    stoneSlugs: BOUTIQUE_FULL_SLUGS,
+    stoneSlugs: boutiqueStoneSlugs("console-lagine", BOUTIQUE_FULL_SLUGS),
   },
   {
     id: "table-herakleia",
@@ -202,7 +203,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BOUTIQUE_LAYERS_BASE}/boutique/tables/herakleia/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-herakleia`,
     defaultSlug: "marbre-calacatta",
-    stoneSlugs: BOUTIQUE_FULL_SLUGS,
+    stoneSlugs: boutiqueStoneSlugs("table-herakleia", BOUTIQUE_FULL_SLUGS),
   },
   {
     id: "table-knidos",
@@ -214,7 +215,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BOUTIQUE_LAYERS_BASE}/boutique/tables/knidos/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-knidos`,
     defaultSlug: "marbre-calacatta",
-    stoneSlugs: BOUTIQUE_FULL_SLUGS,
+    stoneSlugs: boutiqueStoneSlugs("table-knidos", BOUTIQUE_FULL_SLUGS),
   },
   {
     id: "table-nysa",
@@ -226,7 +227,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BOUTIQUE_LAYERS_BASE}/boutique/tables/nysa/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-nysa`,
     defaultSlug: "marbre-calacatta",
-    stoneSlugs: BOUTIQUE_FULL_SLUGS,
+    stoneSlugs: boutiqueStoneSlugs("table-nysa", BOUTIQUE_FULL_SLUGS),
   },
   {
     id: "table-gordion",
@@ -250,7 +251,7 @@ export const BOUTIQUE_PRODUCTS: BoutiqueProduct[] = [
       `${BOUTIQUE_LAYERS_BASE}/boutique/coffee-tables/kibyra/marble-${slug}.webp`,
     configuratorHref: (locale) => `/${locale}/configurateur-table-kibyra`,
     defaultSlug: "marbre-rosso-levanto",
-    stoneSlugs: BOUTIQUE_FULL_SLUGS,
+    stoneSlugs: boutiqueStoneSlugs("table-kibyra", BOUTIQUE_FULL_SLUGS),
   },
   {
     id: "table-nicaea",
