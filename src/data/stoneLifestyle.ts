@@ -478,9 +478,9 @@ export const STONE_LIFESTYLE_PHOTOS: Record<string, string[]> = {
     "/calacatta-micheal-angelo/01-hero-kitchen-wide.webp",
     "/calacatta-micheal-angelo/02-bathroom-sink-closeup.webp",
     "/calacatta-micheal-angelo/03-table-lifestyle-closeup.webp",
-    "/calacatta-micheal-angelo/04-tray-detail-closeup.webp",
-    "/calacatta-micheal-angelo/05-kitchen-backsplash-closeup.webp",
-    "/calacatta-micheal-angelo/06-living-coffee-table-closeup.webp",
+    "/calacatta-micheal-angelo/04-tray-detail-closeup.webp?v=fix1",
+    "/calacatta-micheal-angelo/05-kitchen-backsplash-closeup.webp?v=fix1",
+    "/calacatta-micheal-angelo/06-living-coffee-table-closeup.webp?v=fix1",
   ],
   "marbre-calacatta-vagli": [
     "/calacatta-vagli/01-hero-kitchen.webp",
