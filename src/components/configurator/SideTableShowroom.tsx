@@ -142,7 +142,9 @@ const HAS_3D: ReadonlySet<SideTableId> = new Set([
 
 /** Narrows a table id to the 3D tables, for the 3D viewer call site. */
 function is3DTable(t: SideTableId): t is SideTable3DId {
-  return HAS_3D.has(t);
+  // Herakleia/Knidos/Nysa use SideTable3DViewer; Smyrna/Claros use
+  // Boutique3DViewer (2026-12-18).
+  return t === "herakleia" || t === "knidos" || t === "nysa";
 }
 
 // The 8 stones each table was rendered in (same list as the boutique
