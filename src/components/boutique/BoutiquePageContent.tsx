@@ -83,7 +83,7 @@ export default function BoutiquePageContent() {
                 type="button"
                 onClick={() => setCategory(c)}
                 aria-pressed={category === c}
-                className={`shrink-0 text-[clamp(10px,1vw,14px)] uppercase tracking-[0.08em] transition ${
+                className={`shrink-0 text-[clamp(10px,1.15vw,16px)] uppercase tracking-[0.08em] transition ${
                   category === c
                     ? "font-bold text-stone-900"
                     : "font-normal text-stone-500 hover:text-stone-900"
