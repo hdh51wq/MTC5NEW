@@ -73,15 +73,17 @@ export default function BoutiquePageContent() {
 
       {/* Filter bar. */}
       <div className="border-y border-stone-200">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
+          {/* One line always (2026-12-18, user): smaller text, no
+              wrap; scrolls sideways only if the screen is too narrow. */}
+          <div className="flex flex-nowrap items-center gap-x-4 overflow-x-auto whitespace-nowrap sm:justify-center lg:gap-x-6">
             {CATEGORIES.map((c) => (
               <button
                 key={c}
                 type="button"
                 onClick={() => setCategory(c)}
                 aria-pressed={category === c}
-                className={`text-xs uppercase tracking-[0.18em] transition ${
+                className={`shrink-0 text-[11px] uppercase tracking-[0.14em] transition sm:text-xs sm:tracking-[0.18em] ${
                   category === c
                     ? "font-bold text-stone-900"
                     : "font-normal text-stone-500 hover:text-stone-900"

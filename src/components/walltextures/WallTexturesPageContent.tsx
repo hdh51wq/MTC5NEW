@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
@@ -52,6 +52,18 @@ export default function WallTexturesPageContent() {
   });
 
   const [filterRowRef, showFilterHint] = useScrollHint<HTMLDivElement>();
+  // Filter bar sits under the navbar when it is shown, at the very
+  // top when it hides on scroll down (2026-12-18, user: both shown
+  // together on scroll up, navbar must not cover the filter bar).
+  const [navHidden, setNavHidden] = useState(false);
+  useEffect(() => {
+    const onNav = (e: Event) => {
+      const detail = (e as CustomEvent<{ hidden: boolean }>).detail;
+      if (detail) setNavHidden(detail.hidden);
+    };
+    window.addEventListener("mtc-nav-visibility", onNav);
+    return () => window.removeEventListener("mtc-nav-visibility", onNav);
+  }, []);
 
   const visible = useMemo(
     () =>
@@ -91,7 +103,13 @@ export default function WallTexturesPageContent() {
       {/* Filter bar — one horizontal line across the top (Fired Earth).
           Single row, scrolls horizontally on narrow screens instead of
           wrapping. */}
-      <div className="sticky top-0 z-20 border-y border-black/10 bg-white/95 backdrop-blur max-md:top-[calc(var(--header-h)+env(safe-area-inset-top))]">
+      <div
+        className={`sticky z-20 border-y border-black/10 bg-white/95 backdrop-blur transition-[top] duration-300 ${
+          navHidden
+            ? "top-0 max-md:top-[env(safe-area-inset-top)]"
+            : "top-[var(--header-h)] max-md:top-[calc(var(--header-h)+env(safe-area-inset-top))]"
+        }`}
+      >
         <div ref={filterRowRef} className="mx-auto flex max-w-[1600px] flex-nowrap items-center gap-x-4 overflow-x-auto px-4 py-3 max-md:pr-12">
           {FILTERS.map(({ key, get }) => {
             const options =

@@ -161,6 +161,12 @@ export default function Navbar() {
   const [isPanelLight, setIsPanelLight] = useState(false);
 
   useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent("mtc-nav-visibility", { detail: { hidden: navHidden } }),
+    );
+  }, [navHidden]);
+
+  useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 50);
