@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -145,16 +145,38 @@ export default function Navbar() {
         isCataloguePage),
   );
   const [scrolled, setScrolled] = useState(false);
+  // Hide on scroll down, back on scroll up (2026-12-18, user) —
+  // only on the Boutique and Texture murale pages.
+  const [navHidden, setNavHidden] = useState(false);
+  const lastScrollY = useRef(0);
+  const isHideOnScrollPage = Boolean(
+    pathname &&
+      (pathname.endsWith("/boutique") ||
+        pathname.endsWith("/boutique/") ||
+        pathname.endsWith("/textures-murales") ||
+        pathname.endsWith("/textures-murales/")),
+  );
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activePanelId, setActivePanelId] = useState<string>("accueil");
   const [isPanelLight, setIsPanelLight] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 50);
+      if (isHideOnScrollPage && !mobileOpen) {
+        if (y > 160 && y > lastScrollY.current + 4) setNavHidden(true);
+        else if (y < lastScrollY.current - 4 || y <= 160)
+          setNavHidden(false);
+      } else {
+        setNavHidden(false);
+      }
+      lastScrollY.current = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [isHideOnScrollPage, mobileOpen]);
 
   // Listen to homepage panel changes
   useEffect(() => {
@@ -462,6 +484,8 @@ export default function Navbar() {
         // scrolled page. Dark panels keep the transparent float-over
         // design.
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 max-md:pt-[env(safe-area-inset-top)] ${
+          navHidden ? "-translate-y-full" : "translate-y-0"
+        } ${
           isStoneGalleryPage
             ? "border-b border-white/10 bg-black"
             : isVideoPanel

@@ -65,14 +65,27 @@ export default function WallTexturesPageContent() {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Hero — minimal, centred, no photo banner (Dlastone). */}
-      <header className="mx-auto max-w-5xl px-4 pb-8 pt-16 text-center sm:pt-20">
-        <h1 className="font-display text-5xl font-bold text-stone-900 sm:text-6xl">
-          {t("title")}
-        </h1>
-        <p className="mx-auto mt-4 max-w-2xl font-display text-lg italic text-stone-500 sm:text-xl">
-          {t("subtitle")}
-        </p>
+      {/* Hero (2026-12-18, user): full-width photo, title and
+          subtitle centred over it, same as La Boutique. */}
+      <header className="relative flex min-h-[72svh] items-center justify-center overflow-hidden text-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/textures-murales/textures-hero.webp"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/35 to-black/45"
+        />
+        <div className="relative mx-auto max-w-5xl px-4 pb-16 pt-32 sm:pt-36">
+          <h1 className="font-display text-5xl font-bold text-white drop-shadow-lg sm:text-7xl">
+            {t("title")}
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl font-display text-lg italic text-white/90 drop-shadow sm:text-2xl">
+            {t("subtitle")}
+          </p>
+        </div>
       </header>
 
       {/* Filter bar — one horizontal line across the top (Fired Earth).
