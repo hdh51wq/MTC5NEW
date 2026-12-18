@@ -120,7 +120,7 @@ export default function WallTexturesPageContent() {
                   );
             return (
               <label key={key} className="flex shrink-0 items-center gap-2 text-sm">
-                <span className="font-display text-xs font-bold uppercase tracking-wide text-brand-dark">
+                <span className="text-[clamp(10px,1.15vw,16px)] font-bold uppercase tracking-[0.08em] text-brand-dark">
                   {t(`filters.${key}`)}
                 </span>
                 <select
@@ -128,7 +128,7 @@ export default function WallTexturesPageContent() {
                   onChange={(e) =>
                     setFilters((f) => ({ ...f, [key]: e.target.value }))
                   }
-                  className="rounded-full border border-black/15 bg-white px-2 py-1.5 text-xs text-brand-dark focus:border-brand-orange focus:outline-none"
+                  className="rounded-full border border-black/15 bg-white px-2 py-1.5 text-[clamp(10px,1.15vw,16px)] uppercase tracking-[0.08em] text-brand-dark focus:border-brand-orange focus:outline-none"
                 >
                   <option value="all">{t("all")}</option>
                   {options.map((opt) => (
@@ -140,7 +140,7 @@ export default function WallTexturesPageContent() {
               </label>
             );
           })}
-          <span className="ml-auto shrink-0 text-sm text-brand-dark/60">
+          <span className="ml-auto shrink-0 text-[clamp(10px,1.15vw,16px)] uppercase tracking-[0.08em] text-brand-dark/60">
             {visible.length}{" "}
             {visible.length === 1 ? t("results") : t("resultsPlural")}
           </span>
