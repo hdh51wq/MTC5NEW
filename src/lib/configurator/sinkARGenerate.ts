@@ -1,4 +1,5 @@
-import { sinkARUrls, SINK_AR_BASE_SIZE } from "./sinkAR";
+import { sinkARUrls, SINK_AR_BASE_SIZE, SINK_AR_SLUGS } from "./sinkAR";
+import { swapARTexture } from "./arTextureSwap";
 import type { SinkId } from "@/components/configurator/SinkShowroom";
 
 /**
@@ -33,10 +34,12 @@ export async function generateSinkARModel(
   const { GLTFExporter } = await import("three/examples/jsm/exporters/GLTFExporter.js");
   const { USDZExporter } = await import("three/examples/jsm/exporters/USDZExporter.js");
 
-  const { glb } = sinkARUrls(sink, slug);
+  const hasModel = SINK_AR_SLUGS.includes(slug);
+  const { glb } = hasModel ? sinkARUrls(sink, slug) : sinkARUrls(sink, SINK_AR_SLUGS[0]);
   const buf = await (await fetch(glb)).arrayBuffer();
   const gltf = await new GLTFLoader().parseAsync(buf, "");
   const scene = gltf.scene;
+  if (!hasModel) await swapARTexture(THREE, scene, slug);
 
   const base = SINK_AR_BASE_SIZE[sink];
   const SX = sizeAcm / base.a;

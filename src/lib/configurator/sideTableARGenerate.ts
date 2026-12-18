@@ -1,4 +1,5 @@
-import { tableARUrls, TABLE_AR_BASE_SIZE } from "./sideTableAR";
+import { tableARUrls, TABLE_AR_BASE_SIZE, TABLE_AR_SLUGS } from "./sideTableAR";
+import { swapARTexture } from "./arTextureSwap";
 import type { SideTable3DId } from "@/components/configurator/SideTableShowroom";
 
 /**
@@ -33,10 +34,12 @@ export async function generateSideTableARModel(
   const { GLTFExporter } = await import("three/examples/jsm/exporters/GLTFExporter.js");
   const { USDZExporter } = await import("three/examples/jsm/exporters/USDZExporter.js");
 
-  const { glb } = tableARUrls(table, slug);
+  const hasModel = TABLE_AR_SLUGS.includes(slug);
+  const { glb } = hasModel ? tableARUrls(table, slug) : tableARUrls(table, TABLE_AR_SLUGS[0]);
   const buf = await (await fetch(glb)).arrayBuffer();
   const gltf = await new GLTFLoader().parseAsync(buf, "");
   const scene = gltf.scene;
+  if (!hasModel) await swapARTexture(THREE, scene, slug);
 
   const base = TABLE_AR_BASE_SIZE[table];
   const SX = sizeAcm / base.a;

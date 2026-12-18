@@ -86,8 +86,8 @@ export default function ConsoleAR({ slug }: { slug: string }) {
   // The model-viewer's files: the base size (Blob .glb + static
   // .usdz, the v6 pair) until a size is generated, then blob URLs.
   const [modelUrls, setModelUrls] = useState(() => ({
-    glb: consoleARUrls(slug).glb,
-    usdz: `/ar/consoles/lagine/${slug}.usdz`,
+    glb: consoleARUrls(CONSOLE_AR_SLUGS.includes(slug) ? slug : CONSOLE_AR_SLUGS[0]).glb,
+    usdz: `/ar/consoles/lagine/${CONSOLE_AR_SLUGS.includes(slug) ? slug : CONSOLE_AR_SLUGS[0]}.usdz`,
   }));
   const viewerRef = useRef<HTMLElement | null>(null);
   const blobUrlsRef = useRef<{ glb: string; usdz: string } | null>(null);
@@ -113,7 +113,7 @@ export default function ConsoleAR({ slug }: { slug: string }) {
     };
   }, []);
 
-  if (!isTouch || !CONSOLE_AR_SLUGS.includes(slug)) return null;
+  if (!isTouch) return null;
 
   const clampedA = clampSize(
     parseFloat(aStr),

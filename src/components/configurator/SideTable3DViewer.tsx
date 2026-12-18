@@ -44,7 +44,8 @@ type SideTableViewConfig = {
 
 const TABLE_VIEW_CONFIG: Record<SideTable3DId, SideTableViewConfig> = {
   herakleia: {
-    homePosition: new THREE.Vector3(60, 55, 85),
+    // Zoomed out (user 2026-12-18): the piece filled the frame.
+    homePosition: new THREE.Vector3(84, 66, 118),
     homeTarget: new THREE.Vector3(0, 27, 0),
     minDistance: 50,
     maxDistance: 350,

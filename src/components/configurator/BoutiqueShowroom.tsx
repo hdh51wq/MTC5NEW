@@ -30,6 +30,7 @@ import { BOUTIQUE_LAYERS_BASE } from "@/lib/admin/marbles";
 import type { Locale, Product } from "@/types/content";
 import { localized } from "@/types/content";
 import SideTableSceneComposer from "@/components/configurator/SideTableSceneComposer";
+import Boutique3DViewer from "@/components/configurator/Boutique3DViewer";
 
 // ---------------------------------------------------------------------------
 // Boutique configurator (2026-12-06) — one photo-only page per
@@ -404,6 +405,14 @@ export default function BoutiqueShowroom({
   const composerRef = useRef<HTMLDivElement>(null);
   const [lecture, setLecture] = useState(false);
   const [downloading, setDownloading] = useState(false);
+  // Photo / 3D view (2026-12-18, user: add 3D to the rest of the
+  // products): procedural model per piece, mounts on first use.
+  const [view, setView] = useState<"photo" | "3d">("photo");
+  const [mounted3d, setMounted3d] = useState(false);
+  const open3d = () => {
+    setMounted3d(true);
+    setView("3d");
+  };
 
   // The dimension the user picked (catalogue size or custom W/D/H).
   // Shown in "Votre scène" and passed to the dimensions selector.
@@ -516,7 +525,10 @@ export default function BoutiqueShowroom({
               ref={sceneWrapRef}
               className="relative mx-auto aspect-square w-full transition-opacity duration-500"
             >
-              <div ref={composerRef} className="contents">
+              <div
+                ref={composerRef}
+                className={view === "3d" ? "hidden" : "contents"}
+              >
                 <SideTableSceneComposer
                   baseImage={config.baseImage}
                   marbleLayer={marbleLayerFor(product, selected.slug)}
@@ -524,8 +536,81 @@ export default function BoutiqueShowroom({
                   alt={t(config.altKey)}
                 />
               </div>
+              {mounted3d ? (
+                <div
+                  className={`absolute inset-0 ${
+                    view === "3d" ? "" : "hidden"
+                  }`}
+                >
+                  <Boutique3DViewer
+                    product={selected}
+                    id={product}
+                    active={view === "3d"}
+                    fallbackImage={config.baseImage}
+                    alt={t(config.altKey)}
+                  />
+                </div>
+              ) : null}
             </div>
           </div>
+          {!lecture ? (
+            <div
+              className="mt-3 flex gap-3"
+              role="tablist"
+              aria-label={t(config.titleKey)}
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={view === "photo"}
+                aria-label={t("viewPhoto")}
+                title={t("viewPhoto")}
+                onClick={() => setView("photo")}
+                className={`block h-14 w-14 overflow-hidden rounded-lg transition ${
+                  view === "photo"
+                    ? "ring-[3px] ring-black"
+                    : "ring-1 ring-black/15 hover:ring-2 hover:ring-black/40"
+                }`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={config.baseImage}
+                  alt=""
+                  className="h-full w-full object-cover"
+                />
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={view === "3d"}
+                aria-label={t("view3d")}
+                title={t("view3d")}
+                onClick={open3d}
+                className={`relative flex h-14 w-14 items-center justify-center rounded-lg bg-white transition ${
+                  view === "3d"
+                    ? "ring-[3px] ring-black"
+                    : "ring-1 ring-black/15 hover:ring-2 hover:ring-black/40"
+                }`}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="absolute inset-0 h-full w-full p-1 text-brand-dark/60"
+                  aria-hidden="true"
+                >
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                  <path d="M21 3v5h-5" />
+                </svg>
+                <span className="relative text-[11px] font-bold text-brand-dark">
+                  360
+                </span>
+              </button>
+            </div>
+          ) : null}
           {!lecture ? (
             <SceneActions
               onDownload={handleDownload}

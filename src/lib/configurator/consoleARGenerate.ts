@@ -1,4 +1,5 @@
-import { consoleARUrls, CONSOLE_AR_BASE_SIZE } from "./consoleAR";
+import { consoleARUrls, CONSOLE_AR_BASE_SIZE, CONSOLE_AR_SLUGS } from "./consoleAR";
+import { swapARTexture } from "./arTextureSwap";
 
 /**
  * Builds a console AR model at an arbitrary size, IN THE BROWSER
@@ -32,10 +33,12 @@ export async function generateConsoleARModel(
   const { GLTFExporter } = await import("three/examples/jsm/exporters/GLTFExporter.js");
   const { USDZExporter } = await import("three/examples/jsm/exporters/USDZExporter.js");
 
-  const { glb } = consoleARUrls(slug);
+  const hasModel = CONSOLE_AR_SLUGS.includes(slug);
+  const { glb } = hasModel ? consoleARUrls(slug) : consoleARUrls(CONSOLE_AR_SLUGS[0]);
   const buf = await (await fetch(glb)).arrayBuffer();
   const gltf = await new GLTFLoader().parseAsync(buf, "");
   const scene = gltf.scene;
+  if (!hasModel) await swapARTexture(THREE, scene, slug);
 
   const base = CONSOLE_AR_BASE_SIZE;
   const SX = sizeAcm / base.a;

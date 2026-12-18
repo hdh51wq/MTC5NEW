@@ -125,8 +125,8 @@ export default function SinkAR({ sink, slug }: { sink: SinkId; slug: string }) {
   // The model-viewer's files: the base size (Blob .glb + static
   // .usdz, the v6 pair) until a size is generated, then blob URLs.
   const [modelUrls, setModelUrls] = useState(() => ({
-    glb: sinkARUrls(sink, slug).glb,
-    usdz: `/ar/sinks/${sink}/${slug}.usdz`,
+    glb: sinkARUrls(sink, SINK_AR_SLUGS.includes(slug) ? slug : SINK_AR_SLUGS[0]).glb,
+    usdz: `/ar/sinks/${sink}/${SINK_AR_SLUGS.includes(slug) ? slug : SINK_AR_SLUGS[0]}.usdz`,
   }));
   const viewerRef = useRef<HTMLElement | null>(null);
   const blobUrlsRef = useRef<{ glb: string; usdz: string } | null>(null);
@@ -152,7 +152,7 @@ export default function SinkAR({ sink, slug }: { sink: SinkId; slug: string }) {
     };
   }, []);
 
-  if (!isTouch || !SINK_AR_SLUGS.includes(slug)) return null;
+  if (!isTouch) return null;
 
   const clampedA = clampSize(
     parseFloat(aStr),

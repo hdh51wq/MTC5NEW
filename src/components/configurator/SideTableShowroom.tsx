@@ -30,6 +30,7 @@ import type { Locale, Product } from "@/types/content";
 import { localized } from "@/types/content";
 import SideTableSceneComposer from "@/components/configurator/SideTableSceneComposer";
 import SideTable3DViewer from "@/components/configurator/SideTable3DViewer";
+import Boutique3DViewer from "@/components/configurator/Boutique3DViewer";
 
 // ---------------------------------------------------------------------------
 // Side-table configurator (2026-11-30) — one page per table
@@ -135,6 +136,8 @@ const HAS_3D: ReadonlySet<SideTableId> = new Set([
   "herakleia",
   "knidos",
   "nysa",
+  "smyrna",
+  "claros",
 ]);
 
 /** Narrows a table id to the 3D tables, for the 3D viewer call site. */
@@ -416,18 +419,28 @@ export default function SideTableShowroom({
                   is3DTable narrows the id so the viewer gets a
                   SideTable3DId. Smyrna/Claros never mount it (the
                   3D tile is hidden for them). */}
-              {mounted3d && is3DTable(table) ? (
+              {mounted3d ? (
                 <div
                   className={`absolute inset-0 ${
                     view === "3d" ? "" : "hidden"
                   }`}
                 >
-                  <SideTable3DViewer
-                    product={selected}
-                    table={table}
-                    active={view === "3d"}
-                    fallbackImage={config.baseImage}
-                  />
+                  {is3DTable(table) ? (
+                    <SideTable3DViewer
+                      product={selected}
+                      table={table}
+                      active={view === "3d"}
+                      fallbackImage={config.baseImage}
+                    />
+                  ) : (
+                    <Boutique3DViewer
+                      product={selected}
+                      id={table}
+                      active={view === "3d"}
+                      fallbackImage={config.baseImage}
+                      alt={t(config.altKey)}
+                    />
+                  )}
                 </div>
               ) : null}
             </div>

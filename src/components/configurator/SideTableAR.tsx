@@ -131,8 +131,8 @@ export default function SideTableAR({ table, slug }: { table: SideTable3DId; slu
   // The model-viewer's files: the base size (Blob .glb + static
   // .usdz, the v6 pair) until a size is generated, then blob URLs.
   const [modelUrls, setModelUrls] = useState(() => ({
-    glb: tableARUrls(table, slug).glb,
-    usdz: `/ar/tables/${table}/${slug}.usdz`,
+    glb: tableARUrls(table, TABLE_AR_SLUGS.includes(slug) ? slug : TABLE_AR_SLUGS[0]).glb,
+    usdz: `/ar/tables/${table}/${TABLE_AR_SLUGS.includes(slug) ? slug : TABLE_AR_SLUGS[0]}.usdz`,
   }));
   const viewerRef = useRef<HTMLElement | null>(null);
   const blobUrlsRef = useRef<{ glb: string; usdz: string } | null>(null);
@@ -158,7 +158,7 @@ export default function SideTableAR({ table, slug }: { table: SideTable3DId; slu
     };
   }, []);
 
-  if (!isTouch || !TABLE_AR_SLUGS.includes(slug)) return null;
+  if (!isTouch) return null;
 
   const clampedA = clampSize(
     parseFloat(aStr),
