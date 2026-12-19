@@ -4,7 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import dynamic from "next/dynamic";
 import type { WallTexture } from "@/data/wallTextures";
+import { TEXTURE_3D_SAMPLES } from "@/data/texture3d";
+
+const TextureSample3DViewer = dynamic(
+  () => import("@/components/walltextures/TextureSample3DViewer"),
+  { ssr: false },
+);
 
 // Texture murale product page (user, 2026-12-10) — modelled on Fired
 // Earth's product page. Two columns: left, a big gallery with
@@ -27,6 +34,9 @@ export default function WallTextureDetailContent({
   const t = useTranslations("wallTextures");
   const locale = useLocale();
   const [index, setIndex] = useState(0);
+  // 3D sample (2026-12-19, user): Panneaux 3D + Mosaïques only.
+  const sample3d = TEXTURE_3D_SAMPLES[product.slug];
+  const [view3d, setView3d] = useState(false);
   const [zoomOpen, setZoomOpen] = useState(false);
   // Guidance form (user, 2026-12-12): name + message + email.
   const [name, setName] = useState("");
@@ -158,7 +168,7 @@ export default function WallTextureDetailContent({
                   key={src}
                   type="button"
                   data-thumb={i}
-                  onClick={() => setIndex(i)}
+                  onClick={() => { setIndex(i); setView3d(false); }}
                   aria-label={`${t("nextPhoto")} ${i + 1}`}
                   className={`relative aspect-square w-full shrink-0 overflow-hidden rounded-lg ring-2 transition ${
                     src.endsWith(".jpg") ? "bg-white" : ""
@@ -194,6 +204,29 @@ export default function WallTextureDetailContent({
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 priority
               />
+              {view3d && sample3d && (
+                <TextureSample3DViewer sample={sample3d} />
+              )}
+              {sample3d && (
+                <div className="absolute left-3 top-3 z-10 flex overflow-hidden rounded-full bg-black/70 text-xs font-semibold uppercase tracking-widest text-white">
+                  <button
+                    type="button"
+                    onClick={() => setView3d(false)}
+                    className={`px-4 py-2 ${!view3d ? "bg-brand-orange" : "hover:bg-black"}`}
+                  >
+                    Photo
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setView3d(true)}
+                    className={`px-4 py-2 ${view3d ? "bg-brand-orange" : "hover:bg-black"}`}
+                  >
+                    360°
+                  </button>
+                </div>
+              )}
+              {!view3d && (
+              <>
               <button
                 type="button"
                 onClick={prev}
@@ -217,6 +250,8 @@ export default function WallTextureDetailContent({
               >
                 {t("zoom")} +
               </button>
+              </>
+              )}
             </div>
 
             {/* "Chez nos clients" — 10 photos, horizontal scroll. */}
