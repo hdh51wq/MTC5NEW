@@ -1,21 +1,22 @@
 // Texture murale 3D samples (2026-12-19, user): Panneaux 3D +
 // Mosaïques (43 products). Front motif photo cropped square in
 // public/textures-murales/3d/, relief estimated from a blurred
-// luminance height map. No AR (user).
+// luminance height map. No AR (user). Panneaux use the last
+// sample image of each gallery (not the first scene photo).
 
 export type Texture3DSample = { image: string; height: string; relief: number };
 
 export const TEXTURE_3D_SAMPLES: Record<string, Texture3DSample> = {
-  "feuilles-chevron-1": { image: "/textures-murales/3d/feuilles-chevron-1.webp", height: "/textures-murales/3d/feuilles-chevron-1-height.webp", relief: 0.12 },
-  "feuilles-chevron-2": { image: "/textures-murales/3d/feuilles-chevron-2.webp", height: "/textures-murales/3d/feuilles-chevron-2-height.webp", relief: 0.12 },
-  "geometrique-lignes": { image: "/textures-murales/3d/geometrique-lignes.webp", height: "/textures-murales/3d/geometrique-lignes-height.webp", relief: 0.12 },
-  "mosaique-pixels": { image: "/textures-murales/3d/mosaique-pixels.webp", height: "/textures-murales/3d/mosaique-pixels-height.webp", relief: 0.12 },
-  "cubes-3d": { image: "/textures-murales/3d/cubes-3d.webp", height: "/textures-murales/3d/cubes-3d-height.webp", relief: 0.12 },
-  "drape": { image: "/textures-murales/3d/drape.webp", height: "/textures-murales/3d/drape-height.webp", relief: 0.12 },
-  "vagues-verticales": { image: "/textures-murales/3d/vagues-verticales.webp", height: "/textures-murales/3d/vagues-verticales-height.webp", relief: 0.12 },
-  "rosaces-florales-sculptees": { image: "/textures-murales/3d/rosaces-florales-sculptees.webp", height: "/textures-murales/3d/rosaces-florales-sculptees-height.webp", relief: 0.12 },
-  "vagues-1": { image: "/textures-murales/3d/vagues-1.webp", height: "/textures-murales/3d/vagues-1-height.webp", relief: 0.12 },
-  "vagues-2": { image: "/textures-murales/3d/vagues-2.webp", height: "/textures-murales/3d/vagues-2-height.webp", relief: 0.12 },
+  "feuilles-chevron-1": { image: "/textures-murales/3d/feuilles-chevron-1.webp?v=2", height: "/textures-murales/3d/feuilles-chevron-1-height.webp?v=2", relief: 0.12 },
+  "feuilles-chevron-2": { image: "/textures-murales/3d/feuilles-chevron-2.webp?v=2", height: "/textures-murales/3d/feuilles-chevron-2-height.webp?v=2", relief: 0.12 },
+  "geometrique-lignes": { image: "/textures-murales/3d/geometrique-lignes.webp?v=2", height: "/textures-murales/3d/geometrique-lignes-height.webp?v=2", relief: 0.12 },
+  "mosaique-pixels": { image: "/textures-murales/3d/mosaique-pixels.webp?v=2", height: "/textures-murales/3d/mosaique-pixels-height.webp?v=2", relief: 0.12 },
+  "cubes-3d": { image: "/textures-murales/3d/cubes-3d.webp?v=2", height: "/textures-murales/3d/cubes-3d-height.webp?v=2", relief: 0.12 },
+  "drape": { image: "/textures-murales/3d/drape.webp?v=2", height: "/textures-murales/3d/drape-height.webp?v=2", relief: 0.12 },
+  "vagues-verticales": { image: "/textures-murales/3d/vagues-verticales.webp?v=2", height: "/textures-murales/3d/vagues-verticales-height.webp?v=2", relief: 0.12 },
+  "rosaces-florales-sculptees": { image: "/textures-murales/3d/rosaces-florales-sculptees.webp?v=2", height: "/textures-murales/3d/rosaces-florales-sculptees-height.webp?v=2", relief: 0.12 },
+  "vagues-1": { image: "/textures-murales/3d/vagues-1.webp?v=2", height: "/textures-murales/3d/vagues-1-height.webp?v=2", relief: 0.12 },
+  "vagues-2": { image: "/textures-murales/3d/vagues-2.webp?v=2", height: "/textures-murales/3d/vagues-2-height.webp?v=2", relief: 0.12 },
   "mosaique-petales-feuilles-1": { image: "/textures-murales/3d/mosaique-petales-feuilles-1.webp", height: "/textures-murales/3d/mosaique-petales-feuilles-1-height.webp", relief: 0.018 },
   "mosaique-petales-feuilles-2": { image: "/textures-murales/3d/mosaique-petales-feuilles-2.webp", height: "/textures-murales/3d/mosaique-petales-feuilles-2-height.webp", relief: 0.018 },
   "mosaique-bandes-cannelees-1": { image: "/textures-murales/3d/mosaique-bandes-cannelees-1.webp", height: "/textures-murales/3d/mosaique-bandes-cannelees-1-height.webp", relief: 0.018 },
