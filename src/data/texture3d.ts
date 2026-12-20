@@ -8,7 +8,7 @@ export type Texture3DSample = { image: string; height: string; relief: number };
 
 export const TEXTURE_3D_SAMPLES: Record<string, Texture3DSample> = {
   "feuilles-chevron-1": { image: "/textures-murales/3d/feuilles-chevron-1.webp?v=2", height: "/textures-murales/3d/feuilles-chevron-1-height.webp?v=2", relief: 0.12 },
-  "feuilles-chevron-2": { image: "/textures-murales/3d/feuilles-chevron-2.webp?v=2", height: "/textures-murales/3d/feuilles-chevron-2-height.webp?v=2", relief: 0.12 },
+  "feuilles-chevron-2": { image: "/textures-murales/3d/feuilles-chevron-2.webp?v=3", height: "/textures-murales/3d/feuilles-chevron-2-height.webp?v=3", relief: 0.16 },
   "geometrique-lignes": { image: "/textures-murales/3d/geometrique-lignes.webp?v=2", height: "/textures-murales/3d/geometrique-lignes-height.webp?v=2", relief: 0.12 },
   "mosaique-pixels": { image: "/textures-murales/3d/mosaique-pixels.webp?v=2", height: "/textures-murales/3d/mosaique-pixels-height.webp?v=2", relief: 0.12 },
   "cubes-3d": { image: "/textures-murales/3d/cubes-3d.webp?v=2", height: "/textures-murales/3d/cubes-3d-height.webp?v=2", relief: 0.12 },
