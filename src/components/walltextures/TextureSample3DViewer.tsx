@@ -51,7 +51,7 @@ export default function TextureSample3DViewer({
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = 8;
         const front = new THREE.Mesh(
-          new THREE.PlaneGeometry(1, 1, 220, 220),
+          new THREE.PlaneGeometry(Math.min(sample.aspect ?? 1, 2.6), 1, 220, 220),
           new THREE.MeshStandardMaterial({
             map: tex,
             displacementMap: heightTex,
@@ -66,7 +66,7 @@ export default function TextureSample3DViewer({
         front.position.z = 0.03;
         group.add(front);
         const back = new THREE.Mesh(
-          new THREE.BoxGeometry(1, 1, 0.06),
+          new THREE.BoxGeometry(Math.min(sample.aspect ?? 1, 2.6), 1, 0.06),
           new THREE.MeshStandardMaterial({ color: "#cfc6b8", roughness: 0.9 }),
         );
         group.add(back);

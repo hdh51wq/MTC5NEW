@@ -4,7 +4,7 @@
 // luminance height map. No AR (user). Panneaux use the last
 // sample image of each gallery (not the first scene photo).
 
-export type Texture3DSample = { image: string; height: string; relief: number };
+export type Texture3DSample = { image: string; height: string; relief: number; aspect?: number };
 
 export const TEXTURE_3D_SAMPLES: Record<string, Texture3DSample> = {
   "feuilles-chevron-1": { image: "/textures-murales/3d/feuilles-chevron-1.webp?v=3", height: "/textures-murales/3d/feuilles-chevron-1-height.webp?v=3", relief: 0.16 },
@@ -50,4 +50,20 @@ export const TEXTURE_3D_SAMPLES: Record<string, Texture3DSample> = {
   "cercles-entrelaces-petales": { image: "/textures-murales/3d/cercles-entrelaces-petales.webp", height: "/textures-murales/3d/cercles-entrelaces-petales-height.webp", relief: 0.018 },
   "etoile-geometrique-points-noirs": { image: "/textures-murales/3d/etoile-geometrique-points-noirs.webp", height: "/textures-murales/3d/etoile-geometrique-points-noirs-height.webp", relief: 0.018 },
   "rosace-florale-petales": { image: "/textures-murales/3d/rosace-florale-petales.webp", height: "/textures-murales/3d/rosace-florale-petales-height.webp", relief: 0.018 },
+  "ornement-classique-central": { image: "/textures-murales/3d/ornement-classique-central.webp", height: "/textures-murales/3d/ornement-classique-central-height.webp", relief: 0.1, aspect: 2.097 },
+  "ornement-d-angle-acanthe": { image: "/textures-murales/3d/ornement-d-angle-acanthe.webp", height: "/textures-murales/3d/ornement-d-angle-acanthe-height.webp", relief: 0.1, aspect: 1.029 },
+  "ornement-d-angle-pomme-de-pin": { image: "/textures-murales/3d/ornement-d-angle-pomme-de-pin.webp", height: "/textures-murales/3d/ornement-d-angle-pomme-de-pin-height.webp", relief: 0.1, aspect: 1.001 },
+  "ornement-d-angle-coquille": { image: "/textures-murales/3d/ornement-d-angle-coquille.webp", height: "/textures-murales/3d/ornement-d-angle-coquille-height.webp", relief: 0.1, aspect: 1.0 },
+  "ornement-d-angle-feuille": { image: "/textures-murales/3d/ornement-d-angle-feuille.webp", height: "/textures-murales/3d/ornement-d-angle-feuille-height.webp", relief: 0.1, aspect: 1.045 },
+  "ornement-d-angle-branche": { image: "/textures-murales/3d/ornement-d-angle-branche.webp", height: "/textures-murales/3d/ornement-d-angle-branche-height.webp", relief: 0.1, aspect: 1.077 },
+  "panneau-moulure-octogonale": { image: "/textures-murales/3d/panneau-moulure-octogonale.webp", height: "/textures-murales/3d/panneau-moulure-octogonale-height.webp", relief: 0.1, aspect: 1.91 },
+  "panneau-triple-vertical": { image: "/textures-murales/3d/panneau-triple-vertical.webp", height: "/textures-murales/3d/panneau-triple-vertical-height.webp", relief: 0.1, aspect: 1.196 },
+  "panneau-double": { image: "/textures-murales/3d/panneau-double.webp", height: "/textures-murales/3d/panneau-double-height.webp", relief: 0.1, aspect: 1.138 },
+  "panneau-cadre-en-escalier": { image: "/textures-murales/3d/panneau-cadre-en-escalier.webp", height: "/textures-murales/3d/panneau-cadre-en-escalier-height.webp", relief: 0.1, aspect: 1.333 },
+  "panneau-triple-rangee-basse": { image: "/textures-murales/3d/panneau-triple-rangee-basse.webp", height: "/textures-murales/3d/panneau-triple-rangee-basse-height.webp", relief: 0.1, aspect: 1.122 },
+  "plinthe-mouluree-1": { image: "/textures-murales/3d/plinthe-mouluree-1.webp", height: "/textures-murales/3d/plinthe-mouluree-1-height.webp", relief: 0.1, aspect: 2.103 },
+  "plinthe-lisse": { image: "/textures-murales/3d/plinthe-lisse.webp", height: "/textures-murales/3d/plinthe-lisse-height.webp", relief: 0.1, aspect: 2.103 },
+  "plinthe-mouluree-2": { image: "/textures-murales/3d/plinthe-mouluree-2.webp", height: "/textures-murales/3d/plinthe-mouluree-2-height.webp", relief: 0.1, aspect: 2.6 },
+  "plinthe-mouluree-3": { image: "/textures-murales/3d/plinthe-mouluree-3.webp", height: "/textures-murales/3d/plinthe-mouluree-3-height.webp", relief: 0.1, aspect: 1.665 },
+  "moulure-cimaise": { image: "/textures-murales/3d/moulure-cimaise.webp", height: "/textures-murales/3d/moulure-cimaise-height.webp", relief: 0.1, aspect: 2.103 },
 };
