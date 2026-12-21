@@ -310,6 +310,9 @@ export default function StoneGalleryContent({
                   src={photo.src}
                   alt={pieceName(photo.pieceId)}
                   fill
+                  unoptimized={photo.src.startsWith(
+                    "https://mtc-stone-gallery.pages.dev",
+                  )}
                   className={`${lifestylePhotos.length > 0 ? "object-contain" : "object-cover"} transition-transform duration-700 group-hover:scale-[1.03]`}
                   sizes="(max-width: 640px) 100vw, 66vw"
                 />
@@ -497,6 +500,9 @@ export default function StoneGalleryContent({
                 src={photos[lightboxIndex].src}
                 alt={pieceName(photos[lightboxIndex].pieceId)}
                 fill
+                unoptimized={photos[lightboxIndex].src.startsWith(
+                  "https://mtc-stone-gallery.pages.dev",
+                )}
                 className="object-contain"
                 sizes="100vw"
               />

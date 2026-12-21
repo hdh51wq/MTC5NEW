@@ -31,6 +31,10 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
+    // Keep optimized images cached 31 days: the free Vercel
+    // transformation quota (5,000) was exhausted on 2026-12-20, so
+    // repeat transformations of the same image must be avoided.
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       {
         protocol: "https",

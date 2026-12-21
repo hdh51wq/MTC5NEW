@@ -226,10 +226,15 @@ export default function ProductDetailContent({
                         : "opacity-70 ring-transparent hover:opacity-100"
                     }`}
                   >
+                    {/* Lifestyle photos load direct from Cloudflare
+                        (already WebP): the Vercel image optimizer hit
+                        100% of its free quota on 2026-12-20 and
+                        uncached transformations error. */}
                     <Image
                       src={src}
                       alt=""
                       fill
+                      unoptimized={lifestylePhotos.includes(src)}
                       className={lifestylePhotos.length > 0 ? "object-contain" : "object-cover"}
                       sizes="96px"
                     />
@@ -248,6 +253,7 @@ export default function ProductDetailContent({
                 src={mainImage}
                 alt={name}
                 fill
+                unoptimized={mainIsLifestyle}
                 className={mainIsLifestyle ? "object-contain" : "object-cover"}
                 sizes="(max-width: 1024px) 100vw, 55vw"
                 quality={90}
