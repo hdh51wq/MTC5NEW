@@ -174,7 +174,7 @@ const LIVINGROOM2_LAYER_VERSIONS: Record<string, string> = {
   "marbre-green-forest": "-v4",
   "marbre-jaune-sienna": "-v5",
   "marbre-jurassic": "-v7",
-  "marbre-noir-portoro": "-v9",
+  "marbre-noir-portoro": "-v10", // 2026-12-19: from scratch, one block
   "marbre-noir-portoro-2": "-v4",
   "marbre-panda": "-v6",
   "onyx-orange": "-v4",
@@ -220,7 +220,7 @@ const LIVINGROOM2_LAYER_VERSIONS: Record<string, string> = {
   // Salon fix batch (2026-12-10): Botticino small spots, Portoro big
   // cream-gold patches, Rouge Alicante bold veins, Tabacco one big block,
   // Black Cosmic bold gold bands, Onyx Fantastique like the texture.
-  "marbre-botticino": "-v5",
+  "marbre-botticino": "-v6", // 2026-12-19: zoomed out more, one block
   "marbre-calacatta": "-v4",
   "marbre-calacatta-caldia": "-v2",
   "marbre-calacatta-micheal-angelo": "-v2",

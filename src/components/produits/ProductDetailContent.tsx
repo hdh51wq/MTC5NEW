@@ -145,10 +145,7 @@ export default function ProductDetailContent({
   // Live watermark on the main gallery image: only when the photo
   // shown is a catalogue texture — the kitchen/table scene photos
   // and the baked -wm photos (already marked) stay as they are.
-  const showGalleryWatermark =
-    product.images.includes(mainImage) &&
-    mainImage.startsWith("/materiaux/") &&
-    !mainImage.includes("-wm.webp");
+  const showGalleryWatermark = false;
 
   return (
     <div className="min-h-screen bg-brand-light selection:bg-brand-orange/20 selection:text-brand-dark">
@@ -501,7 +498,7 @@ export default function ProductDetailContent({
               // catalogue card — the baked -wm version for the 14
               // baked stones — and the live overlay for the rest.
               const itemImage = item.images[0] ?? item.image;
-              const itemWatermarked = !shouldUseBakedWatermark(item.id);
+              const itemWatermarked = false;
               return (
                 <Link
                   key={item.id}

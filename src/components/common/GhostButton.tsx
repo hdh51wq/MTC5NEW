@@ -14,7 +14,8 @@ export type GhostButtonVariant =
   | "orange"
   | "white"
   | "orangeWhite"
-  | "orangeOnLight";
+  | "orangeOnLight"
+  | "blackOrange";
 export type GhostButtonSize = "sm" | "md" | "lg";
 export type GhostButtonRounded = "full" | "xl" | "lg" | "md" | "none";
 
@@ -97,6 +98,14 @@ const variantStyles: Record<
   // brand-orange rising fill on hover, text turns white. No black
   // anywhere — the CATALOGUE button rises orange in both navbar
   // modes (orangeWhite on dark, orangeOnLight on light).
+  blackOrange: {
+    border: "border-[#1c1913]",
+    text: "text-[#1c1913]",
+    hoverText: "group-hover:text-white group-active:text-white",
+    fill: "bg-[#ef5d36]",
+    line: "bg-[#f4f0e6]",
+    focusRing: "focus-visible:ring-[#ef5d36]/40",
+  },
   orangeOnLight: {
     border: "border-[#ef5d36]",
     text: "text-[#ef5d36]",

@@ -1,107 +1,129 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import { useTranslations } from "next-intl";
-import { TextEffect } from "@/components/core/text-effect";
-import GhostButton from "@/components/common/GhostButton";
-import { siteConfig } from "@/data/siteConfig";
 import ConfiguratorPopup from "./ConfiguratorPopup";
-
-import { motion } from "framer-motion";
-import FadeInSection from "@/components/common/FadeInSection";
+import GhostButton from "@/components/common/GhostButton";
+import { useLocale } from "next-intl";
+import type { Locale } from "@/types/content";
 
 interface ConfiguratorTeaserProps {
   isActive?: boolean;
 }
 
-export default function ConfiguratorTeaser({ isActive = true }: ConfiguratorTeaserProps) {
-  const t = useTranslations("configurator");
-  const [popupOpen, setPopupOpen] = useState(false);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+const STONES = [
+  { name: "Noir Marquina", finish: "Poli", tex: "/materiaux/marbre/marbre-black-marquina.webp", layer: "/configurateur/scene-layers/ai-layer-noir-marquina.webp" },
+  { name: "Calacatta Gold", finish: "Poli", tex: "/materiaux/marbre/marbre-calacatta-gold.webp", layer: "/configurateur/scene-layers/ai-layer-calacatta-gold.webp" },
+  { name: "Statuaire", finish: "Poli", tex: "/materiaux/marbre/marbre-statuaire.webp", layer: "/configurateur/scene-layers/ai-layer-statuaire.webp" },
+  { name: "Gris Bardiglio", finish: "Suede", tex: "/materiaux/marbre/marbre-gris-bardiglio.webp", layer: "/configurateur/scene-layers/ai-layer-gris-bardiglio.webp" },
+  { name: "Vert Alpin", finish: "Poli", tex: "/materiaux/marbre/marbre-vert-alpin.webp", layer: "/configurateur/scene-layers/ai-layer-vert-alpin.webp" },
+  { name: "Crema Marfil", finish: "Suede", tex: "/materiaux/marbre/marbre-crema-marfil.webp", layer: "/configurateur/scene-layers/ai-layer-crema-marfil.webp" },
+  { name: "Rosso Levanto", finish: "Poli", tex: "/materiaux/marbre/marbre-rosso-levanto.webp", layer: "/configurateur/scene-layers/ai-layer-rosso-levanto.webp" },
+  { name: "Noir Portoro", finish: "Poli", tex: "/materiaux/marbre/marbre-noir-portoro.webp", layer: "/configurateur/scene-layers/ai-layer-noir-portoro.webp" },
+];
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const { clientX, clientY, currentTarget } = e;
-    const rect = currentTarget.getBoundingClientRect();
-    const x = (clientX - rect.left) / rect.width - 0.5;
-    const y = (clientY - rect.top) / rect.height - 0.5;
-    setMousePos({ x, y });
-  };
+export default function ConfiguratorTeaser({ isActive = true }: ConfiguratorTeaserProps) {
+  const locale = useLocale() as Locale;
+  const fr = locale === "fr";
+  const [sel, setSel] = useState(0);
+  const [popupOpen, setPopupOpen] = useState(false);
+  const [start, setStart] = useState(0);
+  void isActive;
+
+  const features = fr
+    ? [
+        ["Rendu photoréaliste", "Lumière et reflets fidèles à la vraie pierre"],
+        ["Changement instantané", "Essayez toutes nos finitions en un clic"],
+        ["Échelle réelle 1:1", "Dimensions de votre plan de travail"],
+      ]
+    : [
+        ["Photorealistic render", "Light and reflections true to the real stone"],
+        ["Instant change", "Try all our finishes in one click"],
+        ["Real 1:1 scale", "Your worktop dimensions"],
+      ];
 
   return (
     <>
-      <div
-        onMouseMove={handleMouseMove}
-        className="relative flex h-full min-h-[100dvh] w-full items-center justify-center overflow-hidden px-4 py-8 text-center"
-      >
-        <motion.div
-          className="absolute inset-0"
-          animate={{
-            x: mousePos.x * -20,
-            y: mousePos.y * -20,
-            scale: isActive ? 1.05 : 1,
-          }}
-          transition={{
-            x: { type: "spring", stiffness: 100, damping: 20 },
-            y: { type: "spring", stiffness: 100, damping: 20 },
-            scale: { duration: 1.2, ease: "easeOut" },
-          }}
-          aria-hidden
-        >
-          <Image
-            src={siteConfig.assets.configuratorBackground}
-            alt=""
-            fill
-            className="object-cover max-md:hidden"
-            sizes="(max-width: 767px) 1px, 100vw"
-            quality={75}
-          />
-          {/* Mobile AI portrait version (user 2026-12-15) */}
-          <Image
-            src="/mobile-home/configurateur.webp"
-            alt=""
-            fill
-            className="hidden object-cover max-md:block"
-            sizes="(max-width: 767px) 100vw, 1px"
-            quality={75}
-          />
-        </motion.div>
-        <div className="absolute inset-0 bg-black/65 pointer-events-none" aria-hidden />
+    <div className="flex h-full w-full items-center overflow-y-auto bg-[#faf8f4] px-16 pb-8 pt-[calc(var(--header-h)+2.5rem)] text-neutral-900 max-md:px-12 md:px-24">
+      <div className="mx-auto grid w-full max-w-[1280px] items-center gap-10 lg:grid-cols-[minmax(300px,420px)_1fr]">
+        {/* Left column */}
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#c75306]">
+            — {fr ? "Surfaces d'exception" : "Exceptional surfaces"}
+          </p>
+          <h2 className="mt-4 font-display text-4xl font-bold leading-[1.02] md:text-5xl">
+            Configurateur <span className="text-[#c75306]">3D</span>
+          </h2>
+          <p className="mt-5 leading-relaxed text-neutral-600">
+            {fr
+              ? "Visualisez votre plan de travail en marbre en temps réel et trouvez la pierre qui sublime votre cuisine, directement dans votre espace."
+              : "Visualise your marble worktop in real time and find the stone that elevates your kitchen, right in your space."}
+          </p>
+          <div className="mt-9">
+            <GhostButton variant="blackOrange" size="lg" onClick={() => setPopupOpen(true)}>
+              {fr ? "Ouvrir le configurateur" : "Open the configurator"}
+            </GhostButton>
+          </div>
+        </div>
 
-        <div className="relative z-10 mx-auto max-w-4xl px-4 text-center text-white max-md:pr-12 lg:px-8">
-          <FadeInSection trigger={isActive} delay={0.1}>
-            <TextEffect
-              per="word"
-              as="h2"
-              preset="slide"
-              trigger={isActive}
-              className="font-display text-3xl sm:text-4xl font-bold md:text-5xl"
-            >
-              {t("title")}
-            </TextEffect>
-          </FadeInSection>
+        {/* Right: kitchen card + swatch bar */}
+        <div>
+          <div className="relative mx-auto w-[90%] overflow-hidden rounded-3xl shadow-2xl">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img loading="lazy"
+              src="/configurateur/configurateur-scene.webp"
+              alt=""
+              className="aspect-[16/9] w-full object-cover"
+            />
+            {STONES[sel].layer && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img loading="lazy"
+                key={STONES[sel].layer}
+                src={STONES[sel].layer}
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            )}
+          </div>
 
-          <FadeInSection trigger={isActive} delay={0.25}>
-            <p className="mt-4 sm:mt-6 text-base sm:text-lg leading-relaxed text-white/85 max-w-2xl mx-auto">
-              {t("description")}
-            </p>
-          </FadeInSection>
-
-          <FadeInSection trigger={isActive} delay={0.4}>
-            <div className="mt-8 sm:mt-10 inline-block">
-              <GhostButton
-                variant="orangeWhite"
-                size="lg"
-                onClick={() => setPopupOpen(true)}
-              >
-                {t("cta")}
-              </GhostButton>
+          <div className="mx-auto mt-4 flex w-[90%] items-center gap-5 rounded-3xl bg-white px-6 py-4 shadow-lg max-md:flex-col max-md:items-start">
+            <div className="shrink-0 max-md:hidden">
+              <p className="font-display font-bold">{fr ? "Choisissez votre marbre" : "Choose your marble"}</p>
+              <p className="mt-1 max-w-[170px] text-xs leading-relaxed text-neutral-500">
+                {fr
+                  ? "Cliquez sur une pierre pour la visualiser en direct sur le plan de travail"
+                  : "Click a stone to see it live on the worktop"}
+              </p>
             </div>
-          </FadeInSection>
+            <button aria-label="Précédent" onClick={() => setStart((v) => Math.max(0, v - 4))} className="relative z-30 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-black/25 bg-white text-xl transition hover:border-[#c75306] hover:text-[#c75306] disabled:opacity-30" disabled={start === 0}>‹</button>
+            <div className="flex flex-1 items-start justify-between gap-2 overflow-hidden pb-1">
+              {STONES.slice(start, start + 4).map((s, j) => { const i = start + j; return (
+                <button
+                  key={s.name}
+                  onClick={() => setSel(i)}
+                  className="flex shrink-0 flex-col items-center gap-1.5"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img loading="lazy"
+                    src={s.tex}
+                    alt={s.name}
+                    className={`h-14 w-14 rounded-full object-cover transition md:h-16 md:w-16 ${
+                      sel === i ? "ring-2 ring-[#c75306] ring-offset-2" : "ring-1 ring-black/10 hover:ring-[#c75306]/60"
+                    }`}
+                  />
+                  <span className="max-w-[76px] text-center text-[11px] font-medium leading-tight">{s.name}</span>
+                  <span className="text-[10px] text-neutral-400">{s.finish}</span>
+                </button>
+              ); })}
+            </div>
+            <button aria-label="Suivant" onClick={() => setStart((v) => Math.min(STONES.length - 4, v + 4))} className="relative z-30 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-black/25 bg-white text-xl transition hover:border-[#c75306] hover:text-[#c75306] disabled:opacity-30" disabled={start >= STONES.length - 4}>›</button>
+          </div>
+          <p className="mt-3 text-right text-xs text-neutral-500">
+            82 {fr ? "pierres disponibles" : "stones available"} →
+          </p>
         </div>
       </div>
-
-      <ConfiguratorPopup open={popupOpen} onClose={() => setPopupOpen(false)} />
+    </div>
+    <ConfiguratorPopup open={popupOpen} onClose={() => setPopupOpen(false)} />
     </>
   );
 }

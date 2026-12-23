@@ -12,6 +12,15 @@ const TextureSample3DViewer = dynamic(
   () => import("@/components/walltextures/TextureSample3DViewer"),
   { ssr: false },
 );
+const TextureObject3DViewer = dynamic(
+  () => import("@/components/walltextures/TextureObject3DViewer"),
+  { ssr: false },
+);
+// Object 3D test (2026-12-20): colonne + urne, popular dimensions.
+const OBJECT_3D: Record<string, "colonne-ronde-cannelee" | "urne-classique-1"> = {
+  "colonne-ronde-cannelee": "colonne-ronde-cannelee",
+  "urne-de-jardin-classique-1": "urne-classique-1",
+};
 
 // Texture murale product page (user, 2026-12-10) — modelled on Fired
 // Earth's product page. Two columns: left, a big gallery with
@@ -36,6 +45,7 @@ export default function WallTextureDetailContent({
   const [index, setIndex] = useState(0);
   // 3D sample (2026-12-19, user): Panneaux 3D + Mosaïques only.
   const sample3d = TEXTURE_3D_SAMPLES[product.slug];
+  const object3d = OBJECT_3D[product.slug];
   const [view3d, setView3d] = useState(false);
   const [zoomOpen, setZoomOpen] = useState(false);
   // Guidance form (user, 2026-12-12): name + message + email.
@@ -207,7 +217,10 @@ export default function WallTextureDetailContent({
               {view3d && sample3d && (
                 <TextureSample3DViewer sample={sample3d} />
               )}
-              {sample3d && (
+              {view3d && object3d && (
+                <TextureObject3DViewer kind={object3d} />
+              )}
+              {(sample3d || object3d) && (
                 <div className="absolute left-3 top-3 z-10 flex overflow-hidden rounded-full bg-black/70 text-xs font-semibold uppercase tracking-widest text-white">
                   <button
                     type="button"

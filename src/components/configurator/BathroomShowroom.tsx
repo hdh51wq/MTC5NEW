@@ -159,6 +159,18 @@ const REFERENCE_IMAGE =
 const BATHROOM3_LAYER_VERSIONS: Record<string, string> = {
   "granit-labrador-bleu": "-v2",
   "granit-labrador-noir-2": "-v2",
+  // 2026-12-19: Noir Portoro recreated (cream pools/black islands like
+  // the slab, walls matching countertop, gold veins -10%) and
+  // Botticino zoomed out a lot with white fossil points removed.
+  "marbre-noir-portoro": "-v3", // v3: from scratch, walls+floor one block (no tiles)
+    "marbre-botticino": "-v2",
+  // 2026-12-19: travertine resine black points smaller; granites zoomed out.
+  "travertin-romain-classique-resine-transparente": "-v2",
+  "travertin-navona-2": "-v2",
+  "granit-gris-perla": "-v2",
+  "granit-jaune-topaze": "-v2",
+  "granit-baltic-brown": "-v2",
+  "granit-rosa-porrino": "-v2",
 };
 const wallsLayerFor = (slug: string) =>
   `${BLOB_LAYERS_BASE}/bathroom3/final-walls-marble-${slug}${BATHROOM3_LAYER_VERSIONS[slug] ?? ""}.webp`;

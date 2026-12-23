@@ -428,3 +428,10 @@ section[id] {
 .seek-chevron {
   animation: seek-chevron 0.65s ease-in-out infinite;
 }
+
+/* Content protection (2026-12-18): no long-press save / drag on images */
+img {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}

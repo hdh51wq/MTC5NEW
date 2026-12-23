@@ -146,7 +146,7 @@ const CatalogueCard = memo(function CatalogueCard({
             // OFF for the 14 baked-watermark stones: their card
             // photo already carries the user's own marks, so the
             // live overlay would double them.
-            watermark={!shouldUseBakedWatermark(product.id)}
+            watermark={false}
             watermarkDual={shouldUseDualWatermark(
               product.color,
               product.id,

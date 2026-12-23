@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import Hero from "./Hero";
+import HeroRock from "@/components/hero/HeroRock";
 import VideoShowcase from "./VideoShowcase";
 import UsineShowcase from "./UsineShowcase";
 import ProductsPreview from "./ProductsPreview";
@@ -13,13 +13,13 @@ import PanelIndicator, { PanelInfo } from "./PanelIndicator";
 import { lockBodyScroll } from "@/lib/scrollLock";
 
 export const HOME_PANELS: PanelInfo[] = [
-  { id: "accueil", nameKey: "accueil", defaultLabel: "Accueil", isLight: false },
+  { id: "accueil", nameKey: "accueil", defaultLabel: "Accueil", isLight: true },
   { id: "video", nameKey: "video", defaultLabel: "Vidéo", isLight: false },
   { id: "usine", nameKey: "usine", defaultLabel: "L'usine", isLight: false },
   { id: "produits", nameKey: "produits", defaultLabel: "Nos Produits", isLight: false },
   // Couleurs section removed 2026-12-08 (user verdict): Notre Collection
   // is a popup again, not a homepage panel.
-  { id: "configurateur", nameKey: "configurateur", defaultLabel: "Configurateur 3D", isLight: false },
+  { id: "configurateur", nameKey: "configurateur", defaultLabel: "Configurateur 3D", isLight: true },
   { id: "projets", nameKey: "projets", defaultLabel: "Nos Projets", isLight: false },
   { id: "conseils", nameKey: "blog", defaultLabel: "Blog & Conseil", isLight: true },
   // FAQ split out of the conseils panel 2026-12-10 (user request):
@@ -37,6 +37,7 @@ const TOTAL_PANELS = HOME_PANELS.length;
 // (2026-12-08: inserting Couleurs at index 4 left the three sections below
 // pointing at the old indices 4/5/6, so their content stayed invisible.)
 const CONFIGURATEUR_INDEX = HOME_PANELS.findIndex((p) => p.id === "configurateur");
+const PRODUITS_INDEX = HOME_PANELS.findIndex((p) => p.id === "produits");
 const PROJETS_INDEX = HOME_PANELS.findIndex((p) => p.id === "projets");
 const CONSEILS_INDEX = HOME_PANELS.findIndex((p) => p.id === "conseils");
 const FAQ_INDEX = HOME_PANELS.findIndex((p) => p.id === "faq");
@@ -78,6 +79,8 @@ export default function HomePanelManager() {
   const containerRef = useRef<HTMLDivElement>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
   const conseilsPanelRef = useRef<HTMLDivElement>(null);
+  const projetsPanelRef = useRef<HTMLDivElement>(null);
+  const produitsPanelRef = useRef<HTMLDivElement>(null);
   const faqPanelRef = useRef<HTMLDivElement>(null);
   const footerPanelRef = useRef<HTMLDivElement>(null);
 
@@ -86,6 +89,8 @@ export default function HomePanelManager() {
   // only move to the next panel once the content is at its edge.
   const getScrollablePanelEl = useCallback((): HTMLElement | null => {
     const panelId = HOME_PANELS[activePanelIndexRef.current]?.id;
+    if (panelId === "produits") return produitsPanelRef.current;
+    if (panelId === "projets") return projetsPanelRef.current;
     if (panelId === "conseils") return conseilsPanelRef.current;
     if (panelId === "faq") return faqPanelRef.current;
     if (panelId === "footer") return footerPanelRef.current;
@@ -148,6 +153,13 @@ export default function HomePanelManager() {
       isLockedRef.current = false;
       lockTimerRef.current = null;
     }, LOCK_TIME_MS);
+
+    if (nextIndex === PRODUITS_INDEX && produitsPanelRef.current) {
+      produitsPanelRef.current.scrollTop = 0;
+    }
+    if (nextIndex === PROJETS_INDEX && projetsPanelRef.current) {
+      projetsPanelRef.current.scrollTop = 0;
+    }
 
     // Reset conseils scroll position when moving to the conseils panel
     if (nextIndex === CONSEILS_INDEX && conseilsPanelRef.current) {
@@ -563,7 +575,7 @@ export default function HomePanelManager() {
           className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-hidden flex items-center justify-center"
           aria-hidden={activePanelIndex !== 0}
         >
-          <Hero isActive={activePanelIndex === 0} onNext={goToNext} />
+          <HeroRock />
         </section>
 
         {/* Panel 1: Video Showcase */}
@@ -587,7 +599,8 @@ export default function HomePanelManager() {
         {/* Panel 3: Products Preview */}
         <section
           id="produits"
-          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-hidden flex items-center justify-center bg-brand-dark"
+          ref={produitsPanelRef}
+          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-y-auto overflow-x-hidden bg-neutral-950 flex flex-col overscroll-contain"
           aria-hidden={activePanelIndex !== 3}
         >
           <ProductsPreview isActive={activePanelIndex === 3} />
@@ -605,7 +618,8 @@ export default function HomePanelManager() {
         {/* Panel 5: Projets Showcase */}
         <section
           id="projets"
-          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-hidden flex items-center justify-center bg-brand-dark"
+          ref={projetsPanelRef}
+          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-y-auto overflow-x-hidden bg-neutral-950 flex flex-col overscroll-contain"
           aria-hidden={activePanelIndex !== PROJETS_INDEX}
         >
           <ProjetsShowcase isActive={activePanelIndex === PROJETS_INDEX} />

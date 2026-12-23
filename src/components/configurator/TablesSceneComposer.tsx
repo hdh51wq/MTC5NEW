@@ -106,6 +106,9 @@ export const OVAL_TABLES_CONFIG: TablesComposerConfig = {
 // itself repaints white on load (ratio tint 255/191) instead of
 // staying the photo's grey — that is the point of "Mur blanc".
 export const OVAL_WALL_OPTIONS: SurfaceOption[] = [
+  // 2026-12-19: Blanc is no longer the default — "Par défaut" (the
+  // photo's own measured wall #BFBDBC, identity tint) comes first.
+  { id: "defaut", kind: "color", hex: "#BFBDBC", name: { fr: "Par défaut", en: "Default" } },
   { id: "blanc", kind: "color", hex: "#FFFFFF", name: { fr: "Blanc", en: "White" } },
 ];
 
@@ -123,8 +126,14 @@ const OVAL_FLOOR_MARBLE_SLUGS = [
   "travertin-navona-resine-transparente",
 ];
 
+// 2026-12-19: Botticino floor zoomed out, Navona Résine floor black
+// points a little smaller — v2 layer paths.
+const OVAL_FLOOR_LAYER_VERSIONS: Record<string, string> = {
+  "marbre-botticino": "-v2",
+  "travertin-navona-resine-transparente": "-v2",
+};
 const ovalFloorMarbleLayerUrl = (slug: string) =>
-  `${BLOB_LAYERS_BASE}/tables/oval/floor-${slug}.webp`;
+  `${BLOB_LAYERS_BASE}/tables/oval/floor-${slug}${OVAL_FLOOR_LAYER_VERSIONS[slug] ?? ""}.webp`;
 
 // Oval floor options (2026-12-06, user request): the tints are gone
 // except Gris, renamed "Par défaut" — it is the identity (the measured

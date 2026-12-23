@@ -302,7 +302,7 @@ const WOOD_LAYER_VERSIONS: Record<string, string> = {
 // never by overwriting the visible layer in place. Consulted first
 // by the oval table scene's swapImageFor.
 const OVAL_LAYER_VERSIONS: Record<string, string> = {
-  "marbre-galaxy": "-v2",
+  "marbre-galaxy": "-v3",
   "granit-labrador-bleu": "-v2",
   "granit-labrador-noir-2": "-v2",
   // Oval granit fine-texture fixes (2026-12-06, user-approved renders):
@@ -321,6 +321,17 @@ const OVAL_LAYER_VERSIONS: Record<string, string> = {
   // and Crema Marfil re-rendered plain, veins removed from top + legs.
   "marbre-thela-beige": "-v2",
   "marbre-crema-marfil": "-v2",
+  // 2026-12-19 oval round: Gioa like user slab, Galaxy/Blanc de
+  // Blanc redone, Botticino zoom strong, Zebrino legs up-down,
+  // travertine black points smaller, Crystalus red removed.
+  "marbre-gioa-classique": "-v2",
+  "marbre-blanc-de-blanc": "-v2",
+  "marbre-botticino": "-v2",
+  "marbre-zebrino": "-v2",
+  "travertin-romain-classique-ciment": "-v2",
+  "travertin-romain-classique-resine-transparente": "-v2",
+  "travertin-navona-2": "-v2",
+  "quartzite-crystalus": "-v2",
 };
 
 // Dining pedestal layer (2026-11-23): the pedestal is a second,
@@ -339,13 +350,17 @@ const OVAL_LAYER_VERSIONS: Record<string, string> = {
 // two surfaces match. Versioned -v2 paths, consulted by both the
 // dining swapImageFor and the pedestal URL below.
 const DINING_LAYER_VERSIONS: Record<string, string> = {
-  "granit-baltic-brown": "-v2",
-  "granit-gris-perla": "-v2",
-  "granit-jaune-topaze": "-v2",
-  "granit-labrador-bleu-1": "-v2",
-  "granit-labrador-noir-2": "-v2",
-  "granit-rosa-porrino": "-v2",
+  // 2026-12-19: granit legs matched to tops (v3); Botticino zoomed
+  // out strong; Crystalus red spots removed.
+  "granit-baltic-brown": "-v3",
+  "granit-gris-perla": "-v3",
+  "granit-jaune-topaze": "-v3",
+  "granit-labrador-bleu-1": "-v3",
+  "granit-labrador-noir-2": "-v3",
+  "granit-rosa-porrino": "-v3",
   "granit-bleu-sodalite": "-v2",
+  "marbre-botticino": "-v2",
+  "quartzite-crystalus": "-v2",
 };
 
 const pedestalLayerUrl = (slug: string) =>

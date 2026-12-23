@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 
 export interface PanelInfo {
@@ -24,70 +23,80 @@ export default function PanelIndicator({
   isLightActive = false,
 }: PanelIndicatorProps) {
   const t = useTranslations("nav");
+  const progress = panels.length > 1 ? activeIndex / (panels.length - 1) : 0;
+  const active = panels[activeIndex];
+  const activeLabel = active
+    ? t.has(active.nameKey)
+      ? t(active.nameKey)
+      : active.defaultLabel
+    : "";
 
   return (
     <aside
       aria-label="Navigation des sections"
-      className="fixed right-1.5 md:right-6 top-1/2 z-40 -translate-y-1/2 flex flex-col items-center gap-3 select-none pointer-events-auto"
+      className="fixed right-3 md:right-7 top-1/2 z-40 -translate-y-1/2 select-none max-md:right-2"
     >
-      <div
-        className={`flex flex-col items-center gap-1.5 rounded-full px-1 py-2.5 md:gap-3 md:px-2 md:py-3.5 backdrop-blur-md transition-colors duration-500 shadow-xl border ${
-          isLightActive
-            ? "bg-brand-dark/10 border-brand-dark/20 text-brand-dark"
-            : "bg-black/30 border-white/15 text-white"
-        }`}
-      >
+      <div className="relative flex h-[46dvh] w-10 flex-col items-center">
+        {/* vein track */}
+        <div
+          className="absolute left-1/2 top-0 h-full w-[7px] -translate-x-1/2 overflow-hidden rounded-full shadow-inner ring-1 ring-black/25"
+          style={{
+            backgroundImage: "url(/materiaux/marbre/marbre-noir-portoro.webp)",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        />
+        {/* orange fill grows */}
+        <div
+          className="absolute left-1/2 top-0 w-[7px] -translate-x-1/2 rounded-full bg-[#ef5d36]/85 shadow-[0_0_10px_rgba(239,93,54,0.55)] transition-all duration-700 ease-out"
+          style={{ height: `${progress * 100}%` }}
+        />
+        {/* section ticks (clickable) */}
         {panels.map((panel, index) => {
-          const isActive = activeIndex === index;
           const label = t.has(panel.nameKey) ? t(panel.nameKey) : panel.defaultLabel;
-
+          const top = panels.length > 1 ? (index / (panels.length - 1)) * 100 : 0;
           return (
             <button
               key={panel.id}
               type="button"
               onClick={() => onSelect(index)}
               aria-label={`Aller à la section ${label}`}
-              aria-current={isActive ? "true" : undefined}
-              className="group relative flex items-center justify-center p-2.5 md:p-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-full cursor-pointer"
+              aria-current={activeIndex === index ? "true" : undefined}
+              className="group absolute left-1/2 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center focus:outline-none"
+              style={{ top: `${top}%` }}
             >
-              {/* Tooltip on hover (desktop) */}
-              <div
-                className={`pointer-events-none absolute right-full mr-3 hidden rounded-lg px-2.5 py-1 text-xs font-medium tracking-wide whitespace-nowrap shadow-md transition-all duration-200 lg:block ${
-                  isActive
-                    ? "opacity-100 translate-x-0"
-                    : "opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0"
-                } ${
-                  isLightActive
-                    ? "bg-brand-dark text-white"
-                    : "bg-white text-brand-dark"
+              <span
+                className={`block h-1.5 w-1.5 rotate-45 transition-all duration-300 group-hover:scale-150 ${
+                  index <= activeIndex
+                    ? "bg-[#ef5d36]"
+                    : isLightActive
+                      ? "bg-brand-dark/40"
+                      : "bg-white/50"
                 }`}
-              >
-                {label}
-              </div>
-
-              {/* Dot element */}
-              <div className="relative flex h-3 w-3 items-center justify-center">
-                {isActive && (
-                  <motion.span
-                    layoutId="active-dot-ring"
-                    className="absolute -inset-1 rounded-full border-2 border-brand-orange"
-                    initial={false}
-                    transition={{ type: "spring", stiffness: 350, damping: 25 }}
-                  />
-                )}
-                <span
-                  className={`block rounded-full transition-all duration-300 ${
-                    isActive
-                      ? "h-1.5 w-1.5 bg-brand-orange scale-110"
-                      : isLightActive
-                      ? "h-1.5 w-1.5 bg-brand-dark/40 group-hover:scale-125 group-hover:bg-brand-dark"
-                      : "h-1.5 w-1.5 bg-white/50 group-hover:scale-125 group-hover:bg-white"
-                  }`}
-                />
-              </div>
+              />
             </button>
           );
         })}
+        {/* diamond marker + section label */}
+        <div
+          className="pointer-events-none absolute left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 transition-all duration-700 ease-out"
+          style={{ top: `${progress * 100}%` }}
+        >
+          <span
+            className="block h-4 w-4 rotate-45 border-2 border-[#ef5d36] shadow-[0_0_12px_rgba(239,93,54,0.7)]"
+            style={{
+              backgroundImage: "url(/materiaux/marbre/marbre-noir-portoro.webp)",
+              backgroundSize: "cover",
+            }}
+          />
+          <span
+            className={`absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] shadow-md transition-colors duration-500 max-md:hidden ${
+              isLightActive ? "bg-brand-dark text-white" : "bg-white text-brand-dark"
+            }`}
+          >
+            {activeLabel}
+          </span>
+        </div>
       </div>
     </aside>
   );

@@ -44,7 +44,7 @@ const topNavItems = [
 // (/#conseils, /#faq, /#footer): the initial hash landing fires no
 // panel-change event, so without this the navbar starts with white
 // text over the white panel.
-const LIGHT_PANEL_IDS = new Set(["conseils", "faq", "footer"]);
+const LIGHT_PANEL_IDS = new Set(["accueil", "configurateur", "conseils", "faq", "footer"]);
 
 const blackAtTopRoutes = [
   "/devis",
@@ -158,7 +158,7 @@ export default function Navbar() {
   );
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activePanelId, setActivePanelId] = useState<string>("accueil");
-  const [isPanelLight, setIsPanelLight] = useState(false);
+  const [isPanelLight, setIsPanelLight] = useState(true);
 
   useEffect(() => {
     window.dispatchEvent(
@@ -208,6 +208,9 @@ export default function Navbar() {
       if (hash) {
         setActivePanelId(hash);
         setIsPanelLight(LIGHT_PANEL_IDS.has(hash));
+      } else {
+        setActivePanelId("accueil");
+        setIsPanelLight(true);
       }
     };
 

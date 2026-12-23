@@ -157,6 +157,12 @@ const REFERENCE_IMAGE =
 const BATHROOM1_LAYER_VERSIONS: Record<string, string> = {
   "granit-labrador-bleu": "-v2",
   "granit-labrador-noir-2": "-v2",
+  // 2026-12-19: Navona resine black points smaller; granites zoomed out.
+  "travertin-navona-2": "-v2",
+  "granit-gris-perla": "-v2",
+  "granit-jaune-topaze": "-v2",
+  "granit-baltic-brown": "-v2",
+  "granit-rosa-porrino": "-v2",
 };
 const wallsLayerFor = (slug: string) =>
   `${BLOB_LAYERS_BASE}/bathroom1/walls-${slug}${BATHROOM1_LAYER_VERSIONS[slug] ?? ""}.webp`;

@@ -10,6 +10,7 @@ import Navbar from "@/components/layout/Navbar";
 // import PageTransition from "@/components/layout/PageTransition";
 import FloatingSocialBar from "@/components/layout/FloatingSocialBar";
 import HelpQuestions from "@/components/layout/HelpQuestions";
+import ContentProtection from "@/components/layout/ContentProtection";
 import NewsletterPopup from "@/components/layout/NewsletterPopup";
 import LayoutFooter from "@/components/layout/LayoutFooter";
 import { QuoteBasketFloatingButton, QuoteBasketProvider } from "@/components/devis/QuoteBasketContext";
@@ -45,6 +46,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <main className="lg:min-h-[100dvh]">{children}</main>
         <FloatingSocialBar />
         <HelpQuestions />
+        <ContentProtection />
         <NewsletterPopup />
         <LayoutFooter />
         <QuoteBasketFloatingButton />
