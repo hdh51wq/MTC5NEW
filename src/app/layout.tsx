@@ -83,6 +83,9 @@ export default function RootLayout({
       <body
         className={`${jost.variable} ${bodoni.variable} ${amiri.variable} ${cinzel.variable} ${caveat.variable} ${palaceScript.variable} bg-brand-light text-brand-dark antialiased`}
       >
+        <link rel="preload" href="/hero-rock/boulder_01.bin" as="fetch" crossOrigin="anonymous" />
+        <link rel="preload" href="/hero-rock/boulder_01_1k.gltf" as="fetch" crossOrigin="anonymous" />
+        <link rel="preload" href="/materiaux/marbre/marbre-noir-portoro.webp" as="image" />
         {children}
       </body>
     </html>

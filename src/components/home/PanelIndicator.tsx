@@ -39,16 +39,16 @@ export default function PanelIndicator({
       <div className="relative flex h-[46dvh] w-10 flex-col items-center">
         {/* vein track */}
         <div
-          className="absolute left-1/2 top-0 h-full w-[7px] -translate-x-1/2 overflow-hidden rounded-full shadow-inner ring-1 ring-black/25"
+          className="absolute left-1/2 top-0 h-full w-[8px] -translate-x-1/2 overflow-hidden rounded-full shadow-inner ring-1 ring-black/25"
           style={{
-            backgroundImage: "url(/materiaux/marbre/marbre-noir-portoro.webp)",
+            backgroundImage: "url(/materiaux/marbre/marbre-white-beauty.webp)",
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
         />
         {/* orange fill grows */}
         <div
-          className="absolute left-1/2 top-0 w-[7px] -translate-x-1/2 rounded-full bg-[#ef5d36]/85 shadow-[0_0_10px_rgba(239,93,54,0.55)] transition-all duration-700 ease-out"
+          className="absolute left-1/2 top-0 w-[8px] -translate-x-1/2 rounded-full bg-[#ef5d36]/85 shadow-[0_0_10px_rgba(239,93,54,0.55)] transition-all duration-700 ease-out"
           style={{ height: `${progress * 100}%` }}
         />
         {/* section ticks (clickable) */}
@@ -82,13 +82,9 @@ export default function PanelIndicator({
           className="pointer-events-none absolute left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 transition-all duration-700 ease-out"
           style={{ top: `${progress * 100}%` }}
         >
-          <span
-            className="block h-4 w-4 rotate-45 border-2 border-[#ef5d36] shadow-[0_0_12px_rgba(239,93,54,0.7)]"
-            style={{
-              backgroundImage: "url(/materiaux/marbre/marbre-noir-portoro.webp)",
-              backgroundSize: "cover",
-            }}
-          />
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-[0_2px_10px_rgba(0,0,0,0.25)] ring-1 ring-black/10">
+            <img src="/logo.png" alt="" className="h-6 w-6 object-contain" />
+          </span>
           <span
             className={`absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] shadow-md transition-colors duration-500 max-md:hidden ${
               isLightActive ? "bg-brand-dark text-white" : "bg-white text-brand-dark"

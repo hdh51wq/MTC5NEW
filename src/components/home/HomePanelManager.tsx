@@ -600,7 +600,7 @@ export default function HomePanelManager() {
         <section
           id="produits"
           ref={produitsPanelRef}
-          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-y-auto overflow-x-hidden bg-neutral-950 flex flex-col overscroll-contain"
+          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-hidden overflow-x-hidden bg-neutral-950 flex flex-col overscroll-contain"
           aria-hidden={activePanelIndex !== 3}
         >
           <ProductsPreview isActive={activePanelIndex === 3} />
@@ -619,7 +619,7 @@ export default function HomePanelManager() {
         <section
           id="projets"
           ref={projetsPanelRef}
-          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-y-auto overflow-x-hidden bg-neutral-950 flex flex-col overscroll-contain"
+          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-hidden overflow-x-hidden bg-neutral-950 flex flex-col overscroll-contain"
           aria-hidden={activePanelIndex !== PROJETS_INDEX}
         >
           <ProjetsShowcase isActive={activePanelIndex === PROJETS_INDEX} />

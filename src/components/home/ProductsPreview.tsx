@@ -34,15 +34,15 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
   }, []);
 
   useEffect(() => {
-    const scroller = wrapRef.current?.closest("section");
-    if (!scroller) return;
-    const onScroll = () => {
-      const total = scroller.scrollHeight - scroller.clientHeight;
-      setP(total > 0 ? Math.min(1, Math.max(0, scroller.scrollTop / total)) : 0);
+    if (!isActive) { setP(0); return; }
+    let raf = 0; const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / 3800);
+      setP(1 - Math.pow(1 - t, 3));
+      if (t < 1) raf = requestAnimationFrame(tick);
     };
-    onScroll();
-    scroller.addEventListener("scroll", onScroll, { passive: true });
-    return () => scroller.removeEventListener("scroll", onScroll);
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
   }, [isActive]);
 
   const CATS = [
@@ -76,7 +76,7 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
 
   return (
     <>
-      <div ref={wrapRef} className="relative h-[420dvh] w-full shrink-0 bg-neutral-950">
+      <div ref={wrapRef} className="relative h-[100dvh] w-full shrink-0 bg-neutral-950">
         <div
           className="sticky top-0 flex h-[100dvh] flex-col items-center justify-center overflow-hidden"
           style={{ perspective: "1100px" }}
