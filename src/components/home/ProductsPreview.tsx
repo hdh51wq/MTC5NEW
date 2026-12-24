@@ -85,7 +85,7 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
             {fr ? "Nos Produits" : "Our Products"}
           </h2>
 
-          <div className="flex w-full items-start justify-center gap-4 px-6 max-md:flex-col max-md:items-center max-md:gap-3">
+          <div className="flex w-full items-start justify-center gap-4 px-6 max-md:gap-2 max-md:px-3 max-md:pr-11">
             {CATS.map((cat, i) => {
               const local = stage - i;
               const flip =
@@ -95,7 +95,7 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
               const dim = local <= 0 ? 0 : local < 0.55 ? Math.min(1, local / 0.3) : 1;
               const showButton = local > 0.72;
               return (
-                <div key={cat.title} className="flex flex-1 flex-col items-center max-md:w-[72vw] max-md:flex-none">
+                <div key={cat.title} className="flex min-w-0 flex-1 flex-col items-center">
                   <figure
                     className="relative w-full"
                     style={{
@@ -109,16 +109,16 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
                     <img loading="lazy"
                       src={cat.img}
                       alt={cat.title}
-                      className="aspect-[3/4] w-full object-cover shadow-2xl max-md:aspect-[16/7]"
+                      className="aspect-[3/4] w-full object-cover shadow-2xl"
                     />
-                    <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-4 pt-12">
-                      <span className="font-display text-xl font-bold text-white md:text-2xl">
+                    <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-4 pt-12 max-md:p-2 max-md:pt-8">
+                      <span className="font-display text-xl font-bold leading-tight text-white max-md:text-[11px] md:text-2xl">
                         {cat.title}
                       </span>
                     </figcaption>
                   </figure>
                   <div
-                    className="mt-5 transition-all duration-700"
+                    className="mt-5 transition-all duration-700 max-md:mt-3"
                     style={{
                       opacity: showButton ? 1 : 0,
                       transform: `translateY(${showButton ? 0 : 18}px)`,
@@ -127,12 +127,12 @@ export default function ProductsPreview({ isActive = true }: ProductsPreviewProp
                   >
                     {cat.href ? (
                       <Link href={cat.href}>
-                        <GhostButton variant="orangeWhite" size="md">
+                        <GhostButton variant="orangeWhite" size="md" className="max-md:px-2! max-md:py-2! max-md:text-[8px]! max-md:leading-tight">
                           {cat.button}
                         </GhostButton>
                       </Link>
                     ) : (
-                      <GhostButton variant="orangeWhite" size="md" onClick={cat.action}>
+                      <GhostButton variant="orangeWhite" size="md" onClick={cat.action} className="max-md:px-2! max-md:py-2! max-md:text-[8px]! max-md:leading-tight">
                         {cat.button}
                       </GhostButton>
                     )}
