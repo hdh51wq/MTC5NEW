@@ -66,13 +66,7 @@ export default function PanelIndicator({
               style={{ top: `${top}%` }}
             >
               <span
-                className={`block h-1.5 w-1.5 rotate-45 transition-all duration-300 group-hover:scale-150 ${
-                  index <= activeIndex
-                    ? "bg-[#ef5d36]"
-                    : isLightActive
-                      ? "bg-brand-dark/40"
-                      : "bg-white/50"
-                }`}
+                className="block h-2 w-2 rotate-45 bg-[#ef5d36] shadow-[0_0_6px_rgba(239,93,54,0.8)] transition-all duration-300 group-hover:scale-150"
               />
             </button>
           );
@@ -86,7 +80,7 @@ export default function PanelIndicator({
             <img src="/logo.png" alt="" className="h-6 w-6 object-contain" />
           </span>
           <span
-            className={`absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] shadow-md transition-colors duration-500 max-md:hidden ${
+            className={`absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] shadow-md transition-colors duration-500  ${
               isLightActive ? "bg-brand-dark text-white" : "bg-white text-brand-dark"
             }`}
           >

@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import HeroRock from "@/components/hero/HeroRock";
+import dynamic from "next/dynamic";
+// Geode hero (Design 3, 2026-12-26) replaces HeroRock — kept in repo for revert.
+const HeroGeode = dynamic(() => import("@/components/hero/HeroGeode"), { ssr: false });
 import VideoShowcase from "./VideoShowcase";
 import UsineShowcase from "./UsineShowcase";
 import ProductsPreview from "./ProductsPreview";
@@ -16,7 +18,7 @@ export const HOME_PANELS: PanelInfo[] = [
   { id: "accueil", nameKey: "accueil", defaultLabel: "Accueil", isLight: true },
   { id: "video", nameKey: "video", defaultLabel: "Vidéo", isLight: false },
   { id: "usine", nameKey: "usine", defaultLabel: "L'usine", isLight: false },
-  { id: "produits", nameKey: "produits", defaultLabel: "Nos Produits", isLight: false },
+  { id: "produits", nameKey: "produits", defaultLabel: "Nos Produits", isLight: true },
   // Couleurs section removed 2026-12-08 (user verdict): Notre Collection
   // is a popup again, not a homepage panel.
   { id: "configurateur", nameKey: "configurateur", defaultLabel: "Configurateur 3D", isLight: true },
@@ -575,7 +577,7 @@ export default function HomePanelManager() {
           className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-hidden flex items-center justify-center"
           aria-hidden={activePanelIndex !== 0}
         >
-          <HeroRock />
+          <HeroGeode isActive={activePanelIndex === 0} />
         </section>
 
         {/* Panel 1: Video Showcase */}

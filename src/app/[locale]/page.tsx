@@ -25,6 +25,12 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
+      {/* Geode hero: start fetching stone assets with the HTML */}
+      <link rel="preload" href="/hero-geode/geode-smooth.glb" as="fetch" type="model/gltf-binary" crossOrigin="anonymous" />
+      <link rel="preload" href="/hero-geode/studio.hdr" as="fetch" crossOrigin="anonymous" />
+      <link rel="preload" href="/hero-geode/face-sdf.png" as="image" />
+      <link rel="preload" href="/hero-geode/textures/patagonia.webp" as="image" />
+      <link rel="preload" href="/hero-geode/textures/onyx-vert.webp" as="image" />
       <LoadingScreen />
       <div id="mtc-home-content" className="invisible">
         <HomePanelManager />
