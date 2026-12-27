@@ -36,28 +36,28 @@ export interface EdgeProfile {
 export const EDGE_PROFILES: EdgeProfile[] = [
   {
     id: "eased",
-    name: lt("Adouci", "Eased"),
-    description: lt("Bord droit, arête légèrement adoucie", "Straight edge, slightly softened arris"),
+    name: lt("Bord léger", "Light Edge"),
+    description: lt("Bord légèrement arrondi", "Slightly rounded edge"),
   },
   {
     id: "rounded-top-bottom",
-    name: lt("Dessus et dessous arrondis", "Rounded Top & Bottom"),
-    description: lt("Arrondi en haut et en bas", "Rounded at the top and bottom"),
+    name: lt("Bord 1/4 de rond dessus et dessous", "1/4 Round Edge Top and Bottom"),
+    description: lt("Bord arrondi haut et bas", "Rounded edge top and bottom"),
   },
   {
     id: "quarter-round",
     name: lt("1/4 rond", "1/4 Round"),
-    description: lt("Petit arrondi sur l'arête du haut", "Small round on the top arris"),
+    description: lt("Arrondi sur l'arête du haut", "Round on the top arris"),
   },
   {
     id: "matched-bevel",
-    name: lt("Biseau assorti", "Matched Bevel"),
+    name: lt("Biseau", "Bevel"),
     description: lt("Biseau assorti en haut et en bas", "Matching bevel top and bottom"),
   },
   {
     id: "quarter-bevel",
     name: lt("Biseau 1/4", "1/4 Bevel"),
-    description: lt("Petit biseau à 45°", "Small 45° bevel"),
+    description: lt("Biseau à 45°", "45° bevel"),
   },
   {
     id: "half-bevel",
@@ -66,42 +66,42 @@ export const EDGE_PROFILES: EdgeProfile[] = [
   },
   {
     id: "ogee",
-    name: lt("Ogee", "Ogee"),
+    name: lt("Moulure spéciale de pointe Ogee", "Special Point Moulding Ogee"),
     description: lt("Courbe en S élégante", "Elegant S-curve"),
   },
   {
     id: "cove-ogee",
-    name: lt("Cove Ogee", "Cove Ogee"),
+    name: lt("Moulure spéciale de pointe Cove Ogee", "Special Point Moulding Cove Ogee"),
     description: lt("Creux puis courbe en S", "Cove flowing into an S-curve"),
   },
   {
     id: "cove",
-    name: lt("Cove", "Cove"),
+    name: lt("Moulure spéciale de pointe Cove", "Special Point Moulding Cove"),
     description: lt("Creux concave sous le dessus", "Concave cove under the top"),
   },
   {
     id: "cove-dupont",
-    name: lt("Cove Dupont", "Cove Dupont"),
+    name: lt("Moulure spéciale de pointe Cove Dupont", "Special Point Moulding Cove Dupont"),
     description: lt("Creux puis arrondi Dupont", "Cove into a Dupont round"),
   },
   {
     id: "full-bullnose",
-    name: lt("Nez de taureau plein", "Full Bullnose"),
-    description: lt("Un seul demi-cercle plein", "One full half-circle"),
+    name: lt("1/2 rond", "1/2 Round"),
+    description: lt("Demi-cercle", "Half-circle"),
   },
   {
     id: "hollywood-bevel",
-    name: lt("Biseau Hollywood", "Hollywood Bevel"),
+    name: lt("Moulure spéciale de pointe Biseau Hollywood", "Special Point Moulding Hollywood Bevel"),
     description: lt("Grand biseau incliné", "Large slanted bevel"),
   },
   {
     id: "waterfall",
-    name: lt("Cascade", "Waterfall"),
+    name: lt("Moulure spéciale de pointe Cascade", "Special Point Moulding Waterfall"),
     description: lt("Bord en onglet, comme une cascade", "Mitered edge, like a waterfall"),
   },
   {
     id: "dupont",
-    name: lt("Dupont", "Dupont"),
+    name: lt("Moulure spéciale de pointe Dupont", "Special Point Moulding Dupont"),
     description: lt("Arrondi Dupont, profil plein", "Dupont round, full profile"),
   },
 ];
@@ -124,8 +124,8 @@ export const EDGE_MARBLE_SLUGS: Record<EdgeMarbleId, string> = {
 // photo.
 export const EDGE_PROFILE_PHOTOS: Partial<Record<EdgeProfileId, string>> = {
   "quarter-bevel": "/configurateur/photo-edge/profiles/quarter-bevel.webp",
-  "rounded-top-bottom": "/configurateur/photo-edge/profiles/rounded-top-bottom.webp",
-  "eased": "/configurateur/photo-edge/profiles/eased.webp",
+  "rounded-top-bottom": "/configurateur/photo-edge/profiles/eased.webp",
+  "eased": "/configurateur/photo-edge/profiles/rounded-top-bottom.webp",
   "quarter-round": "/configurateur/photo-edge/profiles/quarter-round.webp",
   "half-bevel": "/configurateur/photo-edge/profiles/half-bevel.webp",
   "matched-bevel": "/configurateur/photo-edge/profiles/matched-bevel.webp",

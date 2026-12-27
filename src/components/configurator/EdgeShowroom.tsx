@@ -506,10 +506,14 @@ export default function EdgeShowroom({ locale }: { locale: Locale }) {
                       />
                     </span>
                     <span className="block px-3 py-2">
-                      <span className="block truncate text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-dark">
+                      {/* Long names (Moulure spéciale de pointe …)
+                          wrap to two lines, never truncated; the
+                          reserved two-line height keeps every card
+                          the same height (2026-12-27, user OK). */}
+                      <span className="flex min-h-[2.7em] items-center justify-center text-[11px] font-semibold uppercase leading-[1.35] tracking-[0.18em] text-brand-dark [overflow-wrap:anywhere]">
                         {localized(profile.name, displayLocale)}
                       </span>
-                      <span className="block text-xs leading-snug text-brand-dark/60">
+                      <span className="mt-1 block min-h-[2.5em] text-xs leading-snug text-brand-dark/60">
                         {localized(profile.description, displayLocale)}
                       </span>
                     </span>

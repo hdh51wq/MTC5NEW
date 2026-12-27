@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 // Geode hero (Design 3, 2026-12-26) replaces HeroRock — kept in repo for revert.
-const HeroGeode = dynamic(() => import("@/components/hero/HeroGeode"), { ssr: false });
+const HeroGeode = dynamic(() => import("@/components/hero/HeroGeode"));
 import VideoShowcase from "./VideoShowcase";
 import UsineShowcase from "./UsineShowcase";
 import ProductsPreview from "./ProductsPreview";
 import ConfiguratorTeaser from "./ConfiguratorTeaser";
-import ProjetsShowcase from "./ProjetsShowcase";
+// AVEA ring replaces ProjetsShowcase tunnel (kept in repo for revert).
+const ProjetsRing = dynamic(() => import("./ProjetsRing"));
 import ConseilsSection, { FaqSection } from "./ConseilsSection";
 import Footer from "@/components/layout/Footer";
 import PanelIndicator, { PanelInfo } from "./PanelIndicator";
@@ -22,7 +23,7 @@ export const HOME_PANELS: PanelInfo[] = [
   // Couleurs section removed 2026-12-08 (user verdict): Notre Collection
   // is a popup again, not a homepage panel.
   { id: "configurateur", nameKey: "configurateur", defaultLabel: "Configurateur 3D", isLight: true },
-  { id: "projets", nameKey: "projets", defaultLabel: "Nos Projets", isLight: false },
+  { id: "projets", nameKey: "projets", defaultLabel: "Nos Projets", isLight: true },
   { id: "conseils", nameKey: "blog", defaultLabel: "Blog & Conseil", isLight: true },
   // FAQ split out of the conseils panel 2026-12-10 (user request):
   // "Nos conseils et astuces" and "Questions fréquentes" are two
@@ -263,6 +264,9 @@ export default function HomePanelManager() {
 
     const onWheel = (e: WheelEvent) => {
       if (isModalOpen()) return;
+      // Nos Projets ring: wheel rotates the ring (component handles it);
+      // leave this panel via gauge / navbar / ArrowUp-Down / buttons.
+      if (HOME_PANELS[activePanelIndexRef.current]?.id === "projets") return;
 
       if (isLockedRef.current) {
         e.preventDefault();
@@ -621,10 +625,10 @@ export default function HomePanelManager() {
         <section
           id="projets"
           ref={projetsPanelRef}
-          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-hidden overflow-x-hidden bg-neutral-950 flex flex-col overscroll-contain"
+          className="w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] shrink-0 relative overflow-hidden overflow-x-hidden bg-white flex flex-col overscroll-contain"
           aria-hidden={activePanelIndex !== PROJETS_INDEX}
         >
-          <ProjetsShowcase isActive={activePanelIndex === PROJETS_INDEX} />
+          <ProjetsRing isActive={activePanelIndex === PROJETS_INDEX} />
         </section>
 
         {/* Panel 6: Conseils */}

@@ -8,6 +8,16 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: process.cwd(),
   // Renamed 2026-11-17: /configurateur-3d is now /configurateur-cuisine.
   // Keep the old URL redirecting so bookmarks and shared links don't 404.
+  async headers() {
+    return [
+      {
+        source: "/hero-geode/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       {

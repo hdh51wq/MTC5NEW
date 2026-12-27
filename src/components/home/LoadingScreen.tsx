@@ -65,7 +65,7 @@ export default function LoadingScreen() {
     const fillStart = Date.now();
     const fillInterval = window.setInterval(() => {
       const elapsed = (Date.now() - fillStart) / 1000;
-      const val = Math.min((elapsed / 5.0) * 100, 100);
+      const val = Math.min((elapsed / 2.4) * 100, 100);
       if (liquidContainerRef.current) {
         // Rise from 0% to 106% so liquid completely covers the top of the logo
         liquidContainerRef.current.style.height = `${val * 1.06}%`;
@@ -81,7 +81,7 @@ export default function LoadingScreen() {
 
     // Phase 1 & 2: 5.0s slot for the fill (driven by the wall-clock
     // interval above, so the fill moves even if GSAP stalls).
-    tl.to({}, { duration: 5.0 });
+    tl.to({}, { duration: 2.4 });
 
     // Phase 3 (TEST — Telha-style ending): the black curtain slides
     // straight up to reveal the hero, and the logo shrinks into the
