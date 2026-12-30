@@ -1,23 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { motion } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
 import GhostButton from "@/components/common/GhostButton";
 import UsineCataloguePopup from "./UsineCataloguePopup";
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
-
-// Homepage Usine preview (2026-11-17): a single photo, not a loop —
-// the user asked for just the bridge-saw photo here. Keep the array
-// form so more slides can be added back later (the auto-advance
-// below only runs when there is more than one slide).
-const USINE_SLIDES = ["/usine/decoupe/debiteuse-a-pont-1.webp"] as const;
-const SLIDE_INTERVAL = 5000;
+// L'usine film-strip design (user-approved preview 2026-12-30):
+// white section, "Notre atelier" intro left, giant outline L'USINE,
+// horizontal strip of the real factory photos (drag / wheel / arrows),
+// click a card opens a popup gallery of that step's inside photos.
+const STEPS = [
+  { fr: "Découpe", en: "Cutting", subFr: "Scie à pont", subEn: "Bridge saw", imgs: ["/usine/decoupe/debiteuse-a-pont-1.webp", "/usine/decoupe/disque.webp"] },
+  { fr: "Polissage", en: "Polishing", subFr: "Ligne de polissage", subEn: "Polishing line", imgs: ["/usine/polissage/lineaire-1.webp", "/usine/polissage/lineaire-2.webp"] },
+  { fr: "Waterjet", en: "Waterjet", subFr: "Découpe jet d'eau", subEn: "Waterjet cutting", imgs: ["/usine/waterjet/waterjet.webp", "/usine/waterjet/waterjet-1.webp", "/usine/waterjet/waterjet-2.webp"] },
+  { fr: "Machine 3 axes", en: "3-axis machine", subFr: "Usinage de précision", subEn: "Precision machining", imgs: ["/usine/machine-3-axes/omag-3-axes-1.webp", "/usine/machine-3-axes/omag-3-axes-2.webp"] },
+  { fr: "Multifile", en: "Multi-wire", subFr: "Débit en tranches", subEn: "Slab slicing", imgs: ["/usine/multifile/multifile-1.webp"] },
+  { fr: "Conditionnement", en: "Packaging", subFr: "Dalles sélectionnées", subEn: "Selected slabs", imgs: ["/usine/conditionnement/vue-densemble.webp", "/usine/conditionnement/entrepot.webp", "/usine/conditionnement/mode-demballage.webp"] },
+] as const;
 
 interface UsineShowcaseProps {
   isActive?: boolean;
@@ -25,190 +24,131 @@ interface UsineShowcaseProps {
 
 export default function UsineShowcase({ isActive }: UsineShowcaseProps) {
   const t = useTranslations("usine");
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const [currentSlide, setCurrentSlide] = useState(0);
+  const stripRef = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ down: boolean; sx: number; sl: number; moved: number }>({ down: false, sx: 0, sl: 0, moved: 0 });
+  const [progress, setProgress] = useState(0);
   const [catalogueOpen, setCatalogueOpen] = useState(false);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [gallery, setGallery] = useState<{ step: number; img: number } | null>(null);
+  const isFr = t("title").toLowerCase().includes("usine");
 
-  useEffect(() => {
-    if (isActive === false) return;
-    // Single slide: no auto-advance (nothing to loop to).
-    if (USINE_SLIDES.length <= 1) return;
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % USINE_SLIDES.length);
-    }, SLIDE_INTERVAL);
-
-    return () => clearInterval(timer);
-  }, [isActive]);
-
-  useEffect(() => {
-    // If isActive is explicitly controlled (panel mode)
-    if (typeof isActive === "boolean") {
-      if (!isActive) return;
-
-      let split: SplitText | null = null;
-      const ctx = gsap.context(() => {
-        split = SplitText.create(".usine-heading", {
-          type: "words,lines",
-          mask: "words",
-        });
-
-        gsap.from(split.words, {
-          y: "100%",
-          opacity: 0,
-          duration: 0.8,
-          stagger: 0.04,
-          ease: "power3.out",
-        });
-
-        gsap.from(".usine-animate", {
-          y: 35,
-          opacity: 0,
-          duration: 0.8,
-          stagger: 0.12,
-          ease: "power3.out",
-        });
-      }, sectionRef);
-
-      return () => {
-        split?.revert();
-        ctx.revert();
-      };
-    }
-
-    // Fallback if standalone mode without panel controller
-    let split: SplitText | null = null;
-    const ctx = gsap.context(() => {
-      split = SplitText.create(".usine-heading", {
-        type: "words,lines",
-        mask: "words",
-      });
-
-      gsap.from(split.words, {
-        y: "100%",
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.04,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 75%",
-          once: true,
-        },
-      });
-
-      gsap.from(".usine-animate", {
-        y: 40,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.15,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 75%",
-          once: true,
-        },
-      });
-    }, sectionRef);
-
-    return () => {
-      split?.revert();
-      ctx.revert();
-    };
-  }, [isActive]);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const { clientX, clientY, currentTarget } = e;
-    const rect = currentTarget.getBoundingClientRect();
-    const x = (clientX - rect.left) / rect.width - 0.5;
-    const y = (clientY - rect.top) / rect.height - 0.5;
-    setMousePos({ x, y });
+  const onScroll = () => {
+    const el = stripRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    setProgress(max > 0 ? el.scrollLeft / max : 0);
   };
+
+  const scrollBy = (dir: number) => stripRef.current?.scrollBy({ left: dir * 560, behavior: "smooth" });
+
+  const step = gallery ? STEPS[gallery.step] : null;
 
   return (
     <>
-      {/* Full-bleed background layout (2026-11-29): the same concept as
-          Produits and Configurateur 3D — the bridge-saw photo is the
-          whole page background, with a dark overlay and the title,
-          description and button centred on top of it. */}
-      <div
-        ref={sectionRef}
-        onMouseMove={handleMouseMove}
-        className="relative flex h-full min-h-[100dvh] w-full items-center justify-center overflow-hidden px-4 py-8 text-center"
-      >
-        {/* Parallax background with mouse tracking & subtle scaling */}
-        <motion.div
-          className="absolute inset-0"
-          animate={{
-            x: mousePos.x * -20,
-            y: mousePos.y * -20,
-            scale: isActive ? 1.05 : 1,
+      <div className="relative flex h-full min-h-[100dvh] w-full flex-col justify-start overflow-hidden bg-white pl-[4.5%] pr-[4%] pt-[120px] text-[#1c1712] max-md:pt-[84px]"
+        onWheel={(e) => {
+          const el = stripRef.current;
+          if (!el) return;
+          const max = el.scrollWidth - el.clientWidth;
+          if (e.deltaY > 0 && el.scrollLeft >= max - 4) {
+            window.dispatchEvent(new CustomEvent("mtc-goto-panel", { detail: { id: "produits" } }));
+          } else if (e.deltaY < 0 && el.scrollLeft <= 4) {
+            window.dispatchEvent(new CustomEvent("mtc-goto-panel", { detail: { id: "video" } }));
+          } else {
+            el.scrollLeft += e.deltaY;
+          }
+        }}>
+        <div className="relative flex items-start gap-10 max-md:gap-4">
+          <div className="w-[300px] shrink-0 pt-2 max-lg:hidden">
+            <div className="mb-5 h-[2px] w-11 bg-[#c75306]" />
+            <h2 className="font-display text-[52px] italic leading-[1.05]">
+              {isFr ? <>Notre<br />atelier</> : <>Our<br />workshop</>}
+            </h2>
+          </div>
+          <div
+            aria-hidden
+            className="pointer-events-none ml-auto whitespace-nowrap font-display text-[13vw] leading-[0.85] text-transparent max-md:text-[20vw]"
+            style={{ WebkitTextStroke: "1px rgba(28,23,18,0.28)", transform: `translateX(${-progress * 220}px)` }}
+          >
+            {isFr ? "L'USINE" : "FACTORY"}
+          </div>
+        </div>
+
+        <div
+          ref={stripRef}
+          onScroll={onScroll}
+          onPointerDown={(e) => { drag.current = { down: true, sx: e.clientX, sl: stripRef.current?.scrollLeft ?? 0, moved: 0 }; }}
+          onPointerMove={(e) => {
+            if (!drag.current.down || !stripRef.current) return;
+            drag.current.moved = Math.abs(e.clientX - drag.current.sx);
+            stripRef.current.scrollLeft = drag.current.sl - (e.clientX - drag.current.sx);
           }}
-          transition={{
-            x: { type: "spring", stiffness: 100, damping: 20 },
-            y: { type: "spring", stiffness: 100, damping: 20 },
-            scale: { duration: 1.2, ease: "easeOut" },
-          }}
-          aria-hidden
+          onPointerUp={() => { drag.current.down = false; }}
+          onPointerLeave={() => { drag.current.down = false; }}
+          className="relative z-[2] -mt-[2vh] flex cursor-grab gap-[18px] overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {USINE_SLIDES.map((src, index) => (
-            <div
-              key={src}
-              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-                index === currentSlide ? "opacity-100" : "opacity-0"
-              }`}
+          {STEPS.map((s, i) => (
+            <figure
+              key={s.fr}
+              onClick={() => { if (drag.current.moved <= 6) setGallery({ step: i, img: 0 }); }}
+              className="relative m-0 w-[min(31vw,560px)] shrink-0 cursor-pointer max-md:w-[80vw]"
             >
-              <Image
-                src={src}
-                alt=""
-                fill
-                className="object-cover max-md:hidden"
-                sizes="(max-width: 767px) 1px, 100vw"
-                quality={75}
-                loading="lazy"
-              />
-              {/* Mobile AI portrait version (user 2026-12-15) */}
-              <Image
-                src="/mobile-home/usine.webp"
-                alt=""
-                fill
-                className="hidden object-cover max-md:block"
-                sizes="(max-width: 767px) 100vw, 1px"
-                quality={75}
-                loading="lazy"
-              />
-            </div>
+              <div className="relative h-[42vh] w-full max-md:h-[42vh]">
+                <img src={s.imgs[0]} alt={isFr ? s.fr : s.en} className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
+              </div>
+              <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-4 bg-gradient-to-t from-white via-white/85 to-transparent px-[18px] py-[14px]">
+                <b className="text-lg font-normal text-[#c75306]">{String(i + 1).padStart(2, "0")}</b>
+                <div className="border-l border-neutral-300 pl-4">
+                  <h3 className="font-display text-xl leading-tight">{isFr ? s.fr : s.en}</h3>
+                  <span className="text-[11px] text-neutral-500">{isFr ? s.subFr : s.subEn}</span>
+                </div>
+              </figcaption>
+            </figure>
           ))}
-        </motion.div>
+        </div>
 
-        <div className="absolute inset-0 bg-black/65 pointer-events-none" aria-hidden />
-
-        <div className="relative z-10 mx-auto max-w-4xl px-4 text-center text-white max-md:pr-12 lg:px-8">
-          <h2
-            className="usine-heading font-display text-3xl font-bold sm:text-4xl md:text-5xl"
-            style={{ textShadow: "0 4px 6px rgba(0, 0, 0, 0.3)" }}
-          >
-            {t("title")}
-          </h2>
-
-          <p
-            className="usine-animate mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/90 sm:mt-6 sm:text-lg"
-            style={{ textShadow: "0 2px 4px rgba(0, 0, 0, 0.3)" }}
-          >
-            {t("description")}
-          </p>
-
-          <div className="usine-animate mt-8 inline-block sm:mt-10">
-            <GhostButton
-              variant="orangeWhite"
-              size="lg"
-              onClick={() => setCatalogueOpen(true)}
-            >
-              {t("cta")}
-            </GhostButton>
+        <div className="flex items-center justify-between py-[3.5vh]">
+          <GhostButton variant="orangeOnLight" size="lg" onClick={() => setCatalogueOpen(true)}>
+            {t("cta")}
+          </GhostButton>
+          <div className="w-[34%] max-md:hidden">
+            <div className="relative mb-3 h-px bg-neutral-200">
+              <i className="absolute -top-[1px] left-0 h-[3px] bg-[#c75306]" style={{ width: `${20 + progress * 80}%` }} />
+            </div>
+            <span className="text-[10px] uppercase tracking-[0.28em]">
+              {isFr ? "Défiler pour explorer →" : "Scroll to explore →"}
+            </span>
+          </div>
+          <div className="flex gap-2.5">
+            <button onClick={() => scrollBy(-1)} aria-label="Précédent" className="h-[52px] w-[52px] rounded-full border border-neutral-300 bg-white text-lg">←</button>
+            <button onClick={() => scrollBy(1)} aria-label="Suivant" className="h-[52px] w-[52px] rounded-full border border-neutral-900 bg-white text-lg">→</button>
           </div>
         </div>
       </div>
+
+      {gallery && step && (
+        <div
+          className="fixed inset-0 z-[1000] flex flex-col items-center justify-center bg-[rgba(12,9,6,0.94)] text-[#fff8ec]"
+          onClick={(e) => { if (e.target === e.currentTarget) setGallery(null); }}
+        >
+          <button onClick={() => setGallery(null)} aria-label="Fermer" className="absolute right-7 top-[118px] h-[52px] w-[52px] rounded-full border border-neutral-500 text-lg">✕</button>
+          <div className="relative h-[76vh] w-[88vw]">
+            <img src={step.imgs[gallery.img]} alt={isFr ? step.fr : step.en} className="absolute inset-0 h-full w-full object-contain" />
+          </div>
+          <div className="mt-5 flex items-center gap-[18px] text-xs uppercase tracking-[0.25em]">
+            <button onClick={() => setGallery({ step: gallery.step, img: (gallery.img - 1 + step.imgs.length) % step.imgs.length })} aria-label="Précédent" className="h-[52px] w-[52px] rounded-full border border-neutral-500 text-lg">←</button>
+            <span>{isFr ? step.fr : step.en}</span>
+            <span>{gallery.img + 1} / {step.imgs.length}</span>
+            <button onClick={() => setGallery({ step: gallery.step, img: (gallery.img + 1) % step.imgs.length })} aria-label="Suivant" className="h-[52px] w-[52px] rounded-full border border-neutral-500 text-lg">→</button>
+          </div>
+          <div className="mt-4 flex gap-2.5">
+            {step.imgs.map((src, j) => (
+              <button key={src} onClick={() => setGallery({ step: gallery.step, img: j })} className={`relative h-14 w-[84px] ${j === gallery.img ? "outline outline-2 outline-[#c75306]" : "opacity-45"}`}>
+                <img src={src} alt="" className="absolute inset-0 h-full w-full object-cover" />
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       <UsineCataloguePopup open={catalogueOpen} onClose={() => setCatalogueOpen(false)} />
     </>

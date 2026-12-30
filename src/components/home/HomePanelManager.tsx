@@ -18,7 +18,7 @@ import { lockBodyScroll } from "@/lib/scrollLock";
 export const HOME_PANELS: PanelInfo[] = [
   { id: "accueil", nameKey: "accueil", defaultLabel: "Accueil", isLight: true },
   { id: "video", nameKey: "video", defaultLabel: "Vidéo", isLight: false },
-  { id: "usine", nameKey: "usine", defaultLabel: "L'usine", isLight: false },
+  { id: "usine", nameKey: "usine", defaultLabel: "L'usine", isLight: true },
   { id: "produits", nameKey: "produits", defaultLabel: "Nos Produits", isLight: true },
   // Couleurs section removed 2026-12-08 (user verdict): Notre Collection
   // is a popup again, not a homepage panel.
@@ -267,6 +267,9 @@ export default function HomePanelManager() {
       // Nos Projets ring: wheel rotates the ring (component handles it);
       // leave this panel via gauge / navbar / ArrowUp-Down / buttons.
       if (HOME_PANELS[activePanelIndexRef.current]?.id === "projets") return;
+      // L'usine strip: wheel moves the cards first (component handles
+      // it); at the last card it asks for the next panel itself.
+      if (HOME_PANELS[activePanelIndexRef.current]?.id === "usine") return;
 
       if (isLockedRef.current) {
         e.preventDefault();

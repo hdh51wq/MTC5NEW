@@ -44,7 +44,7 @@ const topNavItems = [
 // (/#conseils, /#faq, /#footer): the initial hash landing fires no
 // panel-change event, so without this the navbar starts with white
 // text over the white panel.
-const LIGHT_PANEL_IDS = new Set(["accueil", "configurateur", "projets", "conseils", "faq", "footer", "produits"]);
+const LIGHT_PANEL_IDS = new Set(["accueil", "configurateur", "projets", "conseils", "faq", "footer", "produits", "usine"]);
 
 const blackAtTopRoutes = [
   "/devis",

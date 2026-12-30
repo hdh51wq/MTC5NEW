@@ -355,10 +355,10 @@ export default function ProjetsRing({ isActive = true }: { isActive?: boolean })
 
       {/* footer: hint, counter, section escape buttons */}
       <div className={`absolute inset-x-0 bottom-0 z-20 flex items-center justify-between px-5 py-5 text-[11px] uppercase tracking-[0.26em] text-neutral-400 transition-opacity duration-300 md:pl-24 md:pr-52 ${openI !== null ? "opacity-0 pointer-events-none" : ""}`}>
-        <button onClick={() => gotoSection(-1)} className="transition-colors hover:text-black">↑ <span className="hidden sm:inline">{L.prevSection}</span></button>
+        <button onClick={() => gotoSection(-1)} className="rounded-full border border-neutral-300 px-5 py-2.5 text-[15px] font-semibold text-black transition-colors hover:border-black">↑ <span className="hidden sm:inline">{L.prevSection}</span></button>
         <span className="hidden md:inline">{L.hint}</span>
         <span className="whitespace-nowrap font-semibold text-black">{String(active + 1).padStart(2, "0")} / {N}</span>
-        <button onClick={() => gotoSection(1)} className="pr-36 transition-colors hover:text-black sm:pr-0"><span className="hidden sm:inline">{L.nextSection} </span>↓</button>
+        <button onClick={() => gotoSection(1)} className="mr-36 rounded-full border border-neutral-300 px-5 py-2.5 text-[15px] font-semibold text-black transition-colors hover:border-black sm:mr-0"><span className="hidden sm:inline">{L.nextSection} </span>↓</button>
       </div>
 
       {/* AVEA project page overlay */}
